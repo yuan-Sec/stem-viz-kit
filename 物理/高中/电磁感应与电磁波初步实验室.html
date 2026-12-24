@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>电磁感应与电磁波初步实验室 · 物理可视化</title>
+  <meta name="grade" content="高中">
+  <meta name="topic" content="电磁感应与电磁波初步">
+  <meta name="difficulty" content="中">
+  <meta name="priority" content="B">
+  <meta name="cognitive" content="分析">
+  <meta name="desc" content="在磁场、电磁感应、电磁波三种模式间切换，看磁感线、磁体插入线圈产生电流以及电磁波的传播">
+  <style>
+
+:root{--bg:#f7f6f2;--surface:#fff;--ink:#1a1814;--ink2:#6b6860;--ink3:#a8a69f;--border:#e4e2da;--blue:#2a5c8f;--blue-light:#e8f0f8;--blue-dark:#0c447c;--teal:#0f6e56;--teal-light:#e1f5ee;--amber:#854f0b;--amber-light:#faeeda;--red:#b84040;--radius:12px;--radius-sm:8px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:'Noto Sans SC',sans-serif;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+header{width:100%;max-width:860px;padding:22px 20px 0;}
+.badge{font-size:12px;color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:4px 12px;display:inline-block;margin-bottom:8px;}
+h1{font-size:22px;font-weight:700;line-height:1.3;}
+.sub{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.6;}
+main{width:100%;max-width:860px;padding:14px 20px 36px;display:flex;flex-direction:column;gap:12px;}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;text-align:center;}
+.stat-lbl{font-size:11px;color:var(--ink2);line-height:1.4;}
+.stat-val{font-size:16px;font-weight:700;font-family:'JetBrains Mono',monospace;line-height:1.5;word-break:break-all;}
+canvas{width:100%;display:block;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);touch-action:none;}
+.controls{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;}
+.ctrl{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.ctrl-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.ctrl-lbl{font-size:13px;color:var(--ink2);}
+.ctrl-val{font-size:15px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--blue);white-space:nowrap;}
+input[type=range]{accent-color:var(--blue);cursor:pointer;width:100%;}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{padding:6px 13px;border:2px solid var(--border);border-radius:20px;font-size:13px;font-family:inherit;cursor:pointer;background:var(--surface);color:var(--ink2);transition:all .18s;white-space:nowrap;}
+.btn:hover{border-color:var(--blue);color:var(--blue);}
+.btn.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.btn.teal.active{background:var(--teal);border-color:var(--teal);}
+.fb{background:var(--teal-light);border-left:4px solid var(--teal);border-radius:var(--radius-sm);padding:11px 14px;font-size:14px;line-height:1.7;color:var(--ink);}
+.fb b{color:var(--teal);}
+.math-link{font-size:12px;color:var(--ink2);line-height:1.7;padding-top:2px;}
+.math-link a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue);}
+.note{font-size:12px;color:var(--ink3);line-height:1.6;}
+.explain{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:11px 14px;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--blue);outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'▸ ';}
+.explain[open] summary::before{content:'▾ ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2);}
+.explain-item b{color:var(--ink);}
+
+/* ── 课堂模式 ── */
+.cls-enter{position:fixed;right:16px;bottom:16px;z-index:999;padding:9px 16px;border-radius:22px;border:2px solid var(--blue);background:#fff;color:var(--blue);font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 4px 14px rgba(42,92,143,.18);}
+.cls-enter:hover{background:var(--blue);color:#fff;}
+.cls-bar{display:none;position:fixed;right:14px;top:14px;z-index:1000;gap:6px;background:rgba(255,255,255,.95);border:1px solid var(--border);border-radius:24px;padding:5px 6px;box-shadow:0 4px 16px rgba(0,0,0,.12);}
+body.classroom .cls-bar{display:flex;}
+body.classroom .cls-enter{display:none;}
+body.classroom header{display:none;}
+body.classroom main{max-width:1120px;padding:58px 16px 24px;gap:10px;}
+body.classroom .math-link,body.classroom .note{display:none;}
+body.classroom .explain{display:none;}
+body.classroom.show-explain .explain{display:block;}
+body.classroom .explain summary{display:none;}
+.cls-btn{padding:6px 12px;border:1px solid var(--border);border-radius:18px;background:#fff;color:var(--ink2);font-size:12px;font-family:inherit;cursor:pointer;white-space:nowrap;}
+.cls-btn:hover{border-color:var(--blue);color:var(--blue);}
+.cls-btn.on{background:var(--blue);color:#fff;border-color:var(--blue);}
+.cls-exit{color:var(--red);border-color:#f0c9c9;}
+@media(max-width:560px){.cls-bar{right:8px;top:8px;flex-wrap:wrap;max-width:calc(100vw - 16px);}}
+@media(max-width:560px){
+  header{padding:16px 14px 0;}
+  h1{font-size:19px;}
+  main{padding:10px 12px 28px;}
+  .controls{grid-template-columns:1fr;}
+  .stat-row{grid-template-columns:repeat(2,1fr);}
+  .explain-grid{grid-template-columns:1fr;}
+}
+
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="badge">高中 · 物理 · 电磁感应与电磁波初步 · 认知动作：分析</div>
+  <h1>电磁感应与电磁波初步实验室</h1>
+  <p class="sub">条形磁铁插入线圈时电流表为什么会偏转？变化的磁场和变化的电场如何形成电磁波？</p>
+</header>
+<main>
+  <div class="stat-row">
+    <div class="stat"><div class="stat-lbl">当前模式</div><div class="stat-val" id="a">磁场与磁感线</div></div>
+    <div class="stat"><div class="stat-lbl">关键量 1</div><div class="stat-val" id="b">—</div></div>
+    <div class="stat"><div class="stat-lbl">关键量 2</div><div class="stat-val" id="c">—</div></div>
+    <div class="stat"><div class="stat-lbl">规律 / 应用</div><div class="stat-val" id="d">—</div></div>
+  </div>
+  <canvas id="cvs"></canvas>
+  <div class="controls">
+    <div class="ctrl"grid-column:1/-1><div class="ctrl-head"><span class="ctrl-lbl">模式</span></div><div class="btn-row" data-group="mode"><button class="btn active" data-g="mode" data-v="field">磁场与磁感线</button><button class="btn" data-g="mode" data-v="induce">电磁感应</button><button class="btn" data-g="mode" data-v="wave">电磁波</button></div></div>
+    <div class="ctrl"><div class="ctrl-head"><span class="ctrl-lbl">磁体位置 / 插入速度 v（0–10）</span><span class="ctrl-val" id="c_vV">5</span></div><input type="range" id="c_v" min="0" max="10" step="0.5" value="5"></div>
+    <div class="ctrl"><div class="ctrl-head"><span class="ctrl-lbl">电磁波频率 f（MHz）</span><span class="ctrl-val" id="c_fV">30 MHz</span></div><input type="range" id="c_f" min="1" max="100" step="1" value="30"></div>
+  </div>
+  <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>磁体周围和电流周围都存在磁场，磁感线是闭合曲线，外部从 N 极到 S 极，疏密表示强弱。穿过闭合回路的磁通量发生变化时会产生感应电流（电磁感应），感应电动势 E = nΔΦ/Δt，感应电流方向由楞次定律判断。麦克斯韦指出变化的磁场产生电场、变化的电场产生磁场，交替变化形成电磁波；电磁波是横波，真空中速度等于光速 c = λf。</p></div><div class="explain-item"><h4>操作与观察</h4><p>在三种模式间切换：磁场模式拖动位置滑杆移动小磁针；电磁感应模式调节插入速度看电流表指针；电磁波模式调节频率看波长与波形疏密。</p></div><div class="explain-item"><h4>结论</h4><p>磁感线闭合、N 出 S 入；磁通量变化才有感应电流，变化越快电动势越大；电磁波中 E ⊥ B ⊥ 传播方向，c = λf。</p></div><div class="explain-item"><h4>易错点</h4><p>磁感线不是真实存在的线，也不是“从 N 极到 S 极”的单向线（内部是 S→N）；磁体静止时磁通量不变，没有感应电流；电磁波不需要介质，电磁波不是只有无线电波，光也是电磁波。</p></div></div></details>
+
+</main>
+
+<div id="clsBar" class="cls-bar">
+  <button class="cls-btn" id="clsExplain">📖 讲解</button>
+  <button class="cls-btn" id="clsReset">↺ 复位</button>
+  <button class="cls-btn" id="clsFull">⛶ 全屏</button>
+  <button class="cls-btn cls-exit" id="clsExit">✕ 退出</button>
+</div>
+<button id="clsEnter" class="cls-enter" title="全屏投屏，隐藏多余信息">🎬 课堂模式</button>
+
+<script>
+// PEDAGOGY V1 动态跃迁: 条形磁铁插入线圈时电流表为什么会偏转？变化的磁场和变化的电场如何形成电磁波？
+// PEDAGOGY V2 表征桥接: 图形、数值读数与结论条同步
+// PEDAGOGY V4 信号聚焦: 蓝=主要量，青绿=结果，琥珀=辅助量
+// PEDAGOGY V7 单一认知动作: 分析
+// PEDAGOGY V8 概念反馈: 底部结论随操作实时更新
+
+const C = {blue:'#2a5c8f', blueL:'#e8f0f8', blueD:'#0c447c', teal:'#0f6e56', tealL:'#e1f5ee', amber:'#854f0b', amberL:'#faeeda', red:'#b84040', ink:'#1a1814', ink2:'#6b6860', ink3:'#a8a69f', border:'#e4e2da', surf:'#fff'};
+function fitCanvas(cvs, h){
+  const r = cvs.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.max(1, Math.round(r.width * dpr));
+  cvs.width = w; cvs.height = Math.round(h * dpr);
+  cvs.style.height = h + 'px';
+  const ctx = cvs.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
+}
+function fx(v, d){ d = (d === undefined) ? 2 : d; return (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+const $ = id => document.getElementById(id);
+function bind(id, fn){ const el = $(id); el.addEventListener('input', () => fn(+el.value)); return el; }
+function btn(id, fn){ const el = $(id); if(el) el.addEventListener('click', () => fn(el)); return el; }
+function setStat(id, text, color){ const el = $(id); if(!el) return; el.textContent = text; if(color) el.style.color = color; }
+function arrow(ctx, x1, y1, x2, y2, color, lw, head){
+  lw = lw || 2; head = head || 8;
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(a - 0.4), y2 - head * Math.sin(a - 0.4));
+  ctx.lineTo(x2 - head * Math.cos(a + 0.4), y2 - head * Math.sin(a + 0.4));
+  ctx.closePath(); ctx.fill();
+}
+function rr(ctx, x, y, w, h, r){
+  if(w <= 0 || h <= 0) return;
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+const S = {};
+const cvs = $('cvs'), H = 340; let ctx;
+S['mode'] = 'field';
+document.querySelectorAll('.btn-row[data-group]').forEach(row => {
+  row.addEventListener('click', e => {
+    const b = e.target.closest('.btn'); if(!b) return;
+    S[b.dataset.g] = b.dataset.v;
+    row.querySelectorAll('.btn').forEach(x => x.classList.toggle('active', x === b));
+    if(typeof onBtn === 'function') onBtn(b.dataset.g, b.dataset.v);
+    update();
+  });
+});
+
+function draw(){
+  const W = cvs.getBoundingClientRect().width;
+  ctx.clearRect(0, 0, W, H);
+  ctx.textBaseline = 'middle';
+  if(S.mode === 'field'){
+    setStat('a', '磁场与磁感线', C.blue);
+    setStat('b', '磁感线：从 N 极出发回到 S 极', C.ink2);
+    setStat('c', '位置参数 x = ' + S.v, C.ink2);
+    setStat('d', '奥斯特实验：电流周围存在磁场');
+    // 条形磁铁
+    const cx = W * 0.42, cy = 150, mw = 220, mh = 54;
+    ctx.fillStyle = '#b84040'; rr(ctx, cx - mw / 2, cy - mh / 2, mw / 2, mh, 6); ctx.fill();
+    ctx.fillStyle = '#2a5c8f'; rr(ctx, cx, cy - mh / 2, mw / 2, mh, 6); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = "bold 18px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center';
+    ctx.fillText('N', cx - mw / 4, cy); ctx.fillText('S', cx + mw / 4, cy);
+    // 磁感线
+    ctx.strokeStyle = 'rgba(107,104,96,.65)'; ctx.lineWidth = 1.5;
+    for(let k = 1; k <= 3; k++){
+      const r = 40 + k * 30;
+      ctx.beginPath(); ctx.ellipse(cx, cy, mw / 2 + r * 0.6, r, 0, 0, Math.PI * 2); ctx.stroke();
+    }
+    // 方向箭头（上方 N→S，下方 S→N）
+    arrow(ctx, cx - 70, cy - 78, cx - 20, cy - 78, C.ink2, 1.8, 7);
+    arrow(ctx, cx + 20, cy + 78, cx + 70, cy + 78, C.ink2, 1.8, 7);
+    // 小磁针
+    const px = 80 + (W - 160) * S.v / 10, py = 260;
+    ctx.strokeStyle = C.ink3; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px, py - 26); ctx.stroke();
+    ctx.save(); ctx.translate(px, py - 26); ctx.rotate(Math.PI / 2 * (1 - Math.exp(-Math.abs(px - cx) / 160)));
+    ctx.fillStyle = '#b84040'; ctx.beginPath(); ctx.moveTo(0, -20); ctx.lineTo(5, 0); ctx.lineTo(-5, 0); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#2a5c8f'; ctx.beginPath(); ctx.moveTo(0, 20); ctx.lineTo(5, 0); ctx.lineTo(-5, 0); ctx.closePath(); ctx.fill();
+    ctx.restore();
+    ctx.fillStyle = C.ink2; ctx.font = "11px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center';
+    ctx.fillText('小磁针（红色为 N 极）', px, py + 16);
+    ctx.fillStyle = C.ink3; ctx.font = "11.5px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'left';
+    ctx.fillText('磁感线是闭合曲线，磁体外部由 N 极指向 S 极、内部由 S 极指向 N 极；磁感线的疏密表示磁场强弱。', 24, H - 18);
+    $('fb').textContent = '拖动滑杆移动小磁针，观察它在地磁场/磁铁磁场中如何指向；磁感线越密的地方磁场越强。';
+  } else if(S.mode === 'induce'){
+    const v = S.v, emf = 0.4 * v, I = emf / 2;
+    setStat('a', '电磁感应', C.blue);
+    setStat('b', '感应电动势 E ≈ ' + emf.toFixed(1) + ' V', C.teal);
+    setStat('c', '感应电流 I ≈ ' + I.toFixed(2) + ' A（v = ' + v + '）', C.teal);
+    setStat('d', '法拉第电磁感应定律：E = nΔΦ/Δt');
+    // 线圈
+    const cx = W * 0.52, cy = 150, cw = 150, ch = 70;
+    ctx.strokeStyle = C.amber; ctx.lineWidth = 3;
+    for(let i = 0; i < 6; i++){
+      ctx.beginPath(); ctx.ellipse(cx - cw / 2 + i * cw / 5, cy, 12, ch / 2, 0, 0, Math.PI * 2); ctx.stroke();
+    }
+    // 磁铁（从左侧插入，位置随 v）
+    const mx = 80 + v * 14, my = cy;
+    ctx.fillStyle = '#2a5c8f'; rr(ctx, mx - 40, my - 18, 40, 36, 4); ctx.fill();
+    ctx.fillStyle = '#b84040'; rr(ctx, mx, my - 18, 40, 36, 4); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = "bold 12px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center';
+    ctx.fillText('S', mx - 20, my); ctx.fillText('N', mx + 20, my);
+    // 电流表
+    const gx = W - 130, gy = 240;
+    ctx.fillStyle = C.surf; ctx.strokeStyle = C.ink2; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(gx, gy, 34, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    const ang = Math.PI * (1 - 0.5 - Math.min(0.45, v / 22));
+    ctx.strokeStyle = C.red; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx + Math.cos(ang) * 26, gy - Math.sin(ang) * 26); ctx.stroke();
+    ctx.fillStyle = C.ink2; ctx.font = "11px 'Noto Sans SC',sans-serif"; ctx.fillText('电流表 G', gx, gy + 50);
+    ctx.strokeStyle = C.ink; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(cx - cw / 2 + 5 * cw / 5, cy); ctx.lineTo(cx + cw / 2 + 30, cy); ctx.lineTo(cx + cw / 2 + 30, gy - 34); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx - cw / 2, cy); ctx.lineTo(cx - cw / 2 - 20, cy); ctx.lineTo(cx - cw / 2 - 20, gy - 34); ctx.stroke();
+    ctx.fillStyle = C.ink2; ctx.font = "12px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'left';
+    ctx.fillText('磁体插入速度 v = ' + v + '（相对值），磁通量变化率越大，感应电动势越大', 24, 40);
+    ctx.fillText('感应电流方向由楞次定律判断：阻碍磁通量的变化（“来拒去留”）', 24, 62);
+    ctx.fillStyle = C.ink3; ctx.font = "11.5px 'Noto Sans SC',sans-serif";
+    ctx.fillText('磁体静止（v = 0）时磁通量不变，没有感应电流。', 24, H - 18);
+    $('fb').textContent = v === 0 ? '磁体静止时穿过线圈的磁通量不变，不产生感应电流。' : '插入速度 v = ' + v + ' 时产生感应电动势约 ' + emf.toFixed(1) + ' V，电流表指针偏转；速度越大，磁通量变化越快，电动势越大。';
+  } else {
+    const f = S.f * 1e6, lam = 3e8 / f;
+    setStat('a', '电磁波', C.blue);
+    setStat('b', '频率 f = ' + S.f + ' MHz', C.blue);
+    setStat('c', '波长 λ = ' + (lam >= 1 ? lam.toFixed(2) + ' m' : (lam * 100).toFixed(1) + ' cm'), C.teal);
+    setStat('d', 'c = λf = 3×10⁸ m/s');
+    const cx = 60, cy = 160, cw = W - 120;
+    ctx.strokeStyle = C.ink3; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + cw, cy); ctx.stroke();
+    // E 波（竖直）与 B 波（水平投影）
+    const cycles = 1.5 + S.f / 25;
+    ctx.strokeStyle = C.red; ctx.lineWidth = 2.5; ctx.beginPath();
+    for(let i = 0; i <= cw; i += 2){
+      const y = cy - Math.sin(i / cw * cycles * Math.PI * 2) * 52;
+      i === 0 ? ctx.moveTo(cx + i, y) : ctx.lineTo(cx + i, y);
+    }
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(42,92,143,.75)'; ctx.lineWidth = 2; ctx.beginPath();
+    for(let i = 0; i <= cw; i += 2){
+      const a = i / cw * cycles * Math.PI * 2;
+      const x = cx + i + Math.sin(a) * 26 * 0.35, y = cy + Math.cos(a) * 22;
+      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    ctx.fillStyle = C.red; ctx.font = "bold 12px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'left';
+    ctx.fillText('E（电场，竖直振动）', cx, 62);
+    ctx.fillStyle = C.blue; ctx.fillText('B（磁场，水平振动）', cx, 84);
+    ctx.fillStyle = C.ink2; ctx.font = "12px 'Noto Sans SC',sans-serif";
+    ctx.fillText('E 与 B 相互垂直、同相变化，传播方向垂直于二者 → 电磁波是横波', cx, 262);
+    ctx.fillText('麦克斯韦电磁场理论：变化的磁场产生电场，变化的电场产生磁场', cx, 286);
+    ctx.fillStyle = C.ink3; ctx.font = "11.5px 'Noto Sans SC',sans-serif";
+    ctx.fillText('赫兹用实验证实了电磁波的存在；电磁波在真空中的速度等于光速 c。', 24, H - 16);
+    $('fb').textContent = '频率 ' + S.f + ' MHz 的电磁波波长 λ = c/f = 3×10⁸ ÷ ' + f.toExponential(1).replace('e+', '×10^') + ' ≈ ' + (lam >= 1 ? lam.toFixed(2) + ' m' : (lam * 100).toFixed(1) + ' cm') + '；频率越高波长越短。';
+  }
+}
+
+function update(){
+  S['v'] = +$('c_v').value; $('c_vV').textContent = $('c_v').value + '';
+  S['f'] = +$('c_f').value; $('c_fV').textContent = $('c_f').value + ' MHz';
+  if(typeof draw === 'function') draw();
+}
+$('c_v').addEventListener('input', update);
+$('c_f').addEventListener('input', update);
+window.addEventListener('resize', () => { ctx = fitCanvas(cvs, H); update(); });
+ctx = fitCanvas(cvs, H);
+if(typeof init === 'function') init();
+update();
+
+(function(){
+  var enter = document.getElementById('clsEnter');
+  if(!enter) return;
+  var bar = document.getElementById('clsBar');
+  function hasExplain(){ return !!document.querySelector('.explain'); }
+  function syncExplain(){
+    var b = document.getElementById('clsExplain');
+    if(!b) return;
+    if(!hasExplain()){ b.style.display = 'none'; return; }
+    b.style.display = '';
+    var on = document.body.classList.contains('show-explain');
+    b.classList.toggle('on', on);
+    b.textContent = on ? '📖 收起讲解' : '📖 讲解';
+  }
+  function fireResize(){ setTimeout(function(){ window.dispatchEvent(new Event('resize')); }, 80); }
+  function enterClass(){
+    document.body.classList.add('classroom');
+    document.body.classList.remove('show-explain');
+    syncExplain(); fireResize();
+  }
+  function exitClass(){
+    document.body.classList.remove('classroom');
+    document.body.classList.remove('show-explain');
+    if(document.fullscreenElement && document.exitFullscreen){ document.exitFullscreen(); }
+    fireResize();
+  }
+  enter.addEventListener('click', enterClass);
+  document.getElementById('clsExit').addEventListener('click', exitClass);
+  document.getElementById('clsExplain').addEventListener('click', function(){
+    document.body.classList.toggle('show-explain'); syncExplain();
+  });
+  document.getElementById('clsReset').addEventListener('click', function(){
+    var bs = [].slice.call(document.querySelectorAll('button'));
+    var r = bs.find(function(b){ return /重置|↺|reset/i.test(b.textContent || '') && b.id !== 'clsReset'; });
+    if(r){ r.click(); } else { location.reload(); }
+  });
+  document.getElementById('clsFull').addEventListener('click', function(){
+    if(document.fullscreenElement){ document.exitFullscreen(); }
+    else if(document.documentElement.requestFullscreen){ document.documentElement.requestFullscreen().catch(function(){}); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && document.body.classList.contains('classroom') && !document.fullscreenElement){ exitClass(); }
+  });
+})();
+
+</script>
+</body>
+</html>

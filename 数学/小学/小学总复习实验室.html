@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>小学总复习实验室 · 数学可视化</title>
+  <meta name="grade" content="小学">
+  <meta name="topic" content="整理和复习">
+  <meta name="difficulty" content="中">
+  <meta name="priority" content="B">
+  <meta name="cognitive" content="归纳">
+  <meta name="desc" content="切换数与代数、图形与几何、统计与概率、单位换算四个板块，用同一个数回顾小学核心知识">
+  <style>
+
+:root{--bg:#f7f6f2;--surface:#fff;--ink:#1a1814;--ink2:#6b6860;--ink3:#a8a69f;--border:#e4e2da;--blue:#2a5c8f;--blue-light:#e8f0f8;--blue-dark:#0c447c;--teal:#0f6e56;--teal-light:#e1f5ee;--amber:#854f0b;--amber-light:#faeeda;--red:#b84040;--radius:12px;--radius-sm:8px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:'Noto Sans SC',sans-serif;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+header{width:100%;max-width:860px;padding:22px 20px 0;}
+.badge{font-size:12px;color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:4px 12px;display:inline-block;margin-bottom:8px;}
+h1{font-size:22px;font-weight:700;line-height:1.3;}
+.sub{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.6;}
+main{width:100%;max-width:860px;padding:14px 20px 36px;display:flex;flex-direction:column;gap:12px;}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;text-align:center;}
+.stat-lbl{font-size:11px;color:var(--ink2);line-height:1.4;}
+.stat-val{font-size:16px;font-weight:700;font-family:'JetBrains Mono',monospace;line-height:1.5;word-break:break-all;}
+canvas{width:100%;display:block;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);touch-action:none;}
+.controls{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;}
+.ctrl{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.ctrl-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.ctrl-lbl{font-size:13px;color:var(--ink2);}
+.ctrl-val{font-size:15px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--blue);white-space:nowrap;}
+input[type=range]{accent-color:var(--blue);cursor:pointer;width:100%;}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{padding:6px 13px;border:2px solid var(--border);border-radius:20px;font-size:13px;font-family:inherit;cursor:pointer;background:var(--surface);color:var(--ink2);transition:all .18s;white-space:nowrap;}
+.btn:hover{border-color:var(--blue);color:var(--blue);}
+.btn.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.btn.teal.active{background:var(--teal);border-color:var(--teal);}
+.fb{background:var(--teal-light);border-left:4px solid var(--teal);border-radius:var(--radius-sm);padding:11px 14px;font-size:14px;line-height:1.7;color:var(--ink);}
+.fb b{color:var(--teal);}
+.math-link{font-size:12px;color:var(--ink2);line-height:1.7;padding-top:2px;}
+.math-link a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue);}
+.note{font-size:12px;color:var(--ink3);line-height:1.6;}
+.explain{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:11px 14px;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--blue);outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'▸ ';}
+.explain[open] summary::before{content:'▾ ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2);}
+.explain-item b{color:var(--ink);}
+
+/* ── 课堂模式 ── */
+.cls-enter{position:fixed;right:16px;bottom:16px;z-index:999;padding:9px 16px;border-radius:22px;border:2px solid var(--blue);background:#fff;color:var(--blue);font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 4px 14px rgba(42,92,143,.18);}
+.cls-enter:hover{background:var(--blue);color:#fff;}
+.cls-bar{display:none;position:fixed;right:14px;top:14px;z-index:1000;gap:6px;background:rgba(255,255,255,.95);border:1px solid var(--border);border-radius:24px;padding:5px 6px;box-shadow:0 4px 16px rgba(0,0,0,.12);}
+body.classroom .cls-bar{display:flex;}
+body.classroom .cls-enter{display:none;}
+body.classroom header{display:none;}
+body.classroom main{max-width:1120px;padding:58px 16px 24px;gap:10px;}
+body.classroom .math-link,body.classroom .note{display:none;}
+body.classroom .explain{display:none;}
+body.classroom.show-explain .explain{display:block;}
+body.classroom .explain summary{display:none;}
+.cls-btn{padding:6px 12px;border:1px solid var(--border);border-radius:18px;background:#fff;color:var(--ink2);font-size:12px;font-family:inherit;cursor:pointer;white-space:nowrap;}
+.cls-btn:hover{border-color:var(--blue);color:var(--blue);}
+.cls-btn.on{background:var(--blue);color:#fff;border-color:var(--blue);}
+.cls-exit{color:var(--red);border-color:#f0c9c9;}
+@media(max-width:560px){.cls-bar{right:8px;top:8px;flex-wrap:wrap;max-width:calc(100vw - 16px);}}
+@media(max-width:560px){
+  header{padding:16px 14px 0;}
+  h1{font-size:19px;}
+  main{padding:10px 12px 28px;}
+  .controls{grid-template-columns:1fr;}
+  .stat-row{grid-template-columns:repeat(2,1fr);}
+  .explain-grid{grid-template-columns:1fr;}
+}
+
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="badge">小学 · 数学 · 整理和复习 · 认知动作：归纳</div>
+  <h1>小学总复习实验室</h1>
+  <p class="sub">小学六年学了哪些核心知识？用一张卡片串起来。</p>
+</header>
+<main>
+  <div class="stat-row">
+    <div class="stat"><div class="stat-lbl">板块</div><div class="stat-val" id="a">—</div></div>
+    <div class="stat"><div class="stat-lbl">核心知识 1</div><div class="stat-val" id="b">—</div></div>
+    <div class="stat"><div class="stat-lbl">核心知识 2</div><div class="stat-val" id="c">—</div></div>
+    <div class="stat"><div class="stat-lbl">核心知识 3</div><div class="stat-val" id="d">—</div></div>
+  </div>
+  <canvas id="cvs"></canvas>
+  <div class="controls">
+    <div class="ctrl"grid-column:1/-1><div class="ctrl-head"><span class="ctrl-lbl">板块</span></div><div class="btn-row" data-group="topic"><button class="btn active" data-g="topic" data-v="num">数与代数</button><button class="btn" data-g="topic" data-v="geo">图形与几何</button><button class="btn" data-g="topic" data-v="stat">统计与概率</button><button class="btn" data-g="topic" data-v="unit">单位换算</button></div></div>
+    <div class="ctrl"><div class="ctrl-head"><span class="ctrl-lbl">数值</span><span class="ctrl-val" id="c_xV">12</span></div><input type="range" id="c_x" min="1" max="100" step="1" value="12"></div>
+  </div>
+  <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>小学数学的核心知识可以分成四个板块：数与代数（数的认识、四则运算、式与方程、比和比例）、图形与几何（平面图形与立体图形的特征、周长面积体积）、统计与概率（统计图、平均数、可能性）、单位换算（长度、面积、体积、质量、时间）。复习时把知识串成网，用一个数就能带出很多知识。</p></div><div class="explain-item"><h4>操作与观察</h4><p>切换四个板块，拖动“数值”滑杆，看四张知识卡片上的结果怎样随这个数变化，体会知识之间的联系。</p></div><div class="explain-item"><h4>结论</h4><p>复习不是背公式，而是把零散知识连成结构；同一个数可以串起质数、因数、分数、比、面积、体积、平均数、单位换算等不同知识。</p></div><div class="explain-item"><h4>易错点</h4><p>单位换算要看进率：长度相邻单位进率是 10，面积相邻单位进率是 100，体积相邻单位进率是 1000；周长和面积单位不同；求平均数要用总和除以个数；解方程后要检验。</p></div></div></details>
+
+</main>
+
+<div id="clsBar" class="cls-bar">
+  <button class="cls-btn" id="clsExplain">📖 讲解</button>
+  <button class="cls-btn" id="clsReset">↺ 复位</button>
+  <button class="cls-btn" id="clsFull">⛶ 全屏</button>
+  <button class="cls-btn cls-exit" id="clsExit">✕ 退出</button>
+</div>
+<button id="clsEnter" class="cls-enter" title="全屏投屏，隐藏多余信息">🎬 课堂模式</button>
+
+<script>
+// PEDAGOGY V1 动态跃迁: 小学六年学了哪些核心知识？用一张卡片串起来。
+// PEDAGOGY V2 表征桥接: 图形、数值读数与结论条同步
+// PEDAGOGY V4 信号聚焦: 蓝=主要量，青绿=结果，琥珀=辅助量
+// PEDAGOGY V7 单一认知动作: 归纳
+// PEDAGOGY V8 概念反馈: 底部结论随操作实时更新
+
+const C = {blue:'#2a5c8f', blueL:'#e8f0f8', blueD:'#0c447c', teal:'#0f6e56', tealL:'#e1f5ee', amber:'#854f0b', amberL:'#faeeda', red:'#b84040', ink:'#1a1814', ink2:'#6b6860', ink3:'#a8a69f', border:'#e4e2da', surf:'#fff'};
+function fitCanvas(cvs, h){
+  const r = cvs.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.max(1, Math.round(r.width * dpr));
+  cvs.width = w; cvs.height = Math.round(h * dpr);
+  cvs.style.height = h + 'px';
+  const ctx = cvs.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
+}
+function fx(v, d){ d = (d === undefined) ? 2 : d; return (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+const $ = id => document.getElementById(id);
+function bind(id, fn){ const el = $(id); el.addEventListener('input', () => fn(+el.value)); return el; }
+function btn(id, fn){ const el = $(id); if(el) el.addEventListener('click', () => fn(el)); return el; }
+function setStat(id, text, color){ const el = $(id); if(!el) return; el.textContent = text; if(color) el.style.color = color; }
+function arrow(ctx, x1, y1, x2, y2, color, lw, head){
+  lw = lw || 2; head = head || 8;
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(a - 0.4), y2 - head * Math.sin(a - 0.4));
+  ctx.lineTo(x2 - head * Math.cos(a + 0.4), y2 - head * Math.sin(a + 0.4));
+  ctx.closePath(); ctx.fill();
+}
+function rr(ctx, x, y, w, h, r){
+  if(w <= 0 || h <= 0) return;
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+const S = {};
+const cvs = $('cvs'), H = 340; let ctx;
+S['topic'] = 'num';
+document.querySelectorAll('.btn-row[data-group]').forEach(row => {
+  row.addEventListener('click', e => {
+    const b = e.target.closest('.btn'); if(!b) return;
+    S[b.dataset.g] = b.dataset.v;
+    row.querySelectorAll('.btn').forEach(x => x.classList.toggle('active', x === b));
+    if(typeof onBtn === 'function') onBtn(b.dataset.g, b.dataset.v);
+    update();
+  });
+});
+
+function T(t, x, y, size, col, align, bold){
+  ctx.fillStyle = col || C.ink;
+  ctx.font = (bold ? 'bold ' : '') + (size || 12) + "px 'Noto Sans SC',sans-serif";
+  ctx.textAlign = align || 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText(t, x, y);
+}
+function box(x, y, w, h, fill, stroke, r){
+  if(fill){ ctx.fillStyle = fill; rr(ctx, x, y, w, h, r === undefined ? 6 : r); ctx.fill(); }
+  if(stroke){ ctx.strokeStyle = stroke; ctx.lineWidth = 1.6; rr(ctx, x, y, w, h, r === undefined ? 6 : r); ctx.stroke(); }
+}
+function dot(x, y, r, col){ ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); }
+function seg(x1, y1, x2, y2, col, lw){
+  ctx.strokeStyle = col || C.ink2; ctx.lineWidth = lw || 2;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+}
+function clearBg(){ const W = cvs.getBoundingClientRect().width; ctx.clearRect(0, 0, W, H); return W; }
+
+function gcd(a, b){ while(b){ const t = a % b; a = b; b = t; } return a || 1; }
+function isPrime(n){
+  if(n < 2) return false;
+  for(let i = 2; i * i <= n; i++) if(n % i === 0) return false;
+  return true;
+}
+function fnum(x){ let s = x.toFixed(2); s = s.replace(/0+$/, '').replace(/\.$/, ''); return s; }
+function draw(){
+  const W = clearBg();
+  const x = S.x;
+  const cards = [];
+  if(S.topic === 'num'){
+    let fc = 0;
+    for(let i = 1; i <= x; i++) if(x % i === 0) fc++;
+    const g = gcd(x, 100);
+    cards.push(['数 ' + x, isPrime(x) ? x + ' 是质数' : (x === 1 ? '1 既不是质数也不是合数' : x + ' 是合数'), '因数有 ' + fc + ' 个']);
+    cards.push(['分数 / 小数 / 百分数', x + '/100 = ' + fnum(x / 100) + ' = ' + x + '%', '约分：' + x + '/100 = ' + (x / g) + '/' + (100 / g)]);
+    cards.push(['比与比例', x + ' : 100 化简为 ' + (x / g) + ' : ' + (100 / g), '比值 = ' + fnum(x / 100)]);
+    cards.push(['运算定律', 'a + b = b + a（交换律）', 'a × b = b × a；a×(b+c) = ab + ac']);
+    setStat('a', '数与代数', C.blue);
+    setStat('b', '质数 / 合数 / 因数', C.teal);
+    setStat('c', '分数 · 小数 · 百分数', C.amber);
+    setStat('d', '比与比例', C.blueD);
+  } else if(S.topic === 'geo'){
+    const r = Math.min(10, x);
+    const a = Math.min(10, x), b = 5;
+    cards.push(['圆（r = ' + r + '）', '周长 C = 2πr = ' + fnum(2 * 3.14 * r), '面积 S = πr² = ' + fnum(3.14 * r * r)]);
+    cards.push(['长方形（' + a + ' × ' + b + '）', '周长 = 2×(' + a + '+' + b + ') = ' + 2 * (a + b), '面积 = ' + a + ' × ' + b + ' = ' + a * b]);
+    cards.push(['长方体（' + a + '×' + b + '×2）', '表面积 = 2×(' + a * b + '+' + b * 2 + '+' + a * 2 + ') = ' + 2 * (a * b + b * 2 + a * 2), '体积 = ' + a + '×' + b + '×2 = ' + a * b * 2]);
+    cards.push(['三角形（底 ' + a + '，高 4）', '面积 = 底 × 高 ÷ 2 = ' + a * 4 / 2, '内角和 = 180°']);
+    setStat('a', '图形与几何', C.blue);
+    setStat('b', '周长与面积', C.teal);
+    setStat('c', '表面积与体积', C.amber);
+    setStat('d', '平面图形与立体图形', C.blueD);
+  } else if(S.topic === 'stat'){
+    const base = ((x - 1) % 80) + 10;
+    const data = [base, base + 2, base + 4, base + 1, base + 3];
+    const sum = data.reduce((s, v) => s + v, 0);
+    const avg = sum / data.length;
+    cards.push(['一组数据', data.join('、'), '共 ' + data.length + ' 个数据']);
+    cards.push(['平均数', '总和 ÷ 个数 = ' + sum + ' ÷ ' + data.length, '= ' + fnum(avg)]);
+    cards.push(['条形统计图', '能看出数量的多少', '最大 ' + Math.max.apply(null, data) + '，最小 ' + Math.min.apply(null, data)]);
+    cards.push(['折线统计图', '能看出数量的增减变化', '扇形统计图：看出部分与整体的关系']);
+    setStat('a', '统计与概率', C.blue);
+    setStat('b', '平均数 = 总和 ÷ 个数', C.teal);
+    setStat('c', '条形 / 折线 / 扇形统计图', C.amber);
+    setStat('d', '可能性有大有小', C.blueD);
+  } else {
+    cards.push(['长度（' + x + ' 米）', x + ' 米 = ' + x * 10 + ' 分米 = ' + x * 100 + ' 厘米', '= ' + x * 1000 + ' 毫米']);
+    cards.push(['面积（' + x + ' 平方米）', x + ' 平方米 = ' + x * 100 + ' 平方分米', '1 公顷 = 10000 平方米']);
+    cards.push(['体积 / 容积（' + x + ' 升）', x + ' 升 = ' + x * 1000 + ' 毫升', '1 立方分米 = 1 升']);
+    cards.push(['质量与时间', x + ' 千克 = ' + x * 1000 + ' 克', x + ' 分 = ' + x * 60 + ' 秒']);
+    setStat('a', '单位换算', C.blue);
+    setStat('b', '长度 / 面积 / 体积', C.teal);
+    setStat('c', '质量 / 时间', C.amber);
+    setStat('d', '进率要记牢', C.blueD);
+  }
+  const cw = Math.min((W - 72) / 2, 300), ch = 112;
+  cards.forEach((c, i) => {
+    const col = i % 2, row = Math.floor(i / 2);
+    const px = 36 + col * (cw + 24), py = 44 + row * (ch + 18);
+    box(px, py, cw, ch, '#faf9f5', C.border, 10);
+    box(px, py, 5, ch, [C.blue, C.teal, C.amber, C.blueD][i], null, 3);
+    T(c[0], px + 18, py + 24, 12.5, C.blueD, 'left', true);
+    T(c[1], px + 18, py + 56, 12, C.ink2, 'left');
+    T(c[2], px + 18, py + 82, 12, C.ink2, 'left');
+  });
+  $('fb').textContent = '小学总复习：' + cards.map(c => c[0]).join(' / ') + '。';
+}
+
+function update(){
+  S['x'] = +$('c_x').value; $('c_xV').textContent = $('c_x').value + '';
+  if(typeof draw === 'function') draw();
+}
+$('c_x').addEventListener('input', update);
+window.addEventListener('resize', () => { ctx = fitCanvas(cvs, H); update(); });
+ctx = fitCanvas(cvs, H);
+if(typeof init === 'function') init();
+update();
+
+(function(){
+  var enter = document.getElementById('clsEnter');
+  if(!enter) return;
+  var bar = document.getElementById('clsBar');
+  function hasExplain(){ return !!document.querySelector('.explain'); }
+  function syncExplain(){
+    var b = document.getElementById('clsExplain');
+    if(!b) return;
+    if(!hasExplain()){ b.style.display = 'none'; return; }
+    b.style.display = '';
+    var on = document.body.classList.contains('show-explain');
+    b.classList.toggle('on', on);
+    b.textContent = on ? '📖 收起讲解' : '📖 讲解';
+  }
+  function fireResize(){ setTimeout(function(){ window.dispatchEvent(new Event('resize')); }, 80); }
+  function enterClass(){
+    document.body.classList.add('classroom');
+    document.body.classList.remove('show-explain');
+    syncExplain(); fireResize();
+  }
+  function exitClass(){
+    document.body.classList.remove('classroom');
+    document.body.classList.remove('show-explain');
+    if(document.fullscreenElement && document.exitFullscreen){ document.exitFullscreen(); }
+    fireResize();
+  }
+  enter.addEventListener('click', enterClass);
+  document.getElementById('clsExit').addEventListener('click', exitClass);
+  document.getElementById('clsExplain').addEventListener('click', function(){
+    document.body.classList.toggle('show-explain'); syncExplain();
+  });
+  document.getElementById('clsReset').addEventListener('click', function(){
+    var bs = [].slice.call(document.querySelectorAll('button'));
+    var r = bs.find(function(b){ return /重置|↺|reset/i.test(b.textContent || '') && b.id !== 'clsReset'; });
+    if(r){ r.click(); } else { location.reload(); }
+  });
+  document.getElementById('clsFull').addEventListener('click', function(){
+    if(document.fullscreenElement){ document.exitFullscreen(); }
+    else if(document.documentElement.requestFullscreen){ document.documentElement.requestFullscreen().catch(function(){}); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && document.body.classList.contains('classroom') && !document.fullscreenElement){ exitClass(); }
+  });
+})();
+
+</script>
+</body>
+</html>

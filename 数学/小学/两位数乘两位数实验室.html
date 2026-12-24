@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>两位数乘两位数实验室 · 数学可视化</title>
+  <meta name="grade" content="小学">
+  <meta name="topic" content="两位数乘两位数">
+  <meta name="difficulty" content="中">
+  <meta name="priority" content="A">
+  <meta name="cognitive" content="分析">
+  <meta name="desc" content="拖动两个两位数，看竖式中先乘个位、再乘十位的两步计算">
+  <style>
+
+:root{--bg:#f7f6f2;--surface:#fff;--ink:#1a1814;--ink2:#6b6860;--ink3:#a8a69f;--border:#e4e2da;--blue:#2a5c8f;--blue-light:#e8f0f8;--blue-dark:#0c447c;--teal:#0f6e56;--teal-light:#e1f5ee;--amber:#854f0b;--amber-light:#faeeda;--red:#b84040;--radius:12px;--radius-sm:8px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:'Noto Sans SC',sans-serif;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+header{width:100%;max-width:860px;padding:22px 20px 0;}
+.badge{font-size:12px;color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:4px 12px;display:inline-block;margin-bottom:8px;}
+h1{font-size:22px;font-weight:700;line-height:1.3;}
+.sub{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.6;}
+main{width:100%;max-width:860px;padding:14px 20px 36px;display:flex;flex-direction:column;gap:12px;}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;text-align:center;}
+.stat-lbl{font-size:11px;color:var(--ink2);line-height:1.4;}
+.stat-val{font-size:16px;font-weight:700;font-family:'JetBrains Mono',monospace;line-height:1.5;word-break:break-all;}
+canvas{width:100%;display:block;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);touch-action:none;}
+.controls{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;}
+.ctrl{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.ctrl-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.ctrl-lbl{font-size:13px;color:var(--ink2);}
+.ctrl-val{font-size:15px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--blue);white-space:nowrap;}
+input[type=range]{accent-color:var(--blue);cursor:pointer;width:100%;}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{padding:6px 13px;border:2px solid var(--border);border-radius:20px;font-size:13px;font-family:inherit;cursor:pointer;background:var(--surface);color:var(--ink2);transition:all .18s;white-space:nowrap;}
+.btn:hover{border-color:var(--blue);color:var(--blue);}
+.btn.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.btn.teal.active{background:var(--teal);border-color:var(--teal);}
+.fb{background:var(--teal-light);border-left:4px solid var(--teal);border-radius:var(--radius-sm);padding:11px 14px;font-size:14px;line-height:1.7;color:var(--ink);}
+.fb b{color:var(--teal);}
+.math-link{font-size:12px;color:var(--ink2);line-height:1.7;padding-top:2px;}
+.math-link a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue);}
+.note{font-size:12px;color:var(--ink3);line-height:1.6;}
+.explain{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:11px 14px;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--blue);outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'▸ ';}
+.explain[open] summary::before{content:'▾ ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2);}
+.explain-item b{color:var(--ink);}
+
+/* ── 课堂模式 ── */
+.cls-enter{position:fixed;right:16px;bottom:16px;z-index:999;padding:9px 16px;border-radius:22px;border:2px solid var(--blue);background:#fff;color:var(--blue);font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 4px 14px rgba(42,92,143,.18);}
+.cls-enter:hover{background:var(--blue);color:#fff;}
+.cls-bar{display:none;position:fixed;right:14px;top:14px;z-index:1000;gap:6px;background:rgba(255,255,255,.95);border:1px solid var(--border);border-radius:24px;padding:5px 6px;box-shadow:0 4px 16px rgba(0,0,0,.12);}
+body.classroom .cls-bar{display:flex;}
+body.classroom .cls-enter{display:none;}
+body.classroom header{display:none;}
+body.classroom main{max-width:1120px;padding:58px 16px 24px;gap:10px;}
+body.classroom .math-link,body.classroom .note{display:none;}
+body.classroom .explain{display:none;}
+body.classroom.show-explain .explain{display:block;}
+body.classroom .explain summary{display:none;}
+.cls-btn{padding:6px 12px;border:1px solid var(--border);border-radius:18px;background:#fff;color:var(--ink2);font-size:12px;font-family:inherit;cursor:pointer;white-space:nowrap;}
+.cls-btn:hover{border-color:var(--blue);color:var(--blue);}
+.cls-btn.on{background:var(--blue);color:#fff;border-color:var(--blue);}
+.cls-exit{color:var(--red);border-color:#f0c9c9;}
+@media(max-width:560px){.cls-bar{right:8px;top:8px;flex-wrap:wrap;max-width:calc(100vw - 16px);}}
+@media(max-width:560px){
+  header{padding:16px 14px 0;}
+  h1{font-size:19px;}
+  main{padding:10px 12px 28px;}
+  .controls{grid-template-columns:1fr;}
+  .stat-row{grid-template-columns:repeat(2,1fr);}
+  .explain-grid{grid-template-columns:1fr;}
+}
+
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="badge">小学 · 数学 · 两位数乘两位数 · 认知动作：分析</div>
+  <h1>两位数乘两位数实验室</h1>
+  <p class="sub">34 × 26 的竖式里，第二行 68 表示什么？为什么要错一位写？</p>
+</header>
+<main>
+  <div class="stat-row">
+    <div class="stat"><div class="stat-lbl">算式</div><div class="stat-val" id="a">34 × 26 = 884</div></div>
+    <div class="stat"><div class="stat-lbl">第一步</div><div class="stat-val" id="b">34 × 6 = 204</div></div>
+    <div class="stat"><div class="stat-lbl">第二步</div><div class="stat-val" id="c">34 × 20 = 680</div></div>
+    <div class="stat"><div class="stat-lbl">结果</div><div class="stat-val" id="d">884</div></div>
+  </div>
+  <canvas id="cvs"></canvas>
+  <div class="controls">
+    <div class="ctrl"><div class="ctrl-head"><span class="ctrl-lbl">两位数 a</span><span class="ctrl-val" id="c_aV">34</span></div><input type="range" id="c_a" min="11" max="99" step="1" value="34"></div>
+    <div class="ctrl"><div class="ctrl-head"><span class="ctrl-lbl">两位数 b</span><span class="ctrl-val" id="c_bV">26</span></div><input type="range" id="c_b" min="11" max="99" step="1" value="26"></div>
+  </div>
+  <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>两位数乘两位数的笔算：先用第二个乘数个位上的数去乘第一个乘数，积的末位与个位对齐；再用十位上的数去乘第一个乘数，积的末位与十位对齐；最后把两次的积相加。</p></div><div class="explain-item"><h4>操作与观察</h4><p>拖动两个两位数滑杆，看竖式中第一行、第二行积的对位与右侧的笔算要点。</p></div><div class="explain-item"><h4>结论</h4><p>两位数乘两位数 = 两位数 × 个位数 + 两位数 × 整十数；第二行积的末位要与十位对齐（因为表示几个十）。</p></div><div class="explain-item"><h4>易错点</h4><p>第二步乘得的积不要与个位对齐，要与十位对齐；乘十位上的数时不要忘记它是几十；最后相加时注意进位；估算可以用来检查结果是否合理。</p></div></div></details>
+
+</main>
+
+<div id="clsBar" class="cls-bar">
+  <button class="cls-btn" id="clsExplain">📖 讲解</button>
+  <button class="cls-btn" id="clsReset">↺ 复位</button>
+  <button class="cls-btn" id="clsFull">⛶ 全屏</button>
+  <button class="cls-btn cls-exit" id="clsExit">✕ 退出</button>
+</div>
+<button id="clsEnter" class="cls-enter" title="全屏投屏，隐藏多余信息">🎬 课堂模式</button>
+
+<script>
+// PEDAGOGY V1 动态跃迁: 34 × 26 的竖式里，第二行 68 表示什么？为什么要错一位写？
+// PEDAGOGY V2 表征桥接: 图形、数值读数与结论条同步
+// PEDAGOGY V4 信号聚焦: 蓝=主要量，青绿=结果，琥珀=辅助量
+// PEDAGOGY V7 单一认知动作: 分析
+// PEDAGOGY V8 概念反馈: 底部结论随操作实时更新
+
+const C = {blue:'#2a5c8f', blueL:'#e8f0f8', blueD:'#0c447c', teal:'#0f6e56', tealL:'#e1f5ee', amber:'#854f0b', amberL:'#faeeda', red:'#b84040', ink:'#1a1814', ink2:'#6b6860', ink3:'#a8a69f', border:'#e4e2da', surf:'#fff'};
+function fitCanvas(cvs, h){
+  const r = cvs.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.max(1, Math.round(r.width * dpr));
+  cvs.width = w; cvs.height = Math.round(h * dpr);
+  cvs.style.height = h + 'px';
+  const ctx = cvs.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
+}
+function fx(v, d){ d = (d === undefined) ? 2 : d; return (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+const $ = id => document.getElementById(id);
+function bind(id, fn){ const el = $(id); el.addEventListener('input', () => fn(+el.value)); return el; }
+function btn(id, fn){ const el = $(id); if(el) el.addEventListener('click', () => fn(el)); return el; }
+function setStat(id, text, color){ const el = $(id); if(!el) return; el.textContent = text; if(color) el.style.color = color; }
+function arrow(ctx, x1, y1, x2, y2, color, lw, head){
+  lw = lw || 2; head = head || 8;
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(a - 0.4), y2 - head * Math.sin(a - 0.4));
+  ctx.lineTo(x2 - head * Math.cos(a + 0.4), y2 - head * Math.sin(a + 0.4));
+  ctx.closePath(); ctx.fill();
+}
+function rr(ctx, x, y, w, h, r){
+  if(w <= 0 || h <= 0) return;
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+const S = {};
+const cvs = $('cvs'), H = 340; let ctx;
+document.querySelectorAll('.btn-row[data-group]').forEach(row => {
+  row.addEventListener('click', e => {
+    const b = e.target.closest('.btn'); if(!b) return;
+    S[b.dataset.g] = b.dataset.v;
+    row.querySelectorAll('.btn').forEach(x => x.classList.toggle('active', x === b));
+    if(typeof onBtn === 'function') onBtn(b.dataset.g, b.dataset.v);
+    update();
+  });
+});
+
+function T(t, x, y, size, col, align, bold){
+  ctx.fillStyle = col || C.ink;
+  ctx.font = (bold ? 'bold ' : '') + (size || 12) + "px 'Noto Sans SC',sans-serif";
+  ctx.textAlign = align || 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText(t, x, y);
+}
+function box(x, y, w, h, fill, stroke, r){
+  if(fill){ ctx.fillStyle = fill; rr(ctx, x, y, w, h, r === undefined ? 6 : r); ctx.fill(); }
+  if(stroke){ ctx.strokeStyle = stroke; ctx.lineWidth = 1.6; rr(ctx, x, y, w, h, r === undefined ? 6 : r); ctx.stroke(); }
+}
+function dot(x, y, r, col){ ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); }
+function seg(x1, y1, x2, y2, col, lw){
+  ctx.strokeStyle = col || C.ink2; ctx.lineWidth = lw || 2;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+}
+function clearBg(){ const W = cvs.getBoundingClientRect().width; ctx.clearRect(0, 0, W, H); return W; }
+
+function draw(){
+  const W = clearBg();
+  const a = S.a, b = S.b, res = a * b;
+  const bo = b % 10, bt = Math.floor(b / 10) * 10;
+  setStat('a', a + ' × ' + b + ' = ' + res, C.blue);
+  setStat('b', a + ' × ' + bo + ' = ' + (a * bo), C.teal);
+  setStat('c', a + ' × ' + bt + ' = ' + (a * bt), C.amber); setStat('d', res + '', C.blueD);
+  // 竖式
+  const x0 = 120, cw = 50, y1 = 84, y2 = 130, y3 = 176, y4 = 222;
+  const sa = '' + a, sb = '' + b;
+  for(let i = 0; i < 2; i++) T(sa[i], x0 + i * cw, y1, 21, C.ink, 'center', true);
+  T('×', x0 - 46, y2, 21, C.ink2, 'center', true);
+  for(let i = 0; i < 2; i++) T(sb[i], x0 + i * cw, y2, 21, C.ink, 'center', true);
+  seg(x0 - 40, y2 + 24, x0 + 2 * cw + 30, y2 + 24, C.ink2, 2);
+  // 第一步
+  const p1 = '' + (a * bo), p2 = '' + (a * bt);
+  for(let i = 0; i < p1.length; i++) T(p1[i], x0 + cw + (2 - p1.length + i) * cw, y3, 19, C.teal, 'center', true);
+  for(let i = 0; i < p2.length; i++) T(p2[i], x0 + cw + (2 - p2.length + i) * cw, y4, 19, C.amber, 'center', true);
+  T('← ' + a + ' × ' + bo, x0 + 2 * cw + 46, y3, 11.5, C.teal, 'left');
+  T('← ' + a + ' × ' + bt, x0 + 2 * cw + 46, y4, 11.5, C.amber, 'left');
+  seg(x0 - 40, y4 + 22, x0 + 3 * cw + 30, y4 + 22, C.ink2, 2);
+  const sr = '' + res;
+  for(let i = 0; i < sr.length; i++) T(sr[i], x0 + cw + (3 - sr.length + i) * cw, y4 + 44, 20, C.blueD, 'center', true);
+  // 右侧说明
+  const rx = Math.max(x0 + 3 * cw + 110, W * 0.56);
+  if(W - rx > 130){
+    T('笔算要点', rx, 90, 13, C.ink, 'left', true);
+    T('① 先用第二个乘数个位上的 ' + bo, rx, 122, 11.5, C.ink2);
+    T('　 去乘 ' + a + '，得 ' + (a * bo) + '；', rx, 144, 11.5, C.ink2);
+    T('② 再用十位上的 ' + Math.floor(b / 10) + ' 去乘 ' + a + '，', rx, 168, 11.5, C.ink2);
+    T('　 得 ' + p2 + '，末位与十位对齐；', rx, 190, 11.5, C.ink2);
+    T('③ 把两次的积相加得 ' + res + '。', rx, 214, 11.5, C.ink2);
+    T('注意：第二步的积表示多少个十。', rx, 250, 11.5, C.amber);
+  }
+  $('fb').textContent = a + ' × ' + b + ' = ' + (a * bo) + ' + ' + (a * bt) + ' = ' + res + '。';
+}
+
+function update(){
+  S['a'] = +$('c_a').value; $('c_aV').textContent = $('c_a').value + '';
+  S['b'] = +$('c_b').value; $('c_bV').textContent = $('c_b').value + '';
+  if(typeof draw === 'function') draw();
+}
+$('c_a').addEventListener('input', update);
+$('c_b').addEventListener('input', update);
+window.addEventListener('resize', () => { ctx = fitCanvas(cvs, H); update(); });
+ctx = fitCanvas(cvs, H);
+if(typeof init === 'function') init();
+update();
+
+(function(){
+  var enter = document.getElementById('clsEnter');
+  if(!enter) return;
+  var bar = document.getElementById('clsBar');
+  function hasExplain(){ return !!document.querySelector('.explain'); }
+  function syncExplain(){
+    var b = document.getElementById('clsExplain');
+    if(!b) return;
+    if(!hasExplain()){ b.style.display = 'none'; return; }
+    b.style.display = '';
+    var on = document.body.classList.contains('show-explain');
+    b.classList.toggle('on', on);
+    b.textContent = on ? '📖 收起讲解' : '📖 讲解';
+  }
+  function fireResize(){ setTimeout(function(){ window.dispatchEvent(new Event('resize')); }, 80); }
+  function enterClass(){
+    document.body.classList.add('classroom');
+    document.body.classList.remove('show-explain');
+    syncExplain(); fireResize();
+  }
+  function exitClass(){
+    document.body.classList.remove('classroom');
+    document.body.classList.remove('show-explain');
+    if(document.fullscreenElement && document.exitFullscreen){ document.exitFullscreen(); }
+    fireResize();
+  }
+  enter.addEventListener('click', enterClass);
+  document.getElementById('clsExit').addEventListener('click', exitClass);
+  document.getElementById('clsExplain').addEventListener('click', function(){
+    document.body.classList.toggle('show-explain'); syncExplain();
+  });
+  document.getElementById('clsReset').addEventListener('click', function(){
+    var bs = [].slice.call(document.querySelectorAll('button'));
+    var r = bs.find(function(b){ return /重置|↺|reset/i.test(b.textContent || '') && b.id !== 'clsReset'; });
+    if(r){ r.click(); } else { location.reload(); }
+  });
+  document.getElementById('clsFull').addEventListener('click', function(){
+    if(document.fullscreenElement){ document.exitFullscreen(); }
+    else if(document.documentElement.requestFullscreen){ document.documentElement.requestFullscreen().catch(function(){}); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && document.body.classList.contains('classroom') && !document.fullscreenElement){ exitClass(); }
+  });
+})();
+
+</script>
+</body>
+</html>

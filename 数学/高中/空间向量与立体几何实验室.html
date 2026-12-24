@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>空间向量与立体几何实验室 · 数学可视化</title>
+  <meta name="grade" content="高中">
+  <meta name="topic" content="空间向量与立体几何">
+  <meta name="difficulty" content="中">
+  <meta name="priority" content="A">
+  <meta name="cognitive" content="表征">
+  <meta name="desc" content="拖动空间向量 v = (a, b, c)，看坐标分解、数量积与夹角，以及用平面法向量求线面角的过程">
+  <style>
+
+:root{--bg:#f7f6f2;--surface:#fff;--ink:#1a1814;--ink2:#6b6860;--ink3:#a8a69f;--border:#e4e2da;--blue:#2a5c8f;--blue-light:#e8f0f8;--blue-dark:#0c447c;--teal:#0f6e56;--teal-light:#e1f5ee;--amber:#854f0b;--amber-light:#faeeda;--red:#b84040;--radius:12px;--radius-sm:8px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:'Noto Sans SC',sans-serif;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+header{width:100%;max-width:860px;padding:22px 20px 0;}
+.badge{font-size:12px;color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:4px 12px;display:inline-block;margin-bottom:8px;}
+h1{font-size:22px;font-weight:700;line-height:1.3;}
+.sub{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.6;}
+main{width:100%;max-width:860px;padding:14px 20px 36px;display:flex;flex-direction:column;gap:12px;}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;text-align:center;}
+.stat-lbl{font-size:11px;color:var(--ink2);line-height:1.4;}
+.stat-val{font-size:16px;font-weight:700;font-family:'JetBrains Mono',monospace;line-height:1.5;word-break:break-all;}
+canvas{width:100%;display:block;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);touch-action:none;}
+.controls{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;}
+.ctrl{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.ctrl-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.ctrl-lbl{font-size:13px;color:var(--ink2);}
+.ctrl-val{font-size:15px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--blue);white-space:nowrap;}
+input[type=range]{accent-color:var(--blue);cursor:pointer;width:100%;}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{padding:6px 13px;border:2px solid var(--border);border-radius:20px;font-size:13px;font-family:inherit;cursor:pointer;background:var(--surface);color:var(--ink2);transition:all .18s;white-space:nowrap;}
+.btn:hover{border-color:var(--blue);color:var(--blue);}
+.btn.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.btn.teal.active{background:var(--teal);border-color:var(--teal);}
+.fb{background:var(--teal-light);border-left:4px solid var(--teal);border-radius:var(--radius-sm);padding:11px 14px;font-size:14px;line-height:1.7;color:var(--ink);}
+.fb b{color:var(--teal);}
+.math-link{font-size:12px;color:var(--ink2);line-height:1.7;padding-top:2px;}
+.math-link a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue);}
+.note{font-size:12px;color:var(--ink3);line-height:1.6;}
+.explain{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:11px 14px;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--blue);outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'▸ ';}
+.explain[open] summary::before{content:'▾ ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2);}
+.explain-item b{color:var(--ink);}
+
+/* ── 课堂模式 ── */
+.cls-enter{position:fixed;right:16px;bottom:16px;z-index:999;padding:9px 16px;border-radius:22px;border:2px solid var(--blue);background:#fff;color:var(--blue);font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 4px 14px rgba(42,92,143,.18);}
+.cls-enter:hover{background:var(--blue);color:#fff;}
+.cls-bar{display:none;position:fixed;right:14px;top:14px;z-index:1000;gap:6px;background:rgba(255,255,255,.95);border:1px solid var(--border);border-radius:24px;padding:5px 6px;box-shadow:0 4px 16px rgba(0,0,0,.12);}
+body.classroom .cls-bar{display:flex;}
+body.classroom .cls-enter{display:none;}
+body.classroom header{display:none;}
+body.classroom main{max-width:1120px;padding:58px 16px 24px;gap:10px;}
+body.classroom .math-link,body.classroom .note{display:none;}
+body.classroom .explain{display:none;}
+body.classroom.show-explain .explain{display:block;}
+body.classroom .explain summary{display:none;}
+.cls-btn{padding:6px 12px;border:1px solid var(--border);border-radius:18px;background:#fff;color:var(--ink2);font-size:12px;font-family:inherit;cursor:pointer;white-space:nowrap;}
+.cls-btn:hover{border-color:var(--blue);color:var(--blue);}
+.cls-btn.on{background:var(--blue);color:#fff;border-color:var(--blue);}
+.cls-exit{color:var(--red);border-color:#f0c9c9;}
+@media(max-width:560px){.cls-bar{right:8px;top:8px;flex-wrap:wrap;max-width:calc(100vw - 16px);}}
+@media(max-width:560px){
+  header{padding:16px 14px 0;}
+  h1{font-size:19px;}
+  main{padding:10px 12px 28px;}
+  .controls{grid-template-columns:1fr;}
+  .stat-row{grid-template-columns:repeat(2,1fr);}
+  .explain-grid{grid-template-columns:1fr;}
+}
+
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="badge">高中 · 数学 · 空间向量与立体几何 · 认知动作：表征</div>
+  <h1>空间向量与立体几何实验室</h1>
+  <p class="sub">空间向量怎么用坐标表示？如何用法向量求直线与平面所成的角？</p>
+</header>
+<main>
+  <div class="stat-row">
+    <div class="stat"><div class="stat-lbl">向量 v</div><div class="stat-val" id="a">(1, 1, 2)</div></div>
+    <div class="stat"><div class="stat-lbl">模 |v|</div><div class="stat-val" id="b">√6</div></div>
+    <div class="stat"><div class="stat-lbl">数量积 / 夹角</div><div class="stat-val" id="c">—</div></div>
+    <div class="stat"><div class="stat-lbl">结论</div><div class="stat-val" id="d">—</div></div>
+  </div>
+  <canvas id="cvs"></canvas>
+  <div class="controls">
+    <div class="ctrl"grid-column:1/-1><div class="ctrl-head"><span class="ctrl-lbl">内容</span></div><div class="btn-row" data-group="mode"><button class="btn active" data-g="mode" data-v="coord">坐标表示</button><button class="btn" data-g="mode" data-v="dot">数量积与夹角</button><button class="btn" data-g="mode" data-v="normal">法向量与线面角</button></div></div>
+    <div class="ctrl"><div class="ctrl-head"><span class="ctrl-lbl">分量 a（x）</span><span class="ctrl-val" id="c_aV">1</span></div><input type="range" id="c_a" min="-3" max="3" step="1" value="1"></div>
+    <div class="ctrl"><div class="ctrl-head"><span class="ctrl-lbl">分量 b（y）</span><span class="ctrl-val" id="c_bV">1</span></div><input type="range" id="c_b" min="-3" max="3" step="1" value="1"></div>
+    <div class="ctrl"><div class="ctrl-head"><span class="ctrl-lbl">分量 c（z）</span><span class="ctrl-val" id="c_cV">2</span></div><input type="range" id="c_c" min="-3" max="3" step="1" value="2"></div>
+  </div>
+  <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>空间直角坐标系中，向量 v = (x, y, z) = x i + y j + z k，模 |v| = √(x² + y² + z²)。数量积 u·v = x₁x₂ + y₁y₂ + z₁z₂，cos⟨u, v⟩ = u·v/(|u||v|)；u·v = 0 ⇔ u ⊥ v。用向量法求线面角：设平面法向量 n、直线方向向量 v，则 sin α = |cos⟨n, v⟩| = |n·v|/(|n||v|)。</p></div><div class="explain-item"><h4>操作与观察</h4><p>拖动 a、b、c 滑杆改变向量 v，在三维坐标系中看 v 的箭头与它在坐标平面上的投影；切换「数量积与夹角」和「法向量与线面角」查看公式代入与结果。</p></div><div class="explain-item"><h4>结论</h4><p>空间向量把立体几何的平行、垂直、夹角、距离问题转化为坐标运算：垂直 ⇔ 数量积为 0；线面角的正弦等于方向向量与法向量夹角余弦的绝对值；二面角用两个法向量的夹角（注意锐钝）。</p></div><div class="explain-item"><h4>易错点</h4><p>线面角 α 与方向向量和法向量的夹角 θ 互余，sin α = |cos θ|，不要写成 cos α = |cos θ|；法向量不唯一，可以取任意非零倍数；|v| = √(x²+y²+z²) 不是 x+y+z；两向量夹角范围是 [0, π]，线面角范围是 [0, π/2]。</p></div></div></details>
+
+</main>
+
+<div id="clsBar" class="cls-bar">
+  <button class="cls-btn" id="clsExplain">📖 讲解</button>
+  <button class="cls-btn" id="clsReset">↺ 复位</button>
+  <button class="cls-btn" id="clsFull">⛶ 全屏</button>
+  <button class="cls-btn cls-exit" id="clsExit">✕ 退出</button>
+</div>
+<button id="clsEnter" class="cls-enter" title="全屏投屏，隐藏多余信息">🎬 课堂模式</button>
+
+<script>
+// PEDAGOGY V1 动态跃迁: 空间向量怎么用坐标表示？如何用法向量求直线与平面所成的角？
+// PEDAGOGY V2 表征桥接: 图形、数值读数与结论条同步
+// PEDAGOGY V4 信号聚焦: 蓝=主要量，青绿=结果，琥珀=辅助量
+// PEDAGOGY V7 单一认知动作: 表征
+// PEDAGOGY V8 概念反馈: 底部结论随操作实时更新
+
+const C = {blue:'#2a5c8f', blueL:'#e8f0f8', blueD:'#0c447c', teal:'#0f6e56', tealL:'#e1f5ee', amber:'#854f0b', amberL:'#faeeda', red:'#b84040', ink:'#1a1814', ink2:'#6b6860', ink3:'#a8a69f', border:'#e4e2da', surf:'#fff'};
+function fitCanvas(cvs, h){
+  const r = cvs.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.max(1, Math.round(r.width * dpr));
+  cvs.width = w; cvs.height = Math.round(h * dpr);
+  cvs.style.height = h + 'px';
+  const ctx = cvs.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
+}
+function fx(v, d){ d = (d === undefined) ? 2 : d; return (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+const $ = id => document.getElementById(id);
+function bind(id, fn){ const el = $(id); el.addEventListener('input', () => fn(+el.value)); return el; }
+function btn(id, fn){ const el = $(id); if(el) el.addEventListener('click', () => fn(el)); return el; }
+function setStat(id, text, color){ const el = $(id); if(!el) return; el.textContent = text; if(color) el.style.color = color; }
+function arrow(ctx, x1, y1, x2, y2, color, lw, head){
+  lw = lw || 2; head = head || 8;
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(a - 0.4), y2 - head * Math.sin(a - 0.4));
+  ctx.lineTo(x2 - head * Math.cos(a + 0.4), y2 - head * Math.sin(a + 0.4));
+  ctx.closePath(); ctx.fill();
+}
+function rr(ctx, x, y, w, h, r){
+  if(w <= 0 || h <= 0) return;
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+const S = {};
+const cvs = $('cvs'), H = 340; let ctx;
+S['mode'] = 'coord';
+document.querySelectorAll('.btn-row[data-group]').forEach(row => {
+  row.addEventListener('click', e => {
+    const b = e.target.closest('.btn'); if(!b) return;
+    S[b.dataset.g] = b.dataset.v;
+    row.querySelectorAll('.btn').forEach(x => x.classList.toggle('active', x === b));
+    if(typeof onBtn === 'function') onBtn(b.dataset.g, b.dataset.v);
+    update();
+  });
+});
+
+function draw(){
+  const W = cvs.getBoundingClientRect().width;
+  ctx.clearRect(0, 0, W, H);
+  const a = S.a, b = S.b, c = S.c, mod = Math.sqrt(a * a + b * b + c * c);
+  const ox = W * 0.32, oy = 220, u = 34;
+  const P = (x, y, z) => [ox + y * u - x * 0.62 * u, oy - z * u + x * 0.36 * u];
+  ctx.textBaseline = 'middle';
+  // 坐标轴
+  const axes = [[[4, 0, 0], 'x'], [[0, 4, 0], 'y'], [[0, 0, 4], 'z']];
+  axes.forEach(ax => {
+    const p1 = P(ax[0][0], ax[0][1], ax[0][2]);
+    ctx.strokeStyle = C.ink3; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(p1[0], p1[1]); ctx.stroke();
+    arrow(ctx, p1[0] - (p1[0] - ox) * 0.08, p1[1] - (p1[1] - oy) * 0.08, p1[0], p1[1], C.ink3, 1.4, 6);
+    ctx.fillStyle = C.ink2; ctx.font = "italic bold 12px serif"; ctx.textAlign = 'center';
+    ctx.fillText(ax[1], p1[0] + (p1[0] > ox ? 10 : -10), p1[1] + (ax[1] === 'z' ? -10 : 12));
+  });
+  ctx.fillStyle = C.ink3; ctx.font = "11px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'right';
+  ctx.fillText('O', ox - 8, oy + 12);
+  const pv = P(a, b, c);
+  // 虚线：到坐标平面/坐标轴的投影
+  const px = P(a, 0, 0), py = P(0, b, 0), pz = P(0, 0, c), pxy = P(a, b, 0);
+  ctx.strokeStyle = 'rgba(107,104,96,.5)'; ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
+  ctx.beginPath(); ctx.moveTo(pv[0], pv[1]); ctx.lineTo(pxy[0], pxy[1]); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(px[0], px[1]); ctx.lineTo(pxy[0], pxy[1]); ctx.lineTo(py[0], py[1]); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(pxy[0], pxy[1]); ctx.lineTo(pz[0], pz[1]); ctx.lineTo(pv[0], pv[1]); ctx.stroke();
+  ctx.setLineDash([]);
+  // 平面（法向量模式）
+  if(S.mode === 'normal'){
+    const e1 = [1, -1, 0], e2 = [1, 1, -2];
+    ctx.fillStyle = 'rgba(15,110,86,.10)'; ctx.strokeStyle = 'rgba(15,110,86,.5)'; ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    [[-1.6, -1], [1.6, -1], [1.6, 1], [-1.6, 1]].forEach((q, i) => {
+      const pt = P(e1[0] * q[0] + e2[0] * q[1], e1[1] * q[0] + e2[1] * q[1], e1[2] * q[0] + e2[2] * q[1]);
+      i ? ctx.lineTo(pt[0], pt[1]) : ctx.moveTo(pt[0], pt[1]);
+    });
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    // 法向量 n = (1,1,1)
+    const pn = P(2.2, 2.2, 2.2);
+    arrow(ctx, ox, oy, pn[0], pn[1], C.teal, 2.6, 9);
+    ctx.fillStyle = C.teal; ctx.font = "bold 12px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'left';
+    ctx.fillText('n = (1, 1, 1)', pn[0] + 8, pn[1] - 8);
+    ctx.fillStyle = C.ink3; ctx.font = "11px 'Noto Sans SC',sans-serif";
+    ctx.fillText('平面 π：x + y + z = 0', P(1.6, -2, 0.8)[0], P(1.6, -2, 0.8)[1]);
+  }
+  // 向量 v
+  arrow(ctx, ox, oy, pv[0], pv[1], C.blue, 3, 10);
+  ctx.fillStyle = C.blue; ctx.beginPath(); ctx.arc(pv[0], pv[1], 5, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = C.blueD; ctx.font = "bold 12px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'left';
+  ctx.fillText('v = (' + a + ', ' + b + ', ' + c + ')', pv[0] + 10, pv[1] - 12);
+  // 右侧信息
+  const rx = W * 0.58, rw = W - rx - 20;
+  if(S.mode === 'coord'){
+    setStat('a', '(' + a + ', ' + b + ', ' + c + ')', C.blue);
+    setStat('b', (Math.abs(mod - Math.round(mod)) < 1e-9 ? mod.toFixed(0) : mod.toFixed(2)) + ' = √' + (a * a + b * b + c * c));
+    setStat('c', 'v = ' + a + 'i + ' + b + 'j + ' + c + 'k');
+    setStat('d', '空间向量基本定理：任一向量可沿 i、j、k 三个方向分解');
+    ctx.textAlign = 'left'; ctx.fillStyle = C.ink; ctx.font = "bold 13px 'Noto Sans SC',sans-serif";
+    ctx.fillText('坐标表示', rx, 60);
+    ctx.fillStyle = C.ink2; ctx.font = "12px 'Noto Sans SC',sans-serif";
+    ['v = (x, y, z) = x i + y j + z k', '|v| = √(x² + y² + z²)', '= √(' + (a * a) + ' + ' + (b * b) + ' + ' + (c * c) + ') = ' + mod.toFixed(2), '', '投影：在 x 轴上的分向量', '为 (' + a + ', 0, 0)'].forEach((s, i) => ctx.fillText(s, rx, 88 + i * 22));
+    $('fb').textContent = 'v = (' + a + ', ' + b + ', ' + c + ')，|v| = √(' + (a * a + b * b + c * c) + ') ≈ ' + mod.toFixed(2) + '。';
+  } else if(S.mode === 'dot'){
+    const uu = [1, 2, 2], um = 3, dot = a * 1 + b * 2 + c * 2, cos = dot / (um * mod || 1);
+    const pu = P(1, 2, 2);
+    arrow(ctx, ox, oy, pu[0], pu[1], C.amber, 2.4, 8);
+    ctx.fillStyle = C.amber; ctx.font = "bold 12px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'left';
+    ctx.fillText('u = (1, 2, 2)', pu[0] + 8, pu[1] - 8);
+    setStat('a', '(' + a + ', ' + b + ', ' + c + ')', C.blue);
+    setStat('b', mod.toFixed(2));
+    setStat('c', 'u·v = ' + dot + '，cos θ = ' + cos.toFixed(3) + (Math.abs(dot) < 1e-9 ? '（垂直）' : ''));
+    setStat('d', Math.abs(dot) < 1e-9 ? 'u·v = 0 ⇔ u ⊥ v' : 'cos θ = u·v / (|u||v|)，θ ≈ ' + (Math.acos(Math.max(-1, Math.min(1, cos))) * 180 / Math.PI).toFixed(1) + '°');
+    ctx.textAlign = 'left'; ctx.fillStyle = C.ink; ctx.font = "bold 13px 'Noto Sans SC',sans-serif";
+    ctx.fillText('数量积与夹角', rx, 60);
+    ctx.fillStyle = C.ink2; ctx.font = "12px 'Noto Sans SC',sans-serif";
+    ['u = (1, 2, 2)，|u| = 3', 'v = (' + a + ', ' + b + ', ' + c + ')，|v| ≈ ' + mod.toFixed(2), 'u·v = 1×' + a + ' + 2×' + b + ' + 2×' + c + ' = ' + dot, 'cos θ = ' + dot + ' / (' + (3 * mod).toFixed(2) + ') ≈ ' + cos.toFixed(3), 'θ ≈ ' + (Math.acos(Math.max(-1, Math.min(1, cos))) * 180 / Math.PI).toFixed(1) + '°'].forEach((s, i) => ctx.fillText(s, rx, 88 + i * 22));
+    $('fb').textContent = 'u·v = ' + dot + '，|u| = 3，|v| ≈ ' + mod.toFixed(2) + '，cos⟨u, v⟩ ≈ ' + cos.toFixed(3) + '。';
+  } else {
+    const dot = a + b + c, nm = Math.sqrt(3), cos = dot / (nm * mod || 1), sin = Math.sqrt(Math.max(0, 1 - cos * cos));
+    setStat('a', '(' + a + ', ' + b + ', ' + c + ')', C.blue);
+    setStat('b', mod.toFixed(2));
+    setStat('c', 'cos⟨n, v⟩ = ' + cos.toFixed(3) + '，线面角 sin α = ' + Math.abs(sin).toFixed(3));
+    setStat('d', '线面角 α ≈ ' + (Math.asin(Math.min(1, Math.abs(sin))) * 180 / Math.PI).toFixed(1) + '°（sin α = |cos⟨n, v⟩|）');
+    ctx.textAlign = 'left'; ctx.fillStyle = C.ink; ctx.font = "bold 13px 'Noto Sans SC',sans-serif";
+    ctx.fillText('法向量与线面角', rx, 60);
+    ctx.fillStyle = C.ink2; ctx.font = "12px 'Noto Sans SC',sans-serif";
+    ['平面 π：x + y + z = 0', '法向量 n = (1, 1, 1)，|n| = √3', 'v = (' + a + ', ' + b + ', ' + c + ')，|v| ≈ ' + mod.toFixed(2), 'n·v = ' + dot, 'cos⟨n, v⟩ = ' + cos.toFixed(3), '线面角 α：sin α = |cos⟨n, v⟩|', '≈ ' + Math.abs(sin).toFixed(3) + '，α ≈ ' + (Math.asin(Math.min(1, Math.abs(sin))) * 180 / Math.PI).toFixed(1) + '°'].forEach((s, i) => ctx.fillText(s, rx, 88 + i * 22));
+    $('fb').textContent = '平面法向量 n = (1,1,1)，v = (' + a + ',' + b + ',' + c + ')：sin α = |n·v|/(|n||v|) = ' + Math.abs(cos).toFixed(3) + '，线面角约 ' + (Math.asin(Math.min(1, Math.abs(sin))) * 180 / Math.PI).toFixed(1) + '°。';
+  }
+  ctx.fillStyle = C.ink3; ctx.font = "11.5px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'left';
+  ctx.fillText('用空间向量解决立体几何问题：建系 → 写坐标 → 求向量/法向量 → 用数量积算夹角与距离。', 24, H - 16);
+}
+
+function update(){
+  S['a'] = +$('c_a').value; $('c_aV').textContent = $('c_a').value + '';
+  S['b'] = +$('c_b').value; $('c_bV').textContent = $('c_b').value + '';
+  S['c'] = +$('c_c').value; $('c_cV').textContent = $('c_c').value + '';
+  if(typeof draw === 'function') draw();
+}
+$('c_a').addEventListener('input', update);
+$('c_b').addEventListener('input', update);
+$('c_c').addEventListener('input', update);
+window.addEventListener('resize', () => { ctx = fitCanvas(cvs, H); update(); });
+ctx = fitCanvas(cvs, H);
+if(typeof init === 'function') init();
+update();
+
+(function(){
+  var enter = document.getElementById('clsEnter');
+  if(!enter) return;
+  var bar = document.getElementById('clsBar');
+  function hasExplain(){ return !!document.querySelector('.explain'); }
+  function syncExplain(){
+    var b = document.getElementById('clsExplain');
+    if(!b) return;
+    if(!hasExplain()){ b.style.display = 'none'; return; }
+    b.style.display = '';
+    var on = document.body.classList.contains('show-explain');
+    b.classList.toggle('on', on);
+    b.textContent = on ? '📖 收起讲解' : '📖 讲解';
+  }
+  function fireResize(){ setTimeout(function(){ window.dispatchEvent(new Event('resize')); }, 80); }
+  function enterClass(){
+    document.body.classList.add('classroom');
+    document.body.classList.remove('show-explain');
+    syncExplain(); fireResize();
+  }
+  function exitClass(){
+    document.body.classList.remove('classroom');
+    document.body.classList.remove('show-explain');
+    if(document.fullscreenElement && document.exitFullscreen){ document.exitFullscreen(); }
+    fireResize();
+  }
+  enter.addEventListener('click', enterClass);
+  document.getElementById('clsExit').addEventListener('click', exitClass);
+  document.getElementById('clsExplain').addEventListener('click', function(){
+    document.body.classList.toggle('show-explain'); syncExplain();
+  });
+  document.getElementById('clsReset').addEventListener('click', function(){
+    var bs = [].slice.call(document.querySelectorAll('button'));
+    var r = bs.find(function(b){ return /重置|↺|reset/i.test(b.textContent || '') && b.id !== 'clsReset'; });
+    if(r){ r.click(); } else { location.reload(); }
+  });
+  document.getElementById('clsFull').addEventListener('click', function(){
+    if(document.fullscreenElement){ document.exitFullscreen(); }
+    else if(document.documentElement.requestFullscreen){ document.documentElement.requestFullscreen().catch(function(){}); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && document.body.classList.contains('classroom') && !document.fullscreenElement){ exitClass(); }
+  });
+})();
+
+</script>
+</body>
+</html>

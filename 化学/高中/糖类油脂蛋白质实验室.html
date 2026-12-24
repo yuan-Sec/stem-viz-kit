@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>糖类油脂蛋白质实验室 · 化学可视化</title>
+  <meta name="grade" content="高中">
+  <meta name="topic" content="生物大分子">
+  <meta name="difficulty" content="中">
+  <meta name="priority" content="A">
+  <meta name="cognitive" content="比较">
+  <meta name="desc" content="点选葡萄糖、蔗糖、淀粉、纤维素、油脂、氨基酸、蛋白质，看水解产物与特征检验现象">
+  <style>
+
+:root{--bg:#f7f6f2;--surface:#fff;--ink:#1a1814;--ink2:#6b6860;--ink3:#a8a69f;--border:#e4e2da;--blue:#2a5c8f;--blue-light:#e8f0f8;--blue-dark:#0c447c;--teal:#0f6e56;--teal-light:#e1f5ee;--amber:#854f0b;--amber-light:#faeeda;--red:#b84040;--radius:12px;--radius-sm:8px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:'Noto Sans SC',sans-serif;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+header{width:100%;max-width:860px;padding:22px 20px 0;}
+.badge{font-size:12px;color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:4px 12px;display:inline-block;margin-bottom:8px;}
+h1{font-size:22px;font-weight:700;line-height:1.3;}
+.sub{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.6;}
+main{width:100%;max-width:860px;padding:14px 20px 36px;display:flex;flex-direction:column;gap:12px;}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;text-align:center;}
+.stat-lbl{font-size:11px;color:var(--ink2);line-height:1.4;}
+.stat-val{font-size:16px;font-weight:700;font-family:'JetBrains Mono',monospace;line-height:1.5;word-break:break-all;}
+canvas{width:100%;display:block;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);touch-action:none;}
+.controls{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;}
+.ctrl{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.ctrl-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.ctrl-lbl{font-size:13px;color:var(--ink2);}
+.ctrl-val{font-size:15px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--blue);white-space:nowrap;}
+input[type=range]{accent-color:var(--blue);cursor:pointer;width:100%;}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{padding:6px 13px;border:2px solid var(--border);border-radius:20px;font-size:13px;font-family:inherit;cursor:pointer;background:var(--surface);color:var(--ink2);transition:all .18s;white-space:nowrap;}
+.btn:hover{border-color:var(--blue);color:var(--blue);}
+.btn.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.btn.teal.active{background:var(--teal);border-color:var(--teal);}
+.fb{background:var(--teal-light);border-left:4px solid var(--teal);border-radius:var(--radius-sm);padding:11px 14px;font-size:14px;line-height:1.7;color:var(--ink);}
+.fb b{color:var(--teal);}
+.math-link{font-size:12px;color:var(--ink2);line-height:1.7;padding-top:2px;}
+.math-link a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue);}
+.note{font-size:12px;color:var(--ink3);line-height:1.6;}
+.explain{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:11px 14px;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--blue);outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'▸ ';}
+.explain[open] summary::before{content:'▾ ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2);}
+.explain-item b{color:var(--ink);}
+
+/* ── 课堂模式 ── */
+.cls-enter{position:fixed;right:16px;bottom:16px;z-index:999;padding:9px 16px;border-radius:22px;border:2px solid var(--blue);background:#fff;color:var(--blue);font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 4px 14px rgba(42,92,143,.18);}
+.cls-enter:hover{background:var(--blue);color:#fff;}
+.cls-bar{display:none;position:fixed;right:14px;top:14px;z-index:1000;gap:6px;background:rgba(255,255,255,.95);border:1px solid var(--border);border-radius:24px;padding:5px 6px;box-shadow:0 4px 16px rgba(0,0,0,.12);}
+body.classroom .cls-bar{display:flex;}
+body.classroom .cls-enter{display:none;}
+body.classroom header{display:none;}
+body.classroom main{max-width:1120px;padding:58px 16px 24px;gap:10px;}
+body.classroom .math-link,body.classroom .note{display:none;}
+body.classroom .explain{display:none;}
+body.classroom.show-explain .explain{display:block;}
+body.classroom .explain summary{display:none;}
+.cls-btn{padding:6px 12px;border:1px solid var(--border);border-radius:18px;background:#fff;color:var(--ink2);font-size:12px;font-family:inherit;cursor:pointer;white-space:nowrap;}
+.cls-btn:hover{border-color:var(--blue);color:var(--blue);}
+.cls-btn.on{background:var(--blue);color:#fff;border-color:var(--blue);}
+.cls-exit{color:var(--red);border-color:#f0c9c9;}
+@media(max-width:560px){.cls-bar{right:8px;top:8px;flex-wrap:wrap;max-width:calc(100vw - 16px);}}
+@media(max-width:560px){
+  header{padding:16px 14px 0;}
+  h1{font-size:19px;}
+  main{padding:10px 12px 28px;}
+  .controls{grid-template-columns:1fr;}
+  .stat-row{grid-template-columns:repeat(2,1fr);}
+  .explain-grid{grid-template-columns:1fr;}
+}
+
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="badge">高中 · 化学 · 生物大分子 · 认知动作：比较</div>
+  <h1>糖类油脂蛋白质实验室</h1>
+  <p class="sub">葡萄糖和淀粉都能发生银镜反应吗？怎么区分羊毛和棉线？</p>
+</header>
+<main>
+  <div class="stat-row">
+    <div class="stat"><div class="stat-lbl">当前物质</div><div class="stat-val" id="a" style="color:var(--blue)">葡萄糖</div></div>
+    <div class="stat"><div class="stat-lbl">类别</div><div class="stat-val" id="b">—</div></div>
+    <div class="stat"><div class="stat-lbl">水解产物</div><div class="stat-val" id="c">—</div></div>
+    <div class="stat"><div class="stat-lbl">特征检验</div><div class="stat-val" id="d">—</div></div>
+  </div>
+  <canvas id="cvs"></canvas>
+  <div class="controls">
+    <div class="ctrl"grid-column:1/-1><div class="ctrl-head"><span class="ctrl-lbl">选择物质</span></div><div class="btn-row" data-group="sub"><button class="btn active" data-g="sub" data-v="glu">葡萄糖</button><button class="btn" data-g="sub" data-v="suc">蔗糖</button><button class="btn" data-g="sub" data-v="mal">麦芽糖</button><button class="btn" data-g="sub" data-v="sta">淀粉</button><button class="btn" data-g="sub" data-v="cel">纤维素</button><button class="btn" data-g="sub" data-v="oil">油脂</button><button class="btn" data-g="sub" data-v="aa">氨基酸</button><button class="btn" data-g="sub" data-v="pro">蛋白质</button></div></div>
+  </div>
+  <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>糖类是多羟基醛或多羟基酮及其缩合物：葡萄糖是单糖（还原性糖），蔗糖、麦芽糖是二糖，淀粉、纤维素是多糖（天然高分子），二糖和多糖能水解生成葡萄糖。油脂是高级脂肪酸与甘油形成的酯，碱性水解（皂化）生成肥皂和甘油。氨基酸既有氨基（碱性）又有羧基（酸性），脱水缩合形成肽键，进而构成蛋白质。</p></div><div class="explain-item"><h4>操作与观察</h4><p>点上方按钮在葡萄糖、蔗糖、麦芽糖、淀粉、纤维素、油脂、氨基酸、蛋白质之间切换，看类别、水解产物，以及下方检验卡片（✓ 表示有该现象、× 表示没有）和底部提示。</p></div><div class="explain-item"><h4>结论</h4><p>葡萄糖、麦芽糖是还原性糖（能发生银镜反应、与新制 Cu(OH)₂ 生成砖红色沉淀），蔗糖、淀粉、纤维素本身不还原，水解后才有还原性；淀粉遇碘变蓝；油脂碱性水解成肥皂和甘油；氨基酸两性，蛋白质能盐析（可逆）和变性（不可逆），灼烧有烧焦羽毛味。</p></div><div class="explain-item"><h4>易错点</h4><p>淀粉和纤维素虽然通式都是 (C₆H₁₀O₅)ₙ，但 n 不同、结构不同，不是同分异构体；油脂不是高分子化合物；蔗糖是非还原性糖，不能直接发生银镜反应；蛋白质盐析是可逆的物理过程（可再溶），变性是不可逆的化学过程；浓硝酸使蛋白质变黄是显色反应，灼烧烧焦羽毛味可用于鉴别羊毛（蛋白质）与棉线（纤维素）。</p></div></div></details>
+
+</main>
+
+<div id="clsBar" class="cls-bar">
+  <button class="cls-btn" id="clsExplain">📖 讲解</button>
+  <button class="cls-btn" id="clsReset">↺ 复位</button>
+  <button class="cls-btn" id="clsFull">⛶ 全屏</button>
+  <button class="cls-btn cls-exit" id="clsExit">✕ 退出</button>
+</div>
+<button id="clsEnter" class="cls-enter" title="全屏投屏，隐藏多余信息">🎬 课堂模式</button>
+
+<script>
+// PEDAGOGY V1 动态跃迁: 葡萄糖和淀粉都能发生银镜反应吗？怎么区分羊毛和棉线？
+// PEDAGOGY V2 表征桥接: 图形、数值读数与结论条同步
+// PEDAGOGY V4 信号聚焦: 蓝=主要量，青绿=结果，琥珀=辅助量
+// PEDAGOGY V7 单一认知动作: 比较
+// PEDAGOGY V8 概念反馈: 底部结论随操作实时更新
+
+const C = {blue:'#2a5c8f', blueL:'#e8f0f8', blueD:'#0c447c', teal:'#0f6e56', tealL:'#e1f5ee', amber:'#854f0b', amberL:'#faeeda', red:'#b84040', ink:'#1a1814', ink2:'#6b6860', ink3:'#a8a69f', border:'#e4e2da', surf:'#fff'};
+function fitCanvas(cvs, h){
+  const r = cvs.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.max(1, Math.round(r.width * dpr));
+  cvs.width = w; cvs.height = Math.round(h * dpr);
+  cvs.style.height = h + 'px';
+  const ctx = cvs.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
+}
+function fx(v, d){ d = (d === undefined) ? 2 : d; return (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+const $ = id => document.getElementById(id);
+function bind(id, fn){ const el = $(id); el.addEventListener('input', () => fn(+el.value)); return el; }
+function btn(id, fn){ const el = $(id); if(el) el.addEventListener('click', () => fn(el)); return el; }
+function setStat(id, text, color){ const el = $(id); if(!el) return; el.textContent = text; if(color) el.style.color = color; }
+function arrow(ctx, x1, y1, x2, y2, color, lw, head){
+  lw = lw || 2; head = head || 8;
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(a - 0.4), y2 - head * Math.sin(a - 0.4));
+  ctx.lineTo(x2 - head * Math.cos(a + 0.4), y2 - head * Math.sin(a + 0.4));
+  ctx.closePath(); ctx.fill();
+}
+function rr(ctx, x, y, w, h, r){
+  if(w <= 0 || h <= 0) return;
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+const S = {};
+const cvs = $('cvs'), H = 340; let ctx;
+S['sub'] = 'glu';
+document.querySelectorAll('.btn-row[data-group]').forEach(row => {
+  row.addEventListener('click', e => {
+    const b = e.target.closest('.btn'); if(!b) return;
+    S[b.dataset.g] = b.dataset.v;
+    row.querySelectorAll('.btn').forEach(x => x.classList.toggle('active', x === b));
+    if(typeof onBtn === 'function') onBtn(b.dataset.g, b.dataset.v);
+    update();
+  });
+});
+
+const BIO = {
+  glu:{n:'葡萄糖', f:'C₆H₁₂O₆', cls:'单糖（不能水解）', hyd:'不能水解（本身是单糖）', tests:[['银镜反应', '产生光亮银镜', 1, C.ink2], ['新制 Cu(OH)₂ 共热', '生成砖红色 Cu₂O 沉淀', 1, C.red], ['碘水', '不变蓝', 0, C.ink3]], note:'葡萄糖是多羟基醛，既有醛基又有羟基，属于还原性糖；是人体重要的供能物质'},
+  suc:{n:'蔗糖', f:'C₁₂H₂₂O₁₁', cls:'二糖', hyd:'水解生成 1 分子葡萄糖 + 1 分子果糖', tests:[['银镜反应', '不产生银镜（非还原性糖）', 0, C.ink3], ['新制 Cu(OH)₂ 共热', '无砖红色沉淀（水解后才反应）', 0, C.ink3], ['碘水', '不变蓝', 0, C.ink3]], note:'蔗糖是非还原性糖，水解后产物有还原性；红糖、白糖、冰糖主要成分都是蔗糖'},
+  mal:{n:'麦芽糖', f:'C₁₂H₂₂O₁₁', cls:'二糖（还原性糖）', hyd:'水解生成 2 分子葡萄糖', tests:[['银镜反应', '产生光亮银镜', 1, C.ink2], ['新制 Cu(OH)₂ 共热', '生成砖红色 Cu₂O 沉淀', 1, C.red], ['碘水', '不变蓝', 0, C.ink3]], note:'麦芽糖是还原性糖，与蔗糖互为同分异构体；由淀粉水解制得'},
+  sta:{n:'淀粉', f:'(C₆H₁₀O₅)ₙ', cls:'多糖（天然高分子）', hyd:'水解最终生成葡萄糖', tests:[['银镜反应', '不反应（水解后能反应）', 0, C.ink3], ['新制 Cu(OH)₂ 共热', '不反应（水解后能反应）', 0, C.ink3], ['碘水', '变蓝（特征反应）', 1, C.blue]], note:'淀粉遇碘变蓝；水解先生成糊精、麦芽糖，最终成葡萄糖；是绿色植物光合作用的产物'},
+  cel:{n:'纤维素', f:'(C₆H₁₀O₅)ₙ', cls:'多糖（天然高分子）', hyd:'水解最终生成葡萄糖（需较浓硫酸、加热）', tests:[['银镜反应', '不反应（水解后能反应）', 0, C.ink3], ['新制 Cu(OH)₂ 共热', '不反应（水解后能反应）', 0, C.ink3], ['碘水', '不变蓝', 0, C.ink3]], note:'纤维素与淀粉都是 (C₆H₁₀O₅)ₙ 但 n 不同、结构不同；人体不能消化纤维素，但能促进肠道蠕动'},
+  oil:{n:'油脂', f:'高级脂肪酸甘油酯', cls:'酯类（不属于高分子）', hyd:'碱性水解（皂化）生成高级脂肪酸盐（肥皂）+ 甘油；酸性水解生成高级脂肪酸 + 甘油', tests:[['银镜反应', '不反应', 0, C.ink3], ['新制 Cu(OH)₂ 共热', '不反应', 0, C.ink3], ['碘水 / 溴水', '植物油含不饱和键，能使溴水褪色（可加成氢化）', 1, C.teal]], note:'油（液态，含不饱和键）与脂肪（固态，饱和）统称油脂；皂化反应制肥皂；油脂不是高分子'},
+  aa:{n:'氨基酸', f:'R—CH(NH₂)—COOH', cls:'两性化合物', hyd:'脱水缩合成多肽/蛋白质', tests:[['与酸反应', '氨基 —NH₂ 显碱性，与 HCl 反应', 1, C.teal], ['与碱反应', '羧基 —COOH 显酸性，与 NaOH 反应', 1, C.blue], ['缩合', '两个氨基酸脱去 1 分子水形成肽键 —CO—NH—', 1, C.amber]], note:'氨基酸既有氨基又有羧基，具有两性；人体必需的氨基酸共 8 种'},
+  pro:{n:'蛋白质', f:'天然高分子', cls:'高分子化合物', hyd:'水解最终生成氨基酸（酶、酸、碱催化）', tests:[['盐析', '加轻金属盐（如 Na₂SO₄）析出，加水可再溶（可逆）', 1, C.teal], ['变性', '加热、重金属盐、强酸强碱、酒精使蛋白质失去活性（不可逆）', 1, C.red], ['颜色 / 灼烧', '遇浓硝酸变黄；灼烧有烧焦羽毛味', 1, C.amber]], note:'蛋白质由氨基酸脱水缩合而成，含肽键；酶是特殊的蛋白质，具有催化活性和专一性'}
+};
+function draw(){
+  const W = cvs.getBoundingClientRect().width, b = BIO[S.sub];
+  ctx.clearRect(0, 0, W, H);
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = C.blueD; ctx.font = "bold 18px 'Noto Sans SC',sans-serif"; ctx.fillText(b.n + '  ' + b.f, 26, 32);
+  ctx.fillStyle = C.amber; ctx.font = "bold 13px 'Noto Sans SC',sans-serif"; ctx.fillText(b.cls, 26, 60);
+  ctx.fillStyle = C.ink2; ctx.font = "12.5px 'Noto Sans SC',sans-serif"; wrapText('水解：' + b.hyd, 26, 88, W - 52, 20);
+  // 检验卡片
+  const y0 = 130, rh = 54;
+  b.tests.forEach((t, i) => {
+    const y = y0 + i * (rh + 8);
+    ctx.fillStyle = t[2] ? '#f4faf7' : '#faf9f6'; ctx.strokeStyle = t[2] ? C.teal : C.border; ctx.lineWidth = 1.3;
+    rr(ctx, 26, y, W - 52, rh, 10); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = t[2] ? C.teal : C.ink3; ctx.beginPath(); ctx.arc(50, y + rh / 2, 13, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = "bold 13px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center'; ctx.fillText(t[2] ? '✓' : '×', 50, y + rh / 2);
+    ctx.textAlign = 'left'; ctx.fillStyle = C.ink; ctx.font = "bold 13px 'Noto Sans SC',sans-serif"; ctx.fillText(t[0], 76, y + 18);
+    ctx.fillStyle = t[2] ? C.ink2 : C.ink3; ctx.font = "12.5px 'Noto Sans SC',sans-serif"; ctx.fillText(t[1], 76, y + 38);
+  });
+  const yn = y0 + b.tests.length * (rh + 8) + 8;
+  ctx.fillStyle = C.ink3; ctx.font = "12px 'Noto Sans SC',sans-serif"; wrapText('提示：' + b.note, 26, Math.min(yn, H - 24), W - 52, 20);
+  setStat('a', b.n); setStat('b', b.cls); setStat('c', b.hyd); setStat('d', b.tests.map(t => (t[2] ? '✓ ' : '✗ ') + t[0]).join(' '));
+  $('fb').innerHTML = '<b>' + b.n + '</b>（' + b.f + '）：' + b.cls + '。水解：' + b.hyd + '。' + b.note + '。';
+}
+
+function wrapText(text, x, y, maxW, lh){
+  let line = '';
+  for(const ch of text){
+    if(ctx.measureText(line + ch).width > maxW){ ctx.fillText(line, x, y); line = ch; y += lh; }
+    else line += ch;
+  }
+  if(line) ctx.fillText(line, x, y);
+}
+
+function update(){
+  if(typeof draw === 'function') draw();
+}
+window.addEventListener('resize', () => { ctx = fitCanvas(cvs, H); update(); });
+ctx = fitCanvas(cvs, H);
+if(typeof init === 'function') init();
+update();
+
+(function(){
+  var enter = document.getElementById('clsEnter');
+  if(!enter) return;
+  var bar = document.getElementById('clsBar');
+  function hasExplain(){ return !!document.querySelector('.explain'); }
+  function syncExplain(){
+    var b = document.getElementById('clsExplain');
+    if(!b) return;
+    if(!hasExplain()){ b.style.display = 'none'; return; }
+    b.style.display = '';
+    var on = document.body.classList.contains('show-explain');
+    b.classList.toggle('on', on);
+    b.textContent = on ? '📖 收起讲解' : '📖 讲解';
+  }
+  function fireResize(){ setTimeout(function(){ window.dispatchEvent(new Event('resize')); }, 80); }
+  function enterClass(){
+    document.body.classList.add('classroom');
+    document.body.classList.remove('show-explain');
+    syncExplain(); fireResize();
+  }
+  function exitClass(){
+    document.body.classList.remove('classroom');
+    document.body.classList.remove('show-explain');
+    if(document.fullscreenElement && document.exitFullscreen){ document.exitFullscreen(); }
+    fireResize();
+  }
+  enter.addEventListener('click', enterClass);
+  document.getElementById('clsExit').addEventListener('click', exitClass);
+  document.getElementById('clsExplain').addEventListener('click', function(){
+    document.body.classList.toggle('show-explain'); syncExplain();
+  });
+  document.getElementById('clsReset').addEventListener('click', function(){
+    var bs = [].slice.call(document.querySelectorAll('button'));
+    var r = bs.find(function(b){ return /重置|↺|reset/i.test(b.textContent || '') && b.id !== 'clsReset'; });
+    if(r){ r.click(); } else { location.reload(); }
+  });
+  document.getElementById('clsFull').addEventListener('click', function(){
+    if(document.fullscreenElement){ document.exitFullscreen(); }
+    else if(document.documentElement.requestFullscreen){ document.documentElement.requestFullscreen().catch(function(){}); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && document.body.classList.contains('classroom') && !document.fullscreenElement){ exitClass(); }
+  });
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>三角形分类与内角和实验室 · 数学可视化</title>
+  <meta name="grade" content="小学">
+  <meta name="topic" content="三角形">
+  <meta name="difficulty" content="易">
+  <meta name="priority" content="B">
+  <meta name="cognitive" content="分类">
+  <meta name="desc" content="点选不同类型的三角形，看角的特征、边的特征和内角和">
+  <style>
+
+:root{--bg:#f7f6f2;--surface:#fff;--ink:#1a1814;--ink2:#6b6860;--ink3:#a8a69f;--border:#e4e2da;--blue:#2a5c8f;--blue-light:#e8f0f8;--blue-dark:#0c447c;--teal:#0f6e56;--teal-light:#e1f5ee;--amber:#854f0b;--amber-light:#faeeda;--red:#b84040;--radius:12px;--radius-sm:8px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:'Noto Sans SC',sans-serif;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+header{width:100%;max-width:860px;padding:22px 20px 0;}
+.badge{font-size:12px;color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:4px 12px;display:inline-block;margin-bottom:8px;}
+h1{font-size:22px;font-weight:700;line-height:1.3;}
+.sub{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.6;}
+main{width:100%;max-width:860px;padding:14px 20px 36px;display:flex;flex-direction:column;gap:12px;}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;text-align:center;}
+.stat-lbl{font-size:11px;color:var(--ink2);line-height:1.4;}
+.stat-val{font-size:16px;font-weight:700;font-family:'JetBrains Mono',monospace;line-height:1.5;word-break:break-all;}
+canvas{width:100%;display:block;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);touch-action:none;}
+.controls{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;}
+.ctrl{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.ctrl-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.ctrl-lbl{font-size:13px;color:var(--ink2);}
+.ctrl-val{font-size:15px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--blue);white-space:nowrap;}
+input[type=range]{accent-color:var(--blue);cursor:pointer;width:100%;}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{padding:6px 13px;border:2px solid var(--border);border-radius:20px;font-size:13px;font-family:inherit;cursor:pointer;background:var(--surface);color:var(--ink2);transition:all .18s;white-space:nowrap;}
+.btn:hover{border-color:var(--blue);color:var(--blue);}
+.btn.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.btn.teal.active{background:var(--teal);border-color:var(--teal);}
+.fb{background:var(--teal-light);border-left:4px solid var(--teal);border-radius:var(--radius-sm);padding:11px 14px;font-size:14px;line-height:1.7;color:var(--ink);}
+.fb b{color:var(--teal);}
+.math-link{font-size:12px;color:var(--ink2);line-height:1.7;padding-top:2px;}
+.math-link a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue);}
+.note{font-size:12px;color:var(--ink3);line-height:1.6;}
+.explain{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:11px 14px;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--blue);outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'▸ ';}
+.explain[open] summary::before{content:'▾ ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2);}
+.explain-item b{color:var(--ink);}
+
+/* ── 课堂模式 ── */
+.cls-enter{position:fixed;right:16px;bottom:16px;z-index:999;padding:9px 16px;border-radius:22px;border:2px solid var(--blue);background:#fff;color:var(--blue);font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 4px 14px rgba(42,92,143,.18);}
+.cls-enter:hover{background:var(--blue);color:#fff;}
+.cls-bar{display:none;position:fixed;right:14px;top:14px;z-index:1000;gap:6px;background:rgba(255,255,255,.95);border:1px solid var(--border);border-radius:24px;padding:5px 6px;box-shadow:0 4px 16px rgba(0,0,0,.12);}
+body.classroom .cls-bar{display:flex;}
+body.classroom .cls-enter{display:none;}
+body.classroom header{display:none;}
+body.classroom main{max-width:1120px;padding:58px 16px 24px;gap:10px;}
+body.classroom .math-link,body.classroom .note{display:none;}
+body.classroom .explain{display:none;}
+body.classroom.show-explain .explain{display:block;}
+body.classroom .explain summary{display:none;}
+.cls-btn{padding:6px 12px;border:1px solid var(--border);border-radius:18px;background:#fff;color:var(--ink2);font-size:12px;font-family:inherit;cursor:pointer;white-space:nowrap;}
+.cls-btn:hover{border-color:var(--blue);color:var(--blue);}
+.cls-btn.on{background:var(--blue);color:#fff;border-color:var(--blue);}
+.cls-exit{color:var(--red);border-color:#f0c9c9;}
+@media(max-width:560px){.cls-bar{right:8px;top:8px;flex-wrap:wrap;max-width:calc(100vw - 16px);}}
+@media(max-width:560px){
+  header{padding:16px 14px 0;}
+  h1{font-size:19px;}
+  main{padding:10px 12px 28px;}
+  .controls{grid-template-columns:1fr;}
+  .stat-row{grid-template-columns:repeat(2,1fr);}
+  .explain-grid{grid-template-columns:1fr;}
+}
+
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="badge">小学 · 数学 · 三角形 · 认知动作：分类</div>
+  <h1>三角形分类与内角和实验室</h1>
+  <p class="sub">按角分三角形有哪几类？等边三角形和等腰三角形有什么关系？</p>
+</header>
+<main>
+  <div class="stat-row">
+    <div class="stat"><div class="stat-lbl">三角形类型</div><div class="stat-val" id="a">锐角三角形</div></div>
+    <div class="stat"><div class="stat-lbl">三个角</div><div class="stat-val" id="b">—</div></div>
+    <div class="stat"><div class="stat-lbl">边的特征</div><div class="stat-val" id="c">—</div></div>
+    <div class="stat"><div class="stat-lbl">内角和</div><div class="stat-val" id="d">180°</div></div>
+  </div>
+  <canvas id="cvs"></canvas>
+  <div class="controls">
+    <div class="ctrl"grid-column:1/-1><div class="ctrl-head"><span class="ctrl-lbl">三角形类型</span></div><div class="btn-row" data-group="kind"><button class="btn active" data-g="kind" data-v="acute">锐角三角形</button><button class="btn" data-g="kind" data-v="right">直角三角形</button><button class="btn" data-g="kind" data-v="obtuse">钝角三角形</button><button class="btn" data-g="kind" data-v="iso">等腰三角形</button><button class="btn" data-g="kind" data-v="equi">等边三角形</button></div></div>
+    <div class="ctrl"><div class="ctrl-head"><span class="ctrl-lbl">顶角 / 最大角</span><span class="ctrl-val" id="c_pV">70°</span></div><input type="range" id="c_p" min="30" max="120" step="5" value="70"></div>
+  </div>
+  <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>三角形按角分：三个角都是锐角的叫锐角三角形，有一个角是直角的叫直角三角形，有一个角是钝角的叫钝角三角形。按边分：两条边相等的叫等腰三角形，三条边都相等的叫等边三角形（正三角形），等边三角形是特殊的等腰三角形。任意三角形的内角和都是 180°。</p></div><div class="explain-item"><h4>操作与观察</h4><p>点选五种三角形，拖动顶角/最大角滑杆，看三角形的形状、三个角的度数与边的特征。</p></div><div class="explain-item"><h4>结论</h4><p>三角形按角分有三类；等腰三角形两腰相等、两底角相等；等边三角形三边相等、三个角都是 60°；三角形具有稳定性。</p></div><div class="explain-item"><h4>易错点</h4><p>一个三角形最多有一个直角或一个钝角；等边三角形是特殊的等腰三角形，但等腰不一定是等边；按角分和按边分是两种不同的分类标准，不要混在一起分；三角形内角和是 180°，不是 360°。</p></div></div></details>
+
+</main>
+
+<div id="clsBar" class="cls-bar">
+  <button class="cls-btn" id="clsExplain">📖 讲解</button>
+  <button class="cls-btn" id="clsReset">↺ 复位</button>
+  <button class="cls-btn" id="clsFull">⛶ 全屏</button>
+  <button class="cls-btn cls-exit" id="clsExit">✕ 退出</button>
+</div>
+<button id="clsEnter" class="cls-enter" title="全屏投屏，隐藏多余信息">🎬 课堂模式</button>
+
+<script>
+// PEDAGOGY V1 动态跃迁: 按角分三角形有哪几类？等边三角形和等腰三角形有什么关系？
+// PEDAGOGY V2 表征桥接: 图形、数值读数与结论条同步
+// PEDAGOGY V4 信号聚焦: 蓝=主要量，青绿=结果，琥珀=辅助量
+// PEDAGOGY V7 单一认知动作: 分类
+// PEDAGOGY V8 概念反馈: 底部结论随操作实时更新
+
+const C = {blue:'#2a5c8f', blueL:'#e8f0f8', blueD:'#0c447c', teal:'#0f6e56', tealL:'#e1f5ee', amber:'#854f0b', amberL:'#faeeda', red:'#b84040', ink:'#1a1814', ink2:'#6b6860', ink3:'#a8a69f', border:'#e4e2da', surf:'#fff'};
+function fitCanvas(cvs, h){
+  const r = cvs.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.max(1, Math.round(r.width * dpr));
+  cvs.width = w; cvs.height = Math.round(h * dpr);
+  cvs.style.height = h + 'px';
+  const ctx = cvs.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
+}
+function fx(v, d){ d = (d === undefined) ? 2 : d; return (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+const $ = id => document.getElementById(id);
+function bind(id, fn){ const el = $(id); el.addEventListener('input', () => fn(+el.value)); return el; }
+function btn(id, fn){ const el = $(id); if(el) el.addEventListener('click', () => fn(el)); return el; }
+function setStat(id, text, color){ const el = $(id); if(!el) return; el.textContent = text; if(color) el.style.color = color; }
+function arrow(ctx, x1, y1, x2, y2, color, lw, head){
+  lw = lw || 2; head = head || 8;
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(a - 0.4), y2 - head * Math.sin(a - 0.4));
+  ctx.lineTo(x2 - head * Math.cos(a + 0.4), y2 - head * Math.sin(a + 0.4));
+  ctx.closePath(); ctx.fill();
+}
+function rr(ctx, x, y, w, h, r){
+  if(w <= 0 || h <= 0) return;
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+const S = {};
+const cvs = $('cvs'), H = 340; let ctx;
+S['kind'] = 'acute';
+document.querySelectorAll('.btn-row[data-group]').forEach(row => {
+  row.addEventListener('click', e => {
+    const b = e.target.closest('.btn'); if(!b) return;
+    S[b.dataset.g] = b.dataset.v;
+    row.querySelectorAll('.btn').forEach(x => x.classList.toggle('active', x === b));
+    if(typeof onBtn === 'function') onBtn(b.dataset.g, b.dataset.v);
+    update();
+  });
+});
+
+function T(t, x, y, size, col, align, bold){
+  ctx.fillStyle = col || C.ink;
+  ctx.font = (bold ? 'bold ' : '') + (size || 12) + "px 'Noto Sans SC',sans-serif";
+  ctx.textAlign = align || 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText(t, x, y);
+}
+function box(x, y, w, h, fill, stroke, r){
+  if(fill){ ctx.fillStyle = fill; rr(ctx, x, y, w, h, r === undefined ? 6 : r); ctx.fill(); }
+  if(stroke){ ctx.strokeStyle = stroke; ctx.lineWidth = 1.6; rr(ctx, x, y, w, h, r === undefined ? 6 : r); ctx.stroke(); }
+}
+function dot(x, y, r, col){ ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); }
+function seg(x1, y1, x2, y2, col, lw){
+  ctx.strokeStyle = col || C.ink2; ctx.lineWidth = lw || 2;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+}
+function clearBg(){ const W = cvs.getBoundingClientRect().width; ctx.clearRect(0, 0, W, H); return W; }
+
+function draw(){
+  const W = clearBg();
+  const k = S.kind, p = S.p;
+  let name, angTxt, sideTxt, A, B, Cc, base, apex;
+  if(k === 'acute'){ A = 50 + p * 0.3; B = 60; Cc = 180 - A - B; name = '锐角三角形'; angTxt = '三个角都是锐角（< 90°）'; sideTxt = '三条边不一定相等'; }
+  else if(k === 'right'){ A = 90; B = p * 0.6; Cc = 90 - B; name = '直角三角形'; angTxt = '有一个角是直角（90°），两锐角互余'; sideTxt = '斜边最长'; }
+  else if(k === 'obtuse'){ A = 90 + p * 0.3; B = 35; Cc = 180 - A - B; name = '钝角三角形'; angTxt = '有一个角是钝角（> 90°）'; sideTxt = '钝角所对的边最长'; }
+  else if(k === 'iso'){ A = p; B = (180 - p) / 2; Cc = B; name = '等腰三角形'; angTxt = '两个底角相等'; sideTxt = '两条腰相等（两腰所对的角相等）'; }
+  else { A = 60; B = 60; Cc = 60; name = '等边三角形'; angTxt = '三个角都是 60°'; sideTxt = '三条边都相等（是特殊的等腰三角形）'; }
+  setStat('a', name, C.blue); setStat('b', A.toFixed(0) + '°、' + B.toFixed(0) + '°、' + Cc.toFixed(0) + '°');
+  setStat('c', sideTxt); setStat('d', '内角和 = ' + (A + B + Cc).toFixed(0) + '°');
+  // 画三角形：底边水平，两底角为 B、C，顶点 A
+  const L = Math.min(W * 0.44, 300), ax = 70, ay = 260, bx = ax + L, by = ay;
+  const AC = L * Math.sin(B * Math.PI / 180) / Math.sin(Cc * Math.PI / 180);
+  const cx = ax + AC * Math.cos(A * Math.PI / 180), cy = ay - AC * Math.sin(A * Math.PI / 180);
+  ctx.fillStyle = 'rgba(42,92,143,.08)'; ctx.strokeStyle = C.blue; ctx.lineWidth = 2.4;
+  ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.lineTo(cx, cy); ctx.closePath(); ctx.fill(); ctx.stroke();
+  T('A', ax - 14, ay + 6, 13, C.blueD, 'center', true); T('B', bx + 14, by + 6, 13, C.blueD, 'center', true); T('C', cx, cy - 16, 13, C.blueD, 'center', true);
+  const arc = (vx, vy, a1, a2, r, col, label) => { ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(vx, vy, r, a1, a2); ctx.stroke(); const am = (a1 + a2) / 2; T(label, vx + Math.cos(am) * (r + 16), vy + Math.sin(am) * (r + 16), 11, col, 'center', true); };
+  arc(ax, ay, 0, -A * Math.PI / 180, 32, C.blue, A.toFixed(0) + '°');
+  arc(bx, by, Math.PI - B * Math.PI / 180, Math.PI, 32, C.teal, B.toFixed(0) + '°');
+  const aA = Math.atan2(ay - cy, ax - cx), aB = Math.atan2(by - cy, bx - cx);
+  arc(cx, cy, aB, aA, 28, C.amber, Cc.toFixed(0) + '°');
+  if(k === 'right'){ ctx.strokeStyle = C.red; ctx.lineWidth = 1.8; ctx.strokeRect(ax, ay - 18, 18, 18); }
+  if(k === 'iso' || k === 'equi'){ seg(ax, ay, (bx + cx) / 2, (by + cy) / 2, C.ink3, 1.4); seg(bx, by, (ax + cx) / 2, (ay + cy) / 2, C.ink3, 1.4); seg(cx, cy, (ax + bx) / 2, (ay + by) / 2, C.ink3, 1.4); }
+  const rx = Math.max(W * 0.56, 380);
+  if(W - rx > 140){
+    T(name, rx, 80, 16, C.blueD, 'left', true);
+    T('按角看：' + angTxt, rx, 122, 12, C.ink2);
+    T('按边看：' + sideTxt, rx, 148, 12, C.teal);
+    T('任意三角形内角和都是 180°', rx, 186, 12, C.ink2);
+    T('三角形具有稳定性。', rx, 212, 11.5, C.ink3);
+  }
+  $('fb').textContent = name + '：三个角 ' + A.toFixed(0) + '°、' + B.toFixed(0) + '°、' + Cc.toFixed(0) + '°，' + sideTxt + '；内角和 180°。';
+}
+
+function update(){
+  S['p'] = +$('c_p').value; $('c_pV').textContent = $('c_p').value + '°';
+  if(typeof draw === 'function') draw();
+}
+$('c_p').addEventListener('input', update);
+window.addEventListener('resize', () => { ctx = fitCanvas(cvs, H); update(); });
+ctx = fitCanvas(cvs, H);
+if(typeof init === 'function') init();
+update();
+
+(function(){
+  var enter = document.getElementById('clsEnter');
+  if(!enter) return;
+  var bar = document.getElementById('clsBar');
+  function hasExplain(){ return !!document.querySelector('.explain'); }
+  function syncExplain(){
+    var b = document.getElementById('clsExplain');
+    if(!b) return;
+    if(!hasExplain()){ b.style.display = 'none'; return; }
+    b.style.display = '';
+    var on = document.body.classList.contains('show-explain');
+    b.classList.toggle('on', on);
+    b.textContent = on ? '📖 收起讲解' : '📖 讲解';
+  }
+  function fireResize(){ setTimeout(function(){ window.dispatchEvent(new Event('resize')); }, 80); }
+  function enterClass(){
+    document.body.classList.add('classroom');
+    document.body.classList.remove('show-explain');
+    syncExplain(); fireResize();
+  }
+  function exitClass(){
+    document.body.classList.remove('classroom');
+    document.body.classList.remove('show-explain');
+    if(document.fullscreenElement && document.exitFullscreen){ document.exitFullscreen(); }
+    fireResize();
+  }
+  enter.addEventListener('click', enterClass);
+  document.getElementById('clsExit').addEventListener('click', exitClass);
+  document.getElementById('clsExplain').addEventListener('click', function(){
+    document.body.classList.toggle('show-explain'); syncExplain();
+  });
+  document.getElementById('clsReset').addEventListener('click', function(){
+    var bs = [].slice.call(document.querySelectorAll('button'));
+    var r = bs.find(function(b){ return /重置|↺|reset/i.test(b.textContent || '') && b.id !== 'clsReset'; });
+    if(r){ r.click(); } else { location.reload(); }
+  });
+  document.getElementById('clsFull').addEventListener('click', function(){
+    if(document.fullscreenElement){ document.exitFullscreen(); }
+    else if(document.documentElement.requestFullscreen){ document.documentElement.requestFullscreen().catch(function(){}); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && document.body.classList.contains('classroom') && !document.fullscreenElement){ exitClass(); }
+  });
+})();
+
+</script>
+</body>
+</html>

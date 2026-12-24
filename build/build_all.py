@@ -10,7 +10,9 @@ import common  # noqa: E402
 
 MODULES = ['phys_junior', 'phys_senior', 'chem_junior_a', 'chem_junior_b', 'chem_senior_a', 'chem_senior_b',
            'phys_junior_b', 'phys_junior_c', 'phys_senior_b', 'phys_senior_c',
-           'chem_junior_c', 'chem_junior_d', 'chem_senior_c', 'chem_senior_d']
+           'chem_junior_c', 'chem_junior_d', 'chem_senior_c', 'chem_senior_d',
+           'chem_extra_a', 'chem_extra_b', 'phys_extra_a', 'phys_extra_b', 'phys_extra_c',
+           'math_extra_a', 'math_extra_b', 'math_extra_p1', 'math_extra_p2', 'math_extra_p3', 'math_extra_p4']
 
 
 def main():

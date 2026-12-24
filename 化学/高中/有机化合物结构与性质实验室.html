@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>有机化合物结构与性质实验室 · 化学可视化</title>
+  <meta name="grade" content="高中">
+  <meta name="topic" content="有机化合物">
+  <meta name="difficulty" content="中">
+  <meta name="priority" content="A">
+  <meta name="cognitive" content="比较">
+  <meta name="desc" content="点选甲烷、乙烯、苯、乙醇、乙酸，看结构式里官能团高亮与对应的特征反应">
+  <style>
+
+:root{--bg:#f7f6f2;--surface:#fff;--ink:#1a1814;--ink2:#6b6860;--ink3:#a8a69f;--border:#e4e2da;--blue:#2a5c8f;--blue-light:#e8f0f8;--blue-dark:#0c447c;--teal:#0f6e56;--teal-light:#e1f5ee;--amber:#854f0b;--amber-light:#faeeda;--red:#b84040;--radius:12px;--radius-sm:8px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:'Noto Sans SC',sans-serif;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+header{width:100%;max-width:860px;padding:22px 20px 0;}
+.badge{font-size:12px;color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:4px 12px;display:inline-block;margin-bottom:8px;}
+h1{font-size:22px;font-weight:700;line-height:1.3;}
+.sub{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.6;}
+main{width:100%;max-width:860px;padding:14px 20px 36px;display:flex;flex-direction:column;gap:12px;}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;text-align:center;}
+.stat-lbl{font-size:11px;color:var(--ink2);line-height:1.4;}
+.stat-val{font-size:16px;font-weight:700;font-family:'JetBrains Mono',monospace;line-height:1.5;word-break:break-all;}
+canvas{width:100%;display:block;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);touch-action:none;}
+.controls{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;}
+.ctrl{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.ctrl-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.ctrl-lbl{font-size:13px;color:var(--ink2);}
+.ctrl-val{font-size:15px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--blue);white-space:nowrap;}
+input[type=range]{accent-color:var(--blue);cursor:pointer;width:100%;}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{padding:6px 13px;border:2px solid var(--border);border-radius:20px;font-size:13px;font-family:inherit;cursor:pointer;background:var(--surface);color:var(--ink2);transition:all .18s;white-space:nowrap;}
+.btn:hover{border-color:var(--blue);color:var(--blue);}
+.btn.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.btn.teal.active{background:var(--teal);border-color:var(--teal);}
+.fb{background:var(--teal-light);border-left:4px solid var(--teal);border-radius:var(--radius-sm);padding:11px 14px;font-size:14px;line-height:1.7;color:var(--ink);}
+.fb b{color:var(--teal);}
+.math-link{font-size:12px;color:var(--ink2);line-height:1.7;padding-top:2px;}
+.math-link a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue);}
+.note{font-size:12px;color:var(--ink3);line-height:1.6;}
+.explain{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:11px 14px;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--blue);outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'▸ ';}
+.explain[open] summary::before{content:'▾ ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2);}
+.explain-item b{color:var(--ink);}
+
+/* ── 课堂模式 ── */
+.cls-enter{position:fixed;right:16px;bottom:16px;z-index:999;padding:9px 16px;border-radius:22px;border:2px solid var(--blue);background:#fff;color:var(--blue);font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 4px 14px rgba(42,92,143,.18);}
+.cls-enter:hover{background:var(--blue);color:#fff;}
+.cls-bar{display:none;position:fixed;right:14px;top:14px;z-index:1000;gap:6px;background:rgba(255,255,255,.95);border:1px solid var(--border);border-radius:24px;padding:5px 6px;box-shadow:0 4px 16px rgba(0,0,0,.12);}
+body.classroom .cls-bar{display:flex;}
+body.classroom .cls-enter{display:none;}
+body.classroom header{display:none;}
+body.classroom main{max-width:1120px;padding:58px 16px 24px;gap:10px;}
+body.classroom .math-link,body.classroom .note{display:none;}
+body.classroom .explain{display:none;}
+body.classroom.show-explain .explain{display:block;}
+body.classroom .explain summary{display:none;}
+.cls-btn{padding:6px 12px;border:1px solid var(--border);border-radius:18px;background:#fff;color:var(--ink2);font-size:12px;font-family:inherit;cursor:pointer;white-space:nowrap;}
+.cls-btn:hover{border-color:var(--blue);color:var(--blue);}
+.cls-btn.on{background:var(--blue);color:#fff;border-color:var(--blue);}
+.cls-exit{color:var(--red);border-color:#f0c9c9;}
+@media(max-width:560px){.cls-bar{right:8px;top:8px;flex-wrap:wrap;max-width:calc(100vw - 16px);}}
+@media(max-width:560px){
+  header{padding:16px 14px 0;}
+  h1{font-size:19px;}
+  main{padding:10px 12px 28px;}
+  .controls{grid-template-columns:1fr;}
+  .stat-row{grid-template-columns:repeat(2,1fr);}
+  .explain-grid{grid-template-columns:1fr;}
+}
+
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="badge">高中 · 化学 · 有机化合物 · 认知动作：比较</div>
+  <h1>有机化合物结构与性质实验室</h1>
+  <p class="sub">甲烷和乙烯都含碳氢键，为什么性质差别这么大？决定性质的是哪个“部件”？</p>
+</header>
+<main>
+  <div class="stat-row">
+    <div class="stat"><div class="stat-lbl">当前物质</div><div class="stat-val" id="cur" style="color:var(--blue)">甲烷 CH₄</div></div>
+    <div class="stat"><div class="stat-lbl">分子式</div><div class="stat-val" id="formula">CH₄</div></div>
+    <div class="stat"><div class="stat-lbl">官能团 / 结构特点</div><div class="stat-val" id="group">无（饱和烃）</div></div>
+    <div class="stat"><div class="stat-lbl">特征反应</div><div class="stat-val" id="rx">—</div></div>
+  </div>
+  <canvas id="cvs"></canvas>
+  <div class="controls">
+    <div class="ctrl"grid-column:1/-1><div class="ctrl-head"><span class="ctrl-lbl">选择有机物</span></div><div class="btn-row" data-group="mol"><button class="btn active" data-g="mol" data-v="ch4">甲烷</button><button class="btn" data-g="mol" data-v="c2h4">乙烯</button><button class="btn" data-g="mol" data-v="c6h6">苯</button><button class="btn" data-g="mol" data-v="etoh">乙醇</button><button class="btn" data-g="mol" data-v="acooh">乙酸</button></div></div>
+  </div>
+  <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>有机物的性质主要由官能团决定：烷烃（甲烷）只有饱和碳碳单键，主要发生取代反应；烯烃（乙烯）含碳碳双键，易发生加成、氧化、加聚；苯环中的碳碳键介于单键和双键之间，易取代、难加成；羟基 —OH 使乙醇能与钠反应、能催化氧化；羧基 —COOH 使乙酸显酸性并能发生酯化。</p></div><div class="explain-item"><h4>操作与观察</h4><p>点上方按钮在甲烷、乙烯、苯、乙醇、乙酸之间切换，看左侧结构式（琥珀色高亮的是官能团或双键）、右侧分子式、官能团、特征反应方程式和底部提示。</p></div><div class="explain-item"><h4>结论</h4><p>甲烷：取代（光照与 Cl₂）+ 燃烧；乙烯：加成（使溴水褪色）+ 氧化（使酸性 KMnO₄ 褪色）+ 加聚；苯：取代（溴代、硝化）+ 加成（与 H₂）；乙醇：与钠放 H₂、催化氧化为乙醛、酯化；乙酸：显酸性、与碳酸钠放 CO₂、与乙醇酯化。</p></div><div class="explain-item"><h4>易错点</h4><p>甲烷不能使溴水和酸性 KMnO₄ 褪色，乙烯可以；苯不能使酸性 KMnO₄ 褪色（甲苯可以）；乙醇与钠反应放出 H₂ 但比水与钠反应缓和；酯化反应中“酸脱羟基、醇脱氢”，所以生成的水中的氧来自乙酸；乙酸酸性强于碳酸，所以醋酸能与碳酸钠反应放出 CO₂。</p></div></div></details>
+
+</main>
+
+<div id="clsBar" class="cls-bar">
+  <button class="cls-btn" id="clsExplain">📖 讲解</button>
+  <button class="cls-btn" id="clsReset">↺ 复位</button>
+  <button class="cls-btn" id="clsFull">⛶ 全屏</button>
+  <button class="cls-btn cls-exit" id="clsExit">✕ 退出</button>
+</div>
+<button id="clsEnter" class="cls-enter" title="全屏投屏，隐藏多余信息">🎬 课堂模式</button>
+
+<script>
+// PEDAGOGY V1 动态跃迁: 甲烷和乙烯都含碳氢键，为什么性质差别这么大？决定性质的是哪个“部件”？
+// PEDAGOGY V2 表征桥接: 图形、数值读数与结论条同步
+// PEDAGOGY V4 信号聚焦: 蓝=主要量，青绿=结果，琥珀=辅助量
+// PEDAGOGY V7 单一认知动作: 比较
+// PEDAGOGY V8 概念反馈: 底部结论随操作实时更新
+
+const C = {blue:'#2a5c8f', blueL:'#e8f0f8', blueD:'#0c447c', teal:'#0f6e56', tealL:'#e1f5ee', amber:'#854f0b', amberL:'#faeeda', red:'#b84040', ink:'#1a1814', ink2:'#6b6860', ink3:'#a8a69f', border:'#e4e2da', surf:'#fff'};
+function fitCanvas(cvs, h){
+  const r = cvs.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.max(1, Math.round(r.width * dpr));
+  cvs.width = w; cvs.height = Math.round(h * dpr);
+  cvs.style.height = h + 'px';
+  const ctx = cvs.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
+}
+function fx(v, d){ d = (d === undefined) ? 2 : d; return (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+const $ = id => document.getElementById(id);
+function bind(id, fn){ const el = $(id); el.addEventListener('input', () => fn(+el.value)); return el; }
+function btn(id, fn){ const el = $(id); if(el) el.addEventListener('click', () => fn(el)); return el; }
+function setStat(id, text, color){ const el = $(id); if(!el) return; el.textContent = text; if(color) el.style.color = color; }
+function arrow(ctx, x1, y1, x2, y2, color, lw, head){
+  lw = lw || 2; head = head || 8;
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(a - 0.4), y2 - head * Math.sin(a - 0.4));
+  ctx.lineTo(x2 - head * Math.cos(a + 0.4), y2 - head * Math.sin(a + 0.4));
+  ctx.closePath(); ctx.fill();
+}
+function rr(ctx, x, y, w, h, r){
+  if(w <= 0 || h <= 0) return;
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+const S = {};
+const cvs = $('cvs'), H = 340; let ctx;
+S['mol'] = 'ch4';
+document.querySelectorAll('.btn-row[data-group]').forEach(row => {
+  row.addEventListener('click', e => {
+    const b = e.target.closest('.btn'); if(!b) return;
+    S[b.dataset.g] = b.dataset.v;
+    row.querySelectorAll('.btn').forEach(x => x.classList.toggle('active', x === b));
+    if(typeof onBtn === 'function') onBtn(b.dataset.g, b.dataset.v);
+    update();
+  });
+});
+
+const MOLS = {
+  ch4: {n:'甲烷', f:'CH₄', g:'无官能团（饱和碳原子，正四面体）', rx:'取代反应（光照下与 Cl₂）、氧化反应（燃烧）',
+        atoms:[{x:.5,y:.5,s:'C',c:1},{x:.5,y:.14,s:'H'},{x:.84,y:.68,s:'H'},{x:.16,y:.68,s:'H'},{x:.5,y:.86,s:'H'}],
+        bonds:[[0,1],[0,2],[0,3],[0,4]],
+        eq:['CH₄+Cl₂ →(光照) CH₃Cl+HCl','CH₄+2O₂ →(点燃) CO₂+2H₂O'], note:'甲烷是正四面体结构，4 个 C—H 键完全相同，不能使溴水或酸性 KMnO₄ 褪色'},
+  c2h4: {n:'乙烯', f:'C₂H₄', g:'碳碳双键 C=C（不饱和）', rx:'加成反应（与 Br₂、H₂、H₂O）、氧化反应（使酸性 KMnO₄ 褪色）、加聚',
+        atoms:[{x:.32,y:.5,s:'C',c:1},{x:.68,y:.5,s:'C',c:1},{x:.16,y:.26,s:'H'},{x:.16,y:.74,s:'H'},{x:.84,y:.26,s:'H'},{x:.84,y:.74,s:'H'}],
+        bonds:[[0,1,2],[0,2],[0,3],[1,4],[1,5]], hl:[[0,1]],
+        eq:['CH₂=CH₂+Br₂ → CH₂BrCH₂Br','CH₂=CH₂+3O₂ →(点燃) 2CO₂+2H₂O','nCH₂=CH₂ →(催化剂) [CH₂—CH₂]ₙ'], note:'双键中含一个 π 键易断裂，所以乙烯能发生加成反应，使溴的四氯化碳溶液褪色'},
+  c6h6: {n:'苯', f:'C₆H₆', g:'苯环（大 π 键，介于单双键之间）', rx:'取代反应（溴代、硝化）、加成反应（与 H₂）',
+        atoms:[{x:.5,y:.22,s:'C',c:1},{x:.76,y:.37,s:'C',c:1},{x:.76,y:.63,s:'C',c:1},{x:.5,y:.78,s:'C',c:1},{x:.24,y:.63,s:'C',c:1},{x:.24,y:.37,s:'C',c:1},
+               {x:.5,y:.06,s:'H'},{x:.92,y:.33,s:'H'},{x:.92,y:.67,s:'H'},{x:.5,y:.94,s:'H'},{x:.08,y:.67,s:'H'},{x:.08,y:.33,s:'H'}],
+        bonds:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[0,6],[1,7],[2,8],[3,9],[4,10],[5,11]], ring:true,
+        eq:['C₆H₆+Br₂ →(FeBr₃) C₆H₅Br+HBr','C₆H₆+HNO₃ →(浓硫酸,50~60℃) C₆H₅NO₂+H₂O','C₆H₆+3H₂ →(催化剂) C₆H₁₂'], note:'苯环上的碳碳键完全相同，邻位二元取代物只有一种；不能使酸性 KMnO₄ 褪色'},
+  etoh: {n:'乙醇', f:'C₂H₅OH（C₂H₆O）', g:'羟基 —OH', rx:'与 Na 反应放 H₂、催化氧化为乙醛、与乙酸酯化',
+        atoms:[{x:.22,y:.52,s:'C',c:1},{x:.44,y:.32,s:'C',c:1},{x:.68,y:.5,s:'O',c:2},{x:.86,y:.32,s:'H'},
+               {x:.12,y:.78,s:'H'},{x:.30,y:.86,s:'H'},{x:.16,y:.26,s:'H'},{x:.36,y:.1,s:'H'},{x:.54,y:.14,s:'H'}],
+        bonds:[[0,1],[1,2],[2,3],[0,4],[0,5],[0,6],[1,7],[1,8]], hl:[[1,2],[2,3]],
+        eq:['2C₂H₅OH+2Na → 2C₂H₅ONa+H₂↑','2C₂H₅OH+O₂ →(Cu,Δ) 2CH₃CHO+2H₂O','CH₃COOH+C₂H₅OH ⇌(浓硫酸,Δ) CH₃COOC₂H₅+H₂O'], note:'羟基使乙醇能与钠反应；催化氧化时断开 O—H 和与羟基相连碳上的 C—H'},
+  acooh: {n:'乙酸', f:'CH₃COOH（C₂H₄O₂）', g:'羧基 —COOH', rx:'酸的通性（使石蕊变红）、与碳酸钠反应、与乙醇酯化',
+        atoms:[{x:.26,y:.6,s:'C',c:1},{x:.48,y:.38,s:'C',c:1},{x:.70,y:.56,s:'O',c:2},{x:.9,y:.38,s:'H'},
+               {x:.62,y:.84,s:'O',c:2},{x:.16,y:.86,s:'H'},{x:.18,y:.36,s:'H'},{x:.36,y:.2,s:'H'}],
+        bonds:[[0,1],[1,2,2],[2,3],[1,4,2],[0,5],[0,6],[0,7]], hl:[[1,2],[1,4],[2,3]],
+        eq:['CH₃COOH+NaOH → CH₃COONa+H₂O','2CH₃COOH+Na₂CO₃ → 2CH₃COONa+CO₂↑+H₂O','CH₃COOH+C₂H₅OH ⇌(浓硫酸,Δ) CH₃COOC₂H₅+H₂O'], note:'羧基中羟基的氢能电离出 H⁺，所以乙酸显酸性；酸性：乙酸 > 碳酸'}
+};
+function draw(){
+  const W = cvs.getBoundingClientRect().width, m = MOLS[S.mol];
+  ctx.clearRect(0, 0, W, H);
+  setStat('cur', m.n + ' ' + m.f); setStat('formula', m.f); setStat('group', m.g); setStat('rx', m.rx);
+  const ox = W * 0.08, oy = 26, ow = W * 0.42, oh = H - 60;
+  ctx.fillStyle = '#faf9f6'; ctx.strokeStyle = C.border; ctx.lineWidth = 1; rr(ctx, ox, oy, ow, oh, 12); ctx.fill(); ctx.stroke();
+  // 结构式
+  const P = a => [ox + 24 + a.x * (ow - 48), oy + 22 + a.y * (oh - 44)];
+  if(m.ring){
+    const c = m.atoms.slice(0, 6).map(P); const cx = c.reduce((s, p) => s + p[0], 0) / 6, cy = c.reduce((s, p) => s + p[1], 0) / 6;
+    const r = Math.hypot(c[0][0] - cx, c[0][1] - cy);
+    ctx.strokeStyle = C.blue; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(cx, cy, r * 0.55, 0, Math.PI * 2); ctx.stroke();
+  }
+  m.bonds.forEach(b => {
+    const p1 = P(m.atoms[b[0]]), p2 = P(m.atoms[b[1]]), order = b[2] || 1;
+    const isHl = m.hl && m.hl.some(h => h[0] === b[0] && h[1] === b[1]);
+    ctx.strokeStyle = isHl ? C.amber : C.ink2; ctx.lineWidth = isHl ? 3 : 2;
+    ctx.beginPath(); ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.stroke();
+    if(order === 2){
+      const dx = p2[0] - p1[0], dy = p2[1] - p1[1], len = Math.hypot(dx, dy) || 1, nx = -dy / len * 5, ny = dx / len * 5;
+      ctx.beginPath(); ctx.moveTo(p1[0] + nx, p1[1] + ny); ctx.lineTo(p2[0] + nx, p2[1] + ny); ctx.stroke();
+    }
+  });
+  m.atoms.forEach(a => {
+    const p = P(a); ctx.fillStyle = a.c ? (a.s === 'O' ? C.red : C.blue) : C.ink; ctx.font = "bold 15px 'Noto Sans SC',sans-serif";
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(a.s, p[0], p[1]);
+  });
+  // 右侧文字
+  const tx = ox + ow + 22, tw = W - tx - 16;
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = C.blueD; ctx.font = "bold 16px 'Noto Sans SC',sans-serif"; ctx.fillText(m.n + '  ' + m.f, tx, 36);
+  ctx.fillStyle = C.amber; ctx.font = "bold 13px 'Noto Sans SC',sans-serif"; ctx.fillText('官能团：' + m.g, tx, 64);
+  ctx.fillStyle = C.ink; ctx.font = "bold 13px 'Noto Sans SC',sans-serif"; ctx.fillText('特征反应：', tx, 96);
+  ctx.fillStyle = C.ink2; ctx.font = "12.5px 'Noto Sans SC',sans-serif";
+  m.eq.forEach((e, i) => ctx.fillText(e, tx, 120 + i * 24));
+  ctx.fillStyle = C.teal; ctx.font = "12.5px 'Noto Sans SC',sans-serif";
+  wrapText(m.note, tx, 120 + m.eq.length * 24 + 12, tw, 20);
+  $('fb').innerHTML = '<b>' + m.n + '</b>（' + m.f + '）：' + m.g + '。特征反应：' + m.rx + '。' + m.note + '。';
+}
+function wrapText(text, x, y, maxW, lh){
+  let line = '';
+  for(const ch of text){
+    if(ctx.measureText(line + ch).width > maxW){ ctx.fillText(line, x, y); line = ch; y += lh; }
+    else line += ch;
+  }
+  if(line) ctx.fillText(line, x, y);
+}
+
+function update(){
+  if(typeof draw === 'function') draw();
+}
+window.addEventListener('resize', () => { ctx = fitCanvas(cvs, H); update(); });
+ctx = fitCanvas(cvs, H);
+if(typeof init === 'function') init();
+update();
+
+(function(){
+  var enter = document.getElementById('clsEnter');
+  if(!enter) return;
+  var bar = document.getElementById('clsBar');
+  function hasExplain(){ return !!document.querySelector('.explain'); }
+  function syncExplain(){
+    var b = document.getElementById('clsExplain');
+    if(!b) return;
+    if(!hasExplain()){ b.style.display = 'none'; return; }
+    b.style.display = '';
+    var on = document.body.classList.contains('show-explain');
+    b.classList.toggle('on', on);
+    b.textContent = on ? '📖 收起讲解' : '📖 讲解';
+  }
+  function fireResize(){ setTimeout(function(){ window.dispatchEvent(new Event('resize')); }, 80); }
+  function enterClass(){
+    document.body.classList.add('classroom');
+    document.body.classList.remove('show-explain');
+    syncExplain(); fireResize();
+  }
+  function exitClass(){
+    document.body.classList.remove('classroom');
+    document.body.classList.remove('show-explain');
+    if(document.fullscreenElement && document.exitFullscreen){ document.exitFullscreen(); }
+    fireResize();
+  }
+  enter.addEventListener('click', enterClass);
+  document.getElementById('clsExit').addEventListener('click', exitClass);
+  document.getElementById('clsExplain').addEventListener('click', function(){
+    document.body.classList.toggle('show-explain'); syncExplain();
+  });
+  document.getElementById('clsReset').addEventListener('click', function(){
+    var bs = [].slice.call(document.querySelectorAll('button'));
+    var r = bs.find(function(b){ return /重置|↺|reset/i.test(b.textContent || '') && b.id !== 'clsReset'; });
+    if(r){ r.click(); } else { location.reload(); }
+  });
+  document.getElementById('clsFull').addEventListener('click', function(){
+    if(document.fullscreenElement){ document.exitFullscreen(); }
+    else if(document.documentElement.requestFullscreen){ document.documentElement.requestFullscreen().catch(function(){}); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && document.body.classList.contains('classroom') && !document.fullscreenElement){ exitClass(); }
+  });
+})();
+
+</script>
+</body>
+</html>

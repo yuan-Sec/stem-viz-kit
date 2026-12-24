@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>比例实验室 · 数学可视化</title>
+  <meta name="grade" content="小学">
+  <meta name="topic" content="比例">
+  <meta name="difficulty" content="中">
+  <meta name="priority" content="A">
+  <meta name="cognitive" content="分析">
+  <meta name="desc" content="解比例、看正比例和反比例图像，理解比例的基本性质与两种量的关系">
+  <style>
+
+:root{--bg:#f7f6f2;--surface:#fff;--ink:#1a1814;--ink2:#6b6860;--ink3:#a8a69f;--border:#e4e2da;--blue:#2a5c8f;--blue-light:#e8f0f8;--blue-dark:#0c447c;--teal:#0f6e56;--teal-light:#e1f5ee;--amber:#854f0b;--amber-light:#faeeda;--red:#b84040;--radius:12px;--radius-sm:8px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:'Noto Sans SC',sans-serif;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+header{width:100%;max-width:860px;padding:22px 20px 0;}
+.badge{font-size:12px;color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:4px 12px;display:inline-block;margin-bottom:8px;}
+h1{font-size:22px;font-weight:700;line-height:1.3;}
+.sub{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.6;}
+main{width:100%;max-width:860px;padding:14px 20px 36px;display:flex;flex-direction:column;gap:12px;}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;text-align:center;}
+.stat-lbl{font-size:11px;color:var(--ink2);line-height:1.4;}
+.stat-val{font-size:16px;font-weight:700;font-family:'JetBrains Mono',monospace;line-height:1.5;word-break:break-all;}
+canvas{width:100%;display:block;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);touch-action:none;}
+.controls{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;}
+.ctrl{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.ctrl-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.ctrl-lbl{font-size:13px;color:var(--ink2);}
+.ctrl-val{font-size:15px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--blue);white-space:nowrap;}
+input[type=range]{accent-color:var(--blue);cursor:pointer;width:100%;}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{padding:6px 13px;border:2px solid var(--border);border-radius:20px;font-size:13px;font-family:inherit;cursor:pointer;background:var(--surface);color:var(--ink2);transition:all .18s;white-space:nowrap;}
+.btn:hover{border-color:var(--blue);color:var(--blue);}
+.btn.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.btn.teal.active{background:var(--teal);border-color:var(--teal);}
+.fb{background:var(--teal-light);border-left:4px solid var(--teal);border-radius:var(--radius-sm);padding:11px 14px;font-size:14px;line-height:1.7;color:var(--ink);}
+.fb b{color:var(--teal);}
+.math-link{font-size:12px;color:var(--ink2);line-height:1.7;padding-top:2px;}
+.math-link a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue);}
+.note{font-size:12px;color:var(--ink3);line-height:1.6;}
+.explain{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:11px 14px;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--blue);outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'▸ ';}
+.explain[open] summary::before{content:'▾ ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2);}
+.explain-item b{color:var(--ink);}
+
+/* ── 课堂模式 ── */
+.cls-enter{position:fixed;right:16px;bottom:16px;z-index:999;padding:9px 16px;border-radius:22px;border:2px solid var(--blue);background:#fff;color:var(--blue);font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 4px 14px rgba(42,92,143,.18);}
+.cls-enter:hover{background:var(--blue);color:#fff;}
+.cls-bar{display:none;position:fixed;right:14px;top:14px;z-index:1000;gap:6px;background:rgba(255,255,255,.95);border:1px solid var(--border);border-radius:24px;padding:5px 6px;box-shadow:0 4px 16px rgba(0,0,0,.12);}
+body.classroom .cls-bar{display:flex;}
+body.classroom .cls-enter{display:none;}
+body.classroom header{display:none;}
+body.classroom main{max-width:1120px;padding:58px 16px 24px;gap:10px;}
+body.classroom .math-link,body.classroom .note{display:none;}
+body.classroom .explain{display:none;}
+body.classroom.show-explain .explain{display:block;}
+body.classroom .explain summary{display:none;}
+.cls-btn{padding:6px 12px;border:1px solid var(--border);border-radius:18px;background:#fff;color:var(--ink2);font-size:12px;font-family:inherit;cursor:pointer;white-space:nowrap;}
+.cls-btn:hover{border-color:var(--blue);color:var(--blue);}
+.cls-btn.on{background:var(--blue);color:#fff;border-color:var(--blue);}
+.cls-exit{color:var(--red);border-color:#f0c9c9;}
+@media(max-width:560px){.cls-bar{right:8px;top:8px;flex-wrap:wrap;max-width:calc(100vw - 16px);}}
+@media(max-width:560px){
+  header{padding:16px 14px 0;}
+  h1{font-size:19px;}
+  main{padding:10px 12px 28px;}
+  .controls{grid-template-columns:1fr;}
+  .stat-row{grid-template-columns:repeat(2,1fr);}
+  .explain-grid{grid-template-columns:1fr;}
+}
+
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="badge">小学 · 数学 · 比例 · 认知动作：分析</div>
+  <h1>比例实验室</h1>
+  <p class="sub">3 : 4 = 6 : x，x 是多少？正比例和反比例的图像有什么不同？</p>
+</header>
+<main>
+  <div class="stat-row">
+    <div class="stat"><div class="stat-lbl">关系 / 比例式</div><div class="stat-val" id="a">—</div></div>
+    <div class="stat"><div class="stat-lbl">依据</div><div class="stat-val" id="b">—</div></div>
+    <div class="stat"><div class="stat-lbl">求解 / 图像</div><div class="stat-val" id="c">—</div></div>
+    <div class="stat"><div class="stat-lbl">特点 / 验算</div><div class="stat-val" id="d">—</div></div>
+  </div>
+  <canvas id="cvs"></canvas>
+  <div class="controls">
+    <div class="ctrl"grid-column:1/-1><div class="ctrl-head"><span class="ctrl-lbl">看什么</span></div><div class="btn-row" data-group="mode"><button class="btn active" data-g="mode" data-v="solve">解比例</button><button class="btn" data-g="mode" data-v="direct">正比例</button><button class="btn" data-g="mode" data-v="inverse">反比例</button></div></div>
+    <div class="ctrl"><div class="ctrl-head"><span class="ctrl-lbl">数 a</span><span class="ctrl-val" id="c_aV">3</span></div><input type="range" id="c_a" min="1" max="12" step="1" value="3"></div>
+    <div class="ctrl"><div class="ctrl-head"><span class="ctrl-lbl">数 b</span><span class="ctrl-val" id="c_bV">4</span></div><input type="range" id="c_b" min="1" max="12" step="1" value="4"></div>
+    <div class="ctrl"><div class="ctrl-head"><span class="ctrl-lbl">数 c</span><span class="ctrl-val" id="c_cV">6</span></div><input type="range" id="c_c" min="1" max="12" step="1" value="6"></div>
+  </div>
+  <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>表示两个比相等的式子叫比例。比例的基本性质：在比例里，两个外项的积等于两个内项的积，这是解比例的依据。两种相关联的量，如果比值一定，就成正比例，关系式 y/x = k，图像是一条过原点的直线；如果乘积一定，就成反比例，关系式 xy = k，图像是双曲线的一支。</p></div><div class="explain-item"><h4>操作与观察</h4><p>切换“解比例 / 正比例 / 反比例”：解比例看四个数框和基本性质；正、反比例看坐标系中的图像和目标点，拖动 a、b、c 改变比值或乘积。</p></div><div class="explain-item"><h4>结论</h4><p>解比例：外项积 = 内项积 → 求出未知项；正比例商一定（同增同减），反比例积一定（一增一减）。</p></div><div class="explain-item"><h4>易错点</h4><p>判断正反比例时先看两种量是相除还是相乘；解比例时不要把内项外项的位置弄反；正比例图像一定过原点；反比例图像不与坐标轴相交。</p></div></div></details>
+
+</main>
+
+<div id="clsBar" class="cls-bar">
+  <button class="cls-btn" id="clsExplain">📖 讲解</button>
+  <button class="cls-btn" id="clsReset">↺ 复位</button>
+  <button class="cls-btn" id="clsFull">⛶ 全屏</button>
+  <button class="cls-btn cls-exit" id="clsExit">✕ 退出</button>
+</div>
+<button id="clsEnter" class="cls-enter" title="全屏投屏，隐藏多余信息">🎬 课堂模式</button>
+
+<script>
+// PEDAGOGY V1 动态跃迁: 3 : 4 = 6 : x，x 是多少？正比例和反比例的图像有什么不同？
+// PEDAGOGY V2 表征桥接: 图形、数值读数与结论条同步
+// PEDAGOGY V4 信号聚焦: 蓝=主要量，青绿=结果，琥珀=辅助量
+// PEDAGOGY V7 单一认知动作: 分析
+// PEDAGOGY V8 概念反馈: 底部结论随操作实时更新
+
+const C = {blue:'#2a5c8f', blueL:'#e8f0f8', blueD:'#0c447c', teal:'#0f6e56', tealL:'#e1f5ee', amber:'#854f0b', amberL:'#faeeda', red:'#b84040', ink:'#1a1814', ink2:'#6b6860', ink3:'#a8a69f', border:'#e4e2da', surf:'#fff'};
+function fitCanvas(cvs, h){
+  const r = cvs.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.max(1, Math.round(r.width * dpr));
+  cvs.width = w; cvs.height = Math.round(h * dpr);
+  cvs.style.height = h + 'px';
+  const ctx = cvs.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
+}
+function fx(v, d){ d = (d === undefined) ? 2 : d; return (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+const $ = id => document.getElementById(id);
+function bind(id, fn){ const el = $(id); el.addEventListener('input', () => fn(+el.value)); return el; }
+function btn(id, fn){ const el = $(id); if(el) el.addEventListener('click', () => fn(el)); return el; }
+function setStat(id, text, color){ const el = $(id); if(!el) return; el.textContent = text; if(color) el.style.color = color; }
+function arrow(ctx, x1, y1, x2, y2, color, lw, head){
+  lw = lw || 2; head = head || 8;
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(a - 0.4), y2 - head * Math.sin(a - 0.4));
+  ctx.lineTo(x2 - head * Math.cos(a + 0.4), y2 - head * Math.sin(a + 0.4));
+  ctx.closePath(); ctx.fill();
+}
+function rr(ctx, x, y, w, h, r){
+  if(w <= 0 || h <= 0) return;
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+const S = {};
+const cvs = $('cvs'), H = 340; let ctx;
+S['mode'] = 'solve';
+document.querySelectorAll('.btn-row[data-group]').forEach(row => {
+  row.addEventListener('click', e => {
+    const b = e.target.closest('.btn'); if(!b) return;
+    S[b.dataset.g] = b.dataset.v;
+    row.querySelectorAll('.btn').forEach(x => x.classList.toggle('active', x === b));
+    if(typeof onBtn === 'function') onBtn(b.dataset.g, b.dataset.v);
+    update();
+  });
+});
+
+function T(t, x, y, size, col, align, bold){
+  ctx.fillStyle = col || C.ink;
+  ctx.font = (bold ? 'bold ' : '') + (size || 12) + "px 'Noto Sans SC',sans-serif";
+  ctx.textAlign = align || 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText(t, x, y);
+}
+function box(x, y, w, h, fill, stroke, r){
+  if(fill){ ctx.fillStyle = fill; rr(ctx, x, y, w, h, r === undefined ? 6 : r); ctx.fill(); }
+  if(stroke){ ctx.strokeStyle = stroke; ctx.lineWidth = 1.6; rr(ctx, x, y, w, h, r === undefined ? 6 : r); ctx.stroke(); }
+}
+function dot(x, y, r, col){ ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); }
+function seg(x1, y1, x2, y2, col, lw){
+  ctx.strokeStyle = col || C.ink2; ctx.lineWidth = lw || 2;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+}
+function clearBg(){ const W = cvs.getBoundingClientRect().width; ctx.clearRect(0, 0, W, H); return W; }
+
+function fnum(x){ let s = x.toFixed(2); s = s.replace(/0+$/, '').replace(/\.$/, ''); return s; }
+function draw(){
+  const W = clearBg();
+  const a = S.a, b = S.b, c = S.c;
+  let fbText = '';
+  if(S.mode === 'solve'){
+    const x = b * c / a;
+    setStat('a', a + ' : ' + b + ' = ' + c + ' : x', C.blue);
+    setStat('b', '内项积 = 外项积：' + b + ' × ' + c + ' = ' + a + ' × x', C.teal);
+    setStat('c', 'x = ' + b + '×' + c + ' ÷ ' + a + ' = ' + fnum(x), C.amber);
+    setStat('d', '验算：' + a + '÷' + b + ' = ' + fnum(a / b) + '，' + c + '÷' + fnum(x) + ' = ' + fnum(c / x), C.ink2);
+    const y = 80, h = 48;
+    const xs = [44, 130, 172, 216, 292, 334, 392];
+    const vals = [a, ':', b, '=', c, ':', 'x'];
+    for(let i = 0; i < vals.length; i++){
+      const v = vals[i];
+      if(v === ':' || v === '='){
+        T(v, xs[i] + 8, y + h / 2, 24, C.ink, 'center', true);
+      } else {
+        const isX = v === 'x';
+        box(xs[i], y, 56, h, isX ? C.amberL : C.blueL, isX ? C.amber : C.blue, 8);
+        T(isX ? fnum(x) : v + '', xs[i] + 28, y + h / 2, 20, isX ? C.amber : C.blueD, 'center', true);
+        T(isX ? 'x' : (i < 3 ? '外项' : '内项'), xs[i] + 28, y - 14, 10.5, isX ? C.amber : C.ink3, 'center');
+      }
+    }
+    T('比例的基本性质：在比例里，两个外项的积等于两个内项的积。', 44, 176, 12.5, C.ink2);
+    T('外项：' + a + ' 和 x　内项：' + b + ' 和 ' + c, 44, 206, 12.5, C.blue);
+    T(b + ' × ' + c + ' = ' + (b * c) + '，所以 ' + a + ' × x = ' + (b * c), 44, 236, 12.5, C.teal);
+    T('x = ' + (b * c) + ' ÷ ' + a + ' = ' + fnum(x), 44, 268, 15, C.amber, 'left', true);
+    T('解比例的依据就是比例的基本性质。', 44, 306, 11.5, C.ink3);
+    fbText = '解比例 ' + a + ' : ' + b + ' = ' + c + ' : x：' + b + ' × ' + c + ' = ' + a + ' × x，x = ' + fnum(x) + '。';
+  } else {
+    const isDir = S.mode === 'direct';
+    const k = isDir ? a / b : a * b;
+    const x0 = 54, x1 = Math.min(W - 210, 470), y0 = 66, y1 = 288, vmax = 12;
+    const X = x => x0 + x / vmax * (x1 - x0);
+    const Y = y => y1 - y / vmax * (y1 - y0);
+    seg(x0, y0, x0, y1, C.ink2, 1.6); seg(x0, y1, x1, y1, C.ink2, 1.6);
+    for(let v = 0; v <= vmax; v += 2){
+      seg(X(v), y0, X(v), y1, '#eceae3', 1);
+      seg(x0, Y(v), x1, Y(v), '#eceae3', 1);
+      T(v + '', X(v), y1 + 16, 10, C.ink3, 'center');
+      T(v + '', x0 - 8, Y(v), 10, C.ink3, 'right');
+    }
+    T('x', x1 + 8, y1, 12, C.ink2);
+    T('y', x0, y0 - 14, 12, C.ink2);
+    if(isDir){
+      const xd = Math.min(vmax, vmax / k);
+      seg(X(0), Y(0), X(xd), Y(k * xd), C.blue, 2.4);
+      const xp = Math.min(c, xd), yp = k * xp;
+      dot(X(xp), Y(yp), 5, C.amber);
+      T('(' + fnum(xp) + ', ' + fnum(yp) + ')', X(xp) + 8, Y(yp) - 12, 11, C.amber, 'left', true);
+      setStat('a', 'y / x = k（一定）', C.blue);
+      setStat('b', 'k = ' + a + ' ÷ ' + b + ' = ' + fnum(k), C.teal);
+      setStat('c', 'x = ' + c + ' 时，y = ' + fnum(k * c), C.amber);
+      setStat('d', '图像是一条过原点的直线', C.ink2);
+      T('正比例：两种量相除的商一定', x0, 36, 13, C.blueD, 'left', true);
+      T('图像是一条经过原点的直线，', x1 + 24, 96, 12, C.ink2);
+      T('x 越大，y 越大。', x1 + 24, 118, 12, C.ink2);
+      T('关系式：y ÷ x = k（一定）', x1 + 24, 156, 12, C.blue);
+      T('例：速度一定，路程和时间', x1 + 24, 196, 11.5, C.ink3);
+      T('成正比例。', x1 + 24, 216, 11.5, C.ink3);
+      fbText = '正比例 y ÷ x = ' + fnum(k) + '（一定），图像是过原点的直线；x = ' + c + ' 时 y = ' + fnum(k * c) + '。';
+    } else {
+      const xs = Math.max(0.4, k / vmax);
+      ctx.strokeStyle = C.teal; ctx.lineWidth = 2.4; ctx.beginPath();
+      let first = true;
+      for(let i = 0; i <= 100; i++){
+        const xv = xs + (vmax - xs) * i / 100;
+        const yv = k / xv;
+        if(yv > vmax + 0.2) continue;
+        if(first){ ctx.moveTo(X(xv), Y(Math.min(yv, vmax))); first = false; }
+        else ctx.lineTo(X(xv), Y(Math.min(yv, vmax)));
+      }
+      ctx.stroke();
+      const xp = Math.max(xs, Math.min(vmax, c)), yp = k / xp;
+      dot(X(xp), Y(yp), 5, C.amber);
+      T('(' + fnum(xp) + ', ' + fnum(yp) + ')', X(xp) + 8, Y(yp) - 12, 11, C.amber, 'left', true);
+      setStat('a', 'x × y = k（一定）', C.blue);
+      setStat('b', 'k = ' + a + ' × ' + b + ' = ' + fnum(k), C.teal);
+      setStat('c', 'x = ' + c + ' 时，y = ' + fnum(k / c), C.amber);
+      setStat('d', '图像是双曲线的一支', C.ink2);
+      T('反比例：两种量相乘的积一定', x0, 36, 13, C.blueD, 'left', true);
+      T('图像是一条曲线（双曲线的一支），', x1 + 24, 96, 12, C.ink2);
+      T('x 越大，y 越小。', x1 + 24, 118, 12, C.ink2);
+      T('关系式：x × y = k（一定）', x1 + 24, 156, 12, C.teal);
+      T('例：路程一定，速度和时间', x1 + 24, 196, 11.5, C.ink3);
+      T('成反比例。', x1 + 24, 216, 11.5, C.ink3);
+      fbText = '反比例 x × y = ' + fnum(k) + '（一定），图像是双曲线的一支；x = ' + c + ' 时 y = ' + fnum(k / c) + '。';
+    }
+  }
+  $('fb').textContent = fbText;
+}
+
+function update(){
+  S['a'] = +$('c_a').value; $('c_aV').textContent = $('c_a').value + '';
+  S['b'] = +$('c_b').value; $('c_bV').textContent = $('c_b').value + '';
+  S['c'] = +$('c_c').value; $('c_cV').textContent = $('c_c').value + '';
+  if(typeof draw === 'function') draw();
+}
+$('c_a').addEventListener('input', update);
+$('c_b').addEventListener('input', update);
+$('c_c').addEventListener('input', update);
+window.addEventListener('resize', () => { ctx = fitCanvas(cvs, H); update(); });
+ctx = fitCanvas(cvs, H);
+if(typeof init === 'function') init();
+update();
+
+(function(){
+  var enter = document.getElementById('clsEnter');
+  if(!enter) return;
+  var bar = document.getElementById('clsBar');
+  function hasExplain(){ return !!document.querySelector('.explain'); }
+  function syncExplain(){
+    var b = document.getElementById('clsExplain');
+    if(!b) return;
+    if(!hasExplain()){ b.style.display = 'none'; return; }
+    b.style.display = '';
+    var on = document.body.classList.contains('show-explain');
+    b.classList.toggle('on', on);
+    b.textContent = on ? '📖 收起讲解' : '📖 讲解';
+  }
+  function fireResize(){ setTimeout(function(){ window.dispatchEvent(new Event('resize')); }, 80); }
+  function enterClass(){
+    document.body.classList.add('classroom');
+    document.body.classList.remove('show-explain');
+    syncExplain(); fireResize();
+  }
+  function exitClass(){
+    document.body.classList.remove('classroom');
+    document.body.classList.remove('show-explain');
+    if(document.fullscreenElement && document.exitFullscreen){ document.exitFullscreen(); }
+    fireResize();
+  }
+  enter.addEventListener('click', enterClass);
+  document.getElementById('clsExit').addEventListener('click', exitClass);
+  document.getElementById('clsExplain').addEventListener('click', function(){
+    document.body.classList.toggle('show-explain'); syncExplain();
+  });
+  document.getElementById('clsReset').addEventListener('click', function(){
+    var bs = [].slice.call(document.querySelectorAll('button'));
+    var r = bs.find(function(b){ return /重置|↺|reset/i.test(b.textContent || '') && b.id !== 'clsReset'; });
+    if(r){ r.click(); } else { location.reload(); }
+  });
+  document.getElementById('clsFull').addEventListener('click', function(){
+    if(document.fullscreenElement){ document.exitFullscreen(); }
+    else if(document.documentElement.requestFullscreen){ document.documentElement.requestFullscreen().catch(function(){}); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && document.body.classList.contains('classroom') && !document.fullscreenElement){ exitClass(); }
+  });
+})();
+
+</script>
+</body>
+</html>

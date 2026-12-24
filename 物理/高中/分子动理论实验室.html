@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>分子动理论实验室 · 物理可视化</title>
+  <meta name="grade" content="高中">
+  <meta name="topic" content="分子动理论">
+  <meta name="difficulty" content="中">
+  <meta name="priority" content="A">
+  <meta name="cognitive" content="分析">
+  <meta name="desc" content="在分子热运动、布朗运动、分子间作用力、气体压强四种视图间切换，调节温度与分子间距看微观图像的变化">
+  <style>
+
+:root{--bg:#f7f6f2;--surface:#fff;--ink:#1a1814;--ink2:#6b6860;--ink3:#a8a69f;--border:#e4e2da;--blue:#2a5c8f;--blue-light:#e8f0f8;--blue-dark:#0c447c;--teal:#0f6e56;--teal-light:#e1f5ee;--amber:#854f0b;--amber-light:#faeeda;--red:#b84040;--radius:12px;--radius-sm:8px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:'Noto Sans SC',sans-serif;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+header{width:100%;max-width:860px;padding:22px 20px 0;}
+.badge{font-size:12px;color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:4px 12px;display:inline-block;margin-bottom:8px;}
+h1{font-size:22px;font-weight:700;line-height:1.3;}
+.sub{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.6;}
+main{width:100%;max-width:860px;padding:14px 20px 36px;display:flex;flex-direction:column;gap:12px;}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;text-align:center;}
+.stat-lbl{font-size:11px;color:var(--ink2);line-height:1.4;}
+.stat-val{font-size:16px;font-weight:700;font-family:'JetBrains Mono',monospace;line-height:1.5;word-break:break-all;}
+canvas{width:100%;display:block;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);touch-action:none;}
+.controls{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;}
+.ctrl{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.ctrl-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.ctrl-lbl{font-size:13px;color:var(--ink2);}
+.ctrl-val{font-size:15px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--blue);white-space:nowrap;}
+input[type=range]{accent-color:var(--blue);cursor:pointer;width:100%;}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{padding:6px 13px;border:2px solid var(--border);border-radius:20px;font-size:13px;font-family:inherit;cursor:pointer;background:var(--surface);color:var(--ink2);transition:all .18s;white-space:nowrap;}
+.btn:hover{border-color:var(--blue);color:var(--blue);}
+.btn.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.btn.teal.active{background:var(--teal);border-color:var(--teal);}
+.fb{background:var(--teal-light);border-left:4px solid var(--teal);border-radius:var(--radius-sm);padding:11px 14px;font-size:14px;line-height:1.7;color:var(--ink);}
+.fb b{color:var(--teal);}
+.math-link{font-size:12px;color:var(--ink2);line-height:1.7;padding-top:2px;}
+.math-link a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue);}
+.note{font-size:12px;color:var(--ink3);line-height:1.6;}
+.explain{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:11px 14px;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--blue);outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'▸ ';}
+.explain[open] summary::before{content:'▾ ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2);}
+.explain-item b{color:var(--ink);}
+
+/* ── 课堂模式 ── */
+.cls-enter{position:fixed;right:16px;bottom:16px;z-index:999;padding:9px 16px;border-radius:22px;border:2px solid var(--blue);background:#fff;color:var(--blue);font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 4px 14px rgba(42,92,143,.18);}
+.cls-enter:hover{background:var(--blue);color:#fff;}
+.cls-bar{display:none;position:fixed;right:14px;top:14px;z-index:1000;gap:6px;background:rgba(255,255,255,.95);border:1px solid var(--border);border-radius:24px;padding:5px 6px;box-shadow:0 4px 16px rgba(0,0,0,.12);}
+body.classroom .cls-bar{display:flex;}
+body.classroom .cls-enter{display:none;}
+body.classroom header{display:none;}
+body.classroom main{max-width:1120px;padding:58px 16px 24px;gap:10px;}
+body.classroom .math-link,body.classroom .note{display:none;}
+body.classroom .explain{display:none;}
+body.classroom.show-explain .explain{display:block;}
+body.classroom .explain summary{display:none;}
+.cls-btn{padding:6px 12px;border:1px solid var(--border);border-radius:18px;background:#fff;color:var(--ink2);font-size:12px;font-family:inherit;cursor:pointer;white-space:nowrap;}
+.cls-btn:hover{border-color:var(--blue);color:var(--blue);}
+.cls-btn.on{background:var(--blue);color:#fff;border-color:var(--blue);}
+.cls-exit{color:var(--red);border-color:#f0c9c9;}
+@media(max-width:560px){.cls-bar{right:8px;top:8px;flex-wrap:wrap;max-width:calc(100vw - 16px);}}
+@media(max-width:560px){
+  header{padding:16px 14px 0;}
+  h1{font-size:19px;}
+  main{padding:10px 12px 28px;}
+  .controls{grid-template-columns:1fr;}
+  .stat-row{grid-template-columns:repeat(2,1fr);}
+  .explain-grid{grid-template-columns:1fr;}
+}
+
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="badge">高中 · 物理 · 分子动理论 · 认知动作：分析</div>
+  <h1>分子动理论实验室</h1>
+  <p class="sub">温度越高分子运动越剧烈吗？分子间引力与斥力为什么同时存在？</p>
+</header>
+<main>
+  <div class="stat-row">
+    <div class="stat"><div class="stat-lbl">当前视图</div><div class="stat-val" id="a">分子热运动</div></div>
+    <div class="stat"><div class="stat-lbl">温度 T</div><div class="stat-val" id="b">300 K</div></div>
+    <div class="stat"><div class="stat-lbl">分子间距 r</div><div class="stat-val" id="c">—</div></div>
+    <div class="stat"><div class="stat-lbl">结论</div><div class="stat-val" id="d">—</div></div>
+  </div>
+  <canvas id="cvs"></canvas>
+  <div class="controls">
+    <div class="ctrl"grid-column:1/-1><div class="ctrl-head"><span class="ctrl-lbl">视图</span></div><div class="btn-row" data-group="mode"><button class="btn active" data-g="mode" data-v="motion">分子热运动</button><button class="btn" data-g="mode" data-v="brown">布朗运动</button><button class="btn" data-g="mode" data-v="force">分子间作用力</button><button class="btn" data-g="mode" data-v="pressure">气体压强</button></div></div>
+    <div class="ctrl"><div class="ctrl-head"><span class="ctrl-lbl">温度 T</span><span class="ctrl-val" id="c_TV">300 K</span></div><input type="range" id="c_T" min="200" max="600" step="10" value="300"></div>
+    <div class="ctrl"><div class="ctrl-head"><span class="ctrl-lbl">分子间距 r / r₀（分子力视图）</span><span class="ctrl-val" id="c_rV">1.2</span></div><input type="range" id="c_r" min="0.8" max="3" step="0.05" value="1.2"></div>
+  </div>
+  <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>分子动理论：物体由大量分子组成；分子永不停息地做无规则热运动（温度越高越剧烈，温度是分子平均动能的标志）；分子间同时存在引力和斥力，都随距离增大而减小，斥力减小得更快，合力在 r = r₀ 时为 0。布朗运动是悬浮微粒的无规则运动，是液体分子无规则运动的间接反映。气体压强是大量分子频繁碰撞器壁产生的，p ∝ nT。</p></div><div class="explain-item"><h4>操作与观察</h4><p>点选四种视图：分子热运动看温度对分子速度箭头的影响；布朗运动看折线路径的剧烈程度；分子间作用力拖动 r 滑杆看合力曲线上的动点与状态；气体压强看分子碰撞器壁。</p></div><div class="explain-item"><h4>结论</h4><p>温度是分子平均动能的标志；r < r₀ 表现为斥力、r > r₀ 表现为引力、r = r₀ 平衡且势能最小；布朗运动不是分子的运动，而是微粒的运动；压强由分子数密度和温度共同决定。</p></div><div class="explain-item"><h4>易错点</h4><p>布朗运动是悬浮微粒的运动，不是液体分子的运动；分子力曲线中 r 很大时合力趋近于 0，不是“只有引力”；温度升高，分子平均动能增大，但不是每个分子速率都增大；扩散现象是分子运动，布朗运动是微粒运动，两者都间接或直接说明分子在运动。</p></div></div></details>
+
+</main>
+
+<div id="clsBar" class="cls-bar">
+  <button class="cls-btn" id="clsExplain">📖 讲解</button>
+  <button class="cls-btn" id="clsReset">↺ 复位</button>
+  <button class="cls-btn" id="clsFull">⛶ 全屏</button>
+  <button class="cls-btn cls-exit" id="clsExit">✕ 退出</button>
+</div>
+<button id="clsEnter" class="cls-enter" title="全屏投屏，隐藏多余信息">🎬 课堂模式</button>
+
+<script>
+// PEDAGOGY V1 动态跃迁: 温度越高分子运动越剧烈吗？分子间引力与斥力为什么同时存在？
+// PEDAGOGY V2 表征桥接: 图形、数值读数与结论条同步
+// PEDAGOGY V4 信号聚焦: 蓝=主要量，青绿=结果，琥珀=辅助量
+// PEDAGOGY V7 单一认知动作: 分析
+// PEDAGOGY V8 概念反馈: 底部结论随操作实时更新
+
+const C = {blue:'#2a5c8f', blueL:'#e8f0f8', blueD:'#0c447c', teal:'#0f6e56', tealL:'#e1f5ee', amber:'#854f0b', amberL:'#faeeda', red:'#b84040', ink:'#1a1814', ink2:'#6b6860', ink3:'#a8a69f', border:'#e4e2da', surf:'#fff'};
+function fitCanvas(cvs, h){
+  const r = cvs.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.max(1, Math.round(r.width * dpr));
+  cvs.width = w; cvs.height = Math.round(h * dpr);
+  cvs.style.height = h + 'px';
+  const ctx = cvs.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
+}
+function fx(v, d){ d = (d === undefined) ? 2 : d; return (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+const $ = id => document.getElementById(id);
+function bind(id, fn){ const el = $(id); el.addEventListener('input', () => fn(+el.value)); return el; }
+function btn(id, fn){ const el = $(id); if(el) el.addEventListener('click', () => fn(el)); return el; }
+function setStat(id, text, color){ const el = $(id); if(!el) return; el.textContent = text; if(color) el.style.color = color; }
+function arrow(ctx, x1, y1, x2, y2, color, lw, head){
+  lw = lw || 2; head = head || 8;
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(a - 0.4), y2 - head * Math.sin(a - 0.4));
+  ctx.lineTo(x2 - head * Math.cos(a + 0.4), y2 - head * Math.sin(a + 0.4));
+  ctx.closePath(); ctx.fill();
+}
+function rr(ctx, x, y, w, h, r){
+  if(w <= 0 || h <= 0) return;
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+const S = {};
+const cvs = $('cvs'), H = 340; let ctx;
+S['mode'] = 'motion';
+document.querySelectorAll('.btn-row[data-group]').forEach(row => {
+  row.addEventListener('click', e => {
+    const b = e.target.closest('.btn'); if(!b) return;
+    S[b.dataset.g] = b.dataset.v;
+    row.querySelectorAll('.btn').forEach(x => x.classList.toggle('active', x === b));
+    if(typeof onBtn === 'function') onBtn(b.dataset.g, b.dataset.v);
+    update();
+  });
+});
+
+function rnd(i){ const v = Math.sin(i * 12.9898 + 4.1414) * 43758.5453; return v - Math.floor(v); }
+function draw(){
+  const W = cvs.getBoundingClientRect().width;
+  ctx.clearRect(0, 0, W, H);
+  const T = S.T, r = S.r, sp = Math.sqrt(T / 300);
+  ctx.textBaseline = 'middle';
+  if(S.mode === 'motion' || S.mode === 'pressure'){
+    setStat('a', S.mode === 'motion' ? '分子热运动' : '气体压强', C.blue);
+    setStat('b', T + ' K');
+    setStat('c', '—');
+    setStat('d', '温度是分子平均动能的标志', C.teal);
+    // 容器
+    const bx = 60, by = 54, bw = Math.min(W * 0.5, 340), bh = 210;
+    ctx.fillStyle = '#f6f4ef'; ctx.strokeStyle = C.ink2; ctx.lineWidth = 2; rr(ctx, bx, by, bw, bh, 10); ctx.fill(); ctx.stroke();
+    const n = S.mode === 'motion' ? 34 : 46;
+    for(let k = 0; k < n; k++){
+      const x = bx + 14 + rnd(k) * (bw - 28), y = by + 14 + rnd(k + 100) * (bh - 28);
+      const vx = (rnd(k + 200) - 0.5) * 22 * sp, vy = (rnd(k + 300) - 0.5) * 22 * sp;
+      ctx.fillStyle = S.mode === 'pressure' ? (k % 3 === 0 ? C.amber : C.blue) : C.blue;
+      ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = S.mode === 'pressure' ? 'rgba(184,64,64,.55)' : 'rgba(42,92,143,.55)'; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + vx, y + vy); ctx.stroke();
+    }
+    if(S.mode === 'pressure'){
+      // 碰撞壁面的压力示意
+      for(let k = 0; k < 7; k++){
+        const x = bx + 30 + k * (bw - 60) / 6;
+        arrow(ctx, x, by + 18, x, by + 2, C.red, 1.6, 6);
+      }
+      ctx.fillStyle = C.red; ctx.font = "11px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'left';
+      ctx.fillText('大量分子频繁碰撞器壁 → 产生压强 p ∝ nT（分子数密度 × 温度）', 28, 36);
+    } else {
+      ctx.fillStyle = C.ink2; ctx.font = "11px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'left';
+      ctx.fillText('分子永不停息地做无规则热运动；温度越高，箭头越长，运动越剧烈', 28, 36);
+    }
+    // 右侧说明
+    const rx = bx + bw + 34, rw = W - rx - 24;
+    if(rw > 110){
+      ctx.textAlign = 'left'; ctx.fillStyle = C.ink; ctx.font = "bold 13px 'Noto Sans SC',sans-serif";
+      ctx.fillText(S.mode === 'motion' ? '分子动理论三要点' : '气体压强的微观解释', rx, 70);
+      ctx.fillStyle = C.ink2; ctx.font = "12px 'Noto Sans SC',sans-serif";
+      const lines = S.mode === 'motion' ? ['① 物质由大量分子组成', '② 分子永不停息地做无规则运动', '③ 分子之间同时存在引力和斥力', '', '扩散现象和布朗运动都说明', '分子在不停地运动。'] :
+        ['① 气体分子频繁碰撞器壁', '② 单位面积碰撞次数越多、', '　每次撞击越猛烈，压强越大', '③ 温度升高 → 撞击更猛烈', '　体积减小 → 密度增大', '', 'p 由分子数密度和温度决定'];
+      lines.forEach((s, i) => ctx.fillText(s, rx, 100 + i * 24));
+    }
+    ctx.fillStyle = C.ink3; ctx.font = "11.5px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'left';
+    ctx.fillText('分子平均动能 ∝ T（绝对温度）：T 升高，平均动能增大。', 28, H - 16);
+    $('fb').textContent = '温度 T = ' + T + ' K 时，分子平均动能约为 300 K 时的 ' + (T / 300).toFixed(2) + ' 倍，分子热运动更剧烈。';
+  } else if(S.mode === 'brown'){
+    setStat('a', '布朗运动', C.blue); setStat('b', T + ' K'); setStat('c', '—');
+    setStat('d', '布朗运动是分子热运动的间接反映', C.teal);
+    ctx.fillStyle = C.ink2; ctx.font = "11px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'left';
+    ctx.fillText('悬浮微粒受周围液体分子不平衡撞击而做无规则运动（温度越高、微粒越小越明显）', 28, 36);
+    const bx = 70, by = 60, bw = W - 140, bh = 210;
+    ctx.fillStyle = '#f6f4ef'; ctx.strokeStyle = C.ink2; ctx.lineWidth = 1.6; rr(ctx, bx, by, bw, bh, 10); ctx.fill(); ctx.stroke();
+    // 随机折线路径（确定性伪随机，步长随温度增大）
+    let x = bx + bw * 0.3, y = by + bh * 0.5;
+    ctx.strokeStyle = C.blue; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.moveTo(x, y);
+    const pts = [];
+    for(let k = 0; k < 70; k++){
+      const a = rnd(k + 7) * Math.PI * 2, len = (4 + rnd(k + 77) * 16) * sp;
+      x = Math.max(bx + 12, Math.min(bx + bw - 12, x + Math.cos(a) * len));
+      y = Math.max(by + 12, Math.min(by + bh - 12, y + Math.sin(a) * len));
+      ctx.lineTo(x, y);
+      if(k % 9 === 0) pts.push([x, y, k]);
+    }
+    ctx.stroke();
+    pts.forEach(p => {
+      ctx.fillStyle = C.blueL; ctx.strokeStyle = C.blue; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(p[0], p[1], 4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    });
+    ctx.fillStyle = C.teal; ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = C.ink2; ctx.font = "11.5px 'Noto Sans SC',sans-serif";
+    ctx.fillText('图中记录的是每隔 30 s 微粒的位置连线（不是运动轨迹）', 28, H - 16);
+    $('fb').textContent = '温度 T = ' + T + ' K：温度越高，液体分子运动越剧烈，对微粒的撞击越不平衡，布朗运动越明显；微粒越小，布朗运动也越明显。';
+  } else {
+    // 分子力 F-r 曲线
+    setStat('a', '分子间作用力', C.blue); setStat('b', T + ' K');
+    setStat('c', 'r = ' + r.toFixed(2) + ' r₀', C.blue);
+    let state, col;
+    if(r < 0.999){ state = '斥力为主（合力表现为斥力）'; col = C.red; }
+    else if(r < 1.001){ state = '引力 = 斥力，合力为 0（平衡位置）'; col = C.teal; }
+    else { state = '引力为主（合力表现为引力）'; col = C.blue; }
+    setStat('d', state, col);
+    const gx = 70, gy = 60, gw = Math.min(W * 0.52, 420), gh = 190, cy = gy + gh * 0.62;
+    ctx.strokeStyle = C.ink3; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(gx, cy); ctx.lineTo(gx + gw, cy); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx, gy + gh); ctx.stroke();
+    ctx.fillStyle = C.ink2; ctx.font = "11px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center';
+    ctx.fillText('r →', gx + gw - 12, cy + 16);
+    ctx.fillText('F', gx - 18, gy + 6);
+    ctx.fillText('斥力', gx + gw * 0.92, gy + 14); ctx.fillText('引力', gx + gw * 0.92, gy + gh - 14);
+    // 斥力、引力曲线
+    const xOf = rr => gx + gw * (rr - 0.8) / 2.2;
+    ctx.strokeStyle = 'rgba(184,64,64,.5)'; ctx.lineWidth = 1.5; ctx.beginPath();
+    for(let k = 0; k <= 200; k++){ const rr2 = 0.8 + 2.2 * k / 200; const f = 1 / Math.pow(rr2, 12); const yy = cy - Math.min(f, 8) * 12; k === 0 ? ctx.moveTo(xOf(rr2), yy) : ctx.lineTo(xOf(rr2), yy); }
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(42,92,143,.5)'; ctx.beginPath();
+    for(let k = 0; k <= 200; k++){ const rr2 = 0.8 + 2.2 * k / 200; const f = 1 / Math.pow(rr2, 6); const yy = cy + Math.min(f, 8) * 12; k === 0 ? ctx.moveTo(xOf(rr2), yy) : ctx.lineTo(xOf(rr2), yy); }
+    ctx.stroke();
+    // 合力曲线（Lennard-Jones 型）
+    ctx.strokeStyle = C.ink; ctx.lineWidth = 2.6; ctx.beginPath();
+    for(let k = 0; k <= 240; k++){
+      const rr2 = 0.8 + 2.2 * k / 240;
+      const f = Math.pow(1 / rr2, 13) - Math.pow(1 / rr2, 7);
+      const yy = cy - Math.max(-3, Math.min(4, f * 2.2)) * 14;
+      k === 0 ? ctx.moveTo(xOf(rr2), yy) : ctx.lineTo(xOf(rr2), yy);
+    }
+    ctx.stroke();
+    // r0 标记
+    ctx.setLineDash([5, 4]); ctx.strokeStyle = C.teal; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(xOf(1), gy); ctx.lineTo(xOf(1), gy + gh); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = C.teal; ctx.font = "11px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center';
+    ctx.fillText('r₀', xOf(1), gy + gh + 14);
+    // 当前点
+    const fr = Math.pow(1 / r, 13) - Math.pow(1 / r, 7);
+    const yy2 = cy - Math.max(-3, Math.min(4, fr * 2.2)) * 14;
+    ctx.fillStyle = col; ctx.beginPath(); ctx.arc(xOf(r), yy2, 6, 0, Math.PI * 2); ctx.fill();
+    // 右侧说明
+    const rx = gx + gw + 28, rw = W - rx - 20;
+    if(rw > 120){
+      ctx.textAlign = 'left'; ctx.fillStyle = C.ink; ctx.font = "bold 13px 'Noto Sans SC',sans-serif";
+      ctx.fillText('分子力随距离的变化', rx, 70);
+      ctx.fillStyle = C.ink2; ctx.font = "12px 'Noto Sans SC',sans-serif";
+      const lines = ['r < r₀：斥力 > 引力，合力为斥力', 'r = r₀：引力 = 斥力，合力为 0', 'r > r₀：引力 > 斥力，合力为引力', 'r > 10r₀：分子力可忽略不计', '', '分子势能：r = r₀ 时最小'];
+      lines.forEach((s, i) => ctx.fillText(s, rx, 100 + i * 24));
+    }
+    ctx.fillStyle = C.ink3; ctx.font = "11.5px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'left';
+    ctx.fillText('引力和斥力都随距离增大而减小，但斥力减小得更快；合力曲线在 r₀ 处过零点。', 28, H - 16);
+    $('fb').textContent = 'r = ' + r.toFixed(2) + ' r₀ 时，' + state + '；分子在 r₀ 处势能最小、最稳定。';
+  }
+}
+
+function update(){
+  S['T'] = +$('c_T').value; $('c_TV').textContent = $('c_T').value + ' K';
+  S['r'] = +$('c_r').value; $('c_rV').textContent = $('c_r').value + '';
+  if(typeof draw === 'function') draw();
+}
+$('c_T').addEventListener('input', update);
+$('c_r').addEventListener('input', update);
+window.addEventListener('resize', () => { ctx = fitCanvas(cvs, H); update(); });
+ctx = fitCanvas(cvs, H);
+if(typeof init === 'function') init();
+update();
+
+(function(){
+  var enter = document.getElementById('clsEnter');
+  if(!enter) return;
+  var bar = document.getElementById('clsBar');
+  function hasExplain(){ return !!document.querySelector('.explain'); }
+  function syncExplain(){
+    var b = document.getElementById('clsExplain');
+    if(!b) return;
+    if(!hasExplain()){ b.style.display = 'none'; return; }
+    b.style.display = '';
+    var on = document.body.classList.contains('show-explain');
+    b.classList.toggle('on', on);
+    b.textContent = on ? '📖 收起讲解' : '📖 讲解';
+  }
+  function fireResize(){ setTimeout(function(){ window.dispatchEvent(new Event('resize')); }, 80); }
+  function enterClass(){
+    document.body.classList.add('classroom');
+    document.body.classList.remove('show-explain');
+    syncExplain(); fireResize();
+  }
+  function exitClass(){
+    document.body.classList.remove('classroom');
+    document.body.classList.remove('show-explain');
+    if(document.fullscreenElement && document.exitFullscreen){ document.exitFullscreen(); }
+    fireResize();
+  }
+  enter.addEventListener('click', enterClass);
+  document.getElementById('clsExit').addEventListener('click', exitClass);
+  document.getElementById('clsExplain').addEventListener('click', function(){
+    document.body.classList.toggle('show-explain'); syncExplain();
+  });
+  document.getElementById('clsReset').addEventListener('click', function(){
+    var bs = [].slice.call(document.querySelectorAll('button'));
+    var r = bs.find(function(b){ return /重置|↺|reset/i.test(b.textContent || '') && b.id !== 'clsReset'; });
+    if(r){ r.click(); } else { location.reload(); }
+  });
+  document.getElementById('clsFull').addEventListener('click', function(){
+    if(document.fullscreenElement){ document.exitFullscreen(); }
+    else if(document.documentElement.requestFullscreen){ document.documentElement.requestFullscreen().catch(function(){}); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && document.body.classList.contains('classroom') && !document.fullscreenElement){ exitClass(); }
+  });
+})();
+
+</script>
+</body>
+</html>

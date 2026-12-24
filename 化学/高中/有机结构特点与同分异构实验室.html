@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>有机结构特点与同分异构实验室 · 化学可视化</title>
+  <meta name="grade" content="高中">
+  <meta name="topic" content="有机化合物结构">
+  <meta name="difficulty" content="中">
+  <meta name="priority" content="A">
+  <meta name="cognitive" content="分解">
+  <meta name="desc" content="看同分异构体的书写、分离提纯三方法和三种波谱，理解“结构决定性质、波谱测结构”">
+  <style>
+
+:root{--bg:#f7f6f2;--surface:#fff;--ink:#1a1814;--ink2:#6b6860;--ink3:#a8a69f;--border:#e4e2da;--blue:#2a5c8f;--blue-light:#e8f0f8;--blue-dark:#0c447c;--teal:#0f6e56;--teal-light:#e1f5ee;--amber:#854f0b;--amber-light:#faeeda;--red:#b84040;--radius:12px;--radius-sm:8px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:'Noto Sans SC',sans-serif;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+header{width:100%;max-width:860px;padding:22px 20px 0;}
+.badge{font-size:12px;color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:4px 12px;display:inline-block;margin-bottom:8px;}
+h1{font-size:22px;font-weight:700;line-height:1.3;}
+.sub{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.6;}
+main{width:100%;max-width:860px;padding:14px 20px 36px;display:flex;flex-direction:column;gap:12px;}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;text-align:center;}
+.stat-lbl{font-size:11px;color:var(--ink2);line-height:1.4;}
+.stat-val{font-size:16px;font-weight:700;font-family:'JetBrains Mono',monospace;line-height:1.5;word-break:break-all;}
+canvas{width:100%;display:block;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);touch-action:none;}
+.controls{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;}
+.ctrl{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.ctrl-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.ctrl-lbl{font-size:13px;color:var(--ink2);}
+.ctrl-val{font-size:15px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--blue);white-space:nowrap;}
+input[type=range]{accent-color:var(--blue);cursor:pointer;width:100%;}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{padding:6px 13px;border:2px solid var(--border);border-radius:20px;font-size:13px;font-family:inherit;cursor:pointer;background:var(--surface);color:var(--ink2);transition:all .18s;white-space:nowrap;}
+.btn:hover{border-color:var(--blue);color:var(--blue);}
+.btn.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.btn.teal.active{background:var(--teal);border-color:var(--teal);}
+.fb{background:var(--teal-light);border-left:4px solid var(--teal);border-radius:var(--radius-sm);padding:11px 14px;font-size:14px;line-height:1.7;color:var(--ink);}
+.fb b{color:var(--teal);}
+.math-link{font-size:12px;color:var(--ink2);line-height:1.7;padding-top:2px;}
+.math-link a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue);}
+.note{font-size:12px;color:var(--ink3);line-height:1.6;}
+.explain{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:11px 14px;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--blue);outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'▸ ';}
+.explain[open] summary::before{content:'▾ ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2);}
+.explain-item b{color:var(--ink);}
+
+/* ── 课堂模式 ── */
+.cls-enter{position:fixed;right:16px;bottom:16px;z-index:999;padding:9px 16px;border-radius:22px;border:2px solid var(--blue);background:#fff;color:var(--blue);font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 4px 14px rgba(42,92,143,.18);}
+.cls-enter:hover{background:var(--blue);color:#fff;}
+.cls-bar{display:none;position:fixed;right:14px;top:14px;z-index:1000;gap:6px;background:rgba(255,255,255,.95);border:1px solid var(--border);border-radius:24px;padding:5px 6px;box-shadow:0 4px 16px rgba(0,0,0,.12);}
+body.classroom .cls-bar{display:flex;}
+body.classroom .cls-enter{display:none;}
+body.classroom header{display:none;}
+body.classroom main{max-width:1120px;padding:58px 16px 24px;gap:10px;}
+body.classroom .math-link,body.classroom .note{display:none;}
+body.classroom .explain{display:none;}
+body.classroom.show-explain .explain{display:block;}
+body.classroom .explain summary{display:none;}
+.cls-btn{padding:6px 12px;border:1px solid var(--border);border-radius:18px;background:#fff;color:var(--ink2);font-size:12px;font-family:inherit;cursor:pointer;white-space:nowrap;}
+.cls-btn:hover{border-color:var(--blue);color:var(--blue);}
+.cls-btn.on{background:var(--blue);color:#fff;border-color:var(--blue);}
+.cls-exit{color:var(--red);border-color:#f0c9c9;}
+@media(max-width:560px){.cls-bar{right:8px;top:8px;flex-wrap:wrap;max-width:calc(100vw - 16px);}}
+@media(max-width:560px){
+  header{padding:16px 14px 0;}
+  h1{font-size:19px;}
+  main{padding:10px 12px 28px;}
+  .controls{grid-template-columns:1fr;}
+  .stat-row{grid-template-columns:repeat(2,1fr);}
+  .explain-grid{grid-template-columns:1fr;}
+}
+
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="badge">高中 · 化学 · 有机化合物结构 · 认知动作：分解</div>
+  <h1>有机结构特点与同分异构实验室</h1>
+  <p class="sub">C₅H₁₂ 为什么有三种结构？蒸馏、萃取、重结晶分别利用什么性质差异？质谱、红外、核磁各告诉你什么？</p>
+</header>
+<main>
+  <div class="stat-row">
+    <div class="stat"><div class="stat-lbl">当前模块</div><div class="stat-val" id="a" style="color:var(--blue)">同分异构</div></div>
+    <div class="stat"><div class="stat-lbl">对象</div><div class="stat-val" id="b">—</div></div>
+    <div class="stat"><div class="stat-lbl">关键点</div><div class="stat-val" id="c">—</div></div>
+    <div class="stat"><div class="stat-lbl">结论</div><div class="stat-val" id="d">—</div></div>
+  </div>
+  <canvas id="cvs"></canvas>
+  <div class="controls">
+    <div class="ctrl"grid-column:1/-1><div class="ctrl-head"><span class="ctrl-lbl">模块</span></div><div class="btn-row" data-group="mode"><button class="btn active" data-g="mode" data-v="iso">同分异构</button><button class="btn" data-g="mode" data-v="sep">分离提纯</button><button class="btn" data-g="mode" data-v="spec">波谱识别</button></div></div>
+    <div class="ctrl"grid-column:1/-1><div class="ctrl-head"><span class="ctrl-lbl">选择对象</span><span class="ctrl-val" id="c_kV">0</span></div><input type="range" id="c_k" min="0" max="3" step="1" value="0"></div>
+  </div>
+  <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>碳原子能形成 4 个共价键，可连成直链、支链或环，还能形成双键、三键，所以同分子式的有机物可能有多种结构（同分异构体）。分离提纯利用物理性质差异：蒸馏用沸点差异、萃取用溶解度差异、重结晶用溶解度随温度变化的差异。波谱分析用来测结构：质谱测相对分子质量，红外光谱测化学键和官能团，核磁共振氢谱测氢的种类和数目比。</p></div><div class="explain-item"><h4>操作与观察</h4><p>点“同分异构”并拖滑杆切换 C₄H₁₀、C₅H₁₂、C₆H₁₄、C₂H₆O，看异构体列表与减碳法步骤；切到“分离提纯”看蒸馏、萃取分液、重结晶、色谱法；切到“波谱识别”看质谱、红外、核磁的示意谱图与乙醇的例子。</p></div><div class="explain-item"><h4>结论</h4><p>同分异构体书写用“减碳法”：先直链，再依次减 1 个碳作支链，注意对称重复；C₄H₁₀ 有 2 种、C₅H₁₂ 有 3 种、C₆H₁₄ 有 5 种。蒸馏看沸点、萃取看溶解度、重结晶看溶解度随温度的变化。质谱最大质荷比 = 相对分子质量，红外看官能团，核磁看氢的种类与数目比。</p></div><div class="explain-item"><h4>易错点</h4><p>同分异构体要求分子式相同而结构不同，不是分子量相同（如乙醇与甲醚都是 C₂H₆O）；核磁共振氢谱中峰的面积比是氢原子个数比，不是峰数；质谱最大峰通常是分子离子峰，但要注意同位素峰；萃取剂不能与原溶剂互溶，且溶质在其中溶解度要大、不能发生反应；重结晶时“趁热过滤”是为了除去不溶性杂质，不是除去可溶性的目标物。</p></div></div></details>
+
+</main>
+
+<div id="clsBar" class="cls-bar">
+  <button class="cls-btn" id="clsExplain">📖 讲解</button>
+  <button class="cls-btn" id="clsReset">↺ 复位</button>
+  <button class="cls-btn" id="clsFull">⛶ 全屏</button>
+  <button class="cls-btn cls-exit" id="clsExit">✕ 退出</button>
+</div>
+<button id="clsEnter" class="cls-enter" title="全屏投屏，隐藏多余信息">🎬 课堂模式</button>
+
+<script>
+// PEDAGOGY V1 动态跃迁: C₅H₁₂ 为什么有三种结构？蒸馏、萃取、重结晶分别利用什么性质差异？质谱、红外、核磁各告诉你什么？
+// PEDAGOGY V2 表征桥接: 图形、数值读数与结论条同步
+// PEDAGOGY V4 信号聚焦: 蓝=主要量，青绿=结果，琥珀=辅助量
+// PEDAGOGY V7 单一认知动作: 分解
+// PEDAGOGY V8 概念反馈: 底部结论随操作实时更新
+
+const C = {blue:'#2a5c8f', blueL:'#e8f0f8', blueD:'#0c447c', teal:'#0f6e56', tealL:'#e1f5ee', amber:'#854f0b', amberL:'#faeeda', red:'#b84040', ink:'#1a1814', ink2:'#6b6860', ink3:'#a8a69f', border:'#e4e2da', surf:'#fff'};
+function fitCanvas(cvs, h){
+  const r = cvs.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.max(1, Math.round(r.width * dpr));
+  cvs.width = w; cvs.height = Math.round(h * dpr);
+  cvs.style.height = h + 'px';
+  const ctx = cvs.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
+}
+function fx(v, d){ d = (d === undefined) ? 2 : d; return (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+const $ = id => document.getElementById(id);
+function bind(id, fn){ const el = $(id); el.addEventListener('input', () => fn(+el.value)); return el; }
+function btn(id, fn){ const el = $(id); if(el) el.addEventListener('click', () => fn(el)); return el; }
+function setStat(id, text, color){ const el = $(id); if(!el) return; el.textContent = text; if(color) el.style.color = color; }
+function arrow(ctx, x1, y1, x2, y2, color, lw, head){
+  lw = lw || 2; head = head || 8;
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(a - 0.4), y2 - head * Math.sin(a - 0.4));
+  ctx.lineTo(x2 - head * Math.cos(a + 0.4), y2 - head * Math.sin(a + 0.4));
+  ctx.closePath(); ctx.fill();
+}
+function rr(ctx, x, y, w, h, r){
+  if(w <= 0 || h <= 0) return;
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+const S = {};
+const cvs = $('cvs'), H = 340; let ctx;
+S['mode'] = 'iso';
+document.querySelectorAll('.btn-row[data-group]').forEach(row => {
+  row.addEventListener('click', e => {
+    const b = e.target.closest('.btn'); if(!b) return;
+    S[b.dataset.g] = b.dataset.v;
+    row.querySelectorAll('.btn').forEach(x => x.classList.toggle('active', x === b));
+    if(typeof onBtn === 'function') onBtn(b.dataset.g, b.dataset.v);
+    update();
+  });
+});
+
+const ISO = [
+  {f:'C₄H₁₀', n:2, list:['CH₃—CH₂—CH₂—CH₃（正丁烷）', 'CH₃—CH(CH₃)—CH₃（异丁烷）'], tip:'先排直链，再把支链依次左移：1 个碳作支链只有 1 种位置'},
+  {f:'C₅H₁₂', n:3, list:['CH₃—CH₂—CH₂—CH₂—CH₃（正戊烷）', 'CH₃—CH(CH₃)—CH₂—CH₃（异戊烷）', 'C(CH₃)₄（新戊烷）'], tip:'直链 1 种 + 1 个支链 2 种 + 2 个支链 1 种 = 3 种'},
+  {f:'C₆H₁₄', n:5, list:['正己烷', '2-甲基戊烷', '3-甲基戊烷', '2,2-二甲基丁烷', '2,3-二甲基丁烷'], tip:'直链 1 + 1 支链 2 + 2 支链 3 = 5 种；支链不能挂在端位碳上'},
+  {f:'C₂H₆O', n:2, list:['CH₃—CH₂—OH（乙醇）', 'CH₃—O—CH₃（甲醚）'], tip:'碳骨架相同、官能团位置不同 → 位置异构；官能团种类不同 → 官能团异构'}
+];
+const SEP = [
+  {n:'蒸馏', use:'分离沸点相差较大且互溶的液体（如乙醇与水）', key:'沸点差异', app:'蒸馏烧瓶、冷凝管、温度计（水银球在支管口）、牛角管、锥形瓶', tip:'加碎瓷片防暴沸；温度计测的是馏分蒸气的温度'},
+  {n:'萃取与分液', use:'把溶质从溶解度小的溶剂转移到溶解度大的溶剂（如用 CCl₄ 萃取溴水中的溴）', key:'溶解度差异（溶质在两种互不相溶溶剂中）', app:'分液漏斗', tip:'萃取剂与原溶剂互不相溶、溶质在其中溶解度大且不反应；CCl₄ 密度比水大，下层为紫红色/橙红色'},
+  {n:'重结晶', use:'提纯溶解度随温度变化差别较大的固体（如苯甲酸中混有 NaCl）', key:'溶解度随温度变化差异', app:'烧杯、酒精灯、玻璃棒、漏斗', tip:'杂质溶解度很小（如 NaCl）留在母液中，目标物冷却后析出晶体；趁热过滤除去不溶性杂质'},
+  {n:'色谱法 / 其他', use:'微量或复杂混合物的分离（如色素分离、氨基酸分离）', key:'各组分在固定相与流动相中分配不同', app:'层析柱、薄层板（纸层析）', tip:'高中主要了解原理：不同物质随流动相移动速度不同'}
+];
+const SPEC = [
+  {n:'质谱', tells:'相对分子质量', how:'最大质荷比（m/z）的数值就是该有机物的相对分子质量', demo:'乙醇 C₂H₆O：最大 m/z = 46', peaks:[[15,20,'CH₃⁺'],[29,45,'CHO⁺/C₂H₅⁺'],[31,60,'CH₂OH⁺'],[45,18,'C₂H₅O⁺'],[46,100,'M⁺ 分子离子']]},
+  {n:'红外光谱', tells:'化学键与官能团', how:'不同官能团吸收特定波数的红外光，出现特征吸收峰', demo:'乙醇：O—H（约 3300 cm⁻¹，宽峰）、C—H（约 2900）、C—O（约 1050）', peaks:[[1050,70,'C—O'],[2900,55,'C—H'],[3300,90,'O—H']]},
+  {n:'核磁共振氢谱', tells:'氢原子的种类与数目比', how:'有几组峰就有几种不同化学环境的氢，峰面积之比等于氢原子个数比', demo:'乙醇：3 组峰，面积比 3 : 2 : 1（CH₃ : CH₂ : OH）', peaks:[[1.2,100,'CH₃ (3H)'],[3.6,66,'CH₂ (2H)'],[5.2,33,'OH (1H)']]}
+];
+function draw(){
+  const W = cvs.getBoundingClientRect().width;
+  ctx.clearRect(0, 0, W, H);
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  if(S.mode === 'iso'){
+    const it = ISO[Math.min(3, S.k)];
+    ctx.fillStyle = C.blueD; ctx.font = "bold 18px 'Noto Sans SC',sans-serif"; ctx.fillText(it.f + ' 的同分异构体：共 ' + it.n + ' 种', 26, 36);
+    ctx.font = "bold 14px 'JetBrains Mono','Noto Sans SC',sans-serif";
+    it.list.forEach((s, i) => {
+      const y = 86 + i * 40;
+      ctx.fillStyle = C.blue; ctx.beginPath(); ctx.arc(36, y, 12, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = "bold 12px 'JetBrains Mono',monospace"; ctx.textAlign = 'center'; ctx.fillText(String(i + 1), 36, y);
+      ctx.textAlign = 'left'; ctx.fillStyle = C.ink; ctx.font = "bold 14px 'JetBrains Mono','Noto Sans SC',sans-serif"; ctx.fillText(s, 60, y);
+    });
+    ctx.fillStyle = C.teal; ctx.font = "12.5px 'Noto Sans SC',sans-serif";
+    wrapText('书写方法（减碳法）：① 先写最长碳链；② 依次减少 1 个碳作支链，从第 2 个碳开始挂；③ 支链不能挂在端位碳上，注意对称重复。', 26, 100 + it.list.length * 40, W - 52, 22);
+    ctx.fillStyle = C.ink2; ctx.font = "12.5px 'Noto Sans SC',sans-serif";
+    wrapText(it.tip, 26, 100 + it.list.length * 40 + 60, W - 52, 22);
+    setStat('a', '同分异构'); setStat('b', it.f); setStat('c', '共 ' + it.n + ' 种'); setStat('d', it.tip);
+    $('fb').innerHTML = '<b>' + it.f + '</b> 有 ' + it.n + ' 种同分异构体：' + it.list.join('、') + '。' + it.tip + '。';
+  } else if(S.mode === 'sep'){
+    const it = SEP[Math.min(3, S.k)];
+    const boxes = [['混合物', C.ink2], [it.n + '（' + it.key + '）', C.blue], ['分离后的组分', C.teal]];
+    const bw = (W - 52 - 80) / 3, by = 70, bh = 54;
+    boxes.forEach((b, i) => {
+      const x = 26 + i * (bw + 40);
+      ctx.fillStyle = i === 1 ? C.blueL : '#f2f0ea'; ctx.strokeStyle = i === 1 ? C.blue : C.border; ctx.lineWidth = 1.5;
+      rr(ctx, x, by, bw, bh, 10); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = i === 1 ? C.blueD : C.ink2; ctx.font = "bold 13px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center';
+      wrapTextCenter(b[0], x + bw / 2, by + bh / 2, bw - 16, 18);
+      if(i < 2) arrow(ctx, x + bw + 6, by + bh / 2, x + bw + 34, by + bh / 2, C.ink3, 2, 7);
+    });
+    ctx.textAlign = 'left';
+    ctx.fillStyle = C.ink; ctx.font = "bold 14px 'Noto Sans SC',sans-serif"; ctx.fillText('适用场景', 26, 160);
+    ctx.fillStyle = C.ink2; ctx.font = "12.5px 'Noto Sans SC',sans-serif"; wrapText(it.use, 26, 186, W - 52, 22);
+    ctx.fillStyle = C.ink; ctx.font = "bold 14px 'Noto Sans SC',sans-serif"; ctx.fillText('主要仪器 / 装置', 26, 232);
+    ctx.fillStyle = C.ink2; ctx.font = "12.5px 'Noto Sans SC',sans-serif"; wrapText(it.app, 26, 258, W - 52, 22);
+    ctx.fillStyle = C.teal; ctx.font = "12.5px 'Noto Sans SC',sans-serif"; wrapText('要点：' + it.tip, 26, 304, W - 52, 22);
+    setStat('a', '分离提纯'); setStat('b', it.n); setStat('c', '依据：' + it.key); setStat('d', it.tip);
+    $('fb').innerHTML = '<b>' + it.n + '</b>：' + it.use + '。依据：' + it.key + '。装置：' + it.app + '。要点：' + it.tip + '。';
+  } else {
+    const it = SPEC[Math.min(2, S.k)];
+    ctx.fillStyle = C.blueD; ctx.font = "bold 16px 'Noto Sans SC',sans-serif"; ctx.fillText(it.n + ' → 测什么：' + it.tells, 26, 30);
+    ctx.fillStyle = C.ink2; ctx.font = "12.5px 'Noto Sans SC',sans-serif"; wrapText(it.how, 26, 58, W - 52, 20);
+    // 谱图区域
+    const x0 = 70, y0 = 96, x1 = W - 30, y1 = H - 64;
+    ctx.strokeStyle = C.ink3; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0, y1); ctx.lineTo(x1, y1); ctx.stroke();
+    ctx.fillStyle = C.ink3; ctx.font = "11px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center';
+    ctx.fillText(S.mode === 'spec' && S.k === 2 ? '化学位移 δ' : (S.k === 1 ? '波数 cm⁻¹' : '质荷比 m/z'), (x0 + x1) / 2, y1 + 18);
+    const pk = it.peaks;
+    const mn = Math.min(...pk.map(p => p[0])), mx = Math.max(...pk.map(p => p[0]));
+    pk.forEach(p => {
+      const x = x0 + 30 + (p[0] - mn) / (mx - mn || 1) * (x1 - x0 - 60);
+      const h = (p[1] / 100) * (y1 - y0 - 40);
+      ctx.strokeStyle = C.blue; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x, y1); ctx.lineTo(x, y1 - h); ctx.stroke();
+      ctx.fillStyle = C.blueD; ctx.font = "11px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center';
+      ctx.fillText(p[2], x, y1 - h - 12);
+    });
+    ctx.fillStyle = C.teal; ctx.font = "12.5px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'left';
+    wrapText(it.demo, 26, H - 28, W - 52, 20);
+    setStat('a', '波谱识别'); setStat('b', it.n); setStat('c', '测：' + it.tells); setStat('d', it.demo);
+    $('fb').innerHTML = '<b>' + it.n + '</b> 告诉你' + it.tells + '：' + it.how + '。' + it.demo + '。';
+  }
+}
+function wrapTextCenter(text, cx, cy, maxW, lh){
+  const lines = []; let line = '';
+  for(const ch of text){ if(ctx.measureText(line + ch).width > maxW){ lines.push(line); line = ch; } else line += ch; }
+  if(line) lines.push(line);
+  lines.forEach((l, i) => ctx.fillText(l, cx, cy + (i - (lines.length - 1) / 2) * lh));
+}
+
+function wrapText(text, x, y, maxW, lh){
+  let line = '';
+  for(const ch of text){
+    if(ctx.measureText(line + ch).width > maxW){ ctx.fillText(line, x, y); line = ch; y += lh; }
+    else line += ch;
+  }
+  if(line) ctx.fillText(line, x, y);
+}
+
+function update(){
+  S['k'] = +$('c_k').value; $('c_kV').textContent = $('c_k').value + '';
+  if(typeof draw === 'function') draw();
+}
+$('c_k').addEventListener('input', update);
+window.addEventListener('resize', () => { ctx = fitCanvas(cvs, H); update(); });
+ctx = fitCanvas(cvs, H);
+if(typeof init === 'function') init();
+update();
+
+(function(){
+  var enter = document.getElementById('clsEnter');
+  if(!enter) return;
+  var bar = document.getElementById('clsBar');
+  function hasExplain(){ return !!document.querySelector('.explain'); }
+  function syncExplain(){
+    var b = document.getElementById('clsExplain');
+    if(!b) return;
+    if(!hasExplain()){ b.style.display = 'none'; return; }
+    b.style.display = '';
+    var on = document.body.classList.contains('show-explain');
+    b.classList.toggle('on', on);
+    b.textContent = on ? '📖 收起讲解' : '📖 讲解';
+  }
+  function fireResize(){ setTimeout(function(){ window.dispatchEvent(new Event('resize')); }, 80); }
+  function enterClass(){
+    document.body.classList.add('classroom');
+    document.body.classList.remove('show-explain');
+    syncExplain(); fireResize();
+  }
+  function exitClass(){
+    document.body.classList.remove('classroom');
+    document.body.classList.remove('show-explain');
+    if(document.fullscreenElement && document.exitFullscreen){ document.exitFullscreen(); }
+    fireResize();
+  }
+  enter.addEventListener('click', enterClass);
+  document.getElementById('clsExit').addEventListener('click', exitClass);
+  document.getElementById('clsExplain').addEventListener('click', function(){
+    document.body.classList.toggle('show-explain'); syncExplain();
+  });
+  document.getElementById('clsReset').addEventListener('click', function(){
+    var bs = [].slice.call(document.querySelectorAll('button'));
+    var r = bs.find(function(b){ return /重置|↺|reset/i.test(b.textContent || '') && b.id !== 'clsReset'; });
+    if(r){ r.click(); } else { location.reload(); }
+  });
+  document.getElementById('clsFull').addEventListener('click', function(){
+    if(document.fullscreenElement){ document.exitFullscreen(); }
+    else if(document.documentElement.requestFullscreen){ document.documentElement.requestFullscreen().catch(function(){}); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && document.body.classList.contains('classroom') && !document.fullscreenElement){ exitClass(); }
+  });
+})();
+
+</script>
+</body>
+</html>

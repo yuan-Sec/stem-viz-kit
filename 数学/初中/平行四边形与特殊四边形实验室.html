@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>平行四边形与特殊四边形实验室 · 数学可视化</title>
+  <meta name="grade" content="初中">
+  <meta name="topic" content="平行四边形">
+  <meta name="difficulty" content="中">
+  <meta name="priority" content="A">
+  <meta name="cognitive" content="比较">
+  <meta name="desc" content="切换平行四边形、矩形、菱形、正方形，拖动边长与夹角，看对角线、面积与性质的变化">
+  <style>
+
+:root{--bg:#f7f6f2;--surface:#fff;--ink:#1a1814;--ink2:#6b6860;--ink3:#a8a69f;--border:#e4e2da;--blue:#2a5c8f;--blue-light:#e8f0f8;--blue-dark:#0c447c;--teal:#0f6e56;--teal-light:#e1f5ee;--amber:#854f0b;--amber-light:#faeeda;--red:#b84040;--radius:12px;--radius-sm:8px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:'Noto Sans SC',sans-serif;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+header{width:100%;max-width:860px;padding:22px 20px 0;}
+.badge{font-size:12px;color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:4px 12px;display:inline-block;margin-bottom:8px;}
+h1{font-size:22px;font-weight:700;line-height:1.3;}
+.sub{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.6;}
+main{width:100%;max-width:860px;padding:14px 20px 36px;display:flex;flex-direction:column;gap:12px;}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;text-align:center;}
+.stat-lbl{font-size:11px;color:var(--ink2);line-height:1.4;}
+.stat-val{font-size:16px;font-weight:700;font-family:'JetBrains Mono',monospace;line-height:1.5;word-break:break-all;}
+canvas{width:100%;display:block;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);touch-action:none;}
+.controls{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;}
+.ctrl{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.ctrl-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.ctrl-lbl{font-size:13px;color:var(--ink2);}
+.ctrl-val{font-size:15px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--blue);white-space:nowrap;}
+input[type=range]{accent-color:var(--blue);cursor:pointer;width:100%;}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{padding:6px 13px;border:2px solid var(--border);border-radius:20px;font-size:13px;font-family:inherit;cursor:pointer;background:var(--surface);color:var(--ink2);transition:all .18s;white-space:nowrap;}
+.btn:hover{border-color:var(--blue);color:var(--blue);}
+.btn.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.btn.teal.active{background:var(--teal);border-color:var(--teal);}
+.fb{background:var(--teal-light);border-left:4px solid var(--teal);border-radius:var(--radius-sm);padding:11px 14px;font-size:14px;line-height:1.7;color:var(--ink);}
+.fb b{color:var(--teal);}
+.math-link{font-size:12px;color:var(--ink2);line-height:1.7;padding-top:2px;}
+.math-link a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue);}
+.note{font-size:12px;color:var(--ink3);line-height:1.6;}
+.explain{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:11px 14px;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--blue);outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'▸ ';}
+.explain[open] summary::before{content:'▾ ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2);}
+.explain-item b{color:var(--ink);}
+
+/* ── 课堂模式 ── */
+.cls-enter{position:fixed;right:16px;bottom:16px;z-index:999;padding:9px 16px;border-radius:22px;border:2px solid var(--blue);background:#fff;color:var(--blue);font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 4px 14px rgba(42,92,143,.18);}
+.cls-enter:hover{background:var(--blue);color:#fff;}
+.cls-bar{display:none;position:fixed;right:14px;top:14px;z-index:1000;gap:6px;background:rgba(255,255,255,.95);border:1px solid var(--border);border-radius:24px;padding:5px 6px;box-shadow:0 4px 16px rgba(0,0,0,.12);}
+body.classroom .cls-bar{display:flex;}
+body.classroom .cls-enter{display:none;}
+body.classroom header{display:none;}
+body.classroom main{max-width:1120px;padding:58px 16px 24px;gap:10px;}
+body.classroom .math-link,body.classroom .note{display:none;}
+body.classroom .explain{display:none;}
+body.classroom.show-explain .explain{display:block;}
+body.classroom .explain summary{display:none;}
+.cls-btn{padding:6px 12px;border:1px solid var(--border);border-radius:18px;background:#fff;color:var(--ink2);font-size:12px;font-family:inherit;cursor:pointer;white-space:nowrap;}
+.cls-btn:hover{border-color:var(--blue);color:var(--blue);}
+.cls-btn.on{background:var(--blue);color:#fff;border-color:var(--blue);}
+.cls-exit{color:var(--red);border-color:#f0c9c9;}
+@media(max-width:560px){.cls-bar{right:8px;top:8px;flex-wrap:wrap;max-width:calc(100vw - 16px);}}
+@media(max-width:560px){
+  header{padding:16px 14px 0;}
+  h1{font-size:19px;}
+  main{padding:10px 12px 28px;}
+  .controls{grid-template-columns:1fr;}
+  .stat-row{grid-template-columns:repeat(2,1fr);}
+  .explain-grid{grid-template-columns:1fr;}
+}
+
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="badge">初中 · 数学 · 平行四边形 · 认知动作：比较</div>
+  <h1>平行四边形与特殊四边形实验室</h1>
+  <p class="sub">矩形、菱形、正方形分别是在平行四边形的基础上加了什么条件？</p>
+</header>
+<main>
+  <div class="stat-row">
+    <div class="stat"><div class="stat-lbl">当前图形</div><div class="stat-val" id="a">平行四边形</div></div>
+    <div class="stat"><div class="stat-lbl">边长</div><div class="stat-val" id="b">—</div></div>
+    <div class="stat"><div class="stat-lbl">对角线</div><div class="stat-val" id="c">—</div></div>
+    <div class="stat"><div class="stat-lbl">面积 / 性质</div><div class="stat-val" id="d">—</div></div>
+  </div>
+  <canvas id="cvs"></canvas>
+  <div class="controls">
+    <div class="ctrl"grid-column:1/-1><div class="ctrl-head"><span class="ctrl-lbl">四边形</span></div><div class="btn-row" data-group="shape"><button class="btn active" data-g="shape" data-v="para">平行四边形</button><button class="btn" data-g="shape" data-v="rect">矩形</button><button class="btn" data-g="shape" data-v="rhom">菱形</button><button class="btn" data-g="shape" data-v="sq">正方形</button></div></div>
+    <div class="ctrl"><div class="ctrl-head"><span class="ctrl-lbl">底 / 边长 a</span><span class="ctrl-val" id="c_aV">9</span></div><input type="range" id="c_a" min="4" max="12" step="1" value="9"></div>
+    <div class="ctrl"><div class="ctrl-head"><span class="ctrl-lbl">邻边 b（矩形为宽）</span><span class="ctrl-val" id="c_bV">6</span></div><input type="range" id="c_b" min="3" max="10" step="1" value="6"></div>
+    <div class="ctrl"><div class="ctrl-head"><span class="ctrl-lbl">夹角 θ</span><span class="ctrl-val" id="c_angV">70°</span></div><input type="range" id="c_ang" min="30" max="150" step="5" value="70"></div>
+  </div>
+  <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>平行四边形：两组对边分别平行，对边相等、对角相等、对角线互相平分，是中心对称图形。矩形：有一个角是直角的平行四边形，四个角都是直角、对角线相等；菱形：有一组邻边相等的平行四边形，四边相等、对角线互相垂直且平分每组对角；正方形：既是矩形又是菱形，四边相等、四角直角、对角线相等且互相垂直平分。面积 = 底 × 高 = ab·sinθ。</p></div><div class="explain-item"><h4>操作与观察</h4><p>切换平行四边形、矩形、菱形、正方形，拖动边长 a、b 与夹角滑杆，看图形形状、对角线长度与面积的变化，对照右侧性质列表。</p></div><div class="explain-item"><h4>结论</h4><p>矩形、菱形、正方形都是特殊的平行四边形；矩形由“角”特殊化（加直角），菱形由“边”特殊化（加邻边相等），正方形两者兼有；对角线在矩形中相等、在菱形中互相垂直。</p></div><div class="explain-item"><h4>易错点</h4><p>对角线相等的四边形不一定是矩形（如等腰梯形），还必须先满足是平行四边形；对角线互相垂直的四边形不一定是菱形；菱形的面积可以用对角线乘积的一半，但一般平行四边形不行；正方形既是矩形又是菱形，但矩形不一定是正方形。</p></div></div></details>
+
+</main>
+
+<div id="clsBar" class="cls-bar">
+  <button class="cls-btn" id="clsExplain">📖 讲解</button>
+  <button class="cls-btn" id="clsReset">↺ 复位</button>
+  <button class="cls-btn" id="clsFull">⛶ 全屏</button>
+  <button class="cls-btn cls-exit" id="clsExit">✕ 退出</button>
+</div>
+<button id="clsEnter" class="cls-enter" title="全屏投屏，隐藏多余信息">🎬 课堂模式</button>
+
+<script>
+// PEDAGOGY V1 动态跃迁: 矩形、菱形、正方形分别是在平行四边形的基础上加了什么条件？
+// PEDAGOGY V2 表征桥接: 图形、数值读数与结论条同步
+// PEDAGOGY V4 信号聚焦: 蓝=主要量，青绿=结果，琥珀=辅助量
+// PEDAGOGY V7 单一认知动作: 比较
+// PEDAGOGY V8 概念反馈: 底部结论随操作实时更新
+
+const C = {blue:'#2a5c8f', blueL:'#e8f0f8', blueD:'#0c447c', teal:'#0f6e56', tealL:'#e1f5ee', amber:'#854f0b', amberL:'#faeeda', red:'#b84040', ink:'#1a1814', ink2:'#6b6860', ink3:'#a8a69f', border:'#e4e2da', surf:'#fff'};
+function fitCanvas(cvs, h){
+  const r = cvs.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.max(1, Math.round(r.width * dpr));
+  cvs.width = w; cvs.height = Math.round(h * dpr);
+  cvs.style.height = h + 'px';
+  const ctx = cvs.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
+}
+function fx(v, d){ d = (d === undefined) ? 2 : d; return (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+const $ = id => document.getElementById(id);
+function bind(id, fn){ const el = $(id); el.addEventListener('input', () => fn(+el.value)); return el; }
+function btn(id, fn){ const el = $(id); if(el) el.addEventListener('click', () => fn(el)); return el; }
+function setStat(id, text, color){ const el = $(id); if(!el) return; el.textContent = text; if(color) el.style.color = color; }
+function arrow(ctx, x1, y1, x2, y2, color, lw, head){
+  lw = lw || 2; head = head || 8;
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(a - 0.4), y2 - head * Math.sin(a - 0.4));
+  ctx.lineTo(x2 - head * Math.cos(a + 0.4), y2 - head * Math.sin(a + 0.4));
+  ctx.closePath(); ctx.fill();
+}
+function rr(ctx, x, y, w, h, r){
+  if(w <= 0 || h <= 0) return;
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+const S = {};
+const cvs = $('cvs'), H = 340; let ctx;
+S['shape'] = 'para';
+document.querySelectorAll('.btn-row[data-group]').forEach(row => {
+  row.addEventListener('click', e => {
+    const b = e.target.closest('.btn'); if(!b) return;
+    S[b.dataset.g] = b.dataset.v;
+    row.querySelectorAll('.btn').forEach(x => x.classList.toggle('active', x === b));
+    if(typeof onBtn === 'function') onBtn(b.dataset.g, b.dataset.v);
+    update();
+  });
+});
+
+function draw(){
+  const W = cvs.getBoundingClientRect().width;
+  ctx.clearRect(0, 0, W, H);
+  let a = S.a, b = S.b, th = S.ang * Math.PI / 180, name = '平行四边形';
+  if(S.shape === 'rect'){ th = Math.PI / 2; name = '矩形'; }
+  if(S.shape === 'rhom'){ b = a; name = '菱形'; }
+  if(S.shape === 'sq'){ b = a; th = Math.PI / 2; name = '正方形'; }
+  const s = Math.min(180 / Math.max(a, b), 26);
+  const cx = Math.min(W * 0.34, 250), cy = 180;
+  const ux = a * s, uy = 0, vx = b * s * Math.cos(th), vy = -b * s * Math.sin(th);
+  const ox = cx - (ux + vx) / 2, oy = cy - vy / 2;
+  const P = [[ox, oy], [ox + ux, oy], [ox + ux + vx, oy + vy], [ox + vx, oy + vy]];
+  ctx.fillStyle = 'rgba(42,92,143,.10)'; ctx.strokeStyle = C.blue; ctx.lineWidth = 2.4;
+  ctx.beginPath(); P.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath(); ctx.fill(); ctx.stroke();
+  // 对角线
+  ctx.strokeStyle = C.amber; ctx.lineWidth = 1.6; ctx.setLineDash([6, 4]);
+  ctx.beginPath(); ctx.moveTo(P[0][0], P[0][1]); ctx.lineTo(P[2][0], P[2][1]); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(P[1][0], P[1][1]); ctx.lineTo(P[3][0], P[3][1]); ctx.stroke();
+  ctx.setLineDash([]);
+  // 直角标记
+  if(S.shape === 'rect' || S.shape === 'sq'){
+    ctx.strokeStyle = C.teal; ctx.lineWidth = 1.6; ctx.strokeRect(P[0][0], P[0][1] - 12, 12, 12);
+  }
+  if(S.shape === 'rhom' || S.shape === 'sq'){
+    // 对角线交点处标垂直
+    const mx = (P[0][0] + P[2][0]) / 2, my = (P[0][1] + P[2][1]) / 2;
+    ctx.strokeStyle = C.red; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(mx, my, 3, 0, Math.PI * 2); ctx.fillStyle = C.red; ctx.fill();
+  }
+  ctx.fillStyle = C.ink2; ctx.font = "bold 12px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center';
+  ctx.fillText('a = ' + a, (P[0][0] + P[1][0]) / 2, P[0][1] + 16);
+  ctx.fillText('b = ' + b, (P[0][0] + P[3][0]) / 2 - 10, (P[0][1] + P[3][1]) / 2);
+  // 对角线长度
+  const d1 = Math.sqrt((ux + vx) ** 2 + vy ** 2) / s, d2 = Math.sqrt((ux - vx) ** 2 + vy ** 2) / s;
+  const area = a * b * Math.sin(th);
+  setStat('a', name, C.blue);
+  setStat('b', S.shape === 'rhom' || S.shape === 'sq' ? '边长 ' + a + '（四边相等）' : 'a = ' + a + '，b = ' + b + (S.shape === 'para' ? '，夹角 ' + S.ang + '°' : ''));
+  setStat('c', 'd₁ ≈ ' + d1.toFixed(2) + '，d₂ ≈ ' + d2.toFixed(2), C.amber);
+  setStat('d', '面积 = ' + area.toFixed(1) + '；' + (S.shape === 'para' ? '对边平行且相等、对角相等、对角线互相平分' : S.shape === 'rect' ? '四个角都是直角、对角线相等且互相平分' : S.shape === 'rhom' ? '四边相等、对角线互相垂直且平分每组对角' : '四边相等、四角直角、对角线相等且互相垂直平分'), C.teal);
+  // 右侧性质列表
+  const rx = cx + Math.max(a, b) * s * 0.9 + 40, rw = W - rx - 20;
+  if(rw > 130){
+    ctx.textAlign = 'left'; ctx.fillStyle = C.ink; ctx.font = "bold 13px 'Noto Sans SC',sans-serif";
+    ctx.fillText(name + '的性质', rx, 72);
+    ctx.fillStyle = C.ink2; ctx.font = "12px 'Noto Sans SC',sans-serif";
+    const lines = S.shape === 'para' ? ['两组对边分别平行且相等', '两组对角分别相等', '对角线互相平分', '是中心对称图形'] :
+      S.shape === 'rect' ? ['有一个角是直角的平行四边形', '四个角都是直角', '对角线相等且互相平分', '轴对称图形（2 条对称轴）'] :
+      S.shape === 'rhom' ? ['有一组邻边相等的平行四边形', '四条边都相等', '对角线互相垂直平分', '每条对角线平分一组对角'] :
+      ['有一组邻边相等且有一个角是直角', '四边相等、四角都是直角', '对角线相等且互相垂直平分', '既是矩形又是菱形'];
+    lines.forEach((s2, i) => ctx.fillText('· ' + s2, rx, 102 + i * 24));
+    ctx.fillStyle = C.ink3; ctx.font = "11.5px 'Noto Sans SC',sans-serif";
+    ctx.fillText('面积 = 底 × 高 = ab·sinθ', rx, 102 + 5 * 24 + 10);
+  }
+  ctx.fillStyle = C.ink3; ctx.font = "11.5px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'left';
+  ctx.fillText('判定：先证平行四边形，再加“一个直角”得矩形、加“一组邻边相等”得菱形、两者兼具得正方形。', 28, H - 18);
+  $('fb').textContent = name + '：a = ' + a + '，b = ' + b + '，θ = ' + (th * 180 / Math.PI).toFixed(0) + '°；对角线 ' + d1.toFixed(2) + ' 与 ' + d2.toFixed(2) + '，面积 ' + area.toFixed(1) + '。';
+}
+
+function update(){
+  S['a'] = +$('c_a').value; $('c_aV').textContent = $('c_a').value + '';
+  S['b'] = +$('c_b').value; $('c_bV').textContent = $('c_b').value + '';
+  S['ang'] = +$('c_ang').value; $('c_angV').textContent = $('c_ang').value + '°';
+  if(typeof draw === 'function') draw();
+}
+$('c_a').addEventListener('input', update);
+$('c_b').addEventListener('input', update);
+$('c_ang').addEventListener('input', update);
+window.addEventListener('resize', () => { ctx = fitCanvas(cvs, H); update(); });
+ctx = fitCanvas(cvs, H);
+if(typeof init === 'function') init();
+update();
+
+(function(){
+  var enter = document.getElementById('clsEnter');
+  if(!enter) return;
+  var bar = document.getElementById('clsBar');
+  function hasExplain(){ return !!document.querySelector('.explain'); }
+  function syncExplain(){
+    var b = document.getElementById('clsExplain');
+    if(!b) return;
+    if(!hasExplain()){ b.style.display = 'none'; return; }
+    b.style.display = '';
+    var on = document.body.classList.contains('show-explain');
+    b.classList.toggle('on', on);
+    b.textContent = on ? '📖 收起讲解' : '📖 讲解';
+  }
+  function fireResize(){ setTimeout(function(){ window.dispatchEvent(new Event('resize')); }, 80); }
+  function enterClass(){
+    document.body.classList.add('classroom');
+    document.body.classList.remove('show-explain');
+    syncExplain(); fireResize();
+  }
+  function exitClass(){
+    document.body.classList.remove('classroom');
+    document.body.classList.remove('show-explain');
+    if(document.fullscreenElement && document.exitFullscreen){ document.exitFullscreen(); }
+    fireResize();
+  }
+  enter.addEventListener('click', enterClass);
+  document.getElementById('clsExit').addEventListener('click', exitClass);
+  document.getElementById('clsExplain').addEventListener('click', function(){
+    document.body.classList.toggle('show-explain'); syncExplain();
+  });
+  document.getElementById('clsReset').addEventListener('click', function(){
+    var bs = [].slice.call(document.querySelectorAll('button'));
+    var r = bs.find(function(b){ return /重置|↺|reset/i.test(b.textContent || '') && b.id !== 'clsReset'; });
+    if(r){ r.click(); } else { location.reload(); }
+  });
+  document.getElementById('clsFull').addEventListener('click', function(){
+    if(document.fullscreenElement){ document.exitFullscreen(); }
+    else if(document.documentElement.requestFullscreen){ document.documentElement.requestFullscreen().catch(function(){}); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && document.body.classList.contains('classroom') && !document.fullscreenElement){ exitClass(); }
+  });
+})();
+
+</script>
+</body>
+</html>

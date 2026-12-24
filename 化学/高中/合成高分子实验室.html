@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>合成高分子实验室 · 化学可视化</title>
+  <meta name="grade" content="高中">
+  <meta name="topic" content="合成高分子">
+  <meta name="difficulty" content="中">
+  <meta name="priority" content="B">
+  <meta name="cognitive" content="比较">
+  <meta name="desc" content="对比加聚与缩聚两类反应，看单体怎样变成链节，三大合成材料分别属于哪一类">
+  <style>
+
+:root{--bg:#f7f6f2;--surface:#fff;--ink:#1a1814;--ink2:#6b6860;--ink3:#a8a69f;--border:#e4e2da;--blue:#2a5c8f;--blue-light:#e8f0f8;--blue-dark:#0c447c;--teal:#0f6e56;--teal-light:#e1f5ee;--amber:#854f0b;--amber-light:#faeeda;--red:#b84040;--radius:12px;--radius-sm:8px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:'Noto Sans SC',sans-serif;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+header{width:100%;max-width:860px;padding:22px 20px 0;}
+.badge{font-size:12px;color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:4px 12px;display:inline-block;margin-bottom:8px;}
+h1{font-size:22px;font-weight:700;line-height:1.3;}
+.sub{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.6;}
+main{width:100%;max-width:860px;padding:14px 20px 36px;display:flex;flex-direction:column;gap:12px;}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;text-align:center;}
+.stat-lbl{font-size:11px;color:var(--ink2);line-height:1.4;}
+.stat-val{font-size:16px;font-weight:700;font-family:'JetBrains Mono',monospace;line-height:1.5;word-break:break-all;}
+canvas{width:100%;display:block;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);touch-action:none;}
+.controls{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;}
+.ctrl{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.ctrl-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.ctrl-lbl{font-size:13px;color:var(--ink2);}
+.ctrl-val{font-size:15px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--blue);white-space:nowrap;}
+input[type=range]{accent-color:var(--blue);cursor:pointer;width:100%;}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{padding:6px 13px;border:2px solid var(--border);border-radius:20px;font-size:13px;font-family:inherit;cursor:pointer;background:var(--surface);color:var(--ink2);transition:all .18s;white-space:nowrap;}
+.btn:hover{border-color:var(--blue);color:var(--blue);}
+.btn.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.btn.teal.active{background:var(--teal);border-color:var(--teal);}
+.fb{background:var(--teal-light);border-left:4px solid var(--teal);border-radius:var(--radius-sm);padding:11px 14px;font-size:14px;line-height:1.7;color:var(--ink);}
+.fb b{color:var(--teal);}
+.math-link{font-size:12px;color:var(--ink2);line-height:1.7;padding-top:2px;}
+.math-link a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue);}
+.note{font-size:12px;color:var(--ink3);line-height:1.6;}
+.explain{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:11px 14px;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--blue);outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'▸ ';}
+.explain[open] summary::before{content:'▾ ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2);}
+.explain-item b{color:var(--ink);}
+
+/* ── 课堂模式 ── */
+.cls-enter{position:fixed;right:16px;bottom:16px;z-index:999;padding:9px 16px;border-radius:22px;border:2px solid var(--blue);background:#fff;color:var(--blue);font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 4px 14px rgba(42,92,143,.18);}
+.cls-enter:hover{background:var(--blue);color:#fff;}
+.cls-bar{display:none;position:fixed;right:14px;top:14px;z-index:1000;gap:6px;background:rgba(255,255,255,.95);border:1px solid var(--border);border-radius:24px;padding:5px 6px;box-shadow:0 4px 16px rgba(0,0,0,.12);}
+body.classroom .cls-bar{display:flex;}
+body.classroom .cls-enter{display:none;}
+body.classroom header{display:none;}
+body.classroom main{max-width:1120px;padding:58px 16px 24px;gap:10px;}
+body.classroom .math-link,body.classroom .note{display:none;}
+body.classroom .explain{display:none;}
+body.classroom.show-explain .explain{display:block;}
+body.classroom .explain summary{display:none;}
+.cls-btn{padding:6px 12px;border:1px solid var(--border);border-radius:18px;background:#fff;color:var(--ink2);font-size:12px;font-family:inherit;cursor:pointer;white-space:nowrap;}
+.cls-btn:hover{border-color:var(--blue);color:var(--blue);}
+.cls-btn.on{background:var(--blue);color:#fff;border-color:var(--blue);}
+.cls-exit{color:var(--red);border-color:#f0c9c9;}
+@media(max-width:560px){.cls-bar{right:8px;top:8px;flex-wrap:wrap;max-width:calc(100vw - 16px);}}
+@media(max-width:560px){
+  header{padding:16px 14px 0;}
+  h1{font-size:19px;}
+  main{padding:10px 12px 28px;}
+  .controls{grid-template-columns:1fr;}
+  .stat-row{grid-template-columns:repeat(2,1fr);}
+  .explain-grid{grid-template-columns:1fr;}
+}
+
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="badge">高中 · 化学 · 合成高分子 · 认知动作：比较</div>
+  <h1>合成高分子实验室</h1>
+  <p class="sub">乙烯变成聚乙烯，为什么没有副产物？而合成涤纶却要脱掉小分子？</p>
+</header>
+<main>
+  <div class="stat-row">
+    <div class="stat"><div class="stat-lbl">当前高分子</div><div class="stat-val" id="a" style="color:var(--blue)">聚乙烯</div></div>
+    <div class="stat"><div class="stat-lbl">反应类型</div><div class="stat-val" id="b">加聚反应</div></div>
+    <div class="stat"><div class="stat-lbl">单体 → 链节</div><div class="stat-val" id="c">—</div></div>
+    <div class="stat"><div class="stat-lbl">特点 / 用途</div><div class="stat-val" id="d">—</div></div>
+  </div>
+  <canvas id="cvs"></canvas>
+  <div class="controls">
+    <div class="ctrl"grid-column:1/-1><div class="ctrl-head"><span class="ctrl-lbl">选择高分子</span></div><div class="btn-row" data-group="poly"><button class="btn active" data-g="poly" data-v="pe">聚乙烯</button><button class="btn" data-g="poly" data-v="pvc">聚氯乙烯</button><button class="btn" data-g="poly" data-v="ps">聚苯乙烯</button><button class="btn" data-g="poly" data-v="ptfe">聚四氟乙烯</button><button class="btn" data-g="poly" data-v="pet">涤纶 PET</button><button class="btn" data-g="poly" data-v="n66">尼龙 66</button><button class="btn" data-g="poly" data-v="pf">酚醛树脂</button></div></div>
+  </div>
+  <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>合成高分子由小分子单体通过聚合反应生成。加聚反应：含碳碳双键（或三键）的单体相互加成连成长链，没有小分子副产物，链节与单体组成相同；缩聚反应：单体间脱去小分子（H₂O、HCl 等）形成高分子，链节与单体组成不同，常含酯键、肽键等。</p></div><div class="explain-item"><h4>操作与观察</h4><p>点上方按钮在聚乙烯、聚氯乙烯、聚苯乙烯、聚四氟乙烯、涤纶、尼龙 66、酚醛树脂之间切换，看反应类型、单体与链节的对照、链节数示意和化学方程式。</p></div><div class="explain-item"><h4>结论</h4><p>加聚：乙烯→聚乙烯、氯乙烯→聚氯乙烯、苯乙烯→聚苯乙烯、四氟乙烯→聚四氟乙烯；缩聚：对苯二甲酸+乙二醇→涤纶、己二酸+己二胺→尼龙 66、苯酚+甲醛→酚醛树脂。加聚产物链节与单体组成相同，缩聚产物链节比单体总组成少小分子。</p></div><div class="explain-item"><h4>易错点</h4><p>判断加聚还是缩聚：看单体是否只有碳碳双键/三键（加聚），是否有 —COOH、—OH、—NH₂ 等能缩合脱小分子的基团（缩聚）；聚乙烯链节是 —CH₂—CH₂—，聚氯乙烯是 —CH₂—CHCl—，不要把 Cl 写掉；油脂、淀粉、蛋白质是天然高分子，而油脂不是高分子；酚醛树脂是热固性塑料，受热不熔融；合成纤维（涤纶、尼龙）属于三大合成材料之一，但聚乙烯、聚氯乙烯是塑料。</p></div></div></details>
+
+</main>
+
+<div id="clsBar" class="cls-bar">
+  <button class="cls-btn" id="clsExplain">📖 讲解</button>
+  <button class="cls-btn" id="clsReset">↺ 复位</button>
+  <button class="cls-btn" id="clsFull">⛶ 全屏</button>
+  <button class="cls-btn cls-exit" id="clsExit">✕ 退出</button>
+</div>
+<button id="clsEnter" class="cls-enter" title="全屏投屏，隐藏多余信息">🎬 课堂模式</button>
+
+<script>
+// PEDAGOGY V1 动态跃迁: 乙烯变成聚乙烯，为什么没有副产物？而合成涤纶却要脱掉小分子？
+// PEDAGOGY V2 表征桥接: 图形、数值读数与结论条同步
+// PEDAGOGY V4 信号聚焦: 蓝=主要量，青绿=结果，琥珀=辅助量
+// PEDAGOGY V7 单一认知动作: 比较
+// PEDAGOGY V8 概念反馈: 底部结论随操作实时更新
+
+const C = {blue:'#2a5c8f', blueL:'#e8f0f8', blueD:'#0c447c', teal:'#0f6e56', tealL:'#e1f5ee', amber:'#854f0b', amberL:'#faeeda', red:'#b84040', ink:'#1a1814', ink2:'#6b6860', ink3:'#a8a69f', border:'#e4e2da', surf:'#fff'};
+function fitCanvas(cvs, h){
+  const r = cvs.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.max(1, Math.round(r.width * dpr));
+  cvs.width = w; cvs.height = Math.round(h * dpr);
+  cvs.style.height = h + 'px';
+  const ctx = cvs.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
+}
+function fx(v, d){ d = (d === undefined) ? 2 : d; return (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+const $ = id => document.getElementById(id);
+function bind(id, fn){ const el = $(id); el.addEventListener('input', () => fn(+el.value)); return el; }
+function btn(id, fn){ const el = $(id); if(el) el.addEventListener('click', () => fn(el)); return el; }
+function setStat(id, text, color){ const el = $(id); if(!el) return; el.textContent = text; if(color) el.style.color = color; }
+function arrow(ctx, x1, y1, x2, y2, color, lw, head){
+  lw = lw || 2; head = head || 8;
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(a - 0.4), y2 - head * Math.sin(a - 0.4));
+  ctx.lineTo(x2 - head * Math.cos(a + 0.4), y2 - head * Math.sin(a + 0.4));
+  ctx.closePath(); ctx.fill();
+}
+function rr(ctx, x, y, w, h, r){
+  if(w <= 0 || h <= 0) return;
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+const S = {};
+const cvs = $('cvs'), H = 340; let ctx;
+S['poly'] = 'pe';
+document.querySelectorAll('.btn-row[data-group]').forEach(row => {
+  row.addEventListener('click', e => {
+    const b = e.target.closest('.btn'); if(!b) return;
+    S[b.dataset.g] = b.dataset.v;
+    row.querySelectorAll('.btn').forEach(x => x.classList.toggle('active', x === b));
+    if(typeof onBtn === 'function') onBtn(b.dataset.g, b.dataset.v);
+    update();
+  });
+});
+
+const POLY = {
+  pe:{n:'聚乙烯', t:'加聚', mono:'CH₂=CH₂（乙烯）', unit:'—CH₂—CH₂—', eq:'n CH₂=CH₂ →(催化剂) [CH₂—CH₂]ₙ', note:'链节主链 2 个碳；聚乙烯可制食品袋、薄膜，是三大合成材料中塑料的一种', kind:'plastic'},
+  pvc:{n:'聚氯乙烯', t:'加聚', mono:'CH₂=CHCl（氯乙烯）', unit:'—CH₂—CHCl—', eq:'n CH₂=CHCl →(催化剂) [CH₂—CHCl]ₙ', note:'链节主链 2 个碳，含氯原子；用于管材、电线绝缘层，不宜包装食品', kind:'plastic'},
+  ps:{n:'聚苯乙烯', t:'加聚', mono:'C₆H₅—CH=CH₂（苯乙烯）', unit:'—CH₂—CH(C₆H₅)—', eq:'n C₆H₅CH=CH₂ → [CH₂—CH(C₆H₅)]ₙ', note:'链节主链 2 个碳，侧链是苯环；可制泡沫塑料、包装材料', kind:'plastic'},
+  ptfe:{n:'聚四氟乙烯', t:'加聚', mono:'CF₂=CF₂（四氟乙烯）', unit:'—CF₂—CF₂—', eq:'n CF₂=CF₂ → [CF₂—CF₂]ₙ', note:'耐高温、耐腐蚀、不粘锅涂层（特氟龙）；链节主链 2 个碳', kind:'plastic'},
+  pet:{n:'涤纶（聚对苯二甲酸乙二醇酯）', t:'缩聚', mono:'HOOC—C₆H₄—COOH + HO—CH₂CH₂—OH', unit:'—OC—C₆H₄—CO—O—CH₂CH₂—O—', eq:'n HOOC—C₆H₄—COOH + n HOCH₂CH₂OH → [OC—C₆H₄—CO—O—CH₂CH₂—O]ₙ + (2n−1)H₂O', note:'缩聚反应生成高分子同时脱去小分子（H₂O）；涤纶是合成纤维，做衣料、绳索', kind:'fiber'},
+  n66:{n:'尼龙 66（聚酰胺 66）', t:'缩聚', mono:'HOOC—(CH₂)₄—COOH + H₂N—(CH₂)₆—NH₂', unit:'—OC—(CH₂)₄—CO—NH—(CH₂)₆—NH—', eq:'n HOOC—(CH₂)₄—COOH + n H₂N—(CH₂)₆—NH₂ → [OC—(CH₂)₄—CO—NH—(CH₂)₆—NH]ₙ + (2n−1)H₂O', note:'含肽键（酰胺键）；强度高、耐磨，用于绳索、轮胎帘子线、纺织', kind:'fiber'},
+  pf:{n:'酚醛树脂', t:'缩聚', mono:'C₆H₅OH（苯酚）+ HCHO（甲醛）', unit:'—C₆H₃(OH)—CH₂—', eq:'n C₆H₅OH + n HCHO →(酸或碱催化) [C₆H₃(OH)—CH₂]ₙ + (n−1)H₂O', note:'由苯酚与甲醛缩聚而成；热固性塑料，用于电器开关、插座（电木）', kind:'plastic'}
+};
+function draw(){
+  const W = cvs.getBoundingClientRect().width, p = POLY[S.poly];
+  ctx.clearRect(0, 0, W, H);
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = C.blueD; ctx.font = "bold 17px 'Noto Sans SC',sans-serif"; ctx.fillText(p.n, 26, 30);
+  const isAdd = p.t === '加聚';
+  ctx.fillStyle = isAdd ? C.teal : C.amber; ctx.font = "bold 13px 'Noto Sans SC',sans-serif";
+  ctx.fillText(p.t + '反应' + (isAdd ? '（只有一种单体，不脱小分子）' : '（两种单体，脱去小分子）'), 26, 58);
+  // 单体 → 链节 流程
+  const bw = (W - 52 - 70) / 2, by = 86, bh = 78;
+  ctx.fillStyle = '#f2f0ea'; ctx.strokeStyle = C.border; ctx.lineWidth = 1.4; rr(ctx, 26, by, bw, bh, 10); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = C.ink3; ctx.font = "11.5px 'Noto Sans SC',sans-serif"; ctx.fillText('单体', 38, by + 16);
+  ctx.fillStyle = C.ink; ctx.font = "bold 13px 'JetBrains Mono','Noto Sans SC',sans-serif"; wrapText(p.mono, 38, by + 42, bw - 24, 20);
+  arrow(ctx, 26 + bw + 8, by + bh / 2, 26 + bw + 52, by + bh / 2, C.ink3, 2.5, 9);
+  const x2 = 26 + bw + 70;
+  ctx.fillStyle = isAdd ? '#f1faf6' : '#fdf6ec'; ctx.strokeStyle = isAdd ? C.teal : C.amber; rr(ctx, x2, by, bw, bh, 10); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = C.ink3; ctx.font = "11.5px 'Noto Sans SC',sans-serif"; ctx.fillText('链节（重复单元）', x2 + 12, by + 16);
+  ctx.fillStyle = C.ink; ctx.font = "bold 13px 'JetBrains Mono','Noto Sans SC',sans-serif"; wrapText(p.unit, x2 + 12, by + 42, bw - 24, 20);
+  // 链节数示意
+  const y3 = by + bh + 30;
+  ctx.fillStyle = C.ink2; ctx.font = "13px 'JetBrains Mono','Noto Sans SC',sans-serif";
+  wrapText('… — 链节 — 链节 — 链节 — …  （n 个链节连成长链，n 可达几千~几十万）', 26, y3, W - 52, 22);
+  // 方程式
+  ctx.fillStyle = C.ink; ctx.font = "bold 13px 'Noto Sans SC',sans-serif"; ctx.fillText('化学方程式：', 26, y3 + 50);
+  ctx.fillStyle = C.ink; ctx.font = "13px 'JetBrains Mono','Noto Sans SC',sans-serif"; wrapText(p.eq, 26, y3 + 76, W - 52, 22);
+  const y5 = y3 + 76 + Math.ceil(ctx.measureText(p.eq).width / (W - 52)) * 22 + 16;
+  ctx.fillStyle = C.teal; ctx.font = "12.5px 'Noto Sans SC',sans-serif"; wrapText('说明：' + p.note, 26, Math.min(y5, H - 24), W - 52, 20);
+  setStat('a', p.n); setStat('b', p.t + '反应'); setStat('c', p.mono + ' → ' + p.unit); setStat('d', p.note);
+  $('fb').innerHTML = '<b>' + p.n + '</b>：' + p.t + '反应。单体：' + p.mono + '；链节：' + p.unit + '。方程式：' + p.eq + '。' + p.note + '。';
+}
+
+function wrapText(text, x, y, maxW, lh){
+  let line = '';
+  for(const ch of text){
+    if(ctx.measureText(line + ch).width > maxW){ ctx.fillText(line, x, y); line = ch; y += lh; }
+    else line += ch;
+  }
+  if(line) ctx.fillText(line, x, y);
+}
+
+function update(){
+  if(typeof draw === 'function') draw();
+}
+window.addEventListener('resize', () => { ctx = fitCanvas(cvs, H); update(); });
+ctx = fitCanvas(cvs, H);
+if(typeof init === 'function') init();
+update();
+
+(function(){
+  var enter = document.getElementById('clsEnter');
+  if(!enter) return;
+  var bar = document.getElementById('clsBar');
+  function hasExplain(){ return !!document.querySelector('.explain'); }
+  function syncExplain(){
+    var b = document.getElementById('clsExplain');
+    if(!b) return;
+    if(!hasExplain()){ b.style.display = 'none'; return; }
+    b.style.display = '';
+    var on = document.body.classList.contains('show-explain');
+    b.classList.toggle('on', on);
+    b.textContent = on ? '📖 收起讲解' : '📖 讲解';
+  }
+  function fireResize(){ setTimeout(function(){ window.dispatchEvent(new Event('resize')); }, 80); }
+  function enterClass(){
+    document.body.classList.add('classroom');
+    document.body.classList.remove('show-explain');
+    syncExplain(); fireResize();
+  }
+  function exitClass(){
+    document.body.classList.remove('classroom');
+    document.body.classList.remove('show-explain');
+    if(document.fullscreenElement && document.exitFullscreen){ document.exitFullscreen(); }
+    fireResize();
+  }
+  enter.addEventListener('click', enterClass);
+  document.getElementById('clsExit').addEventListener('click', exitClass);
+  document.getElementById('clsExplain').addEventListener('click', function(){
+    document.body.classList.toggle('show-explain'); syncExplain();
+  });
+  document.getElementById('clsReset').addEventListener('click', function(){
+    var bs = [].slice.call(document.querySelectorAll('button'));
+    var r = bs.find(function(b){ return /重置|↺|reset/i.test(b.textContent || '') && b.id !== 'clsReset'; });
+    if(r){ r.click(); } else { location.reload(); }
+  });
+  document.getElementById('clsFull').addEventListener('click', function(){
+    if(document.fullscreenElement){ document.exitFullscreen(); }
+    else if(document.documentElement.requestFullscreen){ document.documentElement.requestFullscreen().catch(function(){}); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && document.body.classList.contains('classroom') && !document.fullscreenElement){ exitClass(); }
+  });
+})();
+
+</script>
+</body>
+</html>

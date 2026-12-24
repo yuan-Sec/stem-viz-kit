@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>资源利用与环境保护实验室 · 化学可视化</title>
+  <meta name="grade" content="高中">
+  <meta name="topic" content="化学与可持续发展">
+  <meta name="difficulty" content="中">
+  <meta name="priority" content="B">
+  <meta name="cognitive" content="归纳">
+  <meta name="desc" content="按金属活动性选冶炼方法、走一遍海水提镁流程、再算一算原子利用率，理解资源利用与绿色化学">
+  <style>
+
+:root{--bg:#f7f6f2;--surface:#fff;--ink:#1a1814;--ink2:#6b6860;--ink3:#a8a69f;--border:#e4e2da;--blue:#2a5c8f;--blue-light:#e8f0f8;--blue-dark:#0c447c;--teal:#0f6e56;--teal-light:#e1f5ee;--amber:#854f0b;--amber-light:#faeeda;--red:#b84040;--radius:12px;--radius-sm:8px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:'Noto Sans SC',sans-serif;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+header{width:100%;max-width:860px;padding:22px 20px 0;}
+.badge{font-size:12px;color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:4px 12px;display:inline-block;margin-bottom:8px;}
+h1{font-size:22px;font-weight:700;line-height:1.3;}
+.sub{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.6;}
+main{width:100%;max-width:860px;padding:14px 20px 36px;display:flex;flex-direction:column;gap:12px;}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;text-align:center;}
+.stat-lbl{font-size:11px;color:var(--ink2);line-height:1.4;}
+.stat-val{font-size:16px;font-weight:700;font-family:'JetBrains Mono',monospace;line-height:1.5;word-break:break-all;}
+canvas{width:100%;display:block;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);touch-action:none;}
+.controls{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;}
+.ctrl{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.ctrl-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.ctrl-lbl{font-size:13px;color:var(--ink2);}
+.ctrl-val{font-size:15px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--blue);white-space:nowrap;}
+input[type=range]{accent-color:var(--blue);cursor:pointer;width:100%;}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{padding:6px 13px;border:2px solid var(--border);border-radius:20px;font-size:13px;font-family:inherit;cursor:pointer;background:var(--surface);color:var(--ink2);transition:all .18s;white-space:nowrap;}
+.btn:hover{border-color:var(--blue);color:var(--blue);}
+.btn.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.btn.teal.active{background:var(--teal);border-color:var(--teal);}
+.fb{background:var(--teal-light);border-left:4px solid var(--teal);border-radius:var(--radius-sm);padding:11px 14px;font-size:14px;line-height:1.7;color:var(--ink);}
+.fb b{color:var(--teal);}
+.math-link{font-size:12px;color:var(--ink2);line-height:1.7;padding-top:2px;}
+.math-link a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue);}
+.note{font-size:12px;color:var(--ink3);line-height:1.6;}
+.explain{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:11px 14px;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--blue);outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'▸ ';}
+.explain[open] summary::before{content:'▾ ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2);}
+.explain-item b{color:var(--ink);}
+
+/* ── 课堂模式 ── */
+.cls-enter{position:fixed;right:16px;bottom:16px;z-index:999;padding:9px 16px;border-radius:22px;border:2px solid var(--blue);background:#fff;color:var(--blue);font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 4px 14px rgba(42,92,143,.18);}
+.cls-enter:hover{background:var(--blue);color:#fff;}
+.cls-bar{display:none;position:fixed;right:14px;top:14px;z-index:1000;gap:6px;background:rgba(255,255,255,.95);border:1px solid var(--border);border-radius:24px;padding:5px 6px;box-shadow:0 4px 16px rgba(0,0,0,.12);}
+body.classroom .cls-bar{display:flex;}
+body.classroom .cls-enter{display:none;}
+body.classroom header{display:none;}
+body.classroom main{max-width:1120px;padding:58px 16px 24px;gap:10px;}
+body.classroom .math-link,body.classroom .note{display:none;}
+body.classroom .explain{display:none;}
+body.classroom.show-explain .explain{display:block;}
+body.classroom .explain summary{display:none;}
+.cls-btn{padding:6px 12px;border:1px solid var(--border);border-radius:18px;background:#fff;color:var(--ink2);font-size:12px;font-family:inherit;cursor:pointer;white-space:nowrap;}
+.cls-btn:hover{border-color:var(--blue);color:var(--blue);}
+.cls-btn.on{background:var(--blue);color:#fff;border-color:var(--blue);}
+.cls-exit{color:var(--red);border-color:#f0c9c9;}
+@media(max-width:560px){.cls-bar{right:8px;top:8px;flex-wrap:wrap;max-width:calc(100vw - 16px);}}
+@media(max-width:560px){
+  header{padding:16px 14px 0;}
+  h1{font-size:19px;}
+  main{padding:10px 12px 28px;}
+  .controls{grid-template-columns:1fr;}
+  .stat-row{grid-template-columns:repeat(2,1fr);}
+  .explain-grid{grid-template-columns:1fr;}
+}
+
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="badge">高中 · 化学 · 化学与可持续发展 · 认知动作：归纳</div>
+  <h1>资源利用与环境保护实验室</h1>
+  <p class="sub">为什么有的金属用电解、有的用热还原、有的直接加热就能得到？海水里能提出多少东西？</p>
+</header>
+<main>
+  <div class="stat-row">
+    <div class="stat"><div class="stat-lbl">当前模块</div><div class="stat-val" id="a" style="color:var(--blue)">金属冶炼</div></div>
+    <div class="stat"><div class="stat-lbl">关键判断</div><div class="stat-val" id="b">—</div></div>
+    <div class="stat"><div class="stat-lbl">典型反应 / 数据</div><div class="stat-val" id="c">—</div></div>
+    <div class="stat"><div class="stat-lbl">结论</div><div class="stat-val" id="d">—</div></div>
+  </div>
+  <canvas id="cvs"></canvas>
+  <div class="controls">
+    <div class="ctrl"grid-column:1/-1><div class="ctrl-head"><span class="ctrl-lbl">模块</span></div><div class="btn-row" data-group="mode"><button class="btn active" data-g="mode" data-v="metal">金属冶炼</button><button class="btn" data-g="mode" data-v="sea">海水资源</button><button class="btn" data-g="mode" data-v="green">绿色化学</button></div></div>
+    <div class="ctrl"grid-column:1/-1><div class="ctrl-head"><span class="ctrl-lbl">选择金属 / 流程步骤 / 反应</span><span class="ctrl-val" id="c_kV">0</span></div><input type="range" id="c_k" min="0" max="5" step="1" value="0"></div>
+  </div>
+  <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>金属冶炼的实质是把金属离子还原成金属单质：金属越活泼，越难被还原，需要越强的还原手段（电解法 > 热还原法 > 热分解法）。海水是巨大的资源库，其中的 NaCl、Mg²⁺、Br⁻、I⁻ 等可以提取，但浓度低时需要先富集。绿色化学的核心是“原子经济性”：反应物的原子尽量全部转化为目标产物，原子利用率 = 目标产物质量 / 反应物总质量 × 100%。</p></div><div class="explain-item"><h4>操作与观察</h4><p>先点“金属冶炼”模块，拖滑杆在五类金属之间移动，看对应方法与反应；再切到“海水资源”逐步看晒盐、提镁、提溴、提碘；最后切到“绿色化学”，对比几个反应的原子利用率条形。</p></div><div class="explain-item"><h4>结论</h4><p>K、Ca、Na、Mg、Al 用电解法；Zn、Fe、Cu 等用热还原法；Hg、Ag 用热分解法；Pt、Au 用物理方法。海水提镁：沉淀为 Mg(OH)₂ → 加盐酸得 MgCl₂ → 电解熔融 MgCl₂；提溴、提碘都要先富集再氧化。原子利用率 100% 的反应（乙烯环氧化、加聚、化合反应）最符合绿色化学。</p></div><div class="explain-item"><h4>易错点</h4><p>电解 Al₂O₃ 要加冰晶石降低熔点，不能电解 AlCl₃（AlCl₃ 是共价化合物，熔融不导电）；湿法炼铜是铁置换铜，不是铜置换铁；海水提溴时先通 Cl₂ 氧化出 Br₂，再吹出吸收是为了富集而不是直接得到液溴；原子利用率 100% 不代表没有副反应——加成、化合、加聚才可能达到 100%，取代反应一定产生副产物。</p></div></div></details>
+
+</main>
+
+<div id="clsBar" class="cls-bar">
+  <button class="cls-btn" id="clsExplain">📖 讲解</button>
+  <button class="cls-btn" id="clsReset">↺ 复位</button>
+  <button class="cls-btn" id="clsFull">⛶ 全屏</button>
+  <button class="cls-btn cls-exit" id="clsExit">✕ 退出</button>
+</div>
+<button id="clsEnter" class="cls-enter" title="全屏投屏，隐藏多余信息">🎬 课堂模式</button>
+
+<script>
+// PEDAGOGY V1 动态跃迁: 为什么有的金属用电解、有的用热还原、有的直接加热就能得到？海水里能提出多少东西？
+// PEDAGOGY V2 表征桥接: 图形、数值读数与结论条同步
+// PEDAGOGY V4 信号聚焦: 蓝=主要量，青绿=结果，琥珀=辅助量
+// PEDAGOGY V7 单一认知动作: 归纳
+// PEDAGOGY V8 概念反馈: 底部结论随操作实时更新
+
+const C = {blue:'#2a5c8f', blueL:'#e8f0f8', blueD:'#0c447c', teal:'#0f6e56', tealL:'#e1f5ee', amber:'#854f0b', amberL:'#faeeda', red:'#b84040', ink:'#1a1814', ink2:'#6b6860', ink3:'#a8a69f', border:'#e4e2da', surf:'#fff'};
+function fitCanvas(cvs, h){
+  const r = cvs.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.max(1, Math.round(r.width * dpr));
+  cvs.width = w; cvs.height = Math.round(h * dpr);
+  cvs.style.height = h + 'px';
+  const ctx = cvs.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
+}
+function fx(v, d){ d = (d === undefined) ? 2 : d; return (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+const $ = id => document.getElementById(id);
+function bind(id, fn){ const el = $(id); el.addEventListener('input', () => fn(+el.value)); return el; }
+function btn(id, fn){ const el = $(id); if(el) el.addEventListener('click', () => fn(el)); return el; }
+function setStat(id, text, color){ const el = $(id); if(!el) return; el.textContent = text; if(color) el.style.color = color; }
+function arrow(ctx, x1, y1, x2, y2, color, lw, head){
+  lw = lw || 2; head = head || 8;
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(a - 0.4), y2 - head * Math.sin(a - 0.4));
+  ctx.lineTo(x2 - head * Math.cos(a + 0.4), y2 - head * Math.sin(a + 0.4));
+  ctx.closePath(); ctx.fill();
+}
+function rr(ctx, x, y, w, h, r){
+  if(w <= 0 || h <= 0) return;
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+const S = {};
+const cvs = $('cvs'), H = 340; let ctx;
+S['mode'] = 'metal';
+document.querySelectorAll('.btn-row[data-group]').forEach(row => {
+  row.addEventListener('click', e => {
+    const b = e.target.closest('.btn'); if(!b) return;
+    S[b.dataset.g] = b.dataset.v;
+    row.querySelectorAll('.btn').forEach(x => x.classList.toggle('active', x === b));
+    if(typeof onBtn === 'function') onBtn(b.dataset.g, b.dataset.v);
+    update();
+  });
+});
+
+const METALS = [
+  {n:'K、Ca、Na、Mg、Al', m:'电解法', ex:'2NaCl(熔融) →(电解) 2Na+Cl₂↑；2Al₂O₃(熔融) →(电解) 4Al+3O₂↑', why:'金属很活泼，一般还原剂难以还原，只能电解熔融盐或氧化物', note:'Al 用电解熔融 Al₂O₃（加冰晶石助熔），不能电解 AlCl₃（共价化合物）'},
+  {n:'Zn、Fe、Sn、Pb、Cu', m:'热还原法', ex:'Fe₂O₃+3CO →(高温) 2Fe+3CO₂；CuO+H₂ →(Δ) Cu+H₂O', why:'金属比较活泼，用 C、CO、H₂、Al 等还原剂在高温下还原', note:'高炉炼铁、铝热反应（Al+Fe₂O₃）都属于热还原法'},
+  {n:'Hg、Ag', m:'热分解法', ex:'2HgO →(Δ) 2Hg+O₂↑；2Ag₂O →(Δ) 4Ag+O₂↑', why:'金属不活泼，其氧化物受热易分解', note:'Hg 的氧化物加热分解得到汞和氧气'},
+  {n:'Pt、Au', m:'物理方法 / 富集', ex:'砂里淘金、王水溶解（Au+HNO₃+4HCl → HAuCl₄+NO↑+2H₂O）', why:'化学性质极不活泼，以游离态存在', note:'黄金化学性质稳定，不被普通酸腐蚀，但溶于王水'},
+  {n:'Al（铝热反应）', m:'热还原法（铝热）', ex:'2Al+Fe₂O₃ →(高温) 2Fe+Al₂O₃', why:'铝还原性强、放热多，可用于焊接钢轨、冶炼难熔金属', note:'铝热反应需要镁条引燃、氯酸钾助燃'},
+  {n:'Cu（湿法炼铜）', m:'湿法（置换）', ex:'Fe+CuSO₄ → FeSO₄+Cu', why:'用较活泼金属置换较不活泼金属', note:'“曾青得铁则化为铜”说的就是湿法炼铜'}
+];
+const SEA = [
+  {n:'海水 → 粗盐', ex:'蒸发结晶、过滤', note:'粗盐含泥沙、MgCl₂、CaCl₂、Na₂SO₄，需用 NaOH、BaCl₂、Na₂CO₃ 除杂后过滤蒸发', why:'NaCl 是氯碱工业、纯碱工业的基础原料'},
+  {n:'海水提镁', ex:'MgCl₂+Ca(OH)₂ → Mg(OH)₂↓+CaCl₂；Mg(OH)₂+2HCl → MgCl₂+2H₂O；MgCl₂(熔融) →(电解) Mg+Cl₂↑', note:'贝壳煅烧成 CaO 再制 Ca(OH)₂ 作沉淀剂；电解熔融 MgCl₂ 得镁', why:'海水中的 Mg²⁺ 浓度低，先富集成 Mg(OH)₂ 沉淀'},
+  {n:'海水提溴', ex:'Cl₂+2Br⁻ → 2Cl⁻+Br₂；Br₂ 用空气吹出后吸收：Br₂+SO₂+2H₂O → 2HBr+H₂SO₄；再通 Cl₂ 氧化', note:'“吹出—吸收—再氧化”是为了富集溴，最后蒸馏得液溴', why:'溴离子在海水中浓度低，需要富集'},
+  {n:'海带提碘', ex:'灼烧成灰 → 浸泡取碘离子 → 酸化后通 Cl₂ 或加 H₂O₂ 氧化：2I⁻+H₂O₂+2H⁺ → I₂+2H₂O → 萃取', note:'用 CCl₄ 萃取碘水中的碘，下层为紫红色', why:'碘元素以 I⁻ 形式存在于海带中'},
+  {n:'海水淡化', ex:'蒸馏法、电渗析法、离子交换法', note:'蒸馏法能耗高但水质好，是常用的海水淡化方法', why:'淡水资源短缺，海水淡化是开源途径'},
+  {n:'海水晒盐', ex:'蒸发结晶 → 析出 NaCl 粗盐', note:'日晒风吹使水分蒸发，NaCl 达到饱和后析出', why:'食盐是化工之母，电解饱和食盐水制烧碱、氯气、氢气'}
+];
+const GREEN = [
+  {n:'乙烯环氧化制环氧乙烷', r:'C₂H₄ + ½O₂ →(Ag 催化) C₂H₄O', eff:100, note:'原子全部进入产物，原子利用率为 100%', why:'一步反应，无副产物'},
+  {n:'氯乙醇法制环氧乙烷（旧法）', r:'C₂H₄+Cl₂+H₂O → C₂H₄ClOH+HCl；C₂H₄ClOH+Ca(OH)₂ → C₂H₄O+CaCl₂+H₂O', eff:25, note:'生成 CaCl₂ 等副产物，原子利用率低、污染大', why:'两步反应，原子利用率只有约 25%'},
+  {n:'甲烷与氯气取代制一氯甲烷', r:'CH₄+Cl₂ →(光照) CH₃Cl+HCl', eff:50, note:'生成 HCl 副产物，原子利用率低', why:'取代反应必然产生副产物 HCl'},
+  {n:'乙烯加聚制聚乙烯', r:'n CH₂=CH₂ → [CH₂—CH₂]ₙ', eff:100, note:'加聚反应原子全部进入高分子，原子利用率 100%', why:'加成聚合没有小分子副产物'},
+  {n:'氨的催化氧化制硝酸（第一步）', r:'4NH₃+5O₂ →(催化剂,Δ) 4NO+6H₂O', eff:100, note:'工业上再经 2NO+O₂=2NO₂、3NO₂+H₂O=2HNO₃+NO 制硝酸', why:'原子经济性好，但后续步骤有循环'},
+  {n:'硫酸工业制 SO₃', r:'2SO₂+O₂ ⇌(催化剂,Δ) 2SO₃', eff:100, note:'接触室中 SO₂ 催化氧化，SO₃ 用 98.3% 浓硫酸吸收', why:'化合反应，原子利用率 100%'}
+];
+function draw(){
+  const W = cvs.getBoundingClientRect().width, mode = S.mode;
+  ctx.clearRect(0, 0, W, H);
+  const arr = mode === 'metal' ? METALS : (mode === 'sea' ? SEA : GREEN);
+  const i = Math.min(S.k, arr.length - 1), it = arr[i];
+  // 左侧序号点
+  const lx = 46, ly0 = 64, step = Math.min(52, (H - 110) / Math.max(1, arr.length - 1));
+  ctx.strokeStyle = C.border; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(lx, ly0); ctx.lineTo(lx, ly0 + step * (arr.length - 1)); ctx.stroke();
+  arr.forEach((q, k) => {
+    const y = ly0 + k * step, on = k === i;
+    ctx.beginPath(); ctx.arc(lx, y, on ? 10 : 6, 0, Math.PI * 2); ctx.fillStyle = on ? C.blue : C.ink3; ctx.fill();
+    ctx.fillStyle = on ? C.blueD : C.ink2; ctx.font = (on ? 'bold ' : '') + "12px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText(mode === 'metal' ? q.n.split('（')[0] : (mode === 'sea' ? q.n : '方案 ' + (k + 1)), lx + 18, y);
+  });
+  // 右侧详情
+  const tx = 250, tw = W - tx - 20;
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = C.blueD; ctx.font = "bold 16px 'Noto Sans SC',sans-serif"; ctx.fillText(it.n, tx, 34);
+  ctx.fillStyle = C.teal; ctx.font = "bold 13px 'Noto Sans SC',sans-serif";
+  ctx.fillText(mode === 'metal' ? '冶炼方法：' + it.m : (mode === 'sea' ? '流程要点' : '原子利用率：' + it.eff + '%'), tx, 62);
+  if(mode === 'green'){
+    const bw = Math.min(320, tw - 20), by = 84, bh = 22;
+    ctx.fillStyle = '#eee'; rr(ctx, tx, by, bw, bh, 8); ctx.fill();
+    ctx.fillStyle = it.eff >= 100 ? C.teal : (it.eff >= 50 ? C.amber : C.red); rr(ctx, tx, by, bw * it.eff / 100, bh, 8); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = "bold 12px 'Noto Sans SC',sans-serif"; ctx.fillText(it.eff + '%', tx + 10, by + bh / 2);
+    ctx.fillStyle = C.ink; ctx.font = "12.5px 'Noto Sans SC',sans-serif";
+    ctx.fillText(it.r, tx, by + bh + 26);
+    ctx.fillStyle = C.ink2; wrapText(it.note, tx, by + bh + 52, tw, 20);
+    ctx.fillStyle = C.ink3; wrapText(it.why, tx, by + bh + 96, tw, 20);
+  } else if(mode === 'metal'){
+    ctx.fillStyle = C.ink2; ctx.font = "12.5px 'Noto Sans SC',sans-serif";
+    wrapText('原因：' + it.why, tx, 92, tw, 20);
+    ctx.fillStyle = C.ink; ctx.font = "bold 13px 'Noto Sans SC',sans-serif"; ctx.fillText('典型反应：', tx, 150);
+    ctx.fillStyle = C.ink; ctx.font = "13px 'JetBrains Mono','Noto Sans SC',sans-serif";
+    wrapText(it.ex, tx, 176, tw, 24);
+    ctx.fillStyle = C.teal; ctx.font = "12.5px 'Noto Sans SC',sans-serif";
+    wrapText(it.note, tx, 176 + 52, tw, 20);
+  } else {
+    ctx.fillStyle = C.ink2; ctx.font = "12.5px 'Noto Sans SC',sans-serif";
+    wrapText('目的：' + it.why, tx, 92, tw, 20);
+    ctx.fillStyle = C.ink; ctx.font = "13px 'JetBrains Mono','Noto Sans SC',sans-serif";
+    wrapText(it.ex, tx, 140, tw, 22);
+    ctx.fillStyle = C.teal; ctx.font = "12.5px 'Noto Sans SC',sans-serif";
+    wrapText(it.note, tx, 140 + 3 * 22 + 12, tw, 20);
+  }
+  setStat('a', mode === 'metal' ? '金属冶炼' : (mode === 'sea' ? '海水资源' : '绿色化学'));
+  setStat('b', mode === 'metal' ? it.m : (mode === 'sea' ? it.n : '原子利用率 ' + it.eff + '%'));
+  setStat('c', mode === 'green' ? it.r : (mode === 'metal' ? it.n : it.ex));
+  setStat('d', mode === 'metal' ? it.why : (mode === 'sea' ? it.why : it.note));
+  $('fb').innerHTML = '<b>' + it.n + '</b>：' + (mode === 'metal' ? '采用' + it.m + '。' + it.why + '。典型反应：' + it.ex : (mode === 'sea' ? it.ex + '。' + it.note : '原子利用率 ' + it.eff + '%。' + it.note + '。' + it.r));
+}
+function wrapText(text, x, y, maxW, lh){
+  let line = '';
+  for(const ch of text){
+    if(ctx.measureText(line + ch).width > maxW){ ctx.fillText(line, x, y); line = ch; y += lh; }
+    else line += ch;
+  }
+  if(line) ctx.fillText(line, x, y);
+}
+
+function update(){
+  S['k'] = +$('c_k').value; $('c_kV').textContent = $('c_k').value + '';
+  if(typeof draw === 'function') draw();
+}
+$('c_k').addEventListener('input', update);
+window.addEventListener('resize', () => { ctx = fitCanvas(cvs, H); update(); });
+ctx = fitCanvas(cvs, H);
+if(typeof init === 'function') init();
+update();
+
+(function(){
+  var enter = document.getElementById('clsEnter');
+  if(!enter) return;
+  var bar = document.getElementById('clsBar');
+  function hasExplain(){ return !!document.querySelector('.explain'); }
+  function syncExplain(){
+    var b = document.getElementById('clsExplain');
+    if(!b) return;
+    if(!hasExplain()){ b.style.display = 'none'; return; }
+    b.style.display = '';
+    var on = document.body.classList.contains('show-explain');
+    b.classList.toggle('on', on);
+    b.textContent = on ? '📖 收起讲解' : '📖 讲解';
+  }
+  function fireResize(){ setTimeout(function(){ window.dispatchEvent(new Event('resize')); }, 80); }
+  function enterClass(){
+    document.body.classList.add('classroom');
+    document.body.classList.remove('show-explain');
+    syncExplain(); fireResize();
+  }
+  function exitClass(){
+    document.body.classList.remove('classroom');
+    document.body.classList.remove('show-explain');
+    if(document.fullscreenElement && document.exitFullscreen){ document.exitFullscreen(); }
+    fireResize();
+  }
+  enter.addEventListener('click', enterClass);
+  document.getElementById('clsExit').addEventListener('click', exitClass);
+  document.getElementById('clsExplain').addEventListener('click', function(){
+    document.body.classList.toggle('show-explain'); syncExplain();
+  });
+  document.getElementById('clsReset').addEventListener('click', function(){
+    var bs = [].slice.call(document.querySelectorAll('button'));
+    var r = bs.find(function(b){ return /重置|↺|reset/i.test(b.textContent || '') && b.id !== 'clsReset'; });
+    if(r){ r.click(); } else { location.reload(); }
+  });
+  document.getElementById('clsFull').addEventListener('click', function(){
+    if(document.fullscreenElement){ document.exitFullscreen(); }
+    else if(document.documentElement.requestFullscreen){ document.documentElement.requestFullscreen().catch(function(){}); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && document.body.classList.contains('classroom') && !document.fullscreenElement){ exitClass(); }
+  });
+})();
+
+</script>
+</body>
+</html>

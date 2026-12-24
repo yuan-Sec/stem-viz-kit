@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>随机变量及其分布实验室 · 数学可视化</title>
+  <meta name="grade" content="高中">
+  <meta name="topic" content="随机变量及其分布">
+  <meta name="difficulty" content="中">
+  <meta name="priority" content="A">
+  <meta name="cognitive" content="分析">
+  <meta name="desc" content="切换二项分布、超几何分布与正态分布，调节参数看分布列、期望方差与概率的变化">
+  <style>
+
+:root{--bg:#f7f6f2;--surface:#fff;--ink:#1a1814;--ink2:#6b6860;--ink3:#a8a69f;--border:#e4e2da;--blue:#2a5c8f;--blue-light:#e8f0f8;--blue-dark:#0c447c;--teal:#0f6e56;--teal-light:#e1f5ee;--amber:#854f0b;--amber-light:#faeeda;--red:#b84040;--radius:12px;--radius-sm:8px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:'Noto Sans SC',sans-serif;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+header{width:100%;max-width:860px;padding:22px 20px 0;}
+.badge{font-size:12px;color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:4px 12px;display:inline-block;margin-bottom:8px;}
+h1{font-size:22px;font-weight:700;line-height:1.3;}
+.sub{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.6;}
+main{width:100%;max-width:860px;padding:14px 20px 36px;display:flex;flex-direction:column;gap:12px;}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;text-align:center;}
+.stat-lbl{font-size:11px;color:var(--ink2);line-height:1.4;}
+.stat-val{font-size:16px;font-weight:700;font-family:'JetBrains Mono',monospace;line-height:1.5;word-break:break-all;}
+canvas{width:100%;display:block;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);touch-action:none;}
+.controls{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;}
+.ctrl{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.ctrl-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.ctrl-lbl{font-size:13px;color:var(--ink2);}
+.ctrl-val{font-size:15px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--blue);white-space:nowrap;}
+input[type=range]{accent-color:var(--blue);cursor:pointer;width:100%;}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{padding:6px 13px;border:2px solid var(--border);border-radius:20px;font-size:13px;font-family:inherit;cursor:pointer;background:var(--surface);color:var(--ink2);transition:all .18s;white-space:nowrap;}
+.btn:hover{border-color:var(--blue);color:var(--blue);}
+.btn.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.btn.teal.active{background:var(--teal);border-color:var(--teal);}
+.fb{background:var(--teal-light);border-left:4px solid var(--teal);border-radius:var(--radius-sm);padding:11px 14px;font-size:14px;line-height:1.7;color:var(--ink);}
+.fb b{color:var(--teal);}
+.math-link{font-size:12px;color:var(--ink2);line-height:1.7;padding-top:2px;}
+.math-link a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue);}
+.note{font-size:12px;color:var(--ink3);line-height:1.6;}
+.explain{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:11px 14px;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--blue);outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'▸ ';}
+.explain[open] summary::before{content:'▾ ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2);}
+.explain-item b{color:var(--ink);}
+
+/* ── 课堂模式 ── */
+.cls-enter{position:fixed;right:16px;bottom:16px;z-index:999;padding:9px 16px;border-radius:22px;border:2px solid var(--blue);background:#fff;color:var(--blue);font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 4px 14px rgba(42,92,143,.18);}
+.cls-enter:hover{background:var(--blue);color:#fff;}
+.cls-bar{display:none;position:fixed;right:14px;top:14px;z-index:1000;gap:6px;background:rgba(255,255,255,.95);border:1px solid var(--border);border-radius:24px;padding:5px 6px;box-shadow:0 4px 16px rgba(0,0,0,.12);}
+body.classroom .cls-bar{display:flex;}
+body.classroom .cls-enter{display:none;}
+body.classroom header{display:none;}
+body.classroom main{max-width:1120px;padding:58px 16px 24px;gap:10px;}
+body.classroom .math-link,body.classroom .note{display:none;}
+body.classroom .explain{display:none;}
+body.classroom.show-explain .explain{display:block;}
+body.classroom .explain summary{display:none;}
+.cls-btn{padding:6px 12px;border:1px solid var(--border);border-radius:18px;background:#fff;color:var(--ink2);font-size:12px;font-family:inherit;cursor:pointer;white-space:nowrap;}
+.cls-btn:hover{border-color:var(--blue);color:var(--blue);}
+.cls-btn.on{background:var(--blue);color:#fff;border-color:var(--blue);}
+.cls-exit{color:var(--red);border-color:#f0c9c9;}
+@media(max-width:560px){.cls-bar{right:8px;top:8px;flex-wrap:wrap;max-width:calc(100vw - 16px);}}
+@media(max-width:560px){
+  header{padding:16px 14px 0;}
+  h1{font-size:19px;}
+  main{padding:10px 12px 28px;}
+  .controls{grid-template-columns:1fr;}
+  .stat-row{grid-template-columns:repeat(2,1fr);}
+  .explain-grid{grid-template-columns:1fr;}
+}
+
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="badge">高中 · 数学 · 随机变量及其分布 · 认知动作：分析</div>
+  <h1>随机变量及其分布实验室</h1>
+  <p class="sub">n 次独立重复试验中成功 k 次的概率怎么算？二项分布的期望为什么是 np？</p>
+</header>
+<main>
+  <div class="stat-row">
+    <div class="stat"><div class="stat-lbl">分布</div><div class="stat-val" id="a">二项分布 B(n, p)</div></div>
+    <div class="stat"><div class="stat-lbl">期望 E(X)</div><div class="stat-val" id="b">—</div></div>
+    <div class="stat"><div class="stat-lbl">方差 D(X)</div><div class="stat-val" id="c">—</div></div>
+    <div class="stat"><div class="stat-lbl">选中概率 / 区间概率</div><div class="stat-val" id="d">—</div></div>
+  </div>
+  <canvas id="cvs"></canvas>
+  <div class="controls">
+    <div class="ctrl"grid-column:1/-1><div class="ctrl-head"><span class="ctrl-lbl">分布类型</span></div><div class="btn-row" data-group="dist"><button class="btn active" data-g="dist" data-v="bin">二项分布 B(n, p)</button><button class="btn" data-g="dist" data-v="hyper">超几何分布</button><button class="btn" data-g="dist" data-v="norm">正态分布 N(0, σ²)</button></div></div>
+    <div class="ctrl"><div class="ctrl-head"><span class="ctrl-lbl">试验次数 n（超几何：抽取个数）</span><span class="ctrl-val" id="c_nV">8</span></div><input type="range" id="c_n" min="1" max="20" step="1" value="8"></div>
+    <div class="ctrl"><div class="ctrl-head"><span class="ctrl-lbl">成功概率 p（超几何：次品率）</span><span class="ctrl-val" id="c_pV">0.5</span></div><input type="range" id="c_p" min="0.05" max="0.95" step="0.05" value="0.5"></div>
+    <div class="ctrl"><div class="ctrl-head"><span class="ctrl-lbl">取值 k（正态：x₀ = k/10）</span><span class="ctrl-val" id="c_kV">4</span></div><input type="range" id="c_k" min="0" max="20" step="1" value="4"></div>
+    <div class="ctrl"><div class="ctrl-head"><span class="ctrl-lbl">正态分布 σ</span><span class="ctrl-val" id="c_sigV">1</span></div><input type="range" id="c_sig" min="0.5" max="3" step="0.1" value="1"></div>
+  </div>
+  <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>二项分布 B(n, p)：n 次独立重复试验中成功次数 X 的分布列 P(X = k) = C(n, k)p^k(1−p)^(n−k)，E(X) = np，D(X) = np(1−p)。超几何分布：从含 M 件次品的 N 件产品中不放回抽取 n 件，次品数 X 的分布列 P(X = k) = C(M,k)C(N−M,n−k)/C(N,n)，E(X) = nM/N。正态分布 N(μ, σ²)：密度曲线关于 x = μ 对称，面积表示概率，P(μ−σ ≤ X ≤ μ+σ) ≈ 0.6827，P(μ−2σ ≤ X ≤ μ+2σ) ≈ 0.9545，P(μ−3σ ≤ X ≤ μ+3σ) ≈ 0.9973。</p></div><div class="explain-item"><h4>操作与观察</h4><p>切换二项分布、超几何分布、正态分布：前两者拖动 n、p 看分布列柱状图与 E(X)、D(X)，拖动 k 看选中的 P(X = k)；正态分布拖动 σ 与 k 看曲线胖瘦和阴影区间概率。</p></div><div class="explain-item"><h4>结论</h4><p>二项分布期望 np、方差 np(1−p)；超几何分布是不放回抽取，当 N 很大时近似二项分布；正态分布由 μ 和 σ 唯一确定，3σ 原则用于估计概率。</p></div><div class="explain-item"><h4>易错点</h4><p>二项分布要求每次试验独立且成功概率相同，不放回抽取不是二项分布而是超几何分布；E(X) = np 只对二项分布成立；正态分布中 σ 是标准差而不是方差（方差是 σ²）；P(X = k) 在连续型正态分布中为 0，只能求区间概率。</p></div></div></details>
+
+</main>
+
+<div id="clsBar" class="cls-bar">
+  <button class="cls-btn" id="clsExplain">📖 讲解</button>
+  <button class="cls-btn" id="clsReset">↺ 复位</button>
+  <button class="cls-btn" id="clsFull">⛶ 全屏</button>
+  <button class="cls-btn cls-exit" id="clsExit">✕ 退出</button>
+</div>
+<button id="clsEnter" class="cls-enter" title="全屏投屏，隐藏多余信息">🎬 课堂模式</button>
+
+<script>
+// PEDAGOGY V1 动态跃迁: n 次独立重复试验中成功 k 次的概率怎么算？二项分布的期望为什么是 np？
+// PEDAGOGY V2 表征桥接: 图形、数值读数与结论条同步
+// PEDAGOGY V4 信号聚焦: 蓝=主要量，青绿=结果，琥珀=辅助量
+// PEDAGOGY V7 单一认知动作: 分析
+// PEDAGOGY V8 概念反馈: 底部结论随操作实时更新
+
+const C = {blue:'#2a5c8f', blueL:'#e8f0f8', blueD:'#0c447c', teal:'#0f6e56', tealL:'#e1f5ee', amber:'#854f0b', amberL:'#faeeda', red:'#b84040', ink:'#1a1814', ink2:'#6b6860', ink3:'#a8a69f', border:'#e4e2da', surf:'#fff'};
+function fitCanvas(cvs, h){
+  const r = cvs.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.max(1, Math.round(r.width * dpr));
+  cvs.width = w; cvs.height = Math.round(h * dpr);
+  cvs.style.height = h + 'px';
+  const ctx = cvs.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
+}
+function fx(v, d){ d = (d === undefined) ? 2 : d; return (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+const $ = id => document.getElementById(id);
+function bind(id, fn){ const el = $(id); el.addEventListener('input', () => fn(+el.value)); return el; }
+function btn(id, fn){ const el = $(id); if(el) el.addEventListener('click', () => fn(el)); return el; }
+function setStat(id, text, color){ const el = $(id); if(!el) return; el.textContent = text; if(color) el.style.color = color; }
+function arrow(ctx, x1, y1, x2, y2, color, lw, head){
+  lw = lw || 2; head = head || 8;
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(a - 0.4), y2 - head * Math.sin(a - 0.4));
+  ctx.lineTo(x2 - head * Math.cos(a + 0.4), y2 - head * Math.sin(a + 0.4));
+  ctx.closePath(); ctx.fill();
+}
+function rr(ctx, x, y, w, h, r){
+  if(w <= 0 || h <= 0) return;
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+const S = {};
+const cvs = $('cvs'), H = 360; let ctx;
+S['dist'] = 'bin';
+document.querySelectorAll('.btn-row[data-group]').forEach(row => {
+  row.addEventListener('click', e => {
+    const b = e.target.closest('.btn'); if(!b) return;
+    S[b.dataset.g] = b.dataset.v;
+    row.querySelectorAll('.btn').forEach(x => x.classList.toggle('active', x === b));
+    if(typeof onBtn === 'function') onBtn(b.dataset.g, b.dataset.v);
+    update();
+  });
+});
+
+function comb(n, k){ if(k < 0 || k > n) return 0; k = Math.min(k, n - k); let r = 1; for(let i = 0; i < k; i++) r = r * (n - i) / (i + 1); return r; }
+function draw(){
+  const W = cvs.getBoundingClientRect().width;
+  ctx.clearRect(0, 0, W, H);
+  const n = S.n, p = S.p, k = Math.min(S.k, 20), sig = S.sig;
+  ctx.textBaseline = 'middle';
+  const gx = 60, gy = 50, gw = Math.min(W * 0.62, 480), gh = 210;
+  if(S.dist === 'bin' || S.dist === 'hyper'){
+    let probs = [], E, D, label, kk;
+    if(S.dist === 'bin'){
+      label = '二项分布 B(' + n + ', ' + p.toFixed(2) + ')'; kk = Math.min(k, n);
+      for(let i = 0; i <= n; i++) probs.push(comb(n, i) * Math.pow(p, i) * Math.pow(1 - p, n - i));
+      E = n * p; D = n * p * (1 - p);
+    } else {
+      const N = 20, M = Math.max(1, Math.min(19, Math.round(p * 20))), draws = Math.min(n, 20);
+      label = '超几何分布 N = 20，M = ' + M + '，n = ' + draws; kk = Math.min(k, draws);
+      for(let i = 0; i <= draws; i++) probs.push(comb(M, i) * comb(N - M, draws - i) / comb(N, draws));
+      E = draws * M / N; D = draws * (M / N) * (1 - M / N) * (N - draws) / (N - 1);
+    }
+    const maxP = Math.max(...probs, 0.01);
+    const bw = gw / probs.length;
+    ctx.strokeStyle = C.ink2; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx, gy + gh); ctx.lineTo(gx + gw, gy + gh); ctx.stroke();
+    probs.forEach((pr, i) => {
+      const h = gh * pr / maxP, x = gx + i * bw;
+      ctx.fillStyle = i === kk ? C.teal : C.blue; ctx.globalAlpha = i === kk ? 1 : 0.72;
+      rr(ctx, x + bw * 0.18, gy + gh - h, bw * 0.64, h, 3); ctx.fill(); ctx.globalAlpha = 1;
+      if(probs.length <= 12 || i % 2 === 0){
+        ctx.fillStyle = C.ink3; ctx.font = "10px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center';
+        ctx.fillText(i, x + bw / 2, gy + gh + 14);
+      }
+    });
+    ctx.fillStyle = C.ink2; ctx.font = "11.5px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center';
+    ctx.fillText('取值 k', gx + gw / 2, gy + gh + 32);
+    const pk = probs[kk] || 0;
+    setStat('a', label, C.blue); setStat('b', E.toFixed(2), C.blue); setStat('c', D.toFixed(2), C.amber);
+    setStat('d', 'P(X = ' + kk + ') ≈ ' + pk.toFixed(4), C.teal);
+    ctx.fillStyle = C.ink; ctx.font = "bold 12px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'left';
+    ctx.fillText('概率分布列（柱高 = P(X = k)）', gx, 28);
+    ctx.fillStyle = C.ink2; ctx.font = "12px 'Noto Sans SC',sans-serif";
+    ctx.fillText(S.dist === 'bin' ? 'P(X = k) = C(n, k) pᵏ (1−p)ⁿ⁻ᵏ，E(X) = np，D(X) = np(1−p)' : 'P(X = k) = C(M,k)C(N−M,n−k) / C(N,n)，E(X) = nM/N', gx, 318);
+    ctx.fillStyle = C.ink3; ctx.font = "11.5px 'Noto Sans SC',sans-serif";
+    ctx.fillText(S.dist === 'bin' ? '二项分布：n 次独立重复试验中事件发生的次数，每次试验成功概率为 p。' : '超几何分布：从 N 件（含 M 件次品）中不放回抽取 n 件，抽到的次品数。', gx, H - 16);
+    $('fb').textContent = label + '：E(X) = ' + E.toFixed(2) + '，D(X) = ' + D.toFixed(2) + '，P(X = ' + kk + ') ≈ ' + pk.toFixed(4) + '。';
+  } else {
+    const x0 = k / 10;
+    const pdf = x => Math.exp(-x * x / (2 * sig * sig)) / (sig * Math.sqrt(2 * Math.PI));
+    const peak = pdf(0);
+    // 坐标
+    const cx = gx + gw / 2, yb = gy + gh, sx = gw / 8;
+    ctx.strokeStyle = C.ink2; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx, gy + gh); ctx.lineTo(gx + gw, gy + gh); ctx.stroke();
+    ctx.strokeStyle = C.ink3; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(gx, yb); ctx.lineTo(gx + gw, yb); ctx.stroke();
+    const X = x => cx + x * sx, Y = y => yb - y / peak * (gh - 24);
+    // 阴影区间 [-x0, x0]
+    let area = 0, steps = 400;
+    ctx.fillStyle = 'rgba(15,110,86,.18)'; ctx.beginPath(); ctx.moveTo(X(-x0), yb);
+    for(let i = 0; i <= steps; i++){
+      const x = -x0 + 2 * x0 * i / steps;
+      ctx.lineTo(X(x), Y(pdf(x)));
+      if(i > 0 && i < steps) area += pdf(x) * (2 * x0 / steps);
+    }
+    area += (pdf(-x0) + pdf(x0)) / 2 * (2 * x0 / steps);
+    ctx.lineTo(X(x0), yb); ctx.closePath(); ctx.fill();
+    // 曲线
+    ctx.strokeStyle = C.blue; ctx.lineWidth = 2.4; ctx.beginPath();
+    for(let i = 0; i <= 240; i++){
+      const x = -4 + 8 * i / 240;
+      i === 0 ? ctx.moveTo(X(x), Y(pdf(x))) : ctx.lineTo(X(x), Y(pdf(x)));
+    }
+    ctx.stroke();
+    // x 轴刻度
+    ctx.fillStyle = C.ink3; ctx.font = "10px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center';
+    [-4, -3, -2, -1, 0, 1, 2, 3, 4].forEach(v => ctx.fillText(v + 'σ', X(v * sig), yb + 14));
+    ctx.strokeStyle = C.teal; ctx.lineWidth = 1.4; ctx.setLineDash([4, 4]);
+    ctx.beginPath(); ctx.moveTo(X(-x0 * sig), yb); ctx.lineTo(X(-x0 * sig), Y(pdf(-x0 * sig))); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(X(x0 * sig), yb); ctx.lineTo(X(x0 * sig), Y(pdf(x0 * sig))); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = C.ink; ctx.font = "bold 12px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'left';
+    ctx.fillText('正态分布密度曲线 N(0, σ²)，σ = ' + sig.toFixed(1), gx, 28);
+    setStat('a', '正态分布 N(0, ' + sig.toFixed(1) + '²)', C.blue); setStat('b', '0', C.blue); setStat('c', sig.toFixed(1) + '² = ' + (sig * sig).toFixed(2), C.amber);
+    setStat('d', 'P(|X| ≤ ' + (x0 * sig).toFixed(2) + ') ≈ ' + area.toFixed(4), C.teal);
+    ctx.fillStyle = C.ink2; ctx.font = "12px 'Noto Sans SC',sans-serif";
+    ctx.fillText('P(μ − σ ≤ X ≤ μ + σ) ≈ 0.6827，P(μ − 2σ ≤ X ≤ μ + 2σ) ≈ 0.9545，P(μ − 3σ ≤ X ≤ μ + 3σ) ≈ 0.9973', gx, 322);
+    ctx.fillStyle = C.ink3; ctx.font = "11.5px 'Noto Sans SC',sans-serif";
+    ctx.fillText('正态曲线关于 x = μ 对称，σ 越大曲线越“矮胖”（越分散）；曲线与 x 轴围成的面积为 1。', gx, H - 16);
+    $('fb').textContent = 'N(0, ' + sig.toFixed(1) + '²) 中 P(|X| ≤ ' + (x0 * sig).toFixed(2) + ') ≈ ' + area.toFixed(4) + '；阴影面积即概率（总面积 = 1）。';
+  }
+}
+
+function update(){
+  S['n'] = +$('c_n').value; $('c_nV').textContent = $('c_n').value + '';
+  S['p'] = +$('c_p').value; $('c_pV').textContent = $('c_p').value + '';
+  S['k'] = +$('c_k').value; $('c_kV').textContent = $('c_k').value + '';
+  S['sig'] = +$('c_sig').value; $('c_sigV').textContent = $('c_sig').value + '';
+  if(typeof draw === 'function') draw();
+}
+$('c_n').addEventListener('input', update);
+$('c_p').addEventListener('input', update);
+$('c_k').addEventListener('input', update);
+$('c_sig').addEventListener('input', update);
+window.addEventListener('resize', () => { ctx = fitCanvas(cvs, H); update(); });
+ctx = fitCanvas(cvs, H);
+if(typeof init === 'function') init();
+update();
+
+(function(){
+  var enter = document.getElementById('clsEnter');
+  if(!enter) return;
+  var bar = document.getElementById('clsBar');
+  function hasExplain(){ return !!document.querySelector('.explain'); }
+  function syncExplain(){
+    var b = document.getElementById('clsExplain');
+    if(!b) return;
+    if(!hasExplain()){ b.style.display = 'none'; return; }
+    b.style.display = '';
+    var on = document.body.classList.contains('show-explain');
+    b.classList.toggle('on', on);
+    b.textContent = on ? '📖 收起讲解' : '📖 讲解';
+  }
+  function fireResize(){ setTimeout(function(){ window.dispatchEvent(new Event('resize')); }, 80); }
+  function enterClass(){
+    document.body.classList.add('classroom');
+    document.body.classList.remove('show-explain');
+    syncExplain(); fireResize();
+  }
+  function exitClass(){
+    document.body.classList.remove('classroom');
+    document.body.classList.remove('show-explain');
+    if(document.fullscreenElement && document.exitFullscreen){ document.exitFullscreen(); }
+    fireResize();
+  }
+  enter.addEventListener('click', enterClass);
+  document.getElementById('clsExit').addEventListener('click', exitClass);
+  document.getElementById('clsExplain').addEventListener('click', function(){
+    document.body.classList.toggle('show-explain'); syncExplain();
+  });
+  document.getElementById('clsReset').addEventListener('click', function(){
+    var bs = [].slice.call(document.querySelectorAll('button'));
+    var r = bs.find(function(b){ return /重置|↺|reset/i.test(b.textContent || '') && b.id !== 'clsReset'; });
+    if(r){ r.click(); } else { location.reload(); }
+  });
+  document.getElementById('clsFull').addEventListener('click', function(){
+    if(document.fullscreenElement){ document.exitFullscreen(); }
+    else if(document.documentElement.requestFullscreen){ document.documentElement.requestFullscreen().catch(function(){}); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && document.body.classList.contains('classroom') && !document.fullscreenElement){ exitClass(); }
+  });
+})();
+
+</script>
+</body>
+</html>
