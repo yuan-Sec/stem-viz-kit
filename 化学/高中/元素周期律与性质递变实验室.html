@@ -10,8 +10,6 @@
   <meta name="priority" content="A">
   <meta name="cognitive" content="归纳">
   <meta name="desc" content="沿同周期或同主族移动，观察原子结构、原子半径、金属性与非金属性的递变规律">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
   <style>
 
 :root{--bg:#f7f6f2;--surface:#fff;--ink:#1a1814;--ink2:#6b6860;--ink3:#a8a69f;--border:#e4e2da;--blue:#2a5c8f;--blue-light:#e8f0f8;--blue-dark:#0c447c;--teal:#0f6e56;--teal-light:#e1f5ee;--amber:#854f0b;--amber-light:#faeeda;--red:#b84040;--radius:12px;--radius-sm:8px;}
@@ -52,6 +50,24 @@ input[type=range]{accent-color:var(--blue);cursor:pointer;width:100%;}
 .explain-item h4{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:3px;letter-spacing:.02em;}
 .explain-item p{font-size:13px;line-height:1.75;color:var(--ink2);}
 .explain-item b{color:var(--ink);}
+
+/* ── 课堂模式 ── */
+.cls-enter{position:fixed;right:16px;bottom:16px;z-index:999;padding:9px 16px;border-radius:22px;border:2px solid var(--blue);background:#fff;color:var(--blue);font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 4px 14px rgba(42,92,143,.18);}
+.cls-enter:hover{background:var(--blue);color:#fff;}
+.cls-bar{display:none;position:fixed;right:14px;top:14px;z-index:1000;gap:6px;background:rgba(255,255,255,.95);border:1px solid var(--border);border-radius:24px;padding:5px 6px;box-shadow:0 4px 16px rgba(0,0,0,.12);}
+body.classroom .cls-bar{display:flex;}
+body.classroom .cls-enter{display:none;}
+body.classroom header{display:none;}
+body.classroom main{max-width:1120px;padding:58px 16px 24px;gap:10px;}
+body.classroom .math-link,body.classroom .note{display:none;}
+body.classroom .explain{display:none;}
+body.classroom.show-explain .explain{display:block;}
+body.classroom .explain summary{display:none;}
+.cls-btn{padding:6px 12px;border:1px solid var(--border);border-radius:18px;background:#fff;color:var(--ink2);font-size:12px;font-family:inherit;cursor:pointer;white-space:nowrap;}
+.cls-btn:hover{border-color:var(--blue);color:var(--blue);}
+.cls-btn.on{background:var(--blue);color:#fff;border-color:var(--blue);}
+.cls-exit{color:var(--red);border-color:#f0c9c9;}
+@media(max-width:560px){.cls-bar{right:8px;top:8px;flex-wrap:wrap;max-width:calc(100vw - 16px);}}
 @media(max-width:560px){
   header{padding:16px 14px 0;}
   h1{font-size:19px;}
@@ -91,6 +107,15 @@ input[type=range]{accent-color:var(--blue);cursor:pointer;width:100%;}
 <details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>元素的性质随核电荷数递增呈周期性变化，根本原因是原子核外电子排布呈周期性变化。同周期从左到右：核电荷数增大、电子层数不变，原子半径减小，失电子能力减弱、得电子能力增强，金属性减弱、非金属性增强；同主族从上到下：电子层数增多、原子半径增大，失电子能力增强，金属性增强、非金属性减弱。</p></div><div class="explain-item"><h4>操作与观察</h4><p>先选“同周期（第三周期）”，把滑杆从 Na 慢慢拖到 Cl，看左侧原子结构（最外层电子 1→7）和右侧三条性质条的变化；再切到“同主族（ⅠA）”“同主族（ⅦA）”，从上到下拖动，对比半径与金属性/非金属性的反向变化。</p></div><div class="explain-item"><h4>结论</h4><p>同周期从左到右：原子半径减小，金属性减弱，非金属性增强，最高价氧化物对应水化物碱性减弱、酸性增强（NaOH 强碱 → HClO₄ 最强酸）；同主族从上到下：原子半径增大，金属性增强（Li→Cs），非金属性减弱（F→I），气态氢化物稳定性减弱（HF>HCl>HBr>HI）。</p></div><div class="explain-item"><h4>易错点</h4><p>原子半径比较要先看电子层数，电子层数多的一般半径大（如 Li 152 pm < Na 186 pm）；同周期比较才是从左到右减小。F 没有正价，不存在“最高价含氧酸”，不要写成 HFO₄。金属性/非金属性强弱看的是失/得电子能力，不是单看最外层电子数；判断依据可用：与水或酸反应剧烈程度、最高价氧化物对应水化物的酸碱性、气态氢化物的稳定性。</p></div></div></details>
 <div class="math-link">🔗 数学连接：<a href="../../数学/初中/一次函数滑杆实验室.html" target="_blank">一次函数滑杆实验室</a> — 滑杆驱动数值与图形同步变化，这里用来体会“位置→性质”的单调递变</div>
 </main>
+
+<div id="clsBar" class="cls-bar">
+  <button class="cls-btn" id="clsExplain">📖 讲解</button>
+  <button class="cls-btn" id="clsReset">↺ 复位</button>
+  <button class="cls-btn" id="clsFull">⛶ 全屏</button>
+  <button class="cls-btn cls-exit" id="clsExit">✕ 退出</button>
+</div>
+<button id="clsEnter" class="cls-enter" title="全屏投屏，隐藏多余信息">🎬 课堂模式</button>
+
 <script>
 // PEDAGOGY V1 动态跃迁: 拖动滑杆沿周期表逐格移动，原子结构与性质条同步变化
 // PEDAGOGY V2 表征桥接: 原子结构示意图、半径/金属性/非金属性条形与文字结论同步
@@ -233,6 +258,52 @@ document.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', (
 window.addEventListener('resize', () => { ctx = fitCanvas(cvs, H); draw(); });
 ctx = fitCanvas(cvs, H);
 update();
+
+(function(){
+  var enter = document.getElementById('clsEnter');
+  if(!enter) return;
+  var bar = document.getElementById('clsBar');
+  function hasExplain(){ return !!document.querySelector('.explain'); }
+  function syncExplain(){
+    var b = document.getElementById('clsExplain');
+    if(!b) return;
+    if(!hasExplain()){ b.style.display = 'none'; return; }
+    b.style.display = '';
+    var on = document.body.classList.contains('show-explain');
+    b.classList.toggle('on', on);
+    b.textContent = on ? '📖 收起讲解' : '📖 讲解';
+  }
+  function fireResize(){ setTimeout(function(){ window.dispatchEvent(new Event('resize')); }, 80); }
+  function enterClass(){
+    document.body.classList.add('classroom');
+    document.body.classList.remove('show-explain');
+    syncExplain(); fireResize();
+  }
+  function exitClass(){
+    document.body.classList.remove('classroom');
+    document.body.classList.remove('show-explain');
+    if(document.fullscreenElement && document.exitFullscreen){ document.exitFullscreen(); }
+    fireResize();
+  }
+  enter.addEventListener('click', enterClass);
+  document.getElementById('clsExit').addEventListener('click', exitClass);
+  document.getElementById('clsExplain').addEventListener('click', function(){
+    document.body.classList.toggle('show-explain'); syncExplain();
+  });
+  document.getElementById('clsReset').addEventListener('click', function(){
+    var bs = [].slice.call(document.querySelectorAll('button'));
+    var r = bs.find(function(b){ return /重置|↺|reset/i.test(b.textContent || '') && b.id !== 'clsReset'; });
+    if(r){ r.click(); } else { location.reload(); }
+  });
+  document.getElementById('clsFull').addEventListener('click', function(){
+    if(document.fullscreenElement){ document.exitFullscreen(); }
+    else if(document.documentElement.requestFullscreen){ document.documentElement.requestFullscreen().catch(function(){}); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && document.body.classList.contains('classroom') && !document.fullscreenElement){ exitClass(); }
+  });
+})();
+
 </script>
 </body>
 </html>

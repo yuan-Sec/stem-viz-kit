@@ -10,8 +10,6 @@
   <meta name="priority" content="A">
   <meta name="cognitive" content="分解">
   <meta name="desc" content="通电分解水，观察正负极气体体积比 2:1，认识水的组成">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
   <style>
 
 :root{--bg:#f7f6f2;--surface:#fff;--ink:#1a1814;--ink2:#6b6860;--ink3:#a8a69f;--border:#e4e2da;--blue:#2a5c8f;--blue-light:#e8f0f8;--blue-dark:#0c447c;--teal:#0f6e56;--teal-light:#e1f5ee;--amber:#854f0b;--amber-light:#faeeda;--red:#b84040;--radius:12px;--radius-sm:8px;}
@@ -52,6 +50,24 @@ input[type=range]{accent-color:var(--blue);cursor:pointer;width:100%;}
 .explain-item h4{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:3px;letter-spacing:.02em;}
 .explain-item p{font-size:13px;line-height:1.75;color:var(--ink2);}
 .explain-item b{color:var(--ink);}
+
+/* ── 课堂模式 ── */
+.cls-enter{position:fixed;right:16px;bottom:16px;z-index:999;padding:9px 16px;border-radius:22px;border:2px solid var(--blue);background:#fff;color:var(--blue);font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 4px 14px rgba(42,92,143,.18);}
+.cls-enter:hover{background:var(--blue);color:#fff;}
+.cls-bar{display:none;position:fixed;right:14px;top:14px;z-index:1000;gap:6px;background:rgba(255,255,255,.95);border:1px solid var(--border);border-radius:24px;padding:5px 6px;box-shadow:0 4px 16px rgba(0,0,0,.12);}
+body.classroom .cls-bar{display:flex;}
+body.classroom .cls-enter{display:none;}
+body.classroom header{display:none;}
+body.classroom main{max-width:1120px;padding:58px 16px 24px;gap:10px;}
+body.classroom .math-link,body.classroom .note{display:none;}
+body.classroom .explain{display:none;}
+body.classroom.show-explain .explain{display:block;}
+body.classroom .explain summary{display:none;}
+.cls-btn{padding:6px 12px;border:1px solid var(--border);border-radius:18px;background:#fff;color:var(--ink2);font-size:12px;font-family:inherit;cursor:pointer;white-space:nowrap;}
+.cls-btn:hover{border-color:var(--blue);color:var(--blue);}
+.cls-btn.on{background:var(--blue);color:#fff;border-color:var(--blue);}
+.cls-exit{color:var(--red);border-color:#f0c9c9;}
+@media(max-width:560px){.cls-bar{right:8px;top:8px;flex-wrap:wrap;max-width:calc(100vw - 16px);}}
 @media(max-width:560px){
   header{padding:16px 14px 0;}
   h1{font-size:19px;}
@@ -87,6 +103,15 @@ input[type=range]{accent-color:var(--blue);cursor:pointer;width:100%;}
 <details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>电解水：2H₂O --通电--> 2H₂↑ + O₂↑。负极产生氢气、正极产生氧气，体积比 V(H₂):V(O₂)=2:1（质量比 1:8）。实验证明水由氢、氧两种元素组成。</p></div><div class="explain-item"><h4>操作与观察</h4><p>点“通电”或拖动电解时间滑杆，观察两极气泡、管内气体体积与 2:1 的体积比读数；也可手动拖到不同时间看比例是否保持。</p></div><div class="explain-item"><h4>结论</h4><p>正氧负氢、氢二氧一：负极气体体积是正极的 2 倍；O₂ 能使带火星木条复燃，H₂ 能燃烧产生淡蓝色火焰；水分解说明水不是一种元素，而是由氢、氧元素组成的化合物。</p></div><div class="explain-item"><h4>易错点</h4><p>水中加少量 Na₂SO₄ 或 NaOH 是为了增强导电性，不是改变生成物；电解水是化学变化（分子改变），而水的蒸发/蒸馏是物理变化；氧气体积偏小可能是因为氧气微溶于水或电极被氧化消耗。</p></div></div></details>
 <div class="math-link">🔗 数学连接：<a href="../../数学/小学/分数条比较器.html" target="_blank">分数条比较器</a> — H₂ 与 O₂ 体积比 2:1，用分数条看“部分与整体”的比例关系</div>
 </main>
+
+<div id="clsBar" class="cls-bar">
+  <button class="cls-btn" id="clsExplain">📖 讲解</button>
+  <button class="cls-btn" id="clsReset">↺ 复位</button>
+  <button class="cls-btn" id="clsFull">⛶ 全屏</button>
+  <button class="cls-btn cls-exit" id="clsExit">✕ 退出</button>
+</div>
+<button id="clsEnter" class="cls-enter" title="全屏投屏，隐藏多余信息">🎬 课堂模式</button>
+
 <script>
 // PEDAGOGY V1 动态跃迁: 通电后两极气泡与气体体积连续增长
 // PEDAGOGY V2 表征桥接: 两极气体体积、比例读数与化学方程式同步
@@ -211,6 +236,52 @@ $('playBtn').addEventListener('click', () => { if(t >= 20) t = 0; playing = !pla
 $('resetBtn').addEventListener('click', () => { t = 0; playing = false; $('tSl').value = 0; update(); });
 window.addEventListener('resize', () => { ctx = fitCanvas(cvs, H); draw(); });
 init();
+
+(function(){
+  var enter = document.getElementById('clsEnter');
+  if(!enter) return;
+  var bar = document.getElementById('clsBar');
+  function hasExplain(){ return !!document.querySelector('.explain'); }
+  function syncExplain(){
+    var b = document.getElementById('clsExplain');
+    if(!b) return;
+    if(!hasExplain()){ b.style.display = 'none'; return; }
+    b.style.display = '';
+    var on = document.body.classList.contains('show-explain');
+    b.classList.toggle('on', on);
+    b.textContent = on ? '📖 收起讲解' : '📖 讲解';
+  }
+  function fireResize(){ setTimeout(function(){ window.dispatchEvent(new Event('resize')); }, 80); }
+  function enterClass(){
+    document.body.classList.add('classroom');
+    document.body.classList.remove('show-explain');
+    syncExplain(); fireResize();
+  }
+  function exitClass(){
+    document.body.classList.remove('classroom');
+    document.body.classList.remove('show-explain');
+    if(document.fullscreenElement && document.exitFullscreen){ document.exitFullscreen(); }
+    fireResize();
+  }
+  enter.addEventListener('click', enterClass);
+  document.getElementById('clsExit').addEventListener('click', exitClass);
+  document.getElementById('clsExplain').addEventListener('click', function(){
+    document.body.classList.toggle('show-explain'); syncExplain();
+  });
+  document.getElementById('clsReset').addEventListener('click', function(){
+    var bs = [].slice.call(document.querySelectorAll('button'));
+    var r = bs.find(function(b){ return /重置|↺|reset/i.test(b.textContent || '') && b.id !== 'clsReset'; });
+    if(r){ r.click(); } else { location.reload(); }
+  });
+  document.getElementById('clsFull').addEventListener('click', function(){
+    if(document.fullscreenElement){ document.exitFullscreen(); }
+    else if(document.documentElement.requestFullscreen){ document.documentElement.requestFullscreen().catch(function(){}); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && document.body.classList.contains('classroom') && !document.fullscreenElement){ exitClass(); }
+  });
+})();
+
 </script>
 </body>
 </html>

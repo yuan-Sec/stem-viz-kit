@@ -47,6 +47,24 @@ input[type=range]{accent-color:var(--blue);cursor:pointer;width:100%;}
 .explain-item h4{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:3px;letter-spacing:.02em;}
 .explain-item p{font-size:13px;line-height:1.75;color:var(--ink2);}
 .explain-item b{color:var(--ink);}
+
+/* ── 课堂模式 ── */
+.cls-enter{position:fixed;right:16px;bottom:16px;z-index:999;padding:9px 16px;border-radius:22px;border:2px solid var(--blue);background:#fff;color:var(--blue);font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 4px 14px rgba(42,92,143,.18);}
+.cls-enter:hover{background:var(--blue);color:#fff;}
+.cls-bar{display:none;position:fixed;right:14px;top:14px;z-index:1000;gap:6px;background:rgba(255,255,255,.95);border:1px solid var(--border);border-radius:24px;padding:5px 6px;box-shadow:0 4px 16px rgba(0,0,0,.12);}
+body.classroom .cls-bar{display:flex;}
+body.classroom .cls-enter{display:none;}
+body.classroom header{display:none;}
+body.classroom main{max-width:1120px;padding:58px 16px 24px;gap:10px;}
+body.classroom .math-link,body.classroom .note{display:none;}
+body.classroom .explain{display:none;}
+body.classroom.show-explain .explain{display:block;}
+body.classroom .explain summary{display:none;}
+.cls-btn{padding:6px 12px;border:1px solid var(--border);border-radius:18px;background:#fff;color:var(--ink2);font-size:12px;font-family:inherit;cursor:pointer;white-space:nowrap;}
+.cls-btn:hover{border-color:var(--blue);color:var(--blue);}
+.cls-btn.on{background:var(--blue);color:#fff;border-color:var(--blue);}
+.cls-exit{color:var(--red);border-color:#f0c9c9;}
+@media(max-width:560px){.cls-bar{right:8px;top:8px;flex-wrap:wrap;max-width:calc(100vw - 16px);}}
 @media(max-width:560px){
   header{padding:16px 14px 0;}
   h1{font-size:19px;}
@@ -98,6 +116,53 @@ function rr(ctx, x, y, w, h, r){
 }
 """
 
+CLASSROOM_JS = r"""
+(function(){
+  var enter = document.getElementById('clsEnter');
+  if(!enter) return;
+  var bar = document.getElementById('clsBar');
+  function hasExplain(){ return !!document.querySelector('.explain'); }
+  function syncExplain(){
+    var b = document.getElementById('clsExplain');
+    if(!b) return;
+    if(!hasExplain()){ b.style.display = 'none'; return; }
+    b.style.display = '';
+    var on = document.body.classList.contains('show-explain');
+    b.classList.toggle('on', on);
+    b.textContent = on ? '📖 收起讲解' : '📖 讲解';
+  }
+  function fireResize(){ setTimeout(function(){ window.dispatchEvent(new Event('resize')); }, 80); }
+  function enterClass(){
+    document.body.classList.add('classroom');
+    document.body.classList.remove('show-explain');
+    syncExplain(); fireResize();
+  }
+  function exitClass(){
+    document.body.classList.remove('classroom');
+    document.body.classList.remove('show-explain');
+    if(document.fullscreenElement && document.exitFullscreen){ document.exitFullscreen(); }
+    fireResize();
+  }
+  enter.addEventListener('click', enterClass);
+  document.getElementById('clsExit').addEventListener('click', exitClass);
+  document.getElementById('clsExplain').addEventListener('click', function(){
+    document.body.classList.toggle('show-explain'); syncExplain();
+  });
+  document.getElementById('clsReset').addEventListener('click', function(){
+    var bs = [].slice.call(document.querySelectorAll('button'));
+    var r = bs.find(function(b){ return /重置|↺|reset/i.test(b.textContent || '') && b.id !== 'clsReset'; });
+    if(r){ r.click(); } else { location.reload(); }
+  });
+  document.getElementById('clsFull').addEventListener('click', function(){
+    if(document.fullscreenElement){ document.exitFullscreen(); }
+    else if(document.documentElement.requestFullscreen){ document.documentElement.requestFullscreen().catch(function(){}); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && document.body.classList.contains('classroom') && !document.fullscreenElement){ exitClass(); }
+  });
+})();
+"""
+
 HTML = r"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -110,8 +175,6 @@ HTML = r"""<!DOCTYPE html>
   <meta name="priority" content="{{priority}}">
   <meta name="cognitive" content="{{cognitive}}">
   <meta name="desc" content="{{desc}}">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
   <style>
 {{css}}
 {{extra_style}}
@@ -128,10 +191,20 @@ HTML = r"""<!DOCTYPE html>
 {{explain}}
 {{mathlink}}
 </main>
+
+<div id="clsBar" class="cls-bar">
+  <button class="cls-btn" id="clsExplain">📖 讲解</button>
+  <button class="cls-btn" id="clsReset">↺ 复位</button>
+  <button class="cls-btn" id="clsFull">⛶ 全屏</button>
+  <button class="cls-btn cls-exit" id="clsExit">✕ 退出</button>
+</div>
+<button id="clsEnter" class="cls-enter" title="全屏投屏，隐藏多余信息">🎬 课堂模式</button>
+
 <script>
 // PEDAGOGY {{pedagogy}}
 {{common_js}}
 {{script}}
+{{classroom_js}}
 </script>
 </body>
 </html>
@@ -175,6 +248,7 @@ def render(t):
         '{{pedagogy}}': t['pedagogy'],
         '{{common_js}}': COMMON_JS,
         '{{script}}': t['script'],
+        '{{classroom_js}}': CLASSROOM_JS,
     }
     for k, v in mapping.items():
         html = html.replace(k, v)

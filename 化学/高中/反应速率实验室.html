@@ -10,8 +10,6 @@
   <meta name="priority" content="A">
   <meta name="cognitive" content="比较">
   <meta name="desc" content="调节过氧化氢浓度、温度与催化剂，观察气泡快慢与 V-t 曲线，理解浓度、温度、催化剂对速率的影响">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
   <style>
 
 :root{--bg:#f7f6f2;--surface:#fff;--ink:#1a1814;--ink2:#6b6860;--ink3:#a8a69f;--border:#e4e2da;--blue:#2a5c8f;--blue-light:#e8f0f8;--blue-dark:#0c447c;--teal:#0f6e56;--teal-light:#e1f5ee;--amber:#854f0b;--amber-light:#faeeda;--red:#b84040;--radius:12px;--radius-sm:8px;}
@@ -52,6 +50,24 @@ input[type=range]{accent-color:var(--blue);cursor:pointer;width:100%;}
 .explain-item h4{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:3px;letter-spacing:.02em;}
 .explain-item p{font-size:13px;line-height:1.75;color:var(--ink2);}
 .explain-item b{color:var(--ink);}
+
+/* ── 课堂模式 ── */
+.cls-enter{position:fixed;right:16px;bottom:16px;z-index:999;padding:9px 16px;border-radius:22px;border:2px solid var(--blue);background:#fff;color:var(--blue);font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 4px 14px rgba(42,92,143,.18);}
+.cls-enter:hover{background:var(--blue);color:#fff;}
+.cls-bar{display:none;position:fixed;right:14px;top:14px;z-index:1000;gap:6px;background:rgba(255,255,255,.95);border:1px solid var(--border);border-radius:24px;padding:5px 6px;box-shadow:0 4px 16px rgba(0,0,0,.12);}
+body.classroom .cls-bar{display:flex;}
+body.classroom .cls-enter{display:none;}
+body.classroom header{display:none;}
+body.classroom main{max-width:1120px;padding:58px 16px 24px;gap:10px;}
+body.classroom .math-link,body.classroom .note{display:none;}
+body.classroom .explain{display:none;}
+body.classroom.show-explain .explain{display:block;}
+body.classroom .explain summary{display:none;}
+.cls-btn{padding:6px 12px;border:1px solid var(--border);border-radius:18px;background:#fff;color:var(--ink2);font-size:12px;font-family:inherit;cursor:pointer;white-space:nowrap;}
+.cls-btn:hover{border-color:var(--blue);color:var(--blue);}
+.cls-btn.on{background:var(--blue);color:#fff;border-color:var(--blue);}
+.cls-exit{color:var(--red);border-color:#f0c9c9;}
+@media(max-width:560px){.cls-bar{right:8px;top:8px;flex-wrap:wrap;max-width:calc(100vw - 16px);}}
 @media(max-width:560px){
   header{padding:16px 14px 0;}
   h1{font-size:19px;}
@@ -101,6 +117,15 @@ input[type=range]{accent-color:var(--blue);cursor:pointer;width:100%;}
 <details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>H₂O₂ 分解：2H₂O₂ → 2H₂O + O₂↑；增大浓度、升高温度、加入 MnO₂ 催化剂，都能加快反应速率。</p></div><div class="explain-item"><h4>操作与观察</h4><p>调节 H₂O₂ 浓度与温度、点“加入 MnO₂ 催化剂”，看气泡快慢与收集 O₂ 的曲线。</p></div><div class="explain-item"><h4>结论</h4><p>升温、增大浓度、加催化剂都使反应加快；催化剂降低活化能，但不改变生成物的总量。</p></div><div class="explain-item"><h4>易错点</h4><p>催化剂不改变产率；速率快慢不等于平衡移动；固体表面积、气体压强也会影响速率。</p></div></div></details>
 <div class="math-link">🔗 数学连接：<a href="../../数学/高中/指数增长衰减模拟器.html" target="_blank">指数增长衰减模拟器</a> — V(t)=Vmax(1−e^(−kt)) 是趋于上限的指数曲线，k 越大越快接近 Vmax</div>
 </main>
+
+<div id="clsBar" class="cls-bar">
+  <button class="cls-btn" id="clsExplain">📖 讲解</button>
+  <button class="cls-btn" id="clsReset">↺ 复位</button>
+  <button class="cls-btn" id="clsFull">⛶ 全屏</button>
+  <button class="cls-btn cls-exit" id="clsExit">✕ 退出</button>
+</div>
+<button id="clsEnter" class="cls-enter" title="全屏投屏，隐藏多余信息">🎬 课堂模式</button>
+
 <script>
 // PEDAGOGY V1 动态跃迁: 速率随条件变化，静态图无法展示"快慢"
 // PEDAGOGY V2 表征桥接: 气泡、V-t 曲线、速率倍数同步更新
@@ -289,6 +314,52 @@ function setup(){ ctx = fitCanvas(cvs, H); draw(); }
 window.addEventListener('resize', setup);
 setup();
 raf = requestAnimationFrame(loop);
+
+
+(function(){
+  var enter = document.getElementById('clsEnter');
+  if(!enter) return;
+  var bar = document.getElementById('clsBar');
+  function hasExplain(){ return !!document.querySelector('.explain'); }
+  function syncExplain(){
+    var b = document.getElementById('clsExplain');
+    if(!b) return;
+    if(!hasExplain()){ b.style.display = 'none'; return; }
+    b.style.display = '';
+    var on = document.body.classList.contains('show-explain');
+    b.classList.toggle('on', on);
+    b.textContent = on ? '📖 收起讲解' : '📖 讲解';
+  }
+  function fireResize(){ setTimeout(function(){ window.dispatchEvent(new Event('resize')); }, 80); }
+  function enterClass(){
+    document.body.classList.add('classroom');
+    document.body.classList.remove('show-explain');
+    syncExplain(); fireResize();
+  }
+  function exitClass(){
+    document.body.classList.remove('classroom');
+    document.body.classList.remove('show-explain');
+    if(document.fullscreenElement && document.exitFullscreen){ document.exitFullscreen(); }
+    fireResize();
+  }
+  enter.addEventListener('click', enterClass);
+  document.getElementById('clsExit').addEventListener('click', exitClass);
+  document.getElementById('clsExplain').addEventListener('click', function(){
+    document.body.classList.toggle('show-explain'); syncExplain();
+  });
+  document.getElementById('clsReset').addEventListener('click', function(){
+    var bs = [].slice.call(document.querySelectorAll('button'));
+    var r = bs.find(function(b){ return /重置|↺|reset/i.test(b.textContent || '') && b.id !== 'clsReset'; });
+    if(r){ r.click(); } else { location.reload(); }
+  });
+  document.getElementById('clsFull').addEventListener('click', function(){
+    if(document.fullscreenElement){ document.exitFullscreen(); }
+    else if(document.documentElement.requestFullscreen){ document.documentElement.requestFullscreen().catch(function(){}); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && document.body.classList.contains('classroom') && !document.fullscreenElement){ exitClass(); }
+  });
+})();
 
 </script>
 </body>

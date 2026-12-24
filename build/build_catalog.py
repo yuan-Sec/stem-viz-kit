@@ -6,6 +6,8 @@ import json
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import textbook_map  # noqa: E402
 ROOT = os.path.dirname(HERE)
 
 META_KEYS = ['grade', 'topic', 'difficulty', 'priority', 'cognitive', 'desc']
@@ -21,6 +23,10 @@ def parse_tool(path):
     parts = rel.split('/')
     subject = parts[0]
     grade = metas.get('grade') or (parts[1] if len(parts) > 2 else '')
+    if subject in ('物理', '化学'):
+        book, chapter, section, bo, co = textbook_map.lookup(rel)
+    else:
+        book, chapter, section, bo, co = grade, metas.get('topic', ''), '', 0, 0
     return {
         'file': rel,
         'title': title,
@@ -32,6 +38,12 @@ def parse_tool(path):
         'cogn': metas.get('cognitive', ''),
         'desc': metas.get('desc', ''),
         'explain': 'class="explain"' in s,
+        'book': book,
+        'chapter': chapter,
+        'section': section,
+        'bookOrder': bo,
+        'chapterOrder': co,
+        'edition': textbook_map.EDITION.get((subject, grade), ''),
     }
 
 
@@ -65,6 +77,11 @@ def main():
     missing = [t['file'] for t in tools if not all([t['topic'], t['diff'], t['prio'], t['cogn'], t['desc'], t['grade']])]
     if missing:
         print('missing meta:', missing)
+    no_book = [t['file'] for t in tools if t['subject'] in ('物理', '化学') and not t['chapter']]
+    if no_book:
+        print('missing textbook map:', no_book)
+    else:
+        print('textbook mapped:', sum(1 for t in tools if t['subject'] in ('物理', '化学')))
 
 
 if __name__ == '__main__':

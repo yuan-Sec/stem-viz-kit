@@ -4,8 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>数学 · 物理 · 化学 可视化工具总目录</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
   <style>
     :root{
       --bg:#f7f6f2;--surface:#fff;--ink:#1a1814;--ink2:#6b6860;--ink3:#a8a69f;
@@ -104,10 +102,53 @@
     body.view-grid .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));padding:16px 20px;gap:14px;}
     body.view-grid .thumb{height:175px;}
     body.view-grid .sort-row{max-width:none;}
+    /* ── 按教材选课 ── */
+    .mode-row{margin-left:auto;display:flex;gap:6px;}
+    .mode-btn{display:flex;align-items:center;gap:5px;padding:6px 14px;border:2px solid var(--border);border-radius:20px;font-size:13px;font-family:inherit;cursor:pointer;background:var(--surface);color:var(--ink2);transition:all .2s;white-space:nowrap;font-weight:700;}
+    .mode-btn.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+    body.mode-book .filter-row{display:none;}
+    .book-workspace{flex:1;display:none;overflow:hidden;min-height:0;}
+    body.mode-book .book-workspace{display:flex;}
+    body.mode-book .workspace{display:none;}
+    .book-side{width:320px;flex-shrink:0;border-right:1px solid var(--border);background:var(--surface);display:flex;flex-direction:column;overflow:hidden;}
+    .book-side-head{padding:12px 14px 10px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:8px;}
+    .book-subj,.book-grade{display:flex;gap:5px;flex-wrap:wrap;}
+    .book-subj button,.book-grade button{padding:4px 11px;border:2px solid var(--border);border-radius:20px;font-size:12px;font-family:inherit;cursor:pointer;background:var(--surface);color:var(--ink2);transition:all .2s;}
+    .book-subj button.active{background:var(--ink);color:#fff;border-color:var(--ink);}
+    .book-grade button.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+    .book-tree{flex:1;overflow-y:auto;padding:8px 10px 20px;}
+    .book-group{font-size:12px;font-weight:700;color:var(--ink2);padding:10px 6px 4px;letter-spacing:.02em;border-bottom:1px solid var(--border);margin-bottom:4px;}
+    .book-chap{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;padding:7px 9px;border:1px solid transparent;border-radius:8px;font-size:12px;font-family:inherit;cursor:pointer;background:none;color:var(--ink);line-height:1.45;transition:background .15s,border-color .15s;}
+    .book-chap:hover{background:var(--bg);}
+    .book-chap.active{background:var(--blue-light);border-color:#b8cfe8;color:var(--blue-dark);font-weight:700;}
+    .book-chap .cnt{font-size:10px;font-family:'JetBrains Mono',monospace;color:var(--ink2);background:var(--bg);border-radius:10px;padding:1px 7px;flex-shrink:0;}
+    .book-chap.active .cnt{background:#fff;color:var(--blue);}
+    .book-main{flex:1;overflow-y:auto;padding:18px 24px 40px;min-width:0;}
+    .book-head{margin-bottom:14px;}
+    .book-head .bk-crumb{font-size:12px;color:var(--ink2);margin-bottom:4px;}
+    .book-head h2{font-size:20px;font-weight:700;}
+    .book-head .bk-hint{font-size:12px;color:var(--ink3);margin-top:6px;line-height:1.7;}
+    .book-list{display:flex;flex-direction:column;gap:10px;max-width:920px;}
+    .book-tool{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;display:flex;align-items:center;gap:14px;transition:border-color .15s,box-shadow .15s;}
+    .book-tool:hover{border-color:#b8cfe8;box-shadow:0 2px 10px rgba(42,92,143,.08);}
+    .bt-main{flex:1;min-width:0;}
+    .bt-title{font-size:15px;font-weight:700;line-height:1.4;display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+    .bt-section{font-size:12px;color:var(--blue);margin-top:2px;}
+    .bt-desc{font-size:12px;color:var(--ink2);line-height:1.6;margin-top:4px;}
+    .bt-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px;}
+    .bt-play{flex-shrink:0;padding:9px 18px;border:none;border-radius:22px;background:var(--blue);color:#fff;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;transition:background .15s;white-space:nowrap;}
+    .bt-play:hover{background:var(--blue-dark);}
+    .bt-open{flex-shrink:0;font-size:12px;color:var(--ink2);text-decoration:none;padding:6px 8px;}
+    .bt-open:hover{color:var(--blue);}
     @media(max-width:720px){
       .preview-panel{display:none!important;}
       .card-panel{width:100%;border-right:none;}
       header{padding:12px 14px;}
+      .book-workspace{flex-direction:column;}
+      .book-side{width:100%;max-height:42vh;border-right:none;border-bottom:1px solid var(--border);}
+      .book-main{padding:12px 14px 30px;}
+      .book-tool{flex-direction:column;align-items:stretch;}
+      .mode-row{margin-left:0;}
     }
     @media(min-width:721px){
       .preview-modal{display:none!important;}
@@ -121,9 +162,13 @@
       <h1>🔬 数学 · 物理 · 化学 可视化工具总目录</h1>
       <span class="count-badge" id="countBadge">加载中…</span>
       <span class="subj-stats" id="subjStats"></span>
+      <div class="mode-row">
+        <button class="mode-btn active" data-mode="all" onclick="setMode('all')">🔍 全部工具</button>
+        <button class="mode-btn" data-mode="book" onclick="setMode('book')">📚 按教材选课</button>
+      </div>
     </div>
     <div class="search-row">
-      <input class="search-box" id="searchInput" type="text" placeholder="搜索工具名称、描述或知识点...">
+      <input class="search-box" id="searchInput" type="text" placeholder="搜索工具名称、描述、知识点或教材章节...">
     </div>
     <div class="filter-row">
       <span class="filter-lbl">学科：</span>
@@ -196,6 +241,21 @@
   </div>
 </div>
 
+
+<div class="book-workspace" id="bookView">
+  <aside class="book-side">
+    <div class="book-side-head">
+      <div class="book-subj" id="bookSubj"></div>
+      <div class="book-grade" id="bookGrade"></div>
+    </div>
+    <div class="book-tree" id="bookTree"></div>
+  </aside>
+  <section class="book-main">
+    <div class="book-head" id="bookHead"></div>
+    <div class="book-list" id="bookList"></div>
+  </section>
+</div>
+
 <div class="preview-modal" id="previewModal">
   <div class="modal-bar">
     <span class="modal-title" id="modalTitle"></span>
@@ -216,7 +276,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "比较",
   "desc": "点阵旋转演示乘法交换律，理解几行几列与几个几的关系",
-  "explain": false
+  "explain": false,
+  "book": "小学",
+  "chapter": "乘法",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/小学/人民币购物找零.html",
@@ -228,7 +294,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "模拟",
   "desc": "超市购物模拟：选商品→算总价→选择付钱面值→动画显示找零过程",
-  "explain": false
+  "explain": false,
+  "book": "小学",
+  "chapter": "人民币",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/小学/位值系统积木.html",
@@ -240,7 +312,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "分解",
   "desc": "用积木直观展示个十百位的位值概念，理解数的组成",
-  "explain": false
+  "explain": false,
+  "book": "小学",
+  "chapter": "数与运算",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/小学/凑十法与破十法.html",
@@ -252,7 +330,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "变换",
   "desc": "动画演示凑十法（进位加法）与破十法（退位减法）的操作过程",
-  "explain": false
+  "explain": false,
+  "book": "小学",
+  "chapter": "加减法",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/小学/分数条比较器.html",
@@ -264,7 +348,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "比较",
   "desc": "用等长分数条直观比较分数大小，理解分子分母对大小的影响",
-  "explain": false
+  "explain": false,
+  "book": "小学",
+  "chapter": "分数",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/小学/同分母分数比较.html",
@@ -276,7 +366,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "比较",
   "desc": "分数条长度可视化比较同分母分数大小，直观理解分子越大分数越大",
-  "explain": false
+  "explain": false,
+  "book": "小学",
+  "chapter": "分数",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/小学/周长走边框.html",
@@ -288,7 +384,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "累积",
   "desc": "小虫沿矩形边行走，逐段累加边长，直观理解周长的含义",
-  "explain": false
+  "explain": false,
+  "book": "小学",
+  "chapter": "周长",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/小学/坐标寻宝初步.html",
@@ -300,7 +402,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "投影",
   "desc": "在坐标系中点击找宝藏，建立(x,y)坐标与位置的直觉联系",
-  "explain": false
+  "explain": false,
+  "book": "小学",
+  "chapter": "坐标系",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/小学/小数数轴放大镜.html",
@@ -312,7 +420,13 @@ const TOOLS = [
   "prio": "B",
   "cogn": "缩放",
   "desc": "用局部放大数轴理解小数的位置，感受0到1之间的结构",
-  "explain": false
+  "explain": false,
+  "book": "小学",
+  "chapter": "小数",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/小学/平均分与除法.html",
@@ -324,7 +438,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "分解",
   "desc": "动画演示糖果平均分组，理解除法是等分的过程",
-  "explain": false
+  "explain": false,
+  "book": "小学",
+  "chapter": "除法",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/小学/平行四边形三角形面积剪拼.html",
@@ -336,7 +456,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "分解",
   "desc": "动画演示平行四边形剪拼成长方形、三角形剪拼成平行四边形，公式从几何变换中自然涌现",
-  "explain": false
+  "explain": false,
+  "book": "小学",
+  "chapter": "面积",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/小学/披萨分数实验室.html",
@@ -348,7 +474,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "分解",
   "desc": "切分圆形披萨理解分数，拖动扇形体会分子分母含义",
-  "explain": false
+  "explain": false,
+  "book": "小学",
+  "chapter": "分数",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/小学/数数与数量对应.html",
@@ -360,7 +492,13 @@ const TOOLS = [
   "prio": "B",
   "cogn": "比较",
   "desc": "点击苹果逐个计数，数字与实物一一对应高亮，建立数量与符号的直觉联系",
-  "explain": false
+  "explain": false,
+  "book": "小学",
+  "chapter": "数与运算",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/小学/数的分解与组成.html",
@@ -372,7 +510,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "分解",
   "desc": "拖动分割线把一排方块分成两组，先操作再看算式，理解数的分解与守恒",
-  "explain": false
+  "explain": false,
+  "book": "小学",
+  "chapter": "数与运算",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/小学/数轴跳跃加减法.html",
@@ -384,7 +528,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "变换",
   "desc": "角色在数轴上跳跃演示加减法，建立数轴位置与运算的直觉联系",
-  "explain": false
+  "explain": false,
+  "book": "小学",
+  "chapter": "加减法",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/小学/时间与钟表.html",
@@ -396,7 +546,13 @@ const TOOLS = [
   "prio": "B",
   "cogn": "变换",
   "desc": "拖动时针分针设置时刻，数字时间与表盘实时联动，整点/半点/一刻概念可视化",
-  "explain": false
+  "explain": false,
+  "book": "小学",
+  "chapter": "时间",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/小学/有余数除法.html",
@@ -408,7 +564,13 @@ const TOOLS = [
   "prio": "B",
   "cogn": "分解",
   "desc": "动画演示带余数的分组过程，理解余数的含义",
-  "explain": false
+  "explain": false,
+  "book": "小学",
+  "chapter": "除法",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/小学/条形图生成器.html",
@@ -420,7 +582,13 @@ const TOOLS = [
   "prio": "B",
   "cogn": "比较",
   "desc": "输入数据自动生成条形图，拖动条高改变数值，理解数据→图表的对应关系",
-  "explain": false
+  "explain": false,
+  "book": "小学",
+  "chapter": "统计与图表",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/小学/百分数折扣模拟器.html",
@@ -432,7 +600,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "缩放",
   "desc": "商品打折购物情境，直观理解百分数与折扣的关系",
-  "explain": false
+  "explain": false,
+  "book": "小学",
+  "chapter": "百分数",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/小学/规律接龙.html",
@@ -444,7 +618,13 @@ const TOOLS = [
   "prio": "B",
   "cogn": "比较",
   "desc": "发现数字或图形规律，预测下一项，训练模式识别思维",
-  "explain": false
+  "explain": false,
+  "book": "小学",
+  "chapter": "规律与代数",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/小学/角度测量器.html",
@@ -456,7 +636,13 @@ const TOOLS = [
   "prio": "B",
   "cogn": "变换",
   "desc": "拖动角的一条边，用量角器联动展示角的大小变化",
-  "explain": false
+  "explain": false,
+  "book": "小学",
+  "chapter": "图形与几何",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/小学/进位加减法.html",
@@ -468,7 +654,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "变换",
   "desc": "动态竖式展示进位与退位过程，理解十进制进退位的本质",
-  "explain": false
+  "explain": false,
+  "book": "小学",
+  "chapter": "加减法",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/小学/面积铺砖模型.html",
@@ -480,7 +672,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "累积",
   "desc": "用单位方格铺满矩形，理解面积=长×宽的几何本质",
-  "explain": false
+  "explain": false,
+  "book": "小学",
+  "chapter": "面积",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/初中/一次函数滑杆实验室.html",
@@ -492,7 +690,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "变换",
   "desc": "k/b滑杆联动直线图形、值表和公式，理解一次函数参数意义",
-  "explain": false
+  "explain": false,
+  "book": "初中",
+  "chapter": "函数",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/初中/三角函数坡度.html",
@@ -504,7 +708,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "比较",
   "desc": "拖动坡度角，实时显示sin/cos/tan的值和直角三角形，建立三角函数的直觉",
-  "explain": false
+  "explain": false,
+  "book": "初中",
+  "chapter": "三角函数",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/初中/不等式数轴工具.html",
@@ -516,7 +726,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "比较",
   "desc": "用数轴高亮区间展示不等式解集，理解解集与数轴的对应",
-  "explain": false
+  "explain": false,
+  "book": "初中",
+  "chapter": "不等式",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/初中/二元方程组交点.html",
@@ -528,7 +744,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "比较",
   "desc": "两直线实时联动，交点就是方程组的解，理解代数与几何的统一",
-  "explain": false
+  "explain": false,
+  "book": "初中",
+  "chapter": "方程组",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/初中/二次函数参数实验室.html",
@@ -540,7 +762,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "变换",
   "desc": "a、b、c三参数滑杆实时联动抛物线，理解各参数的几何意义",
-  "explain": false
+  "explain": false,
+  "book": "初中",
+  "chapter": "函数与图像",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/初中/全等三角形拖拽验证器.html",
@@ -552,7 +780,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "变换",
   "desc": "SSS/SAS/ASA/AAS四种判定条件，拖拽一个三角形叠合到另一个，验证完全重合",
-  "explain": false
+  "explain": false,
+  "book": "初中",
+  "chapter": "三角形",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/初中/几何体表面积探索器.html",
@@ -564,7 +798,13 @@ const TOOLS = [
   "prio": "B",
   "cogn": "分解",
   "desc": "旋转展开三维几何体，理解表面积的计算原理",
-  "explain": false
+  "explain": false,
+  "book": "初中",
+  "chapter": "几何体",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/初中/勾股定理拼图证明器.html",
@@ -576,7 +816,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "分解",
   "desc": "拼图动画证明a²+b²=c²，理解勾股定理的几何本质",
-  "explain": false
+  "explain": false,
+  "book": "初中",
+  "chapter": "勾股定理",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/初中/反比例函数.html",
@@ -588,7 +834,13 @@ const TOOLS = [
   "prio": "B",
   "cogn": "变换",
   "desc": "k值滑杆实时改变双曲线形态，理解反比例系数k的几何意义和渐近线",
-  "explain": false
+  "explain": false,
+  "book": "初中",
+  "chapter": "函数",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/初中/合并同类项归类器.html",
@@ -600,7 +852,13 @@ const TOOLS = [
   "prio": "B",
   "cogn": "分解",
   "desc": "拖动代数项卡片到对应类别，同类项自动合并并显示结果，理解合并同类项的本质",
-  "explain": false
+  "explain": false,
+  "book": "初中",
+  "chapter": "代数式",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/初中/圆周角切线.html",
@@ -612,7 +870,13 @@ const TOOLS = [
   "prio": "B",
   "cogn": "比较",
   "desc": "拖动圆周上的点，实时验证圆周角=圆心角/2，并展示切线与半径的垂直关系",
-  "explain": false
+  "explain": false,
+  "book": "初中",
+  "chapter": "圆",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/初中/天平方程模型.html",
@@ -624,7 +888,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "变换",
   "desc": "用天平模型演示方程的等量变换，理解方程解法的本质",
-  "explain": false
+  "explain": false,
+  "book": "初中",
+  "chapter": "方程与代数",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/初中/平方根面积模型.html",
@@ -636,7 +906,13 @@ const TOOLS = [
   "prio": "B",
   "cogn": "变换",
   "desc": "正方形面积与边长互相转化，拖动改变面积，直观理解√n就是面积为n的正方形边长",
-  "explain": false
+  "explain": false,
+  "book": "初中",
+  "chapter": "实数",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/初中/平移旋转动画.html",
@@ -648,7 +924,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "变换",
   "desc": "拖动控制平移量和旋转角度，动画展示图形变换，理解变换的本质",
-  "explain": false
+  "explain": false,
+  "book": "初中",
+  "chapter": "图形变换",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/初中/平行线与角关系.html",
@@ -660,7 +942,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "比较",
   "desc": "拖动截线角度，实时高亮同位角/内错角/同旁内角，理解平行线中角的关系",
-  "explain": false
+  "explain": false,
+  "book": "初中",
+  "chapter": "平行线",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/初中/掷骰子抽球概率模拟器.html",
@@ -672,7 +960,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "模拟",
   "desc": "多次重复实验，频率逐渐稳定于理论概率，理解实验频率与理论概率的关系",
-  "explain": false
+  "explain": false,
+  "book": "初中",
+  "chapter": "概率",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/初中/方差波动可视化.html",
@@ -684,7 +978,13 @@ const TOOLS = [
   "prio": "B",
   "cogn": "比较",
   "desc": "拖动数据点，实时更新均值/方差/标准差，理解波动程度的度量",
-  "explain": false
+  "explain": false,
+  "book": "初中",
+  "chapter": "统计",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/初中/有理数数轴实验室.html",
@@ -696,7 +996,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "比较",
   "desc": "在数轴上标注正负有理数，体验绝对值、相反数、大小比较的几何含义",
-  "explain": false
+  "explain": false,
+  "book": "初中",
+  "chapter": "有理数",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/初中/概率树状图.html",
@@ -708,7 +1014,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "累积",
   "desc": "交互式树图展示多步概率，路径相乘、末端相加，理解独立事件的概率计算",
-  "explain": false
+  "explain": false,
+  "book": "初中",
+  "chapter": "概率",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/初中/相似三角形缩放器.html",
@@ -720,7 +1032,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "缩放",
   "desc": "拖动缩放比例实时联动两三角形，理解相似的本质：形状不变，大小等比缩放",
-  "explain": false
+  "explain": false,
+  "book": "初中",
+  "chapter": "相似三角形",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/初中/绝对值距离模型.html",
@@ -732,7 +1050,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "变换",
   "desc": "绝对值=点到原点的距离，动态拖拽数轴上的点理解|x|的几何意义",
-  "explain": false
+  "explain": false,
+  "book": "初中",
+  "chapter": "数轴与绝对值",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/初中/角关系动态观察器.html",
@@ -744,7 +1068,13 @@ const TOOLS = [
   "prio": "B",
   "cogn": "比较",
   "desc": "拖动角度，实时高亮对顶角/补角/余角，动中不变直观验证角的关系定理",
-  "explain": false
+  "explain": false,
+  "book": "初中",
+  "chapter": "角",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/初中/轴对称折叠.html",
@@ -756,7 +1086,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "变换",
   "desc": "拖动对称轴和图形顶点，实时显示关于任意直线的对称图形，理解轴对称的本质",
-  "explain": false
+  "explain": false,
+  "book": "初中",
+  "chapter": "轴对称",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/高中/一元二次不等式图像解题器.html",
@@ -768,7 +1104,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "变换",
   "desc": "抛物线开口+x轴交点动态联动，高亮区间即解集，三种判别式情况全覆盖",
-  "explain": false
+  "explain": false,
+  "book": "高中",
+  "chapter": "不等式",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/高中/三视图联动器.html",
@@ -780,7 +1122,13 @@ const TOOLS = [
   "prio": "B",
   "cogn": "变换",
   "desc": "立体图形与正视图、侧视图、俯视图三视图联动，拖拽旋转3D模型，理解三视图投影关系",
-  "explain": false
+  "explain": false,
+  "book": "高中",
+  "chapter": "立体几何",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/高中/三角函数参数变化实验室.html",
@@ -792,7 +1140,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "变换",
   "desc": "A·sin(ωx+φ)+b的振幅、周期、相位三参数对波形的独立影响，滑杆实时观察",
-  "explain": false
+  "explain": false,
+  "book": "高中",
+  "chapter": "三角函数",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/高中/三角恒等变换演示器.html",
@@ -804,7 +1158,13 @@ const TOOLS = [
   "prio": "B",
   "cogn": "变换",
   "desc": "单位圆上动态演示sin/cos加法公式和二倍角公式，线段长度对应各三角值，公式来源一目了然",
-  "explain": false
+  "explain": false,
+  "book": "高中",
+  "chapter": "三角函数",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/高中/二项式定理展开.html",
@@ -816,7 +1176,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "分解",
   "desc": "帕斯卡三角与二项展开系数的关系，动态展示(a+b)^n的展开项和系数规律",
-  "explain": false
+  "explain": false,
+  "book": "高中",
+  "chapter": "二项式定理",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/高中/优化问题模拟器.html",
@@ -828,7 +1194,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "逼近",
   "desc": "围栏/利润/体积三个优化场景，拖动参数观察目标函数最值，导数=0定位极值点",
-  "explain": false
+  "explain": false,
+  "book": "高中",
+  "chapter": "导数应用",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/高中/充分必要条件判断器.html",
@@ -840,7 +1212,13 @@ const TOOLS = [
   "prio": "C",
   "cogn": "比较",
   "desc": "韦恩图和命题卡片交互，判断充分条件、必要条件和充要条件的关系，举反例辅助理解",
-  "explain": false
+  "explain": false,
+  "book": "高中",
+  "chapter": "逻辑",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/高中/函数式表图联动器.html",
@@ -852,7 +1230,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "变换",
   "desc": "公式/值表/图像三联动，调节参数时三种表示同步更新，点击值表行高亮对应图像点",
-  "explain": false
+  "explain": false,
+  "book": "高中",
+  "chapter": "函数",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/高中/函数性质实验室.html",
@@ -864,7 +1248,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "比较",
   "desc": "单调性/奇偶性/最值/零点高亮，拖动区间端点，动态揭示函数的各类性质",
-  "explain": false
+  "explain": false,
+  "book": "高中",
+  "chapter": "函数",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/高中/分段函数编辑器.html",
@@ -876,7 +1266,13 @@ const TOOLS = [
   "prio": "B",
   "cogn": "变换",
   "desc": "可视化编辑分段函数的每段表达式和区间，实时绘图，理解端点开闭和连续性",
-  "explain": false
+  "explain": false,
+  "book": "高中",
+  "chapter": "函数",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/高中/单位圆三角函数.html",
@@ -888,7 +1284,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "变换",
   "desc": "单位圆旋转角与正弦余弦波形实时联动，建立三角函数的几何直觉",
-  "explain": false
+  "explain": false,
+  "book": "高中",
+  "chapter": "三角函数",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/高中/单调性与极值实验室.html",
@@ -900,7 +1302,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "变换",
   "desc": "原函数与导函数双图联动：f'(x)>0单调递增，f'(x)=0极值点，f'(x)<0单调递减",
-  "explain": false
+  "explain": false,
+  "book": "高中",
+  "chapter": "导数应用",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/高中/双曲线渐近线观察器.html",
@@ -912,7 +1320,13 @@ const TOOLS = [
   "prio": "B",
   "cogn": "变换",
   "desc": "双曲线x²/a²-y²/b²=1与渐近线y=±(b/a)x，调整a/b观察曲线趋近渐近线的过程",
-  "explain": false
+  "explain": false,
+  "book": "高中",
+  "chapter": "圆锥曲线",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/高中/古典概率模拟器.html",
@@ -924,7 +1338,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "模拟",
   "desc": "等可能样本空间可视化：抛硬币、掷骰子、摸球实验，理论概率 vs 频率统计对比",
-  "explain": false
+  "explain": false,
+  "book": "高中",
+  "chapter": "概率",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/高中/向量加减投影.html",
@@ -936,7 +1356,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "投影",
   "desc": "拖拽箭头做向量加减，实时显示投影与分量，理解向量的几何与代数统一",
-  "explain": false
+  "explain": false,
+  "book": "高中",
+  "chapter": "向量",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/高中/圆与直线位置关系实验室.html",
@@ -948,7 +1374,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "比较",
   "desc": "圆与直线相交/相切/相离的判别，圆心到直线距离d与半径r的大小关系决定位置关系",
-  "explain": false
+  "explain": false,
+  "book": "高中",
+  "chapter": "解析几何",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/高中/基本不等式面积模型.html",
@@ -960,7 +1392,13 @@ const TOOLS = [
   "prio": "B",
   "cogn": "比较",
   "desc": "矩形面积模型直观展示AM-GM不等式：(a+b)/2 ≥ √(ab)，等号当且仅当a=b成立",
-  "explain": false
+  "explain": false,
+  "book": "高中",
+  "chapter": "不等式",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/高中/复数平面旋转.html",
@@ -972,7 +1410,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "变换",
   "desc": "拖动复数点，实时显示模和辐角，演示复数乘法=旋转+缩放的几何含义",
-  "explain": false
+  "explain": false,
+  "book": "高中",
+  "chapter": "复数",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/高中/对数指数函数比较.html",
@@ -984,7 +1428,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "比较",
   "desc": "指数函数与对数函数互为反函数，关于y=x对称，动态调整底数观察图形变化",
-  "explain": false
+  "explain": false,
+  "book": "高中",
+  "chapter": "函数",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/高中/导数切线动画.html",
@@ -996,7 +1446,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "逼近",
   "desc": "割线趋近切线动画演示导数定义，直观理解瞬时变化率",
-  "explain": false
+  "explain": false,
+  "book": "高中",
+  "chapter": "导数",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/高中/幂函数同屏比较器.html",
@@ -1008,7 +1464,13 @@ const TOOLS = [
   "prio": "B",
   "cogn": "比较",
   "desc": "多条幂函数y=xⁿ同屏叠图比较，选择不同指数，理解正负整数和分数指数的图像特征",
-  "explain": false
+  "explain": false,
+  "book": "高中",
+  "chapter": "函数",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/高中/弧度制转换器.html",
@@ -1020,7 +1482,13 @@ const TOOLS = [
   "prio": "B",
   "cogn": "变换",
   "desc": "拖动角度，角度制与弧度制实时联动，弧长直观展示弧度的物理含义",
-  "explain": false
+  "explain": false,
+  "book": "高中",
+  "chapter": "三角函数",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/高中/抛物线焦点准线实验室.html",
@@ -1032,7 +1500,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "变换",
   "desc": "抛物线上的点到焦点距离等于到准线距离，动态拖拽验证定义，调整p值观察曲线变化",
-  "explain": false
+  "explain": false,
+  "book": "高中",
+  "chapter": "圆锥曲线",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/高中/抽样误差可视化工具.html",
@@ -1044,7 +1518,13 @@ const TOOLS = [
   "prio": "B",
   "cogn": "模拟",
   "desc": "多次重复抽样演示抽样误差，直观理解样本均值的波动性与样本量的关系",
-  "explain": false
+  "explain": false,
+  "book": "高中",
+  "chapter": "统计",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/高中/指数增长衰减模拟器.html",
@@ -1056,7 +1536,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "比较",
   "desc": "底数滑杆控制a^x，多情境建模：细胞分裂/放射衰变/复利，直观对比增长与衰减",
-  "explain": false
+  "explain": false,
+  "book": "高中",
+  "chapter": "指数函数",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/高中/排列组合计数.html",
@@ -1068,7 +1554,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "分解",
   "desc": "动态展示从n个中选r个的排列与组合过程，理解顺序有无的本质区别",
-  "explain": false
+  "explain": false,
+  "book": "高中",
+  "chapter": "排列组合",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/高中/排列组合树状生成器.html",
@@ -1080,7 +1572,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "分解",
   "desc": "分步展开树图计数，可视化排列vs组合的区别，选多少步乘多少个分支",
-  "explain": false
+  "explain": false,
+  "book": "高中",
+  "chapter": "排列组合",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/高中/散点图与回归直线实验室.html",
@@ -1092,7 +1590,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "逼近",
   "desc": "点击添加数据点，最小二乘回归直线实时更新，可视化残差平方和最小化原理",
-  "explain": false
+  "explain": false,
+  "book": "高中",
+  "chapter": "统计",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/高中/数列求和堆叠图工具.html",
@@ -1104,7 +1608,13 @@ const TOOLS = [
   "prio": "B",
   "cogn": "累积",
   "desc": "前n项和Sn的条形堆叠图，直观理解等差/等比数列求和公式，点击查看每一项的贡献",
-  "explain": false
+  "explain": false,
+  "book": "高中",
+  "chapter": "数列",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/高中/椭圆焦点定义实验室.html",
@@ -1116,7 +1626,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "变换",
   "desc": "拖动椭圆上的点，实时验证到两焦点距离之和为常数2a，理解椭圆的本质定义",
-  "explain": false
+  "explain": false,
+  "book": "高中",
+  "chapter": "圆锥曲线",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/高中/点到直线距离演示器.html",
@@ -1128,7 +1644,13 @@ const TOOLS = [
   "prio": "B",
   "cogn": "变换",
   "desc": "拖动点和直线，实时计算点到直线距离，垂线动画高亮，公式 d=|Ax₀+By₀+C|/√(A²+B²) 可视化",
-  "explain": false
+  "explain": false,
+  "book": "高中",
+  "chapter": "解析几何",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/高中/点线面平行垂直实验室.html",
@@ -1140,7 +1662,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "变换",
   "desc": "三维空间中点线面的平行与垂直关系可视化，拖动旋转棱柱，高亮展示6大空间关系定理",
-  "explain": false
+  "explain": false,
+  "book": "高中",
+  "chapter": "立体几何",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/高中/直线方程交互生成器.html",
@@ -1152,7 +1680,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "变换",
   "desc": "点斜式/两点式/截距式三种直线方程形式联动，拖拽关键点实时更新方程",
-  "explain": false
+  "explain": false,
+  "book": "高中",
+  "chapter": "解析几何",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/高中/立方体截面可视化工具.html",
@@ -1164,7 +1698,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "分解",
   "desc": "用平面切割正方体，动画展示6种截面形状（三角形到正六边形），理解截面形状与切割方式的关系",
-  "explain": false
+  "explain": false,
+  "book": "高中",
+  "chapter": "立体几何",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/高中/等差等比数列比较器.html",
@@ -1176,7 +1716,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "比较",
   "desc": "并排对比等差与等比数列的点列、条形和公式，理解线性增长与指数增长的本质差异",
-  "explain": false
+  "explain": false,
+  "book": "高中",
+  "chapter": "数列",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/高中/递推数列动画器.html",
@@ -1188,7 +1734,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "累积",
   "desc": "递推数列a(n+1)=f(a(n))的蜘蛛网图，直观观察数列收敛/发散/振荡",
-  "explain": false
+  "explain": false,
+  "book": "高中",
+  "chapter": "数列",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/高中/集合交并补可视化.html",
@@ -1200,7 +1752,13 @@ const TOOLS = [
   "prio": "B",
   "cogn": "比较",
   "desc": "韦恩图动态高亮A∩B/A∪B/A∖B/Aᶜ，拖拽圆改变重叠度，直观理解集合运算",
-  "explain": false
+  "explain": false,
+  "book": "高中",
+  "chapter": "集合",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/大学/Gram-Schmidt正交化动画.html",
@@ -1212,7 +1770,13 @@ const TOOLS = [
   "prio": "B",
   "cogn": "变换",
   "desc": "Gram-Schmidt正交化过程的逐步动画，展示投影和减法操作如何将一组向量变为正交基",
-  "explain": false
+  "explain": false,
+  "book": "大学",
+  "chapter": "线性代数",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/大学/PCA几何直观实验室.html",
@@ -1224,7 +1788,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "变换",
   "desc": "二维散点，拖动主成分方向，实时显示投影后方差，找到最大方差方向即PC1",
-  "explain": false
+  "explain": false,
+  "book": "大学",
+  "chapter": "线性代数/统计",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/大学/ε-δ极限实验室.html",
@@ -1236,7 +1806,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "逼近",
   "desc": "拖动ε带宽度，自动求出δ并高亮验证，直观理解极限的严格ε-δ定义",
-  "explain": false
+  "explain": false,
+  "book": "大学",
+  "chapter": "极限",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/大学/中心极限定理模拟器.html",
@@ -1248,7 +1824,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "累积",
   "desc": "重复抽样模拟CLT，任意分布的样本均值趋向正态分布",
-  "explain": false
+  "explain": false,
+  "book": "大学",
+  "chapter": "概率统计",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/大学/二分法区间收缩器.html",
@@ -1260,7 +1842,13 @@ const TOOLS = [
   "prio": "B",
   "cogn": "累积",
   "desc": "二分法求方程根的区间逐步收缩动画，展示每次迭代的区间缩小过程和误差估计",
-  "explain": false
+  "explain": false,
+  "book": "大学",
+  "chapter": "数值分析",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/大学/二重积分区域剖分器.html",
@@ -1272,7 +1860,13 @@ const TOOLS = [
   "prio": "B",
   "cogn": "累积",
   "desc": "二重积分的黎曼和可视化，区域细分成小矩形柱体，理解二重积分作为体积之和的极限",
-  "explain": false
+  "explain": false,
+  "book": "大学",
+  "chapter": "多元微积分",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/大学/假设检验可视化器.html",
@@ -1284,7 +1878,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "比较",
   "desc": "采样分布+拒绝域阴影，拖动检验统计量感受p值，α=0.05/0.01切换，双侧/单侧切换",
-  "explain": false
+  "explain": false,
+  "book": "大学",
+  "chapter": "假设检验",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/大学/傅里叶级数波形分解器.html",
@@ -1296,7 +1896,13 @@ const TOOLS = [
   "prio": "B",
   "cogn": "累积",
   "desc": "方波/锯齿波/三角波的傅里叶展开，逐项叠加正弦分量，实时观察波形逼近过程和吉布斯现象",
-  "explain": false
+  "explain": false,
+  "book": "大学",
+  "chapter": "数学分析",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/大学/初值问题解曲线实验室.html",
@@ -1308,7 +1914,13 @@ const TOOLS = [
   "prio": "B",
   "cogn": "变换",
   "desc": "点击设置初始条件，从方向场自动绘制积分曲线，直观理解初值问题的解族和初始条件的影响",
-  "explain": false
+  "explain": false,
+  "book": "大学",
+  "chapter": "常微分方程",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/大学/原函数导函数联动器.html",
@@ -1320,7 +1932,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "变换",
   "desc": "上图原函数F(x)，下图导函数f(x)，拖动x₀处的切线实时联动两图，体验FTC",
-  "explain": false
+  "explain": false,
+  "book": "大学",
+  "chapter": "微积分",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/大学/向量与线性组合实验室.html",
@@ -1332,7 +1950,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "累积",
   "desc": "拖拽基向量和系数，可视化线性组合c₁v₁+c₂v₂的张成空间，理解线性相关与独立",
-  "explain": false
+  "explain": false,
+  "book": "大学",
+  "chapter": "线性代数",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/大学/向量场与流线实验室.html",
@@ -1344,7 +1968,13 @@ const TOOLS = [
   "prio": "B",
   "cogn": "变换",
   "desc": "多种典型向量场的箭头图和粒子流线动画，理解向量场的源汇、旋转、鞍点等特征",
-  "explain": false
+  "explain": false,
+  "book": "大学",
+  "chapter": "多元微积分",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/大学/向量空间张成器.html",
@@ -1356,7 +1986,13 @@ const TOOLS = [
   "prio": "B",
   "cogn": "变换",
   "desc": "拖动基向量观察线性生成子空间的变化，理解线性相关与张成、基与维数的几何直觉",
-  "explain": false
+  "explain": false,
+  "book": "大学",
+  "chapter": "线性代数",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/大学/图论最短路径动画器.html",
@@ -1368,7 +2004,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "模拟",
   "desc": "BFS/Dijkstra动态逐步扩展，节点颜色显示访问状态，边权可调，最短路径高亮",
-  "explain": false
+  "explain": false,
+  "book": "大学",
+  "chapter": "图论",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/大学/多元函数等高线联动器.html",
@@ -1380,7 +2022,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "变换",
   "desc": "等高线热图+3D透视投影联动，拖动点观察截面，体现f(x,y)的几何意义",
-  "explain": false
+  "explain": false,
+  "book": "大学",
+  "chapter": "多元微积分",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/大学/定积分累积量动画器.html",
@@ -1392,7 +2040,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "累积",
   "desc": "双面板：上方f(x)的累积面积实时填充，下方F(x)=∫f(t)dt同步增长，体现微积分基本定理",
-  "explain": false
+  "explain": false,
+  "book": "大学",
+  "chapter": "积分",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/大学/对角化直觉演示器.html",
@@ -1404,7 +2058,13 @@ const TOOLS = [
   "prio": "B",
   "cogn": "变换",
   "desc": "矩阵变换与对角化：在原坐标系和特征基坐标系下对比向量变换效果，直观理解P⁻¹AP=Λ",
-  "explain": false
+  "explain": false,
+  "book": "大学",
+  "chapter": "线性代数",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/大学/局部线性近似实验室.html",
@@ -1416,7 +2076,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "逼近",
   "desc": "局部放大曲线直到切线与曲线无法区分，微分本质——",
-  "explain": false
+  "explain": false,
+  "book": "大学",
+  "chapter": "微分",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/大学/常见分布参数实验室.html",
@@ -1428,7 +2094,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "比较",
   "desc": "正态/泊松/二项/指数四种分布，调整参数实时观察PMF/PDF形态和统计特征",
-  "explain": false
+  "explain": false,
+  "book": "大学",
+  "chapter": "概率统计",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/大学/微分方程方向场工具.html",
@@ -1440,7 +2112,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "模拟",
   "desc": "dy/dx=f(x,y)的方向场可视化，点击设置初值画解曲线，理解ODE几何意义",
-  "explain": false
+  "explain": false,
+  "book": "大学",
+  "chapter": "微分方程",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/大学/拉格朗日乘数几何实验室.html",
@@ -1452,7 +2130,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "逼近",
   "desc": "等高线与约束曲线动态相切，拖动约束条件，直觉理解拉格朗日条件∇f=λ∇g",
-  "explain": false
+  "explain": false,
+  "book": "大学",
+  "chapter": "多元优化",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/大学/散度旋度直观演示器.html",
@@ -1464,7 +2148,13 @@ const TOOLS = [
   "prio": "B",
   "cogn": "变换",
   "desc": "散度（源汇）和旋度（旋转）的粒子动画直观演示，理解微元的膨胀与旋转性质",
-  "explain": false
+  "explain": false,
+  "book": "大学",
+  "chapter": "多元微积分",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/大学/数列收敛发散对比器.html",
@@ -1476,7 +2166,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "比较",
   "desc": "多种数列动态生成点列，误差带ε收缩，直观感受收敛和发散的区别",
-  "explain": false
+  "explain": false,
+  "book": "大学",
+  "chapter": "数列极限",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/大学/旋转体体积生成器.html",
@@ -1488,7 +2184,13 @@ const TOOLS = [
   "prio": "B",
   "cogn": "变换",
   "desc": "平面曲线绕轴旋转生成三维旋转体，动画演示圆盘法/壳层法，可视化体积积分的几何意义",
-  "explain": false
+  "explain": false,
+  "book": "大学",
+  "chapter": "微积分",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/大学/条件概率与贝叶斯更新器.html",
@@ -1500,7 +2202,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "累积",
   "desc": "面积图可视化条件概率P(A|B)，贝叶斯定理动态更新先验到后验",
-  "explain": false
+  "explain": false,
+  "book": "大学",
+  "chapter": "概率统计",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/大学/极坐标玫瑰曲线.html",
@@ -1512,7 +2220,13 @@ const TOOLS = [
   "prio": "B",
   "cogn": "变换",
   "desc": "极坐标参数实时调整，玫瑰曲线/螺线等优美曲线动画绘制，理解极坐标与直角坐标的联系",
-  "explain": false
+  "explain": false,
+  "book": "大学",
+  "chapter": "极坐标",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/大学/树与递归可视化器.html",
@@ -1524,7 +2238,13 @@ const TOOLS = [
   "prio": "B",
   "cogn": "累积",
   "desc": "递归展开树的动画可视化，展示斐波那契数列、汉诺塔、快排等递归算法的调用树结构",
-  "explain": false
+  "explain": false,
+  "book": "大学",
+  "chapter": "离散数学",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/大学/梯度下降路径实验室.html",
@@ -1536,7 +2256,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "逼近",
   "desc": "在损失曲面上点击起点，动画展示梯度下降的路径，理解学习率与收敛的关系",
-  "explain": false
+  "explain": false,
+  "book": "大学",
+  "chapter": "优化",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/大学/梯度与方向导数实验室.html",
@@ -1548,7 +2274,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "变换",
   "desc": "等高线图上拖动点，梯度箭头实时更新，方向导数随角度变化的极坐标图",
-  "explain": false
+  "explain": false,
+  "book": "大学",
+  "chapter": "多元微积分",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/大学/欧拉法Runge-Kutta对比器.html",
@@ -1560,7 +2292,13 @@ const TOOLS = [
   "prio": "B",
   "cogn": "比较",
   "desc": "同一初值问题用欧拉法、改进欧拉法、RK4方法求解，与精确解同屏对比，展示数值方法的精度差异",
-  "explain": false
+  "explain": false,
+  "book": "大学",
+  "chapter": "常微分方程",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/大学/正交投影与最小二乘实验室.html",
@@ -1572,7 +2310,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "逼近",
   "desc": "b向列空间的正交投影=最小二乘解，残差向量⊥列空间，可视化Ax=b无解→A(Ax̂)=b̂",
-  "explain": false
+  "explain": false,
+  "book": "大学",
+  "chapter": "线性代数",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/大学/正态分布面积概率工具.html",
@@ -1584,7 +2328,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "累积",
   "desc": "正态分布N(μ,σ²)的阴影面积即概率，调整μ/σ和区间实时计算P(a≤X≤b)",
-  "explain": false
+  "explain": false,
+  "book": "大学",
+  "chapter": "概率统计",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/大学/泰勒展开逼近实验室.html",
@@ -1596,7 +2346,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "逼近",
   "desc": "阶数滑杆动态增加多项式项，观察泰勒多项式如何逐步逼近原函数",
-  "explain": false
+  "explain": false,
+  "book": "大学",
+  "chapter": "级数",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/大学/熵与分布不确定性实验室.html",
@@ -1608,7 +2364,13 @@ const TOOLS = [
   "prio": "B",
   "cogn": "比较",
   "desc": "通过拖动概率分布条形，实时计算信息熵，感受分布集中与均匀时熵值的变化",
-  "explain": false
+  "explain": false,
+  "book": "大学",
+  "chapter": "概率论",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/大学/牛顿法迭代动画器.html",
@@ -1620,7 +2382,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "逼近",
   "desc": "牛顿法求根：从初始点出发，切线与x轴的交点逐步逼近方程根",
-  "explain": false
+  "explain": false,
+  "book": "大学",
+  "chapter": "数值分析",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/大学/特征值特征向量实验室.html",
@@ -1632,7 +2400,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "变换",
   "desc": "矩阵变换后方向不变的向量=特征向量，伸缩比=特征值，动态旋转找特征方向",
-  "explain": false
+  "explain": false,
+  "book": "大学",
+  "chapter": "线性代数",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/大学/矩阵变换网格.html",
@@ -1644,7 +2418,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "变换",
   "desc": "2×2矩阵作用于平面网格，直观理解线性变换的几何含义",
-  "explain": false
+  "explain": false,
+  "book": "大学",
+  "chapter": "线性代数",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/大学/级数部分和收敛器.html",
@@ -1656,7 +2436,13 @@ const TOOLS = [
   "prio": "B",
   "cogn": "累积",
   "desc": "等比级数、调和级数、p-级数等典型级数的部分和数列动态图，直观对比收敛与发散",
-  "explain": false
+  "explain": false,
+  "book": "大学",
+  "chapter": "数学分析",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/大学/置信区间覆盖率实验室.html",
@@ -1668,7 +2454,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "累积",
   "desc": "多次抽样可视化：每次画出95%置信区间，红色=未覆盖真实均值，覆盖率趋近95%",
-  "explain": false
+  "explain": false,
+  "book": "大学",
+  "chapter": "统计推断",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/大学/间断点分类展示器.html",
@@ -1680,7 +2472,13 @@ const TOOLS = [
   "prio": "B",
   "cogn": "比较",
   "desc": "可去间断点、跳跃间断点、无穷间断点和振荡间断点的动态展示，对比四种类型的图像特征和极限行为",
-  "explain": false
+  "explain": false,
+  "book": "大学",
+  "chapter": "微积分",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/大学/阻尼振动模拟器.html",
@@ -1692,7 +2490,13 @@ const TOOLS = [
   "prio": "B",
   "cogn": "模拟",
   "desc": "弹簧-质量-阻尼系统的动画模拟，对比欠阻尼、临界阻尼和过阻尼三种情况下的位移时间曲线",
-  "explain": false
+  "explain": false,
+  "book": "大学",
+  "chapter": "常微分方程",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/大学/马尔可夫链状态转移模拟器.html",
@@ -1704,7 +2508,13 @@ const TOOLS = [
   "prio": "B",
   "cogn": "模拟",
   "desc": "状态转移图和概率矩阵联动，动画演示马尔可夫链的状态转移过程和稳态分布收敛",
-  "explain": false
+  "explain": false,
+  "book": "大学",
+  "chapter": "概率论",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/大学/高斯消元过程可视化.html",
@@ -1716,7 +2526,13 @@ const TOOLS = [
   "prio": "B",
   "cogn": "变换",
   "desc": "逐步演示高斯消元的行变换过程，每步高亮当前主元行和被消元行，展示增广矩阵的变化",
-  "explain": false
+  "explain": false,
+  "book": "大学",
+  "chapter": "线性代数",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "数学/大学/黎曼和逼近积分.html",
@@ -1728,7 +2544,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "逼近",
   "desc": "用左/右矩形逼近曲线下面积，理解定积分作为黎曼和极限的本质",
-  "explain": false
+  "explain": false,
+  "book": "大学",
+  "chapter": "积分",
+  "section": "",
+  "bookOrder": 0,
+  "chapterOrder": 0,
+  "edition": ""
  },
  {
   "file": "物理/初中/串并联电路实验室.html",
@@ -1740,7 +2562,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "比较",
   "desc": "切换串联与并联，调节电源电压和两个电阻，比较电流、电压、总电阻的分配规律",
-  "explain": true
+  "explain": true,
+  "book": "九年级全一册",
+  "chapter": "第十五章 电流和电路",
+  "section": "第3节 串联和并联",
+  "bookOrder": 3,
+  "chapterOrder": 15,
+  "edition": "人教版"
  },
  {
   "file": "物理/初中/二力平衡与惯性实验室.html",
@@ -1752,7 +2580,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "比较",
   "desc": "让小车在不同粗糙程度的水平面上滑行，比较滑行距离并推理牛顿第一定律",
-  "explain": true
+  "explain": true,
+  "book": "八年级下册",
+  "chapter": "第八章 运动和力",
+  "section": "第1–2节 牛顿第一定律、二力平衡",
+  "bookOrder": 2,
+  "chapterOrder": 8,
+  "edition": "人教版"
  },
  {
   "file": "物理/初中/光的反射与折射实验室.html",
@@ -1764,7 +2598,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "变换",
   "desc": "拖动入射光线或滑杆改变入射角，观察反射角等于入射角、折射角随介质变化的规律",
-  "explain": true
+  "explain": true,
+  "book": "八年级上册",
+  "chapter": "第四章 光现象",
+  "section": "第2、4节 光的反射、光的折射",
+  "bookOrder": 1,
+  "chapterOrder": 4,
+  "edition": "人教版"
  },
  {
   "file": "物理/初中/凸透镜成像规律.html",
@@ -1776,7 +2616,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "变换",
   "desc": "拖动蜡烛（物距）与焦距，观察像的位置、大小、倒正变化，归纳凸透镜成像规律",
-  "explain": true
+  "explain": true,
+  "book": "八年级上册",
+  "chapter": "第五章 透镜及其应用",
+  "section": "第3节 凸透镜成像的规律",
+  "bookOrder": 1,
+  "chapterOrder": 5,
+  "edition": "人教版"
  },
  {
   "file": "物理/初中/力的三要素实验室.html",
@@ -1788,7 +2634,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "变换",
   "desc": "改变力的大小、方向和作用点，看门绕轴转动的效果怎样变化",
-  "explain": true
+  "explain": true,
+  "book": "八年级下册",
+  "chapter": "第七章 力",
+  "section": "第1节 力",
+  "bookOrder": 2,
+  "chapterOrder": 7,
+  "edition": "人教版"
  },
  {
   "file": "物理/初中/功和功率实验室.html",
@@ -1800,7 +2652,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "累积",
   "desc": "改变物重、提升高度和时间，比较做功多少与做功快慢",
-  "explain": true
+  "explain": true,
+  "book": "八年级下册",
+  "chapter": "第十一章 功和机械能",
+  "section": "第1–2节 功、功率",
+  "bookOrder": 2,
+  "chapterOrder": 11,
+  "edition": "人教版"
  },
  {
   "file": "物理/初中/压强实验室.html",
@@ -1812,7 +2670,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "变换",
   "desc": "调节压力与受力面积，观察海绵的凹陷程度，理解 p=F/S 及增大、减小压强的方法",
-  "explain": true
+  "explain": true,
+  "book": "八年级下册",
+  "chapter": "第九章 压强",
+  "section": "第1节 压强",
+  "bookOrder": 2,
+  "chapterOrder": 9,
+  "edition": "人教版"
  },
  {
   "file": "物理/初中/声音的产生与传播实验室.html",
@@ -1824,7 +2688,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "模拟",
   "desc": "改变介质与真空状态，看声波怎样传播，音调和响度怎样随频率、振幅变化",
-  "explain": true
+  "explain": true,
+  "book": "八年级上册",
+  "chapter": "第二章 声现象",
+  "section": "第1节 声音的产生与传播",
+  "bookOrder": 1,
+  "chapterOrder": 2,
+  "edition": "人教版"
  },
  {
   "file": "物理/初中/密度测量实验室.html",
@@ -1836,7 +2706,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "变换",
   "desc": "调节质量与体积，用 ρ=m/V 计算密度并与常见物质比较",
-  "explain": true
+  "explain": true,
+  "book": "八年级上册",
+  "chapter": "第六章 质量与密度",
+  "section": "第3节 测量物质的密度",
+  "bookOrder": 1,
+  "chapterOrder": 6,
+  "edition": "人教版"
  },
  {
   "file": "物理/初中/杠杆平衡实验室.html",
@@ -1848,7 +2724,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "比较",
   "desc": "拖动两侧力与力臂的滑杆，观察杠杆倾斜方向，验证杠杆平衡条件 F₁L₁ = F₂L₂",
-  "explain": true
+  "explain": true,
+  "book": "八年级下册",
+  "chapter": "第十二章 简单机械",
+  "section": "第1节 杠杆",
+  "bookOrder": 2,
+  "chapterOrder": 12,
+  "edition": "人教版"
  },
  {
   "file": "物理/初中/欧姆定律实验室.html",
@@ -1860,7 +2742,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "变换",
   "desc": "调节电压与电阻，观察电流表读数与 I-U 图像同步变化，理解 I=U/R 的正比与反比关系",
-  "explain": true
+  "explain": true,
+  "book": "九年级全一册",
+  "chapter": "第十七章 欧姆定律",
+  "section": "第2节 欧姆定律",
+  "bookOrder": 3,
+  "chapterOrder": 17,
+  "edition": "人教版"
  },
  {
   "file": "物理/初中/比热容与内能实验室.html",
@@ -1872,7 +2760,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "变换",
   "desc": "用相同热源加热不同物质，比较升温快慢，理解比热容 Q=cmΔt",
-  "explain": true
+  "explain": true,
+  "book": "九年级全一册",
+  "chapter": "第十三章 内能",
+  "section": "第3节 比热容",
+  "bookOrder": 3,
+  "chapterOrder": 13,
+  "edition": "人教版"
  },
  {
   "file": "物理/初中/浮力与密度实验室.html",
@@ -1884,7 +2778,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "模拟",
   "desc": "调节物体密度、液体密度与体积，观察物体漂浮、悬浮或下沉，理解阿基米德原理与浮沉条件",
-  "explain": true
+  "explain": true,
+  "book": "八年级下册",
+  "chapter": "第十章 浮力",
+  "section": "第1–2节 浮力、阿基米德原理",
+  "bookOrder": 2,
+  "chapterOrder": 10,
+  "edition": "人教版"
  },
  {
   "file": "物理/初中/滑轮组机械效率实验室.html",
@@ -1896,7 +2796,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "累积",
   "desc": "改变物重、动滑轮重和绳子段数，看有用功、总功与机械效率怎样变化",
-  "explain": true
+  "explain": true,
+  "book": "八年级下册",
+  "chapter": "第十二章 简单机械",
+  "section": "第2–3节 滑轮、机械效率",
+  "bookOrder": 2,
+  "chapterOrder": 12,
+  "edition": "人教版"
  },
  {
   "file": "物理/初中/熔化与沸腾温度图像实验室.html",
@@ -1908,7 +2814,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "变换",
   "desc": "加热海波、石蜡或水，绘制温度-时间图像，比较晶体与非晶体的熔化规律",
-  "explain": true
+  "explain": true,
+  "book": "八年级上册",
+  "chapter": "第三章 物态变化",
+  "section": "第2–3节 熔化和凝固、汽化和液化",
+  "bookOrder": 1,
+  "chapterOrder": 3,
+  "edition": "人教版"
  },
  {
   "file": "物理/初中/电与磁实验室.html",
@@ -1920,7 +2832,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "模拟",
   "desc": "改变电流方向、大小和匝数，观察通电螺线管的磁极与磁性强弱",
-  "explain": true
+  "explain": true,
+  "book": "九年级全一册",
+  "chapter": "第二十章 电与磁",
+  "section": "第2–5节 电生磁、电磁铁、磁生电",
+  "bookOrder": 3,
+  "chapterOrder": 20,
+  "edition": "人教版"
  },
  {
   "file": "物理/初中/电功率实验室.html",
@@ -1932,7 +2850,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "变换",
   "desc": "改变电压和电阻，看灯泡亮度、实际功率与额定功率的关系",
-  "explain": true
+  "explain": true,
+  "book": "九年级全一册",
+  "chapter": "第十八章 电功率",
+  "section": "第2节 电功率",
+  "bookOrder": 3,
+  "chapterOrder": 18,
+  "edition": "人教版"
  },
  {
   "file": "物理/初中/电阻的影响因素实验室.html",
@@ -1944,7 +2868,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "变换",
   "desc": "改变导体材料、长度和横截面积，观察电阻与电流的变化",
-  "explain": true
+  "explain": true,
+  "book": "九年级全一册",
+  "chapter": "第十六章 电压 电阻",
+  "section": "第3节 电阻",
+  "bookOrder": 3,
+  "chapterOrder": 16,
+  "edition": "人教版"
  },
  {
   "file": "物理/初中/速度图像实验室.html",
@@ -1956,7 +2886,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "变换",
   "desc": "拖动速度与时间滑杆，道路、s-t 图、v-t 图同步联动，理解 s=vt 与图像斜率、面积的含义",
-  "explain": true
+  "explain": true,
+  "book": "八年级上册",
+  "chapter": "第一章 机械运动",
+  "section": "第3节 运动的快慢",
+  "bookOrder": 1,
+  "chapterOrder": 1,
+  "edition": "人教版"
  },
  {
   "file": "物理/高中/万有引力与卫星轨道实验室.html",
@@ -1968,7 +2904,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "变换",
   "desc": "改变卫星轨道半径，观察线速度、周期和向心加速度怎样变化",
-  "explain": true
+  "explain": true,
+  "book": "必修第二册",
+  "chapter": "第七章 万有引力与宇宙航行",
+  "section": "第2、4节 万有引力定律、宇宙航行",
+  "bookOrder": 5,
+  "chapterOrder": 7,
+  "edition": "人教版 2019"
  },
  {
   "file": "物理/高中/交变电流实验室.html",
@@ -1980,7 +2922,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "模拟",
   "desc": "让线圈在匀强磁场中匀速转动，观察正弦交流电的峰值、有效值和周期",
-  "explain": true
+  "explain": true,
+  "book": "选择性必修第二册",
+  "chapter": "第三章 交变电流",
+  "section": "第1节 交变电流",
+  "bookOrder": 8,
+  "chapterOrder": 3,
+  "edition": "人教版 2019"
  },
  {
   "file": "物理/高中/光电效应实验室.html",
@@ -1992,7 +2940,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "变换",
   "desc": "改变入射光频率、光强和材料，观察光电子能否逸出及最大初动能的变化",
-  "explain": true
+  "explain": true,
+  "book": "选择性必修第三册",
+  "chapter": "第四章 原子结构和波粒二象性",
+  "section": "第2节 光电效应",
+  "bookOrder": 9,
+  "chapterOrder": 4,
+  "edition": "人教版 2019"
  },
  {
   "file": "物理/高中/全反射与临界角实验室.html",
@@ -2004,7 +2958,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "变换",
   "desc": "改变介质折射率与入射角，观察折射光消失、发生全反射的临界条件",
-  "explain": true
+  "explain": true,
+  "book": "选择性必修第一册",
+  "chapter": "第四章 光",
+  "section": "第2节 全反射",
+  "bookOrder": 7,
+  "chapterOrder": 4,
+  "edition": "人教版 2019"
  },
  {
   "file": "物理/高中/动量与碰撞实验室.html",
@@ -2016,7 +2976,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "模拟",
   "desc": "比较弹性碰撞与完全非弹性碰撞，观察碰撞前后总动量与动能的变化，理解动量守恒",
-  "explain": true
+  "explain": true,
+  "book": "选择性必修第一册",
+  "chapter": "第一章 动量守恒定律",
+  "section": "第1、3节 动量、弹性碰撞和非弹性碰撞",
+  "bookOrder": 7,
+  "chapterOrder": 1,
+  "edition": "人教版 2019"
  },
  {
   "file": "物理/高中/匀变速直线运动v-t图像.html",
@@ -2028,7 +2994,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "累积",
   "desc": "拖动初速度、加速度与时间，观察 v-t 图线斜率与阴影面积，理解斜率=加速度、面积=位移",
-  "explain": true
+  "explain": true,
+  "book": "必修第一册",
+  "chapter": "第二章 匀变速直线运动的研究",
+  "section": "第2节 匀变速直线运动的速度与时间的关系",
+  "bookOrder": 4,
+  "chapterOrder": 2,
+  "edition": "人教版 2019"
  },
  {
   "file": "物理/高中/原子能级与半衰期实验室.html",
@@ -2040,7 +3012,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "模拟",
   "desc": "观察氢原子能级跃迁发出光子的能量，以及放射性核素按半衰期指数衰减",
-  "explain": true
+  "explain": true,
+  "book": "选择性必修第三册",
+  "chapter": "第四章 原子结构和波粒二象性",
+  "section": "第4节 氢原子光谱和玻尔的原子模型（附第五章第2节 放射性元素的衰变）",
+  "bookOrder": 9,
+  "chapterOrder": 4,
+  "edition": "人教版 2019"
  },
  {
   "file": "物理/高中/圆周运动向心力实验室.html",
@@ -2052,7 +3030,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "变换",
   "desc": "调节线速度、半径和质量，观察向心力与向心加速度，理解 F=mv²/r 及向心力方向",
-  "explain": true
+  "explain": true,
+  "book": "必修第二册",
+  "chapter": "第六章 圆周运动",
+  "section": "第2、4节 向心力、生活中的圆周运动",
+  "bookOrder": 5,
+  "chapterOrder": 6,
+  "edition": "人教版 2019"
  },
  {
   "file": "物理/高中/平抛运动分解实验室.html",
@@ -2064,7 +3048,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "分解",
   "desc": "把平抛运动分解为水平匀速与竖直自由落体，观察两个分运动与合运动的关系，理解运动独立性",
-  "explain": true
+  "explain": true,
+  "book": "必修第二册",
+  "chapter": "第五章 抛体运动",
+  "section": "第3–4节 探究平抛运动的特点、抛体运动的规律",
+  "bookOrder": 5,
+  "chapterOrder": 5,
+  "edition": "人教版 2019"
  },
  {
   "file": "物理/高中/机械波传播实验室.html",
@@ -2076,7 +3066,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "模拟",
   "desc": "改变振幅、波长和频率，观察横波传播时质点只在平衡位置上下振动",
-  "explain": true
+  "explain": true,
+  "book": "选择性必修第一册",
+  "chapter": "第三章 机械波",
+  "section": "第1节 波的形成",
+  "bookOrder": 7,
+  "chapterOrder": 3,
+  "edition": "人教版 2019"
  },
  {
   "file": "物理/高中/机械能守恒实验室.html",
@@ -2088,7 +3084,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "变换",
   "desc": "让小球在光滑 U 形轨道上往复运动，观察动能与势能相互转化、总机械能保持不变",
-  "explain": true
+  "explain": true,
+  "book": "必修第二册",
+  "chapter": "第八章 机械能守恒定律",
+  "section": "第4节 机械能守恒定律",
+  "bookOrder": 5,
+  "chapterOrder": 8,
+  "edition": "人教版 2019"
  },
  {
   "file": "物理/高中/牛顿第二定律实验室.html",
@@ -2100,7 +3102,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "变换",
   "desc": "调节合力和质量，观察物块加速度、速度与 a-F 图像，理解 a=F/m 及加速度与合力的方向关系",
-  "explain": true
+  "explain": true,
+  "book": "必修第一册",
+  "chapter": "第四章 运动和力的关系",
+  "section": "第3节 牛顿第二定律",
+  "bookOrder": 4,
+  "chapterOrder": 4,
+  "edition": "人教版 2019"
  },
  {
   "file": "物理/高中/理想气体状态方程实验室.html",
@@ -2112,7 +3120,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "变换",
   "desc": "改变温度和体积，观察一定质量理想气体的压强与 pV/T 的关系",
-  "explain": true
+  "explain": true,
+  "book": "选择性必修第三册",
+  "chapter": "第二章 气体、固体和液体",
+  "section": "第2–3节 气体的等温变化、等压变化和等容变化",
+  "bookOrder": 9,
+  "chapterOrder": 2,
+  "edition": "人教版 2019"
  },
  {
   "file": "物理/高中/电磁感应实验室.html",
@@ -2124,7 +3138,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "变换",
   "desc": "导体棒在磁场中切割磁感线，调节 B、L、v、R，观察感应电动势、电流方向与安培力，理解 E=BLv",
-  "explain": true
+  "explain": true,
+  "book": "选择性必修第二册",
+  "chapter": "第二章 电磁感应",
+  "section": "第2节 法拉第电磁感应定律",
+  "bookOrder": 8,
+  "chapterOrder": 2,
+  "edition": "人教版 2019"
  },
  {
   "file": "物理/高中/磁场与洛伦兹力实验室.html",
@@ -2136,7 +3156,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "模拟",
   "desc": "改变速度、磁感应强度和比荷，观察带电粒子在匀强磁场中的圆周运动",
-  "explain": true
+  "explain": true,
+  "book": "选择性必修第二册",
+  "chapter": "第一章 安培力与洛伦兹力",
+  "section": "第2节 磁场对运动电荷的作用力",
+  "bookOrder": 8,
+  "chapterOrder": 1,
+  "edition": "人教版 2019"
  },
  {
   "file": "物理/高中/简谐运动实验室.html",
@@ -2148,7 +3174,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "变换",
   "desc": "观察弹簧振子的位移、速度与回复力，调节振幅、劲度系数和质量，理解周期只由 m 和 k 决定",
-  "explain": true
+  "explain": true,
+  "book": "选择性必修第一册",
+  "chapter": "第二章 机械振动",
+  "section": "第1节 简谐运动",
+  "bookOrder": 7,
+  "chapterOrder": 2,
+  "edition": "人教版 2019"
  },
  {
   "file": "物理/高中/闭合电路欧姆定律实验室.html",
@@ -2160,7 +3192,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "变换",
   "desc": "改变电动势、内阻和外电阻，观察电流、路端电压与输出功率的变化",
-  "explain": true
+  "explain": true,
+  "book": "必修第三册",
+  "chapter": "第十二章 电能 能量守恒定律",
+  "section": "第2节 闭合电路的欧姆定律",
+  "bookOrder": 6,
+  "chapterOrder": 12,
+  "edition": "人教版 2019"
  },
  {
   "file": "物理/高中/静电场与电场线实验室.html",
@@ -2172,7 +3210,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "模拟",
   "desc": "改变场源电荷与距离，观察电场强度、电势和电场线的变化",
-  "explain": true
+  "explain": true,
+  "book": "必修第三册",
+  "chapter": "第九章 静电场及其应用",
+  "section": "第3节 电场 电场强度",
+  "bookOrder": 6,
+  "chapterOrder": 9,
+  "edition": "人教版 2019"
  },
  {
   "file": "化学/初中/元素周期表前20号.html",
@@ -2184,7 +3228,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "比较",
   "desc": "点击前 20 号元素，观察原子结构示意图与电子排布，比较同一周期、同一族的递变规律",
-  "explain": true
+  "explain": true,
+  "book": "九年级上册",
+  "chapter": "第三单元 物质构成的奥秘",
+  "section": "课题3 元素（元素周期表）",
+  "bookOrder": 1,
+  "chapterOrder": 3,
+  "edition": "人教版"
  },
  {
   "file": "化学/初中/化学方程式书写与计算实验室.html",
@@ -2196,7 +3246,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "变换",
   "desc": "选择反应、观察配平与原子守恒，并按质量比计算生成物的质量",
-  "explain": true
+  "explain": true,
+  "book": "九年级上册",
+  "chapter": "第五单元 化学方程式",
+  "section": "课题2–3 如何正确书写化学方程式、利用化学方程式的简单计算",
+  "bookOrder": 1,
+  "chapterOrder": 5,
+  "edition": "人教版"
  },
  {
   "file": "化学/初中/原子的构成.html",
@@ -2208,7 +3264,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "分解",
   "desc": "调节质子数与中子数，观察原子核与核外电子的结构，理解质子数=电子数及相对原子质量的近似计算",
-  "explain": true
+  "explain": true,
+  "book": "九年级上册",
+  "chapter": "第三单元 物质构成的奥秘",
+  "section": "课题2 原子的结构",
+  "bookOrder": 1,
+  "chapterOrder": 3,
+  "edition": "人教版"
  },
  {
   "file": "化学/初中/氧气的实验室制取实验室.html",
@@ -2220,7 +3282,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "模拟",
   "desc": "选择过氧化氢或高锰酸钾制取氧气，比较反应条件、装置与收集方法",
-  "explain": true
+  "explain": true,
+  "book": "九年级上册",
+  "chapter": "第二单元 我们周围的空气",
+  "section": "课题3 制取氧气",
+  "bookOrder": 1,
+  "chapterOrder": 2,
+  "edition": "人教版"
  },
  {
   "file": "化学/初中/溶液浓度实验室.html",
@@ -2232,7 +3300,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "比较",
   "desc": "调节水的质量与加入溶质的质量，观察溶解、饱和与溶质质量分数的变化，理解饱和溶液与质量分数",
-  "explain": true
+  "explain": true,
+  "book": "九年级下册",
+  "chapter": "第九单元 溶液",
+  "section": "课题3 溶液的浓度",
+  "bookOrder": 2,
+  "chapterOrder": 9,
+  "edition": "人教版"
  },
  {
   "file": "化学/初中/溶解度与溶解度曲线实验室.html",
@@ -2244,7 +3318,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "变换",
   "desc": "改变温度与加入溶质质量，观察 KNO₃、NaCl 的溶解度、饱和状态与析出晶体",
-  "explain": true
+  "explain": true,
+  "book": "九年级下册",
+  "chapter": "第九单元 溶液",
+  "section": "课题2 溶解度",
+  "bookOrder": 2,
+  "chapterOrder": 9,
+  "edition": "人教版"
  },
  {
   "file": "化学/初中/燃烧与灭火实验室.html",
@@ -2256,7 +3336,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "模拟",
   "desc": "点燃蜡烛并逐一移除燃烧条件，观察火焰熄灭，理解燃烧三条件与灭火原理",
-  "explain": true
+  "explain": true,
+  "book": "九年级上册",
+  "chapter": "第七单元 燃料及其利用",
+  "section": "课题1 燃烧和灭火",
+  "bookOrder": 1,
+  "chapterOrder": 7,
+  "edition": "人教版"
  },
  {
   "file": "化学/初中/物质三态变化实验室.html",
@@ -2268,7 +3354,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "模拟",
   "desc": "调节温度观察水分子在固态、液态、气态中的排列与运动，理解三态变化是物理变化",
-  "explain": true
+  "explain": true,
+  "book": "九年级上册",
+  "chapter": "第一单元 走进化学世界",
+  "section": "课题1 物质的变化和性质（拓展：物质的三态变化）",
+  "bookOrder": 1,
+  "chapterOrder": 1,
+  "edition": "人教版"
  },
  {
   "file": "化学/初中/电解水与水的净化实验室.html",
@@ -2280,7 +3372,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "分解",
   "desc": "通电分解水，观察正负极气体体积比 2:1，认识水的组成",
-  "explain": true
+  "explain": true,
+  "book": "九年级上册",
+  "chapter": "第四单元 自然界的水",
+  "section": "课题2–3 水的净化、水的组成",
+  "bookOrder": 1,
+  "chapterOrder": 4,
+  "edition": "人教版"
  },
  {
   "file": "化学/初中/盐和化肥复分解反应实验室.html",
@@ -2292,7 +3390,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "比较",
   "desc": "选择两种溶液混合，判断是否发生复分解反应，观察沉淀、气体或水的生成",
-  "explain": true
+  "explain": true,
+  "book": "九年级下册",
+  "chapter": "第十一单元 盐 化肥",
+  "section": "课题1 生活中常见的盐",
+  "bookOrder": 2,
+  "chapterOrder": 11,
+  "edition": "人教版"
  },
  {
   "file": "化学/初中/碳和碳的氧化物实验室.html",
@@ -2304,7 +3408,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "模拟",
   "desc": "大理石与稀盐酸反应制取二氧化碳，并通入澄清石灰水检验",
-  "explain": true
+  "explain": true,
+  "book": "九年级上册",
+  "chapter": "第六单元 碳和碳的氧化物",
+  "section": "课题1–3 金刚石、石墨和C₆₀、二氧化碳制取、一氧化碳",
+  "bookOrder": 1,
+  "chapterOrder": 6,
+  "edition": "人教版"
  },
  {
   "file": "化学/初中/空气组成与氧气含量测定实验室.html",
@@ -2316,7 +3426,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "分解",
   "desc": "红磷燃烧消耗氧气，水倒吸约 1/5 体积，认识空气的组成",
-  "explain": true
+  "explain": true,
+  "book": "九年级上册",
+  "chapter": "第二单元 我们周围的空气",
+  "section": "课题1 空气",
+  "bookOrder": 1,
+  "chapterOrder": 2,
+  "edition": "人教版"
  },
  {
   "file": "化学/初中/质量守恒定律实验室.html",
@@ -2328,7 +3444,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "分解",
   "desc": "拖动反应进度，观察分子拆分成原子、原子重新组合的过程，验证反应前后原子种类、数目和质量不变",
-  "explain": true
+  "explain": true,
+  "book": "九年级上册",
+  "chapter": "第五单元 化学方程式",
+  "section": "课题1 质量守恒定律",
+  "bookOrder": 1,
+  "chapterOrder": 5,
+  "edition": "人教版"
  },
  {
   "file": "化学/初中/酸的通性实验室.html",
@@ -2340,7 +3462,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "比较",
   "desc": "把稀盐酸分别加入指示剂、活泼金属、金属氧化物、碱和碳酸盐，比较现象与本质",
-  "explain": true
+  "explain": true,
+  "book": "九年级下册",
+  "chapter": "第十单元 酸和碱",
+  "section": "课题1 常见的酸和碱",
+  "bookOrder": 2,
+  "chapterOrder": 10,
+  "edition": "人教版"
  },
  {
   "file": "化学/初中/酸碱性与pH实验室.html",
@@ -2352,7 +3480,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "变换",
   "desc": "向氢氧化钠溶液中逐滴加入盐酸，观察 pH 变化曲线与指示剂颜色，理解中和反应与 pH 的含义",
-  "explain": true
+  "explain": true,
+  "book": "九年级下册",
+  "chapter": "第十单元 酸和碱",
+  "section": "课题2 酸和碱的中和反应（pH）",
+  "bookOrder": 2,
+  "chapterOrder": 10,
+  "edition": "人教版"
  },
  {
   "file": "化学/初中/金属活动性顺序实验室.html",
@@ -2364,7 +3498,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "比较",
   "desc": "选择金属与溶液，观察能否发生置换反应，比较金属活动性强弱并验证金属活动性顺序",
-  "explain": true
+  "explain": true,
+  "book": "九年级下册",
+  "chapter": "第八单元 金属和金属材料",
+  "section": "课题2 金属的化学性质",
+  "bookOrder": 2,
+  "chapterOrder": 8,
+  "edition": "人教版"
  },
  {
   "file": "化学/高中/元素周期律与性质递变实验室.html",
@@ -2376,7 +3516,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "归纳",
   "desc": "沿同周期或同主族移动，观察原子结构、原子半径、金属性与非金属性的递变规律",
-  "explain": true
+  "explain": true,
+  "book": "必修第一册",
+  "chapter": "第四章 物质结构 元素周期律",
+  "section": "第2节 元素周期律",
+  "bookOrder": 3,
+  "chapterOrder": 4,
+  "edition": "人教版 2019"
  },
  {
   "file": "化学/高中/反应速率实验室.html",
@@ -2388,7 +3534,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "比较",
   "desc": "调节过氧化氢浓度、温度与催化剂，观察气泡快慢与 V-t 曲线，理解浓度、温度、催化剂对速率的影响",
-  "explain": true
+  "explain": true,
+  "book": "选择性必修1 化学反应原理",
+  "chapter": "第二章 化学反应速率与化学平衡",
+  "section": "第1节 化学反应速率",
+  "bookOrder": 5,
+  "chapterOrder": 2,
+  "edition": "人教版 2019"
  },
  {
   "file": "化学/高中/化学平衡移动实验室.html",
@@ -2400,7 +3552,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "模拟",
   "desc": "调节温度与压强，观察 NO₂ 与 N₂O₄ 平衡体系的颜色与组成变化，理解勒夏特列原理",
-  "explain": true
+  "explain": true,
+  "book": "选择性必修1 化学反应原理",
+  "chapter": "第二章 化学反应速率与化学平衡",
+  "section": "第2节 化学平衡（影响平衡的因素）",
+  "bookOrder": 5,
+  "chapterOrder": 2,
+  "edition": "人教版 2019"
  },
  {
   "file": "化学/高中/化学键与分子结构实验室.html",
@@ -2412,7 +3570,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "空间想象",
   "desc": "旋转观察 CH₄、NH₃、H₂O、CO₂、BF₃ 的球棍模型，理解杂化、孤对电子与空间构型",
-  "explain": true
+  "explain": true,
+  "book": "选择性必修2 物质结构与性质",
+  "chapter": "第二章 分子结构与性质",
+  "section": "第2节 分子的空间结构",
+  "bookOrder": 6,
+  "chapterOrder": 2,
+  "edition": "人教版 2019"
  },
  {
   "file": "化学/高中/原电池实验室.html",
@@ -2424,7 +3588,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "模拟",
   "desc": "观察锌铜稀硫酸原电池中电子流向、离子移动与电极反应，理解化学能如何转化为电能",
-  "explain": true
+  "explain": true,
+  "book": "选择性必修1 化学反应原理",
+  "chapter": "第四章 化学反应与电能",
+  "section": "第1节 原电池",
+  "bookOrder": 5,
+  "chapterOrder": 4,
+  "edition": "人教版 2019"
  },
  {
   "file": "化学/高中/反应热与盖斯定律实验室.html",
@@ -2436,7 +3606,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "累积",
   "desc": "比较碳直接燃烧与先变 CO 再燃烧两条路径的反应热，验证盖斯定律",
-  "explain": true
+  "explain": true,
+  "book": "选择性必修1 化学反应原理",
+  "chapter": "第一章 化学反应的热效应",
+  "section": "第1–2节 反应热、盖斯定律",
+  "bookOrder": 5,
+  "chapterOrder": 1,
+  "edition": "人教版 2019"
  },
  {
   "file": "化学/高中/弱酸电离平衡实验室.html",
@@ -2448,7 +3624,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "比较",
   "desc": "对比同浓度醋酸与盐酸的 pH 和电离度，观察稀释对电离平衡的影响，理解弱电解质的电离平衡",
-  "explain": true
+  "explain": true,
+  "book": "选择性必修1 化学反应原理",
+  "chapter": "第三章 水溶液中的离子反应与平衡",
+  "section": "第1节 电离平衡",
+  "bookOrder": 5,
+  "chapterOrder": 3,
+  "edition": "人教版 2019"
  },
  {
   "file": "化学/高中/氧化还原电子转移实验室.html",
@@ -2460,7 +3642,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "分解",
   "desc": "分步标化合价、找电子转移、写双线桥，观察还原剂失电子与氧化剂得电子的过程，理解得失电子守恒",
-  "explain": true
+  "explain": true,
+  "book": "必修第一册",
+  "chapter": "第一章 物质及其变化",
+  "section": "第3节 氧化还原反应",
+  "bookOrder": 3,
+  "chapterOrder": 1,
+  "edition": "人教版 2019"
  },
  {
   "file": "化学/高中/沉淀溶解平衡与Ksp实验室.html",
@@ -2472,7 +3660,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "模拟",
   "desc": "调节等浓度离子的浓度，比较 Q 与 Ksp 的大小，观察沉淀生成并判断溶液状态",
-  "explain": true
+  "explain": true,
+  "book": "选择性必修1 化学反应原理",
+  "chapter": "第三章 水溶液中的离子反应与平衡",
+  "section": "第4节 沉淀溶解平衡",
+  "bookOrder": 5,
+  "chapterOrder": 3,
+  "edition": "人教版 2019"
  },
  {
   "file": "化学/高中/物质的量换算实验室.html",
@@ -2484,7 +3678,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "变换",
   "desc": "以物质的量为中心，联动质量、粒子数与标准状况体积，理解 n=m/M、N=nN_A、V=22.4n 的换算关系",
-  "explain": true
+  "explain": true,
+  "book": "必修第一册",
+  "chapter": "第二章 海水中的重要元素——钠和氯",
+  "section": "第3节 物质的量",
+  "bookOrder": 3,
+  "chapterOrder": 2,
+  "edition": "人教版 2019"
  },
  {
   "file": "化学/高中/电子排布与能级实验室.html",
@@ -2496,7 +3696,13 @@ const TOOLS = [
   "prio": "B",
   "cogn": "累积",
   "desc": "逐级填充电子，观察 1s→2s→2p→3s→3p→4s→3d→4p 能级顺序与轨道表示式，理解构造原理、泡利原理与洪特规则",
-  "explain": true
+  "explain": true,
+  "book": "选择性必修2 物质结构与性质",
+  "chapter": "第一章 原子结构与性质",
+  "section": "第1节 原子结构（构造原理与电子排布式）",
+  "bookOrder": 6,
+  "chapterOrder": 1,
+  "edition": "人教版 2019"
  },
  {
   "file": "化学/高中/电解池与电镀实验室.html",
@@ -2508,7 +3714,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "模拟",
   "desc": "切换电解 CuCl₂、电镀铜、氯碱工业、电解水四个装置，观察阴阳极产物与电极反应",
-  "explain": true
+  "explain": true,
+  "book": "选择性必修1 化学反应原理",
+  "chapter": "第四章 化学反应与电能",
+  "section": "第2节 电解池",
+  "bookOrder": 5,
+  "chapterOrder": 4,
+  "edition": "人教版 2019"
  },
  {
   "file": "化学/高中/盐类水解与溶液酸碱性实验室.html",
@@ -2520,7 +3732,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "模拟",
   "desc": "选择不同盐溶液并调节温度，观察 pH、溶液颜色与水解程度的变化",
-  "explain": true
+  "explain": true,
+  "book": "选择性必修1 化学反应原理",
+  "chapter": "第三章 水溶液中的离子反应与平衡",
+  "section": "第3节 盐类的水解",
+  "bookOrder": 5,
+  "chapterOrder": 3,
+  "edition": "人教版 2019"
  },
  {
   "file": "化学/高中/离子反应与溶液导电性实验室.html",
@@ -2532,7 +3750,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "模拟",
   "desc": "向 Ba(OH)₂ 溶液滴加稀硫酸，观察电导率、离子浓度与灯泡亮度的变化",
-  "explain": true
+  "explain": true,
+  "book": "必修第一册",
+  "chapter": "第一章 物质及其变化",
+  "section": "第2节 离子反应",
+  "bookOrder": 3,
+  "chapterOrder": 1,
+  "edition": "人教版 2019"
  },
  {
   "file": "化学/高中/钠及其化合物实验室.html",
@@ -2544,7 +3768,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "模拟",
   "desc": "观察钠与水、氧气反应及过氧化钠的性质，认识钠的活泼性",
-  "explain": true
+  "explain": true,
+  "book": "必修第一册",
+  "chapter": "第二章 海水中的重要元素——钠和氯",
+  "section": "第1节 钠及其化合物",
+  "bookOrder": 3,
+  "chapterOrder": 2,
+  "edition": "人教版 2019"
  },
  {
   "file": "化学/高中/铁及其化合物实验室.html",
@@ -2556,7 +3786,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "变换",
   "desc": "观察 Fe²⁺ 与 Fe³⁺ 的相互转化与检验，认识铁的变价",
-  "explain": true
+  "explain": true,
+  "book": "必修第一册",
+  "chapter": "第三章 铁 金属材料",
+  "section": "第1节 铁及其化合物",
+  "bookOrder": 3,
+  "chapterOrder": 3,
+  "edition": "人教版 2019"
  },
  {
   "file": "化学/高中/铝及其化合物实验室.html",
@@ -2568,7 +3804,13 @@ const TOOLS = [
   "prio": "A",
   "cogn": "模拟",
   "desc": "观察铝与酸、碱反应以及氢氧化铝的两性溶解",
-  "explain": true
+  "explain": true,
+  "book": "必修第一册",
+  "chapter": "第三章 铁 金属材料",
+  "section": "第2节 金属材料",
+  "bookOrder": 3,
+  "chapterOrder": 3,
+  "edition": "人教版 2019"
  }
 ];
 const SUBJ_ORDER = {'数学':0,'物理':1,'化学':2};
@@ -2746,6 +3988,138 @@ function initThumbObserver(){
 
 window.addEventListener('resize', updateThumbScales);
 
+
+// ── 按教材选课 ──
+let appMode = 'all';
+let bookState = {subject:'物理', grade:'', book:'', chapter:''};
+
+function setMode(m){
+  appMode = m;
+  document.body.classList.toggle('mode-book', m === 'book');
+  document.querySelectorAll('.mode-btn').forEach(b=>b.classList.toggle('active', b.dataset.mode === m));
+  if(m === 'book') renderBook();
+  else render();
+}
+
+function bookSubjects(){
+  return ['物理','化学','数学'].filter(s=>TOOLS.some(t=>t.subject===s));
+}
+
+function bookGrades(subj){
+  const gs = [...new Set(TOOLS.filter(t=>t.subject===subj).map(t=>t.grade))];
+  gs.sort((a,b)=>(GRADE_ORDER[a]??9)-(GRADE_ORDER[b]??9));
+  return gs;
+}
+
+function bookChapters(subj, grade){
+  const list = TOOLS.filter(t=>t.subject===subj && t.grade===grade);
+  const books = [...new Set(list.map(t=>t.book).filter(Boolean))];
+  books.sort((a,b)=>{
+    const oa = Math.min(...list.filter(t=>t.book===a).map(t=>t.bookOrder||99));
+    const ob = Math.min(...list.filter(t=>t.book===b).map(t=>t.bookOrder||99));
+    return oa - ob;
+  });
+  return books.map(book=>{
+    const ts = list.filter(t=>t.book===book);
+    const chaps = [...new Set(ts.map(t=>t.chapter).filter(Boolean))];
+    chaps.sort((a,b)=>{
+      const oa = Math.min(...ts.filter(t=>t.chapter===a).map(t=>t.chapterOrder||99));
+      const ob = Math.min(...ts.filter(t=>t.chapter===b).map(t=>t.chapterOrder||99));
+      return (oa-ob) || a.localeCompare(b,'zh');
+    });
+    return {book, chaps: chaps.map(ch=>({chapter:ch, tools: ts.filter(t=>t.chapter===ch)}))};
+  });
+}
+
+function selectChapter(book, chapter){
+  bookState.book = book; bookState.chapter = chapter;
+  renderBook();
+}
+function setBookSubject(s){
+  bookState.subject = s; bookState.grade = ''; bookState.book = ''; bookState.chapter = '';
+  renderBook();
+}
+function setBookGrade(g){
+  bookState.grade = g; bookState.book = ''; bookState.chapter = '';
+  renderBook();
+}
+
+function bookRow(t, showWhere){
+  const where = showWhere
+    ? `${t.subject} · ${t.grade}${t.book && t.book !== t.grade ? ' · ' + t.book : ''}${t.chapter ? ' · ' + t.chapter : ''}`
+    : (t.section || '');
+  return `<div class="book-tool">
+    <div class="bt-main">
+      <div class="bt-title">${t.title} ${t.explain?'<span class="tag tag-explain">📖 讲解</span>':''}</div>
+      ${where?`<div class="bt-section">${where}</div>`:''}
+      <div class="bt-desc">${t.desc}</div>
+      <div class="bt-tags"><span class="tag tag-subj-${t.subject}">${t.subject}</span><span class="tag tag-topic">${t.topic}</span><span class="tag tag-cogn">🧠${t.cogn}</span><span class="tag tag-diff-${t.diff}">难度${t.diff}</span></div>
+    </div>
+    <button class="bt-play" onclick="window.open('${t.file}','_blank')">▶ 上课</button>
+    <a class="bt-open" href="${t.file}" target="_blank" title="新窗口打开">↗</a>
+  </div>`;
+}
+
+function renderBookMain(groups){
+  const head = document.getElementById('bookHead');
+  const list = document.getElementById('bookList');
+  const q = searchQuery.toLowerCase();
+  if(q){
+    const items = TOOLS.filter(t=>{
+      const hay = (t.title+' '+t.desc+' '+t.topic+' '+t.chapter+' '+t.section+' '+t.book+' '+t.grade).toLowerCase();
+      return hay.includes(q);
+    });
+    head.innerHTML = `<div class="bk-crumb">搜索</div><h2>“${searchQuery}” 的匹配结果（${items.length}）</h2><div class="bk-hint">跨学科、跨册次搜索 · 点「▶ 上课」直接打开工具</div>`;
+    list.innerHTML = items.length ? items.map(t=>bookRow(t, true)).join('') : '<div class="no-results">没有找到匹配的工具，换个关键词试试。</div>';
+    return;
+  }
+  const all = [];
+  groups.forEach(g=>g.chaps.forEach(c=>all.push({book:g.book, chapter:c.chapter, tools:c.tools})));
+  const sel = all.find(c=>c.chapter === bookState.chapter);
+  if(!sel){ head.innerHTML = ''; list.innerHTML = '<div class="no-results">请选择左侧章节</div>'; return; }
+  const ed = (sel.tools[0] && sel.tools[0].edition) || '';
+  const subj = bookState.subject;
+  const crumb = subj === '数学'
+    ? `数学 · ${bookState.grade} · 知识板块`
+    : `${subj} · ${bookState.grade}${ed?' · '+ed:''} · ${sel.book}`;
+  head.innerHTML = `<div class="bk-crumb">${crumb}</div>
+    <h2>${sel.chapter}</h2>
+    <div class="bk-hint">共 ${sel.tools.length} 个互动工具 · 点「▶ 上课」新窗口打开 · 页面右下角「🎬 课堂模式」一键投屏</div>`;
+  list.innerHTML = sel.tools.slice().sort((a,b)=>a.title.localeCompare(b.title,'zh')).map(t=>bookRow(t, false)).join('');
+}
+
+function renderBook(){
+  const subj = bookState.subject;
+  const grades = bookGrades(subj);
+  if(!grades.includes(bookState.grade)) bookState.grade = grades[0];
+  const groups = bookChapters(subj, bookState.grade);
+  const allChaps = [];
+  groups.forEach(g=>g.chaps.forEach(c=>allChaps.push({book:g.book, chapter:c.chapter})));
+  if(!allChaps.some(c=>c.chapter === bookState.chapter)){
+    const first = allChaps[0];
+    bookState.book = first ? first.book : '';
+    bookState.chapter = first ? first.chapter : '';
+  } else {
+    const hit = allChaps.find(c=>c.chapter === bookState.chapter);
+    if(hit) bookState.book = hit.book;
+  }
+  document.getElementById('bookSubj').innerHTML = bookSubjects().map(s=>
+    `<button class="${s===subj?'active':''}" onclick="setBookSubject('${s}')">${s}</button>`).join('');
+  document.getElementById('bookGrade').innerHTML = grades.map(g=>
+    `<button class="${g===bookState.grade?'active':''}" onclick="setBookGrade('${g}')">${g}</button>`).join('');
+  let tree = '';
+  groups.forEach(g=>{
+    if(subj !== '数学'){
+      tree += `<div class="book-group">${g.book}</div>`;
+    }
+    g.chaps.forEach(c=>{
+      tree += `<button class="book-chap${c.chapter===bookState.chapter?' active':''}" data-book="${g.book}" data-chapter="${c.chapter}" onclick="selectChapter(this.dataset.book, this.dataset.chapter)"><span>${c.chapter}</span><span class="cnt">${c.tools.length}</span></button>`;
+    });
+  });
+  document.getElementById('bookTree').innerHTML = tree;
+  renderBookMain(groups);
+}
+
 document.querySelectorAll('.filter-btn').forEach(btn=>{
   btn.addEventListener('click',()=>{
     const group = btn.dataset.group;
@@ -2768,7 +4142,7 @@ document.querySelectorAll('.sort-btn').forEach(btn=>{
 
 document.getElementById('searchInput').addEventListener('input',e=>{
   searchQuery = e.target.value.trim();
-  render();
+  if(appMode === 'book') renderBook(); else render();
 });
 
 render();
