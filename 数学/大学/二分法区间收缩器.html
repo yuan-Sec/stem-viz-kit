@@ -53,6 +53,21 @@ body.classroom .explain summary{display:none;}
 .cls-exit{color:var(--red);border-color:#f0c9c9;}
 
   </style>
+  <style>
+
+/* ── 实验讲解（数学副本注入，自带回退值） ── */
+.explain{background:var(--surface,#ffffff);border:1px solid var(--border,#e0ddd6);border-radius:var(--radius,14px);padding:11px 14px;font-family:'Noto Sans SC',system-ui,sans-serif;text-align:left;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:#2a5c8f;outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'\25B8 ';}
+.explain[open] summary::before{content:'\25BE ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:#0f6e56;margin:0 0 3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2,#5a5650);margin:0;}
+.explain-item b{color:var(--ink,#1a1814);}
+.explain-wrap{max-width:760px;margin:0 auto 28px;padding:0 16px;width:100%;}
+@media(max-width:560px){.explain-grid{grid-template-columns:1fr;}}
+  </style>
 </head>
 <body>
 <header>
@@ -78,6 +93,7 @@ body.classroom .explain summary{display:none;}
     <tbody id="iterBody"></tbody>
   </table></div>
   <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>若 f(a)、f(b) 异号且 f 连续，则 (a, b) 内有根；每次取中点 c = (a+b)/2，用 f(c) 的符号保留有根的那一半，区间长每次减半（误差 ≤ (b−a)/2ⁿ）。</p></div><div class="explain-item"><h4>操作与观察</h4><p>选函数（如 x³−x−2），点“下一步”看区间 [a,b]、中点 c、f(c) 的符号和区间长变化；可点“自动运行”。</p></div><div class="explain-item"><h4>结论</h4><p>二分法一定收敛（只要端点异号），但只能找变号根；线性收敛，每迭代一次区间减半。</p></div><div class="explain-item"><h4>易错点</h4><p>端点异号是前提（偶重根不变号找不到）；每步只保留含根的一半，别保留错。</p></div></div></details>
 </main>
 <script>
 // PEDAGOGY V3 分步揭示: 每次点击只执行一步二分

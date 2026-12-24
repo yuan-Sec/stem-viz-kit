@@ -52,6 +52,21 @@ body.classroom .explain summary{display:none;}
 .cls-exit{color:var(--red);border-color:#f0c9c9;}
 
   </style>
+  <style>
+
+/* ── 实验讲解（数学副本注入，自带回退值） ── */
+.explain{background:var(--surface,#ffffff);border:1px solid var(--border,#e0ddd6);border-radius:var(--radius,14px);padding:11px 14px;font-family:'Noto Sans SC',system-ui,sans-serif;text-align:left;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:#2a5c8f;outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'\25B8 ';}
+.explain[open] summary::before{content:'\25BE ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:#0f6e56;margin:0 0 3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2,#5a5650);margin:0;}
+.explain-item b{color:var(--ink,#1a1814);}
+.explain-wrap{max-width:760px;margin:0 auto 28px;padding:0 16px;width:100%;}
+@media(max-width:560px){.explain-grid{grid-template-columns:1fr;}}
+  </style>
 </head>
 <body>
 <header>
@@ -99,6 +114,7 @@ body.classroom .explain summary{display:none;}
   <!-- Difference comparison -->
   <div class="diff-block" id="diffBlock"></div>
   <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>等差数列 aₙ = a₁ + (n−1)d（相邻项差为常数 d），是 n 的一次函数；等比数列 bₙ = b₁·qⁿ⁻¹（相邻项比为常数 q），是 n 的指数型函数。</p></div><div class="explain-item"><h4>操作与观察</h4><p>调 a₁、d、b₁、q，看左右两侧点列、条形图和公式的对比。</p></div><div class="explain-item"><h4>结论</h4><p>等差数列按“加法”增长（直线），等比数列按“乘法”增长（爆炸式）；q&gt;1 时等比数列增长远快于任何等差数列。</p></div><div class="explain-item"><h4>易错点</h4><p>等比数列的 q 不能为 0，且 q&lt;0 时各项正负交替；等差数列 d = 0 时是常数列。</p></div></div></details>
 </main>
 <script>
 // PEDAGOGY V1 动态跃迁: 等差等比增速差异只有并排动态才能感受

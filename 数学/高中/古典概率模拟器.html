@@ -54,6 +54,21 @@ body.classroom .explain summary{display:none;}
 .cls-exit{color:var(--red);border-color:#f0c9c9;}
 
   </style>
+  <style>
+
+/* ── 实验讲解（数学副本注入，自带回退值） ── */
+.explain{background:var(--surface,#ffffff);border:1px solid var(--border,#e0ddd6);border-radius:var(--radius,14px);padding:11px 14px;font-family:'Noto Sans SC',system-ui,sans-serif;text-align:left;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:#2a5c8f;outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'\25B8 ';}
+.explain[open] summary::before{content:'\25BE ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:#0f6e56;margin:0 0 3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2,#5a5650);margin:0;}
+.explain-item b{color:var(--ink,#1a1814);}
+.explain-wrap{max-width:760px;margin:0 auto 28px;padding:0 16px;width:100%;}
+@media(max-width:560px){.explain-grid{grid-template-columns:1fr;}}
+  </style>
 </head>
 <body>
 <header>
@@ -80,6 +95,7 @@ body.classroom .explain summary{display:none;}
     <div class="stat-box"><div class="stat-val" id="theoVal">—</div><div class="stat-lbl">理论概率</div></div>
   </div>
   <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>古典概型 P(A) = A 包含的基本事件数 ÷ 基本事件总数（每个结果等可能）；大量重复试验的频率稳定在概率附近。</p></div><div class="explain-item"><h4>操作与观察</h4><p>选抛硬币/掷骰子/摸球，点“做 1 次/10 次/100 次”，对比事件 A 的频率与理论概率。</p></div><div class="explain-item"><h4>结论</h4><p>理论概率由等可能结果数算出，频率是试验统计值；次数越多频率越接近概率。</p></div><div class="explain-item"><h4>易错点</h4><p>只有等可能时才可用“结果数相除”；频率不是概率，不能因为前几次没出现就认为“该出了”。</p></div></div></details>
 </main>
 <script>
 // PEDAGOGY V1 动态跃迁: 频率收敛到理论概率只有大量实验才能体现

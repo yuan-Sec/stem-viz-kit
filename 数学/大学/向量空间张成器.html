@@ -45,6 +45,21 @@ body.classroom .explain summary{display:none;}
 .cls-exit{color:var(--red);border-color:#f0c9c9;}
 
   </style>
+  <style>
+
+/* ── 实验讲解（数学副本注入，自带回退值） ── */
+.explain{background:var(--surface,#ffffff);border:1px solid var(--border,#e0ddd6);border-radius:var(--radius,14px);padding:11px 14px;font-family:'Noto Sans SC',system-ui,sans-serif;text-align:left;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:#2a5c8f;outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'\25B8 ';}
+.explain[open] summary::before{content:'\25BE ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:#0f6e56;margin:0 0 3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2,#5a5650);margin:0;}
+.explain-item b{color:var(--ink,#1a1814);}
+.explain-wrap{max-width:760px;margin:0 auto 28px;padding:0 16px;width:100%;}
+@media(max-width:560px){.explain-grid{grid-template-columns:1fr;}}
+  </style>
 </head>
 <body>
 <header>
@@ -61,6 +76,7 @@ body.classroom .explain summary{display:none;}
   <canvas id="cvs"></canvas>
   <div class="info-box" id="infoBox"></div>
   <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>向量组的所有线性组合构成它的张成空间 span{v₁,…,vₖ}；张成空间的维数等于向量组的秩；要张成整个 R² 需要两个不共线的向量。</p></div><div class="explain-item"><h4>操作与观察</h4><p>切“二维张成/一维张成/线性组合”，拖向量箭头看张成区域（平面/直线/点）如何变化。</p></div><div class="explain-item"><h4>结论</h4><p>一个非零向量张成一条直线；两个不共线向量张成整个平面；再多向量如果都共线仍然只张成一条线。</p></div><div class="explain-item"><h4>易错点</h4><p>“张成”取遍所有系数（包括负数）的组合，不是只取正系数（正组合是锥）；零向量不增加张成空间。</p></div></div></details>
 </main>
 <script>
 // PEDAGOGY V5 操作先于符号: 先拖动感受"当两向量共线时空间退化"

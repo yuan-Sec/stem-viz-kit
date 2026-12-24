@@ -49,6 +49,21 @@ body.classroom .explain summary{display:none;}
 .cls-exit{color:var(--red);border-color:#f0c9c9;}
 
   </style>
+  <style>
+
+/* ── 实验讲解（数学副本注入，自带回退值） ── */
+.explain{background:var(--surface,#ffffff);border:1px solid var(--border,#e0ddd6);border-radius:var(--radius,14px);padding:11px 14px;font-family:'Noto Sans SC',system-ui,sans-serif;text-align:left;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:#2a5c8f;outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'\25B8 ';}
+.explain[open] summary::before{content:'\25BE ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:#0f6e56;margin:0 0 3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2,#5a5650);margin:0;}
+.explain-item b{color:var(--ink,#1a1814);}
+.explain-wrap{max-width:760px;margin:0 auto 28px;padding:0 16px;width:100%;}
+@media(max-width:560px){.explain-grid{grid-template-columns:1fr;}}
+  </style>
 </head>
 <body>
 <header>
@@ -77,6 +92,7 @@ body.classroom .explain summary{display:none;}
     </div>
   </div>
   <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>极坐标 (r, θ) 与直角坐标的关系 x = r cosθ、y = r sinθ；r = a cos(nθ) 是玫瑰曲线，n 为奇数时有 n 片花瓣、n 为偶数时有 2n 片；r = 1 + cosθ 是心形线，r = aθ 是阿基米德螺线。</p></div><div class="explain-item"><h4>操作与观察</h4><p>选玫瑰曲线/螺线/心形线/双纽线，调 n 与缩放 a，看曲线动画绘制与形状变化。</p></div><div class="explain-item"><h4>结论</h4><p>极坐标中 r 随 θ 变化可以画出很复杂的图形；玫瑰曲线的花瓣数由 n 的奇偶决定。</p></div><div class="explain-item"><h4>易错点</h4><p>极坐标的点不唯一（(r, θ) 与 (−r, θ+π) 是同一点，θ 可加 2π）；双纽线 r² = cos2θ 要求 cos2θ ≥ 0。</p></div></div></details>
 </main>
 <script>
 // PEDAGOGY V1 动态跃迁: 极坐标曲线的形成过程只有动画才能展示

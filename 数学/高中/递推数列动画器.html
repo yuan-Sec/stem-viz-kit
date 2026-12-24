@@ -53,6 +53,21 @@ body.classroom .explain summary{display:none;}
 .cls-exit{color:var(--red);border-color:#f0c9c9;}
 
   </style>
+  <style>
+
+/* ── 实验讲解（数学副本注入，自带回退值） ── */
+.explain{background:var(--surface,#ffffff);border:1px solid var(--border,#e0ddd6);border-radius:var(--radius,14px);padding:11px 14px;font-family:'Noto Sans SC',system-ui,sans-serif;text-align:left;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:#2a5c8f;outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'\25B8 ';}
+.explain[open] summary::before{content:'\25BE ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:#0f6e56;margin:0 0 3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2,#5a5650);margin:0;}
+.explain-item b{color:var(--ink,#1a1814);}
+.explain-wrap{max-width:760px;margin:0 auto 28px;padding:0 16px;width:100%;}
+@media(max-width:560px){.explain-grid{grid-template-columns:1fr;}}
+  </style>
 </head>
 <body>
 <header>
@@ -94,6 +109,7 @@ body.classroom .explain summary{display:none;}
     <input type="range" id="stepSl" min="1" max="50" step="1" value="20" style="accent-color:var(--blue);cursor:pointer;width:100%">
   </div>
   <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>递推数列 aₙ₊₁ = f(aₙ) 由初始值 a₁ 和递推关系确定；蜘蛛网图把 y = f(x) 与 y = x 画在一起，迭代轨迹在两者之间“阶梯式”前进，两图象的交点就是不动点（收敛时的极限）。</p></div><div class="explain-item"><h4>操作与观察</h4><p>选递推式（r·aₙ、√(aₙ+2)、1+1/aₙ、Logistic、aₙ²−c、cos aₙ），调初始值 a₁ 和参数 r/c，看蜘蛛网轨迹与“行为”判断。</p></div><div class="explain-item"><h4>结论</h4><p>轨迹趋于交点 → 收敛到不动点；螺旋外扩或离开 → 发散；在两点间来回 → 周期振荡；Logistic 在 r 较大时出现混沌。</p></div><div class="explain-item"><h4>易错点</h4><p>收敛与否不仅取决于递推式，还与初始值和参数有关（如 Logistic 对 r 敏感）；不动点不一定稳定。</p></div></div></details>
 </main>
 <script>
 // PEDAGOGY V1 动态跃迁: 蜘蛛网图的路径只有动态绘制才能理解递推过程

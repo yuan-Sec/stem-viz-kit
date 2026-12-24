@@ -68,6 +68,21 @@ body.classroom .explain summary{display:none;}
 .cls-exit{color:var(--red);border-color:#f0c9c9;}
 
   </style>
+  <style>
+
+/* ── 实验讲解（数学副本注入，自带回退值） ── */
+.explain{background:var(--surface,#ffffff);border:1px solid var(--border,#e0ddd6);border-radius:var(--radius,14px);padding:11px 14px;font-family:'Noto Sans SC',system-ui,sans-serif;text-align:left;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:#2a5c8f;outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'\25B8 ';}
+.explain[open] summary::before{content:'\25BE ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:#0f6e56;margin:0 0 3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2,#5a5650);margin:0;}
+.explain-item b{color:var(--ink,#1a1814);}
+.explain-wrap{max-width:760px;margin:0 auto 28px;padding:0 16px;width:100%;}
+@media(max-width:560px){.explain-grid{grid-template-columns:1fr;}}
+  </style>
 </head>
 <body>
 <header>
@@ -100,6 +115,7 @@ body.classroom .explain summary{display:none;}
   </div>
   <div class="result" id="result"></div>
   <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>封闭图形一周的长度叫周长；长方形周长 = (长 + 宽) × 2，正方形周长 = 边长 × 4。</p></div><div class="explain-item"><h4>操作与观察</h4><p>调长和宽，点“出发”看小虫沿四条边爬一圈，把每段边长累加起来。</p></div><div class="explain-item"><h4>结论</h4><p>周长是“走一圈”的长度，和面积不是一回事；长和宽各增加 1，周长增加 2。</p></div><div class="explain-item"><h4>易错点</h4><p>别漏掉两条长或两条宽（只算长+宽就错了）；周长单位是厘米，不是平方厘米。</p></div></div></details>
 </main>
 <script>
 // ── 0. 教学法标注 ────────────────────────────────────

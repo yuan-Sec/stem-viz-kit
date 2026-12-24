@@ -50,6 +50,21 @@ body.classroom .explain summary{display:none;}
 .cls-exit{color:var(--red);border-color:#f0c9c9;}
 
   </style>
+  <style>
+
+/* ── 实验讲解（数学副本注入，自带回退值） ── */
+.explain{background:var(--surface,#ffffff);border:1px solid var(--border,#e0ddd6);border-radius:var(--radius,14px);padding:11px 14px;font-family:'Noto Sans SC',system-ui,sans-serif;text-align:left;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:#2a5c8f;outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'\25B8 ';}
+.explain[open] summary::before{content:'\25BE ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:#0f6e56;margin:0 0 3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2,#5a5650);margin:0;}
+.explain-item b{color:var(--ink,#1a1814);}
+.explain-wrap{max-width:760px;margin:0 auto 28px;padding:0 16px;width:100%;}
+@media(max-width:560px){.explain-grid{grid-template-columns:1fr;}}
+  </style>
 </head>
 <body>
 <header>
@@ -84,6 +99,7 @@ body.classroom .explain summary{display:none;}
   <canvas id="cvs"></canvas>
   <div class="answer-box" id="answer">解集：</div>
   <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>解 ax² + bx + c &gt; 0（或 &lt; 0）就是看抛物线在 x 轴上方（下方）的 x 范围：先看 a 定开口，再求方程 ax² + bx + c = 0 的根，结合图象写出解集。</p></div><div class="explain-item"><h4>操作与观察</h4><p>调 a、b、c 并切换不等号，看抛物线与 x 轴的交点、解集与高亮区间。</p></div><div class="explain-item"><h4>结论</h4><p>a&gt;0 且 Δ&gt;0 时“大于 0”的解集是两根之外、“小于 0”是两根之间；a&lt;0 时相反；Δ&lt;0 时结合开口判断恒成立或无解。</p></div><div class="explain-item"><h4>易错点</h4><p>不等号方向与开口方向要一起看，别死记“大于取两边”（那只是 a&gt;0 时的结论）；Δ&lt;0 时也要分类讨论。</p></div></div></details>
 </main>
 <script>
 // PEDAGOGY V1 动态跃迁: 抛物线+x轴交点关系只有动态才能体现三种判别式情况

@@ -48,6 +48,21 @@ body.classroom .explain summary{display:none;}
 .cls-exit{color:var(--red);border-color:#f0c9c9;}
 
   </style>
+  <style>
+
+/* ── 实验讲解（数学副本注入，自带回退值） ── */
+.explain{background:var(--surface,#ffffff);border:1px solid var(--border,#e0ddd6);border-radius:var(--radius,14px);padding:11px 14px;font-family:'Noto Sans SC',system-ui,sans-serif;text-align:left;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:#2a5c8f;outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'\25B8 ';}
+.explain[open] summary::before{content:'\25BE ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:#0f6e56;margin:0 0 3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2,#5a5650);margin:0;}
+.explain-item b{color:var(--ink,#1a1814);}
+.explain-wrap{max-width:760px;margin:0 auto 28px;padding:0 16px;width:100%;}
+@media(max-width:560px){.explain-grid{grid-template-columns:1fr;}}
+  </style>
 </head>
 <body>
 <header>
@@ -67,6 +82,7 @@ body.classroom .explain summary{display:none;}
     <input type="range" id="cSlider" min="0.5" max="8" step="0.1" value="4" oninput="update()">
   </div>
   <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>在约束 g(x,y) = c 下求 f(x,y) 的极值，必要条件是在极值点处 ∇f = λ∇g，即目标函数的等高线与约束曲线相切。</p></div><div class="explain-item"><h4>操作与观察</h4><p>选“最大化 x+y”或“最大化 xy”，拖约束参数 c，看等高线、约束圆（线）与切点、梯度箭头的共线关系。</p></div><div class="explain-item"><h4>结论</h4><p>极值点处两梯度平行（等高线与约束曲线相切）；λ 是拉格朗日乘子，表示约束变化时最优值的变化率。</p></div><div class="explain-item"><h4>易错点</h4><p>∇f = λ∇g 只是必要条件，还要比较所有驻点与边界；约束曲线不光滑或梯度为零处要单独讨论。</p></div></div></details>
 </main>
 <script>
 // PEDAGOGY V1 动态跃迁: 等高线与约束曲线"相切"只有动态调参才能感受

@@ -51,6 +51,21 @@ body.classroom .explain summary{display:none;}
 .cls-exit{color:var(--red);border-color:#f0c9c9;}
 
   </style>
+  <style>
+
+/* ── 实验讲解（数学副本注入，自带回退值） ── */
+.explain{background:var(--surface,#ffffff);border:1px solid var(--border,#e0ddd6);border-radius:var(--radius,14px);padding:11px 14px;font-family:'Noto Sans SC',system-ui,sans-serif;text-align:left;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:#2a5c8f;outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'\25B8 ';}
+.explain[open] summary::before{content:'\25BE ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:#0f6e56;margin:0 0 3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2,#5a5650);margin:0;}
+.explain-item b{color:var(--ink,#1a1814);}
+.explain-wrap{max-width:760px;margin:0 auto 28px;padding:0 16px;width:100%;}
+@media(max-width:560px){.explain-grid{grid-template-columns:1fr;}}
+  </style>
 </head>
 <body>
 <header>
@@ -71,6 +86,7 @@ body.classroom .explain summary{display:none;}
   </div>
   <div class="dist-table" id="distTable"></div>
   <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>BFS 按层扩展，在无权图中给出边数最少的路径；Dijkstra 每次选当前距离最小的未访问节点并松弛它的邻边，在非负权图中给出最短路径。</p></div><div class="explain-item"><h4>操作与观察</h4><p>切 BFS/Dijkstra，点“单步”或“自动运行”，看节点颜色（未访问/已发现/已确定）与最短路径高亮。</p></div><div class="explain-item"><h4>结论</h4><p>无权用 BFS，带权非负用 Dijkstra；有负权边时 Dijkstra 会失效（要用 Bellman-Ford）。</p></div><div class="explain-item"><h4>易错点</h4><p>Dijkstra 中节点一旦出队（确定）就不能再更新；BFS 求的是“最少边数”，不是“最短总权”。</p></div></div></details>
 </main>
 <script>
 // PEDAGOGY V1 动态跃迁: 图搜索算法只有逐步展开才能感受"波浪式扩展"

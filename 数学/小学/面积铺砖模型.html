@@ -67,6 +67,21 @@ body.classroom .explain summary{display:none;}
 .cls-exit{color:var(--red);border-color:#f0c9c9;}
 
   </style>
+  <style>
+
+/* ── 实验讲解（数学副本注入，自带回退值） ── */
+.explain{background:var(--surface,#ffffff);border:1px solid var(--border,#e0ddd6);border-radius:var(--radius,14px);padding:11px 14px;font-family:'Noto Sans SC',system-ui,sans-serif;text-align:left;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:#2a5c8f;outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'\25B8 ';}
+.explain[open] summary::before{content:'\25BE ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:#0f6e56;margin:0 0 3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2,#5a5650);margin:0;}
+.explain-item b{color:var(--ink,#1a1814);}
+.explain-wrap{max-width:760px;margin:0 auto 28px;padding:0 16px;width:100%;}
+@media(max-width:560px){.explain-grid{grid-template-columns:1fr;}}
+  </style>
 </head>
 <body>
 <header>
@@ -107,6 +122,7 @@ body.classroom .explain summary{display:none;}
     <button class="btn btn-secondary" onclick="resetFill()">重置</button>
   </div>
   <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>面积是图形所占平面的大小，用单位正方形去铺：长 5 宽 4 的矩形能铺 5×4 = 20 个单位方格，所以面积 = 长 × 宽。</p></div><div class="explain-item"><h4>操作与观察</h4><p>调长（列数）和宽（行数），点“开始铺砖”看方格一行行铺满，读已铺格数与总格数。</p></div><div class="explain-item"><h4>结论</h4><p>面积 = 每行格数 × 行数；周长是一维长度，面积是二维大小。</p></div><div class="explain-item"><h4>易错点</h4><p>周长和面积单位不同（厘米 vs 平方厘米），不能相加；面积相同周长不一定相同。</p></div></div></details>
 </main>
 <script>
 // ── 0. 教学法标注 ────────────────────────────────────

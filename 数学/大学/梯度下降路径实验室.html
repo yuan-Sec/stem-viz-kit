@@ -53,6 +53,21 @@ body.classroom .explain summary{display:none;}
 .cls-exit{color:var(--red);border-color:#f0c9c9;}
 
   </style>
+  <style>
+
+/* ── 实验讲解（数学副本注入，自带回退值） ── */
+.explain{background:var(--surface,#ffffff);border:1px solid var(--border,#e0ddd6);border-radius:var(--radius,14px);padding:11px 14px;font-family:'Noto Sans SC',system-ui,sans-serif;text-align:left;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:#2a5c8f;outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'\25B8 ';}
+.explain[open] summary::before{content:'\25BE ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:#0f6e56;margin:0 0 3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2,#5a5650);margin:0;}
+.explain-item b{color:var(--ink,#1a1814);}
+.explain-wrap{max-width:760px;margin:0 auto 28px;padding:0 16px;width:100%;}
+@media(max-width:560px){.explain-grid{grid-template-columns:1fr;}}
+  </style>
 </head>
 <body>
 <header>
@@ -87,6 +102,7 @@ body.classroom .explain summary{display:none;}
     <button class="fn-btn" onclick="setFn(3,this)">(x−1)²+0.5 (非零最小)</button>
   </div>
   <div class="fb" id="fb">点击画布上的任意位置设置起点，梯度下降动画将自动开始。</div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>梯度下降迭代 xₖ₊₁ = xₖ − α f′(xₖ)（α 为学习率），沿负梯度方向（最陡下坡）走一步；α 太小收敛慢，太大会震荡甚至发散。</p></div><div class="explain-item"><h4>操作与观察</h4><p>选损失函数，点画布设起点，拖学习率 α 和最大迭代步数，看下降路径、当前 x 与损失读数。</p></div><div class="explain-item"><h4>结论</h4><p>凸函数（如 x²）梯度下降收敛到全局最小；非凸函数（多极值）可能停在局部最小；学习率影响收敛速度与稳定性。</p></div><div class="explain-item"><h4>易错点</h4><p>梯度下降不保证找到全局最优；学习率不是越大越好；梯度为 0 的点（鞍点、极小点）会停住。</p></div></div></details>
 </main>
 <script>
 // PEDAGOGY V1 动态跃迁: 梯度下降的路径只有动画才能展示"下山"的过程

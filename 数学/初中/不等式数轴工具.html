@@ -63,6 +63,21 @@ body.classroom .explain summary{display:none;}
 .cls-exit{color:var(--red);border-color:#f0c9c9;}
 
   </style>
+  <style>
+
+/* ── 实验讲解（数学副本注入，自带回退值） ── */
+.explain{background:var(--surface,#ffffff);border:1px solid var(--border,#e0ddd6);border-radius:var(--radius,14px);padding:11px 14px;font-family:'Noto Sans SC',system-ui,sans-serif;text-align:left;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:#2a5c8f;outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'\25B8 ';}
+.explain[open] summary::before{content:'\25BE ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:#0f6e56;margin:0 0 3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2,#5a5650);margin:0;}
+.explain-item b{color:var(--ink,#1a1814);}
+.explain-wrap{max-width:760px;margin:0 auto 28px;padding:0 16px;width:100%;}
+@media(max-width:560px){.explain-grid{grid-template-columns:1fr;}}
+  </style>
 </head>
 <body>
 <header>
@@ -98,6 +113,7 @@ body.classroom .explain summary{display:none;}
   <canvas id="cvs"></canvas>
   <div class="step-box" id="stepBox"><strong>解题步骤：</strong><div id="steps"></div></div>
   <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>不等式的解集可以在数轴上表示：x &gt; a 在 a 处画空心圈向右，x ≥ a 画实心点向右，x &lt; a 向左；含等号用实心，不含用空心。</p></div><div class="explain-item"><h4>操作与观察</h4><p>输入一元一次不等式（选运算符），点“求解不等式”，看解题步骤和数轴高亮区间。</p></div><div class="explain-item"><h4>结论</h4><p>解不等式与解方程类似，但两边同乘（除以）一个负数时不等号方向要改变。</p></div><div class="explain-item"><h4>易错点</h4><p>忘记变号是最常见的错误（−2x &gt; 4 得 x &lt; −2）；数轴上空心/实心要与“&gt;”“≥”严格对应。</p></div></div></details>
 </main>
 <script>
 // PEDAGOGY V1 动态跃迁: 用可操作的动态变化呈现核心数学关系

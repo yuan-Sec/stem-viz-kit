@@ -48,6 +48,21 @@ body.classroom .explain summary{display:none;}
 .cls-exit{color:var(--red);border-color:#f0c9c9;}
 
   </style>
+  <style>
+
+/* ── 实验讲解（数学副本注入，自带回退值） ── */
+.explain{background:var(--surface,#ffffff);border:1px solid var(--border,#e0ddd6);border-radius:var(--radius,14px);padding:11px 14px;font-family:'Noto Sans SC',system-ui,sans-serif;text-align:left;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:#2a5c8f;outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'\25B8 ';}
+.explain[open] summary::before{content:'\25BE ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:#0f6e56;margin:0 0 3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2,#5a5650);margin:0;}
+.explain-item b{color:var(--ink,#1a1814);}
+.explain-wrap{max-width:760px;margin:0 auto 28px;padding:0 16px;width:100%;}
+@media(max-width:560px){.explain-grid{grid-template-columns:1fr;}}
+  </style>
 </head>
 <body>
 <header>
@@ -69,6 +84,7 @@ body.classroom .explain summary{display:none;}
   <canvas id="cvs"></canvas>
   <div class="ineq-box" id="ineqBox"></div>
   <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>对 a &gt; 0、b &gt; 0，有 (a+b)/2 ≥ √(ab)，当且仅当 a = b 时取等号；几何解释：周长一定的矩形中正方形面积最大（面积一定时正方形周长最小）。</p></div><div class="explain-item"><h4>操作与观察</h4><p>拖 a、b 滑杆，看算术平均、几何平均的数值和矩形面积模型的变化。</p></div><div class="explain-item"><h4>结论</h4><p>和定积最大、积定和最小；取等条件是 a = b。</p></div><div class="explain-item"><h4>易错点</h4><p>使用前必须确认 a、b 都为正（“一正二定三相等”）；等号取不到时只能用单调性求最值。</p></div></div></details>
 </main>
 <script>
 // PEDAGOGY V1 动态跃迁: AM-GM不等式的几何证明只有面积对比才能"看懂"

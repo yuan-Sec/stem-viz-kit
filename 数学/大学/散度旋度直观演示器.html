@@ -51,6 +51,21 @@ body.classroom .explain summary{display:none;}
 .cls-exit{color:var(--red);border-color:#f0c9c9;}
 
   </style>
+  <style>
+
+/* ── 实验讲解（数学副本注入，自带回退值） ── */
+.explain{background:var(--surface,#ffffff);border:1px solid var(--border,#e0ddd6);border-radius:var(--radius,14px);padding:11px 14px;font-family:'Noto Sans SC',system-ui,sans-serif;text-align:left;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:#2a5c8f;outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'\25B8 ';}
+.explain[open] summary::before{content:'\25BE ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:#0f6e56;margin:0 0 3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2,#5a5650);margin:0;}
+.explain-item b{color:var(--ink,#1a1814);}
+.explain-wrap{max-width:760px;margin:0 auto 28px;padding:0 16px;width:100%;}
+@media(max-width:560px){.explain-grid{grid-template-columns:1fr;}}
+  </style>
 </head>
 <body>
 <header>
@@ -79,6 +94,7 @@ body.classroom .explain summary{display:none;}
     </div>
   </div>
   <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>二维向量场 F = (P, Q)：散度 ∇·F = ∂P/∂x + ∂Q/∂y 表示源（&gt;0 膨胀、&lt;0 收缩）；旋度（标量）∇×F = ∂Q/∂x − ∂P/∂y 表示局部旋转强度。</p></div><div class="explain-item"><h4>操作与观察</h4><p>选纯源/纯汇/纯旋/源+旋/剪切场，看粒子动画的膨胀、汇聚与旋转，读两个公式的数值。</p></div><div class="explain-item"><h4>结论</h4><p>源场有散无旋，涡旋场有旋无散；剪切场有旋（∂Q/∂x ≠ 0）；散度与旋度刻画向量场的局部性质。</p></div><div class="explain-item"><h4>易错点</h4><p>旋度是向量（三维），二维里只有垂直于平面的一个分量；均匀平移场的散度和旋度都为 0。</p></div></div></details>
 </main>
 <script>
 // PEDAGOGY V1 动态跃迁: 散度和旋度必须用"微元粒子动画"才能感受

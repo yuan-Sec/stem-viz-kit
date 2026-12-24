@@ -55,6 +55,21 @@ body.classroom .explain summary{display:none;}
 .cls-exit{color:var(--red);border-color:#f0c9c9;}
 
   </style>
+  <style>
+
+/* ── 实验讲解（数学副本注入，自带回退值） ── */
+.explain{background:var(--surface,#ffffff);border:1px solid var(--border,#e0ddd6);border-radius:var(--radius,14px);padding:11px 14px;font-family:'Noto Sans SC',system-ui,sans-serif;text-align:left;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:#2a5c8f;outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'\25B8 ';}
+.explain[open] summary::before{content:'\25BE ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:#0f6e56;margin:0 0 3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2,#5a5650);margin:0;}
+.explain-item b{color:var(--ink,#1a1814);}
+.explain-wrap{max-width:760px;margin:0 auto 28px;padding:0 16px;width:100%;}
+@media(max-width:560px){.explain-grid{grid-template-columns:1fr;}}
+  </style>
 </head>
 <body>
 <header>
@@ -77,6 +92,7 @@ body.classroom .explain summary{display:none;}
     <button class="btn btn-new" onclick="newSet()">换一批</button>
   </div>
   <div class="fb" id="fb">点击上面的物体开始计数，每点一个数字加1。</div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>数数时每个物体对应一个数词，最后一个数就是总数，这叫一一对应。</p></div><div class="explain-item"><h4>操作与观察</h4><p>点下面的物体一个一个数，每点一个数字加 1，点“换一批”重新练。</p></div><div class="explain-item"><h4>结论</h4><p>数数的顺序不影响总数；点数时不能漏数，也不能重复数。</p></div><div class="explain-item"><h4>易错点</h4><p>点得比数得快容易漏或重；数到最后一个物体的那个数就是总数，不用再数一次。</p></div></div></details>
 </main>
 <script>
 // PEDAGOGY V5 操作先于符号: 先点击物体，再看数字，建立一一对应

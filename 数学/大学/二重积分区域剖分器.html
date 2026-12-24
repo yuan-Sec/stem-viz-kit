@@ -49,6 +49,21 @@ body.classroom .explain summary{display:none;}
 .cls-exit{color:var(--red);border-color:#f0c9c9;}
 
   </style>
+  <style>
+
+/* ── 实验讲解（数学副本注入，自带回退值） ── */
+.explain{background:var(--surface,#ffffff);border:1px solid var(--border,#e0ddd6);border-radius:var(--radius,14px);padding:11px 14px;font-family:'Noto Sans SC',system-ui,sans-serif;text-align:left;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:#2a5c8f;outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'\25B8 ';}
+.explain[open] summary::before{content:'\25BE ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:#0f6e56;margin:0 0 3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2,#5a5650);margin:0;}
+.explain-item b{color:var(--ink,#1a1814);}
+.explain-wrap{max-width:760px;margin:0 auto 28px;padding:0 16px;width:100%;}
+@media(max-width:560px){.explain-grid{grid-template-columns:1fr;}}
+  </style>
 </head>
 <body>
 <header>
@@ -73,6 +88,7 @@ body.classroom .explain summary{display:none;}
   <canvas id="cvs"></canvas>
   <div class="result-box" id="resultBox"></div>
   <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>二重积分 ∬_D f(x,y)dA 是黎曼和的极限：把区域分成小矩形，以小块上某点的函数值作高，求和 Σ f(xᵢ*, yᵢ*)ΔA，网格越细和越接近积分值。</p></div><div class="explain-item"><h4>操作与观察</h4><p>选曲面（抛物面/鞍面/平面/高斯），拖“网格 N”滑杆加密网格并旋转视角，看柱体与数值变化。</p></div><div class="explain-item"><h4>结论</h4><p>网格越细，黎曼和越接近二重积分；f 取负时柱体在 xy 平面下方，积分为负。</p></div><div class="explain-item"><h4>易错点</h4><p>二重积分是“体积的代数和”（带符号），不是几何体积；分割细度与小块的取点位置都会影响近似。</p></div></div></details>
 </main>
 <script>
 // PEDAGOGY V1 动态跃迁: 二重积分必须用3D柱体叠加才能"感受"体积

@@ -62,6 +62,21 @@ body.classroom .explain summary{display:none;}
 .cls-exit{color:var(--red);border-color:#f0c9c9;}
 
   </style>
+  <style>
+
+/* ── 实验讲解（数学副本注入，自带回退值） ── */
+.explain{background:var(--surface,#ffffff);border:1px solid var(--border,#e0ddd6);border-radius:var(--radius,14px);padding:11px 14px;font-family:'Noto Sans SC',system-ui,sans-serif;text-align:left;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:#2a5c8f;outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'\25B8 ';}
+.explain[open] summary::before{content:'\25BE ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:#0f6e56;margin:0 0 3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2,#5a5650);margin:0;}
+.explain-item b{color:var(--ink,#1a1814);}
+.explain-wrap{max-width:760px;margin:0 auto 28px;padding:0 16px;width:100%;}
+@media(max-width:560px){.explain-grid{grid-template-columns:1fr;}}
+  </style>
 </head>
 <body>
 <header>
@@ -89,6 +104,7 @@ body.classroom .explain summary{display:none;}
     </div>
   </div>
   <div class="fb" id="fb">选择上方命题，观察P和Q的集合关系，判断充分/必要条件。</div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>若 P ⇒ Q，则 P 是 Q 的充分条件、Q 是 P 的必要条件；若 P ⇔ Q，则互为充要条件。集合语言：P 对应集合 A、Q 对应集合 B，P ⇒ Q 即 A ⊆ B。</p></div><div class="explain-item"><h4>操作与观察</h4><p>选一个命题，看韦恩图里 P、Q 两个集合的包含关系，再判断 P→Q、Q→P 是否成立，并查看反例。</p></div><div class="explain-item"><h4>结论</h4><p>小范围推出大范围：A ⊆ B 时 A 是 B 的充分条件；能举出反例就能否定推出关系。</p></div><div class="explain-item"><h4>易错点</h4><p>“充分”“必要”方向别反：P 是 Q 的充分条件说的是 P ⇒ Q；判断充要要双向都验证。</p></div></div></details>
 </main>
 <script>
 // PEDAGOGY V2 表征桥接: 命题↔韦恩图↔逻辑判断三者联动

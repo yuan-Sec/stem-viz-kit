@@ -49,6 +49,21 @@ body.classroom .explain summary{display:none;}
 .cls-exit{color:var(--red);border-color:#f0c9c9;}
 
   </style>
+  <style>
+
+/* ── 实验讲解（数学副本注入，自带回退值） ── */
+.explain{background:var(--surface,#ffffff);border:1px solid var(--border,#e0ddd6);border-radius:var(--radius,14px);padding:11px 14px;font-family:'Noto Sans SC',system-ui,sans-serif;text-align:left;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:#2a5c8f;outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'\25B8 ';}
+.explain[open] summary::before{content:'\25BE ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:#0f6e56;margin:0 0 3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2,#5a5650);margin:0;}
+.explain-item b{color:var(--ink,#1a1814);}
+.explain-wrap{max-width:760px;margin:0 auto 28px;padding:0 16px;width:100%;}
+@media(max-width:560px){.explain-grid{grid-template-columns:1fr;}}
+  </style>
 </head>
 <body>
 <header>
@@ -86,6 +101,7 @@ body.classroom .explain summary{display:none;}
     </div>
   </div>
   <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>三视图是正视图（从正面看）、侧视图（从侧面看）、俯视图（从上方看）三个方向的平行投影，遵循“长对正、高平齐、宽相等”。</p></div><div class="explain-item"><h4>操作与观察</h4><p>选正方体/长方体/三棱柱/四棱锥/圆柱/圆锥，拖动旋转立体图形，看三个视图同步更新。</p></div><div class="explain-item"><h4>结论</h4><p>简单几何体的三个视图组合能唯一确定其形状；圆柱正视图、侧视图是矩形，俯视图是圆。</p></div><div class="explain-item"><h4>易错点</h4><p>侧视图通常是从左边看，与从右看左右相反；俯视图画在正视图正下方，位置关系不能乱。</p></div></div></details>
 </main>
 <script>
 // PEDAGOGY V2 表征桥接: 3D立体与三视图实时联动

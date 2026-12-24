@@ -46,6 +46,21 @@ body.classroom .explain summary{display:none;}
 .cls-exit{color:var(--red);border-color:#f0c9c9;}
 
   </style>
+  <style>
+
+/* ── 实验讲解（数学副本注入，自带回退值） ── */
+.explain{background:var(--surface,#ffffff);border:1px solid var(--border,#e0ddd6);border-radius:var(--radius,14px);padding:11px 14px;font-family:'Noto Sans SC',system-ui,sans-serif;text-align:left;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:#2a5c8f;outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'\25B8 ';}
+.explain[open] summary::before{content:'\25BE ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:#0f6e56;margin:0 0 3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2,#5a5650);margin:0;}
+.explain-item b{color:var(--ink,#1a1814);}
+.explain-wrap{max-width:760px;margin:0 auto 28px;padding:0 16px;width:100%;}
+@media(max-width:560px){.explain-grid{grid-template-columns:1fr;}}
+  </style>
 </head>
 <body>
 <header>
@@ -64,6 +79,7 @@ body.classroom .explain summary{display:none;}
     <div><canvas id="cvs3d" height="300"></canvas></div>
   </div>
   <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>等高线 f(x,y) = c 是函数值相同的点连成的曲线，等高线越密表示变化越陡；等高线处处垂直于梯度方向。</p></div><div class="explain-item"><h4>操作与观察</h4><p>选曲面（碗/鞍/波），在左侧等高线图上点选一点，看右侧 3D 曲面上对应点的高度与截面同步。</p></div><div class="explain-item"><h4>结论</h4><p>等高线图是三维曲面的“俯视图”；碗形的等高线是同心圆，鞍面的等高线是双曲线族。</p></div><div class="explain-item"><h4>易错点</h4><p>等高线间距相等不代表坡度相等；等高线不能相交（函数是单值的）。</p></div></div></details>
 </main>
 <script>
 // PEDAGOGY V1 动态跃迁: 等高线与3D曲面联动只有同步才能建立两种表征的连接

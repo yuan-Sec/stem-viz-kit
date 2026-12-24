@@ -53,6 +53,21 @@ body.classroom .explain summary{display:none;}
 .cls-exit{color:var(--red);border-color:#f0c9c9;}
 
   </style>
+  <style>
+
+/* ── 实验讲解（数学副本注入，自带回退值） ── */
+.explain{background:var(--surface,#ffffff);border:1px solid var(--border,#e0ddd6);border-radius:var(--radius,14px);padding:11px 14px;font-family:'Noto Sans SC',system-ui,sans-serif;text-align:left;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:#2a5c8f;outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'\25B8 ';}
+.explain[open] summary::before{content:'\25BE ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:#0f6e56;margin:0 0 3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2,#5a5650);margin:0;}
+.explain-item b{color:var(--ink,#1a1814);}
+.explain-wrap{max-width:760px;margin:0 auto 28px;padding:0 16px;width:100%;}
+@media(max-width:560px){.explain-grid{grid-template-columns:1fr;}}
+  </style>
 </head>
 <body>
 <header>
@@ -96,6 +111,7 @@ body.classroom .explain summary{display:none;}
     </div>
   </div>
   <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>P(A|B) = P(A∩B)/P(B)；贝叶斯公式 P(A|B) = P(B|A)P(A)/P(B)，其中 P(B) = P(B|A)P(A) + P(B|Aᶜ)P(Aᶜ)（全概率公式）。</p></div><div class="explain-item"><h4>操作与观察</h4><p>切“面积图/贝叶斯更新（医学检测）”，拖 P(A)、P(B)、P(A∩B) 滑杆，看重叠面积与后验概率变化。</p></div><div class="explain-item"><h4>结论</h4><p>条件概率是“把样本空间缩小到 B 之后 A 的占比”；贝叶斯是用新证据更新先验得到后验。</p></div><div class="explain-item"><h4>易错点</h4><p>P(A|B) ≠ P(B|A)（“患病者检测阳性”与“阳性者患病”完全不同）；P(A∩B) 不能超过 P(A) 或 P(B)。</p></div></div></details>
 </main>
 <script>
 // PEDAGOGY V1 动态跃迁: 条件概率的"缩小样本空间"只有面积图才能感受

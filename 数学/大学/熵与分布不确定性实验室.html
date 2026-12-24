@@ -50,6 +50,21 @@ body.classroom .explain summary{display:none;}
 .cls-exit{color:var(--red);border-color:#f0c9c9;}
 
   </style>
+  <style>
+
+/* ── 实验讲解（数学副本注入，自带回退值） ── */
+.explain{background:var(--surface,#ffffff);border:1px solid var(--border,#e0ddd6);border-radius:var(--radius,14px);padding:11px 14px;font-family:'Noto Sans SC',system-ui,sans-serif;text-align:left;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:#2a5c8f;outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'\25B8 ';}
+.explain[open] summary::before{content:'\25BE ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:#0f6e56;margin:0 0 3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2,#5a5650);margin:0;}
+.explain-item b{color:var(--ink,#1a1814);}
+.explain-wrap{max-width:760px;margin:0 auto 28px;padding:0 16px;width:100%;}
+@media(max-width:560px){.explain-grid{grid-template-columns:1fr;}}
+  </style>
 </head>
 <body>
 <header>
@@ -85,6 +100,7 @@ body.classroom .explain summary{display:none;}
     </div>
   </div>
   <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>离散随机变量的信息熵 H(X) = −Σ pᵢ log₂ pᵢ（单位 bit），表示平均不确定性；均匀分布时熵最大（log₂ n），只有一个 p = 1 时熵最小为 0。</p></div><div class="explain-item"><h4>操作与观察</h4><p>拖各条形高度（自动归一化），或点“均匀分布/确定性/偏态/双峰”预设，看熵、最大熵与相对熵读数。</p></div><div class="explain-item"><h4>结论</h4><p>分布越均匀熵越大、越确定熵越小；熵是凸函数，在均匀点取最大值。</p></div><div class="explain-item"><h4>易错点</h4><p>熵不是方差（方差描述离散程度，熵描述分布的不确定性/均匀程度）；pᵢ = 0 时约定 0·log0 = 0。</p></div></div></details>
 </main>
 <script>
 // PEDAGOGY V5 操作先于符号: 先拖动分布感受熵变化，再理解公式

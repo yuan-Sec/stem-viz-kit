@@ -57,6 +57,21 @@ body.classroom .explain summary{display:none;}
 .cls-exit{color:var(--red);border-color:#f0c9c9;}
 
   </style>
+  <style>
+
+/* ── 实验讲解（数学副本注入，自带回退值） ── */
+.explain{background:var(--surface,#ffffff);border:1px solid var(--border,#e0ddd6);border-radius:var(--radius,14px);padding:11px 14px;font-family:'Noto Sans SC',system-ui,sans-serif;text-align:left;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:#2a5c8f;outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'\25B8 ';}
+.explain[open] summary::before{content:'\25BE ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:#0f6e56;margin:0 0 3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2,#5a5650);margin:0;}
+.explain-item b{color:var(--ink,#1a1814);}
+.explain-wrap{max-width:760px;margin:0 auto 28px;padding:0 16px;width:100%;}
+@media(max-width:560px){.explain-grid{grid-template-columns:1fr;}}
+  </style>
 </head>
 <body>
 <header>
@@ -99,6 +114,7 @@ body.classroom .explain summary{display:none;}
   </div>
   <div class="iter-box" id="iterBox">（尚未开始迭代）</div>
   <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>牛顿迭代 xₙ₊₁ = xₙ − f(xₙ)/f′(xₙ)，几何上是在 (xₙ, f(xₙ)) 处作切线，取切线与 x 轴的交点作为新的近似；在单根附近二阶收敛（误差按平方级缩小）。</p></div><div class="explain-item"><h4>操作与观察</h4><p>选函数，拖初始值 x₀ 或点画布，点“下一步”“运行到收敛”，看切线、新 xₙ、f(xₙ) 与误差。</p></div><div class="explain-item"><h4>结论</h4><p>初值合适时收敛很快；f′(xₙ) 接近 0、初值离根太远或根为重根时可能失败或变慢。</p></div><div class="explain-item"><h4>易错点</h4><p>牛顿法可能发散或循环（如 f′(x₀) = 0 时无法迭代）；重根处收敛降为一阶。</p></div></div></details>
 </main>
 <script>
 // PEDAGOGY V1 动态跃迁: 切线到根的跳跃只有逐步动画才能理解

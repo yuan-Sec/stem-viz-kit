@@ -54,6 +54,21 @@ body.classroom .explain summary{display:none;}
 .cls-exit{color:var(--red);border-color:#f0c9c9;}
 
   </style>
+  <style>
+
+/* ── 实验讲解（数学副本注入，自带回退值） ── */
+.explain{background:var(--surface,#ffffff);border:1px solid var(--border,#e0ddd6);border-radius:var(--radius,14px);padding:11px 14px;font-family:'Noto Sans SC',system-ui,sans-serif;text-align:left;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:#2a5c8f;outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'\25B8 ';}
+.explain[open] summary::before{content:'\25BE ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:#0f6e56;margin:0 0 3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2,#5a5650);margin:0;}
+.explain-item b{color:var(--ink,#1a1814);}
+.explain-wrap{max-width:760px;margin:0 auto 28px;padding:0 16px;width:100%;}
+@media(max-width:560px){.explain-grid{grid-template-columns:1fr;}}
+  </style>
 </head>
 <body>
 <header>
@@ -92,6 +107,7 @@ body.classroom .explain summary{display:none;}
     </table>
   </div>
   <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>多步试验画树状图：每条路径的概率等于各步概率相乘（独立事件），同一结果的所有路径概率相加（概率加法公式）。</p></div><div class="explain-item"><h4>操作与观察</h4><p>选“抛硬币两次/掷骰子/天气预报/自定义”，调每步概率，看路径、结果与概率表自动计算。</p></div><div class="explain-item"><h4>结论</h4><p>树状图能列全所有等可能结果，并理清“分步相乘、分类相加”。</p></div><div class="explain-item"><h4>易错点</h4><p>只有独立事件才能直接相乘；各结果概率之和必须等于 1，可以此检验。</p></div></div></details>
 </main>
 <script>
 // PEDAGOGY V1 动态跃迁: 树图的路径展开只有动态才能清晰展示

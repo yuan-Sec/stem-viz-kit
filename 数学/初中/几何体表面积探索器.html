@@ -385,6 +385,21 @@ body.classroom .explain summary{display:none;}
 .cls-exit{color:var(--red);border-color:#f0c9c9;}
 
   </style>
+  <style>
+
+/* ── 实验讲解（数学副本注入，自带回退值） ── */
+.explain{background:var(--surface,#ffffff);border:1px solid var(--border,#e0ddd6);border-radius:var(--radius,14px);padding:11px 14px;font-family:'Noto Sans SC',system-ui,sans-serif;text-align:left;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:#2a5c8f;outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'\25B8 ';}
+.explain[open] summary::before{content:'\25BE ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:#0f6e56;margin:0 0 3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2,#5a5650);margin:0;}
+.explain-item b{color:var(--ink,#1a1814);}
+.explain-wrap{max-width:760px;margin:0 auto 28px;padding:0 16px;width:100%;}
+@media(max-width:560px){.explain-grid{grid-template-columns:1fr;}}
+  </style>
 </head>
 <body>
 
@@ -456,6 +471,7 @@ body.classroom .explain summary{display:none;}
       <div class="quiz-feedback" id="quiz-feedback"></div>
     </div>
   </div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>表面积是所有面的面积之和：长方体 S = 2(ab + bc + ac)，圆柱 S = 2πr² + 2πrh，圆锥 S = πr² + πrl（l 为母线长）。</p></div><div class="explain-item"><h4>操作与观察</h4><p>选长方体/圆柱/圆锥，调尺寸参数，切换“立体图/展开图”并旋转，看公式与数值变化。</p></div><div class="explain-item"><h4>结论</h4><p>表面积 = 展开图的总面积 = 侧面积 + 底面积。</p></div><div class="explain-item"><h4>易错点</h4><p>圆柱表面积别漏掉两个底面；圆锥侧面展开是扇形，母线 l 不是高 h（l² = r² + h²）。</p></div></div></details>
 </main>
 
 <script>

@@ -48,6 +48,21 @@ body.classroom .explain summary{display:none;}
 .cls-exit{color:var(--red);border-color:#f0c9c9;}
 
   </style>
+  <style>
+
+/* ── 实验讲解（数学副本注入，自带回退值） ── */
+.explain{background:var(--surface,#ffffff);border:1px solid var(--border,#e0ddd6);border-radius:var(--radius,14px);padding:11px 14px;font-family:'Noto Sans SC',system-ui,sans-serif;text-align:left;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:#2a5c8f;outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'\25B8 ';}
+.explain[open] summary::before{content:'\25BE ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:#0f6e56;margin:0 0 3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2,#5a5650);margin:0;}
+.explain-item b{color:var(--ink,#1a1814);}
+.explain-wrap{max-width:760px;margin:0 auto 28px;padding:0 16px;width:100%;}
+@media(max-width:560px){.explain-grid{grid-template-columns:1fr;}}
+  </style>
 </head>
 <body>
 <header>
@@ -68,6 +83,7 @@ body.classroom .explain summary{display:none;}
     <div class="stat"><div class="stat-lbl" id="resultLbl">a+b</div><div class="stat-val" id="resultInfo" style="color:var(--teal)">—</div></div>
   </div>
   <div class="fb" id="fb">拖动蓝色(a)或橙色(b)箭头的端点来改变向量方向和大小。</div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>向量加法用平行四边形法则（共起点）或三角形法则（首尾相接）；a − b = a + (−b)；向量 a 在 b 方向上的投影数量 = |a| cos θ = (a·b)/|b|。</p></div><div class="explain-item"><h4>操作与观察</h4><p>切到向量加法/减法/投影分量，拖蓝色 a、橙色 b 箭头的端点，看和、差向量与坐标分量。</p></div><div class="explain-item"><h4>结论</h4><p>向量既有大小又有方向；坐标运算下 a ± b = (x₁±x₂, y₁±y₂)；a·b = |a||b|cos θ。</p></div><div class="explain-item"><h4>易错点</h4><p>向量不能直接比较大小（只有模能比）；投影是数量（可正可负可为零），不是向量。</p></div></div></details>
 </main>
 <script>
 // PEDAGOGY V1 动态跃迁: 向量加法平行四边形只有动态拖动才能理解

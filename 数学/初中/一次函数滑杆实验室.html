@@ -328,6 +328,21 @@ body.classroom .explain summary{display:none;}
 .cls-exit{color:var(--red);border-color:#f0c9c9;}
 
   </style>
+  <style>
+
+/* ── 实验讲解（数学副本注入，自带回退值） ── */
+.explain{background:var(--surface,#ffffff);border:1px solid var(--border,#e0ddd6);border-radius:var(--radius,14px);padding:11px 14px;font-family:'Noto Sans SC',system-ui,sans-serif;text-align:left;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:#2a5c8f;outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'\25B8 ';}
+.explain[open] summary::before{content:'\25BE ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:#0f6e56;margin:0 0 3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2,#5a5650);margin:0;}
+.explain-item b{color:var(--ink,#1a1814);}
+.explain-wrap{max-width:760px;margin:0 auto 28px;padding:0 16px;width:100%;}
+@media(max-width:560px){.explain-grid{grid-template-columns:1fr;}}
+  </style>
 </head>
 <body>
 
@@ -445,6 +460,9 @@ body.classroom .explain summary{display:none;}
     </div>
   </div>
 </main>
+<div class="explain-wrap">
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>一次函数 y = kx + b 的图象是一条直线：k 决定倾斜方向与陡缓（|k| 越大越陡），b 是与 y 轴交点的纵坐标；k&gt;0 时 y 随 x 增大而增大。</p></div><div class="explain-item"><h4>操作与观察</h4><p>拖 k、b 滑杆看直线旋转、平移，右侧读纵截距、零点（x = −b/k）与单调性；挑战模式下调 k、b 让直线与目标重合。</p></div><div class="explain-item"><h4>结论</h4><p>k 管“斜”、b 管“上下移”；k 相同的两条直线平行，b 相同的两条直线交于 y 轴上同一点。</p></div><div class="explain-item"><h4>易错点</h4><p>b 是截距（一个数），不是“到原点的距离”；k&lt;0 时 y 随 x 增大而减小，别记反。</p></div></div></details>
+</div>
 
 <script>
 // ══════════════════════════════════════════════════════

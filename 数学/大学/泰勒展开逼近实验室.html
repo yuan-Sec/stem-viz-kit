@@ -55,6 +55,21 @@ body.classroom .explain summary{display:none;}
 .cls-exit{color:var(--red);border-color:#f0c9c9;}
 
   </style>
+  <style>
+
+/* ── 实验讲解（数学副本注入，自带回退值） ── */
+.explain{background:var(--surface,#ffffff);border:1px solid var(--border,#e0ddd6);border-radius:var(--radius,14px);padding:11px 14px;font-family:'Noto Sans SC',system-ui,sans-serif;text-align:left;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:#2a5c8f;outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'\25B8 ';}
+.explain[open] summary::before{content:'\25BE ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:#0f6e56;margin:0 0 3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2,#5a5650);margin:0;}
+.explain-item b{color:var(--ink,#1a1814);}
+.explain-wrap{max-width:760px;margin:0 auto 28px;padding:0 16px;width:100%;}
+@media(max-width:560px){.explain-grid{grid-template-columns:1fr;}}
+  </style>
 </head>
 <body>
 <header>
@@ -92,6 +107,7 @@ body.classroom .explain summary{display:none;}
   </div>
   <div class="terms-display" id="termsDisplay"></div>
   <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>f(x) = Σ_{k=0}^{n} f⁽ᵏ⁾(x₀)/k! · (x − x₀)ᵏ + Rₙ(x)；在收敛半径内 n 越大逼近越好；展开点 x₀ 处多项式与原函数直到 n 阶导数都相同。</p></div><div class="explain-item"><h4>操作与观察</h4><p>选 sin x/cos x/eˣ/ln(1+x)，拖展开阶数 n 与展开点 x₀，看多项式曲线与原曲线的贴合范围与 x = 1 处误差。</p></div><div class="explain-item"><h4>结论</h4><p>展开点附近逼近最好，离 x₀ 越远误差越大；n 越大收敛范围越大（如 ln(1+x) 的收敛半径为 1）。</p></div><div class="explain-item"><h4>易错点</h4><p>泰勒级数不一定在整个定义域收敛（ln(1+x) 在 |x|&gt;1 时发散）；展开点处的高阶项不影响低阶近似。</p></div></div></details>
 </main>
 <script>
 // PEDAGOGY V1 动态跃迁: 阶数增加时曲线的逼近过程只有动态才能理解

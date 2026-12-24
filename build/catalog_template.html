@@ -532,9 +532,8 @@ function renderBookMain(groups){
   if(!sel){ head.innerHTML = ''; list.innerHTML = '<div class="no-results">请选择左侧章节</div>'; return; }
   const ed = (sel.tools[0] && sel.tools[0].edition) || '';
   const subj = bookState.subject;
-  const crumb = subj === '数学'
-    ? `数学 · ${bookState.grade} · 知识板块`
-    : `${subj} · ${bookState.grade}${ed?' · '+ed:''} · ${sel.book}`;
+  const bookPart = (sel.book && sel.book !== bookState.grade) ? ' · ' + sel.book : '';
+  const crumb = `${subj} · ${bookState.grade}${ed?' · '+ed:''}${bookPart}`;
   head.innerHTML = `<div class="bk-crumb">${crumb}</div>
     <h2>${sel.chapter}</h2>
     <div class="bk-hint">共 ${sel.tools.length} 个互动工具 · 点「▶ 上课」新窗口打开 · 页面右下角「🎬 课堂模式」一键投屏</div>`;
@@ -562,9 +561,7 @@ function renderBook(){
     `<button class="${g===bookState.grade?'active':''}" onclick="setBookGrade('${g}')">${g}</button>`).join('');
   let tree = '';
   groups.forEach(g=>{
-    if(subj !== '数学'){
-      tree += `<div class="book-group">${g.book}</div>`;
-    }
+    tree += `<div class="book-group">${g.book}</div>`;
     g.chaps.forEach(c=>{
       tree += `<button class="book-chap${c.chapter===bookState.chapter?' active':''}" data-book="${g.book}" data-chapter="${c.chapter}" onclick="selectChapter(this.dataset.book, this.dataset.chapter)"><span>${c.chapter}</span><span class="cnt">${c.tools.length}</span></button>`;
     });

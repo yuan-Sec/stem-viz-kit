@@ -57,6 +57,21 @@ body.classroom .explain summary{display:none;}
 .cls-exit{color:var(--red);border-color:#f0c9c9;}
 
   </style>
+  <style>
+
+/* ── 实验讲解（数学副本注入，自带回退值） ── */
+.explain{background:var(--surface,#ffffff);border:1px solid var(--border,#e0ddd6);border-radius:var(--radius,14px);padding:11px 14px;font-family:'Noto Sans SC',system-ui,sans-serif;text-align:left;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:#2a5c8f;outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'\25B8 ';}
+.explain[open] summary::before{content:'\25BE ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:#0f6e56;margin:0 0 3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2,#5a5650);margin:0;}
+.explain-item b{color:var(--ink,#1a1814);}
+.explain-wrap{max-width:760px;margin:0 auto 28px;padding:0 16px;width:100%;}
+@media(max-width:560px){.explain-grid{grid-template-columns:1fr;}}
+  </style>
 </head>
 <body>
 <header>
@@ -80,6 +95,7 @@ body.classroom .explain summary{display:none;}
     <button class="btn btn-new" onclick="newExpr()">换题目</button>
   </div>
   <div class="fb" id="fb">同类项：<strong>含有相同字母且字母的指数相同</strong>的项，可以合并（系数相加）。常数项也是同类。</div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>所含字母相同、且相同字母的指数也相同的项叫同类项（常数项也是同类项）；合并时只把系数相加，字母和指数不变：3x² + 5x² = 8x²。</p></div><div class="explain-item"><h4>操作与观察</h4><p>把代数项卡片拖进对应类别框，全部归类后自动显示合并结果，可点“换题目”。</p></div><div class="explain-item"><h4>结论</h4><p>合并同类项的依据是乘法分配律的逆用；不是同类项的不能合并。</p></div><div class="explain-item"><h4>易错点</h4><p>3x² 与 3x 不是同类项（指数不同）；合并时不要把指数也相加（x² + x² = 2x²，不是 2x⁴）。</p></div></div></details>
 </main>
 <script>
 // PEDAGOGY V5 操作先于符号: 先拖拽归类，再看合并结果

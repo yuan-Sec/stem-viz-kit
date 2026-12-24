@@ -53,6 +53,21 @@ body.classroom .explain summary{display:none;}
 .cls-exit{color:var(--red);border-color:#f0c9c9;}
 
   </style>
+  <style>
+
+/* ── 实验讲解（数学副本注入，自带回退值） ── */
+.explain{background:var(--surface,#ffffff);border:1px solid var(--border,#e0ddd6);border-radius:var(--radius,14px);padding:11px 14px;font-family:'Noto Sans SC',system-ui,sans-serif;text-align:left;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:#2a5c8f;outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'\25B8 ';}
+.explain[open] summary::before{content:'\25BE ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:#0f6e56;margin:0 0 3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2,#5a5650);margin:0;}
+.explain-item b{color:var(--ink,#1a1814);}
+.explain-wrap{max-width:760px;margin:0 auto 28px;padding:0 16px;width:100%;}
+@media(max-width:560px){.explain-grid{grid-template-columns:1fr;}}
+  </style>
 </head>
 <body>
 <header>
@@ -85,6 +100,7 @@ body.classroom .explain summary{display:none;}
     <canvas id="cvsGraph" class="graph"></canvas>
   </div>
   <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>弹簧-质量-阻尼系统 m·x″ + c·x′ + k·x = 0；阻尼比 ζ = c/(2√(km))：ζ &lt; 1 欠阻尼（振荡衰减），ζ = 1 临界阻尼，ζ &gt; 1 过阻尼（不振荡、缓慢回零）；无阻尼时固有频率 ω₀ = √(k/m)。</p></div><div class="explain-item"><h4>操作与观察</h4><p>调 k、c、m、初始位移 x₀，看质量块动画与位移-时间曲线，对比三种阻尼。</p></div><div class="explain-item"><h4>结论</h4><p>阻尼越大振幅衰减越快；临界阻尼最快回到平衡位置且不振荡；k 越大振动越快。</p></div><div class="explain-item"><h4>易错点</h4><p>阻尼振动不是简谐振动（振幅在减小）；ζ 取决于 c、k、m 三个量的组合，不只看 c。</p></div></div></details>
 </main>
 <script>
 // PEDAGOGY V1 动态跃迁: 弹簧运动和位移曲线需要实时动画才能体验"阻尼"

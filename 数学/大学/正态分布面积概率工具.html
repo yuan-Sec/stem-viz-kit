@@ -53,6 +53,21 @@ body.classroom .explain summary{display:none;}
 .cls-exit{color:var(--red);border-color:#f0c9c9;}
 
   </style>
+  <style>
+
+/* ── 实验讲解（数学副本注入，自带回退值） ── */
+.explain{background:var(--surface,#ffffff);border:1px solid var(--border,#e0ddd6);border-radius:var(--radius,14px);padding:11px 14px;font-family:'Noto Sans SC',system-ui,sans-serif;text-align:left;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:#2a5c8f;outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'\25B8 ';}
+.explain[open] summary::before{content:'\25BE ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:#0f6e56;margin:0 0 3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2,#5a5650);margin:0;}
+.explain-item b{color:var(--ink,#1a1814);}
+.explain-wrap{max-width:760px;margin:0 auto 28px;padding:0 16px;width:100%;}
+@media(max-width:560px){.explain-grid{grid-template-columns:1fr;}}
+  </style>
 </head>
 <body>
 <header>
@@ -96,6 +111,7 @@ body.classroom .explain summary{display:none;}
     </div>
   </div>
   <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>若 X ~ N(μ, σ²)，标准化 Z = (X − μ)/σ ~ N(0,1)；P(a ≤ X ≤ b) 等于正态曲线在 [a, b] 上的面积；3σ 原则：±1σ 约 68.3%、±2σ 约 95.4%、±3σ 约 99.7%。</p></div><div class="explain-item"><h4>操作与观察</h4><p>拖 μ、σ、区间下界 a、上界 b（或点 μ±σ 等快捷按钮），看阴影面积、概率与 z 分数读数。</p></div><div class="explain-item"><h4>结论</h4><p>概率 = 面积；区间越宽概率越大；σ 越大曲线越矮胖，同样区间的概率越小。</p></div><div class="explain-item"><h4>易错点</h4><p>正态分布是连续型，P(X = a) = 0；查表时注意是“左尾面积”还是“区间面积”。</p></div></div></details>
 </main>
 <script>
 // PEDAGOGY V1 动态跃迁: 概率即面积只有阴影图才能直观

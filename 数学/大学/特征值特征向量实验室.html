@@ -57,6 +57,21 @@ body.classroom .explain summary{display:none;}
 .cls-exit{color:var(--red);border-color:#f0c9c9;}
 
   </style>
+  <style>
+
+/* ── 实验讲解（数学副本注入，自带回退值） ── */
+.explain{background:var(--surface,#ffffff);border:1px solid var(--border,#e0ddd6);border-radius:var(--radius,14px);padding:11px 14px;font-family:'Noto Sans SC',system-ui,sans-serif;text-align:left;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:#2a5c8f;outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'\25B8 ';}
+.explain[open] summary::before{content:'\25BE ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:#0f6e56;margin:0 0 3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2,#5a5650);margin:0;}
+.explain-item b{color:var(--ink,#1a1814);}
+.explain-wrap{max-width:760px;margin:0 auto 28px;padding:0 16px;width:100%;}
+@media(max-width:560px){.explain-grid{grid-template-columns:1fr;}}
+  </style>
 </head>
 <body>
 <header>
@@ -96,6 +111,7 @@ body.classroom .explain summary{display:none;}
     <button class="preset-btn" onclick="setMatrix(1,1,0,1)">切变矩阵</button>
   </div>
   <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>若 Av = λv（v ≠ 0），则 λ 是特征值、v 是特征向量；特征值满足 det(A − λI) = 0；几何上 Av 与 v 共线，λ 是伸缩比（负值表示反向）。</p></div><div class="explain-item"><h4>操作与观察</h4><p>拖探针向量角度 θ（或点预设矩阵），看 A 作用后的向量、特征值 λ₁、λ₂ 与“对齐度”。</p></div><div class="explain-item"><h4>结论</h4><p>特征向量方向经变换后不变（或反向）；λ₁λ₂ = det A，λ₁ + λ₂ = tr A；实对称矩阵的特征向量互相正交。</p></div><div class="explain-item"><h4>易错点</h4><p>特征向量不能是零向量；有特征值不代表有实特征向量（旋转 90° 没有实特征值）；λ = 0 时矩阵奇异。</p></div></div></details>
 </main>
 <script>
 // PEDAGOGY V1 动态跃迁: 特征向量的"方向不变"只有动画才能体验

@@ -51,6 +51,21 @@ body.classroom .explain summary{display:none;}
 .cls-exit{color:var(--red);border-color:#f0c9c9;}
 
   </style>
+  <style>
+
+/* ── 实验讲解（数学副本注入，自带回退值） ── */
+.explain{background:var(--surface,#ffffff);border:1px solid var(--border,#e0ddd6);border-radius:var(--radius,14px);padding:11px 14px;font-family:'Noto Sans SC',system-ui,sans-serif;text-align:left;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:#2a5c8f;outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'\25B8 ';}
+.explain[open] summary::before{content:'\25BE ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:#0f6e56;margin:0 0 3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2,#5a5650);margin:0;}
+.explain-item b{color:var(--ink,#1a1814);}
+.explain-wrap{max-width:760px;margin:0 auto 28px;padding:0 16px;width:100%;}
+@media(max-width:560px){.explain-grid{grid-template-columns:1fr;}}
+  </style>
 </head>
 <body>
 <header>
@@ -74,6 +89,7 @@ body.classroom .explain summary{display:none;}
   </div>
   <canvas id="cvs"></canvas>
   <div class="fb" id="fb">修改数据后条形图会立即更新；也可以拖动条形改变高度。</div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>条形图用直条的高度表示数量多少，条越高数越大；同一幅图每格代表的数量要统一。</p></div><div class="explain-item"><h4>操作与观察</h4><p>改数据输入框里的数字，或直接拖动直条改变高度，看图表同步更新。</p></div><div class="explain-item"><h4>结论</h4><p>条形图便于比较各类别数量的多少，直条高度与数据成正比。</p></div><div class="explain-item"><h4>易错点</h4><p>直条宽度应相同，只比高度；纵轴从 0 开始时，高度差才与倍数一致。</p></div></div></details>
 </main>
 <script>
 // PEDAGOGY V2 表征桥接: 数字表格与条形图双向联动

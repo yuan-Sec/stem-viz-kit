@@ -99,6 +99,21 @@ body.classroom .explain summary{display:none;}
 .cls-exit{color:var(--red);border-color:#f0c9c9;}
 
   </style>
+  <style>
+
+/* ── 实验讲解（数学副本注入，自带回退值） ── */
+.explain{background:var(--surface,#ffffff);border:1px solid var(--border,#e0ddd6);border-radius:var(--radius,14px);padding:11px 14px;font-family:'Noto Sans SC',system-ui,sans-serif;text-align:left;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:#2a5c8f;outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'\25B8 ';}
+.explain[open] summary::before{content:'\25BE ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:#0f6e56;margin:0 0 3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2,#5a5650);margin:0;}
+.explain-item b{color:var(--ink,#1a1814);}
+.explain-wrap{max-width:760px;margin:0 auto 28px;padding:0 16px;width:100%;}
+@media(max-width:560px){.explain-grid{grid-template-columns:1fr;}}
+  </style>
 </head>
 <body>
 <header>
@@ -407,6 +422,9 @@ window.addEventListener('load', () => { resizeCanvas(); draw(); init(); });
 window.addEventListener('resize', () => { resizeCanvas(); draw(); });
 </script>
 
+<div class="explain-wrap">
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>一个数可以分成两个较小的数，合起来又回到原数（总数守恒）：5 = 2 + 3 = 1 + 4。</p></div><div class="explain-item"><h4>操作与观察</h4><p>选一个数，拖动分割线把方块分成左右两组，看算式 ? + ? = ?，并记录试过的所有分法。</p></div><div class="explain-item"><h4>结论</h4><p>同一个数有多种分法；一边多 1，另一边就少 1，总数不变。</p></div><div class="explain-item"><h4>易错点</h4><p>分的时候不能多也不能少；2+3 与 3+2 是同一种分法（只是左右交换）。</p></div></div></details>
+</div>
 <div id="clsBar" class="cls-bar">
   <button class="cls-btn" id="clsExplain">📖 讲解</button>
   <button class="cls-btn" id="clsReset">↺ 复位</button>

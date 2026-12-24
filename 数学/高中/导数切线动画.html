@@ -57,6 +57,21 @@ body.classroom .explain summary{display:none;}
 .cls-exit{color:var(--red);border-color:#f0c9c9;}
 
   </style>
+  <style>
+
+/* ── 实验讲解（数学副本注入，自带回退值） ── */
+.explain{background:var(--surface,#ffffff);border:1px solid var(--border,#e0ddd6);border-radius:var(--radius,14px);padding:11px 14px;font-family:'Noto Sans SC',system-ui,sans-serif;text-align:left;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:#2a5c8f;outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'\25B8 ';}
+.explain[open] summary::before{content:'\25BE ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:#0f6e56;margin:0 0 3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2,#5a5650);margin:0;}
+.explain-item b{color:var(--ink,#1a1814);}
+.explain-wrap{max-width:760px;margin:0 auto 28px;padding:0 16px;width:100%;}
+@media(max-width:560px){.explain-grid{grid-template-columns:1fr;}}
+  </style>
 </head>
 <body>
 <header>
@@ -106,6 +121,7 @@ body.classroom .explain summary{display:none;}
     <button class="btn" id="animBtn" onclick="shrinkH()">h → 0 动画（割线趋近切线）</button>
   </div>
   <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>函数在 x₀ 处的导数 f′(x₀) = lim_{h→0} [f(x₀+h) − f(x₀)] / h，几何意义是曲线在 (x₀, f(x₀)) 处切线的斜率；割线斜率的极限就是切线斜率。</p></div><div class="explain-item"><h4>操作与观察</h4><p>选函数，调切点 x₀ 与步长 h（或点“h→0 动画”），看割线怎样趋近切线、Δy/Δx 怎样趋近导数值。</p></div><div class="explain-item"><h4>结论</h4><p>导数 = 瞬时变化率 = 切线斜率；h 越小，割线斜率越接近切线斜率。</p></div><div class="explain-item"><h4>易错点</h4><p>切线可能与曲线有多个交点（切线不是“只交一点”的直线）；f′(x₀) 存在要求左右极限相等。</p></div></div></details>
 </main>
 <script>
 // PEDAGOGY V1 动态跃迁: 用可操作的动态变化呈现核心数学关系

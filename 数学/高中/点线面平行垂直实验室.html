@@ -47,6 +47,21 @@ body.classroom .explain summary{display:none;}
 .cls-exit{color:var(--red);border-color:#f0c9c9;}
 
   </style>
+  <style>
+
+/* ── 实验讲解（数学副本注入，自带回退值） ── */
+.explain{background:var(--surface,#ffffff);border:1px solid var(--border,#e0ddd6);border-radius:var(--radius,14px);padding:11px 14px;font-family:'Noto Sans SC',system-ui,sans-serif;text-align:left;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:#2a5c8f;outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'\25B8 ';}
+.explain[open] summary::before{content:'\25BE ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:#0f6e56;margin:0 0 3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2,#5a5650);margin:0;}
+.explain-item b{color:var(--ink,#1a1814);}
+.explain-wrap{max-width:760px;margin:0 auto 28px;padding:0 16px;width:100%;}
+@media(max-width:560px){.explain-grid{grid-template-columns:1fr;}}
+  </style>
 </head>
 <body>
 <header>
@@ -59,6 +74,7 @@ body.classroom .explain summary{display:none;}
   <canvas id="cvs"></canvas>
   <div class="theorem-box" id="theoremBox">选择一个空间关系定理</div>
   <div class="fb" id="fb">选择左侧的空间关系，旋转正方体理解三维中平行与垂直的含义。</div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>线面平行：平面外一条直线与平面内一条直线平行，则该直线与平面平行；线面垂直：直线垂直于平面内两条相交直线，则线面垂直；面面平行、面面垂直可由线面关系推出。</p></div><div class="explain-item"><h4>操作与观察</h4><p>在左侧选择一条空间关系定理，拖动旋转正方体，看红色高亮元素与蓝色参考面的位置关系。</p></div><div class="explain-item"><h4>结论</h4><p>线面平行 ⇔ 线线平行、线面垂直 ⇔ 线线垂直，判定定理与性质定理要成对记忆；平面外条件不能漏。</p></div><div class="explain-item"><h4>易错点</h4><p>线面平行判定必须强调直线在“平面外”；垂直于平面内“无数条”直线不等于线面垂直（必须是两条相交直线）。</p></div></div></details>
 </main>
 <script>
 // PEDAGOGY V1 动态跃迁: 空间平行垂直关系只有三维旋转才能真正看懂

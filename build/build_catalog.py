@@ -23,9 +23,8 @@ def parse_tool(path):
     parts = rel.split('/')
     subject = parts[0]
     grade = metas.get('grade') or (parts[1] if len(parts) > 2 else '')
-    if subject in ('物理', '化学'):
-        book, chapter, section, bo, co = textbook_map.lookup(rel)
-    else:
+    book, chapter, section, bo, co = textbook_map.lookup(rel)
+    if not chapter:
         book, chapter, section, bo, co = grade, metas.get('topic', ''), '', 0, 0
     return {
         'file': rel,
@@ -77,11 +76,11 @@ def main():
     missing = [t['file'] for t in tools if not all([t['topic'], t['diff'], t['prio'], t['cogn'], t['desc'], t['grade']])]
     if missing:
         print('missing meta:', missing)
-    no_book = [t['file'] for t in tools if t['subject'] in ('物理', '化学') and not t['chapter']]
+    no_book = [t['file'] for t in tools if t['subject'] in ('物理', '化学', '数学') and not t['chapter']]
     if no_book:
         print('missing textbook map:', no_book)
     else:
-        print('textbook mapped:', sum(1 for t in tools if t['subject'] in ('物理', '化学')))
+        print('textbook mapped:', sum(1 for t in tools if t['subject'] in ('物理', '化学', '数学')))
 
 
 if __name__ == '__main__':

@@ -48,6 +48,21 @@ body.classroom .explain summary{display:none;}
 .cls-exit{color:var(--red);border-color:#f0c9c9;}
 
   </style>
+  <style>
+
+/* ── 实验讲解（数学副本注入，自带回退值） ── */
+.explain{background:var(--surface,#ffffff);border:1px solid var(--border,#e0ddd6);border-radius:var(--radius,14px);padding:11px 14px;font-family:'Noto Sans SC',system-ui,sans-serif;text-align:left;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:#2a5c8f;outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'\25B8 ';}
+.explain[open] summary::before{content:'\25BE ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:#0f6e56;margin:0 0 3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2,#5a5650);margin:0;}
+.explain-item b{color:var(--ink,#1a1814);}
+.explain-wrap{max-width:760px;margin:0 auto 28px;padding:0 16px;width:100%;}
+@media(max-width:560px){.explain-grid{grid-template-columns:1fr;}}
+  </style>
 </head>
 <body>
 <header>
@@ -71,6 +86,7 @@ body.classroom .explain summary{display:none;}
     <input type="range" id="epsSlider" min="0.02" max="0.8" step="0.01" value="0.2" oninput="update()">
   </div>
   <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>数列 {aₙ} 收敛于 A：对任意 ε &gt; 0，存在 N，当 n &gt; N 时 |aₙ − A| &lt; ε（即最终所有项都落在 (A−ε, A+ε) 内）。</p></div><div class="explain-item"><h4>操作与观察</h4><p>选数列（1/n、(−1)ⁿ/n、(−1)ⁿ、(n+1)/n、√n−√(n−1)、n·sin n），调 ε 带宽，看哪些点最终进入并留在带内。</p></div><div class="explain-item"><h4>结论</h4><p>收敛数列最终会全部进入任意 ε 带并留在里面；发散数列（如 (−1)ⁿ、n·sin n）无论 ε 多大都有项跑出去。</p></div><div class="explain-item"><h4>易错点</h4><p>“前几项在带内”不算收敛，要“从某项起永远在带内”；ε 是任意给定的，不是某个固定值。</p></div></div></details>
 </main>
 <script>
 // PEDAGOGY V1 动态跃迁: ε带收缩与点列关系只有动态才能感受"无论多小的ε，最终都进入带内"

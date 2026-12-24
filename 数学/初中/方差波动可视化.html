@@ -48,6 +48,21 @@ body.classroom .explain summary{display:none;}
 .cls-exit{color:var(--red);border-color:#f0c9c9;}
 
   </style>
+  <style>
+
+/* ── 实验讲解（数学副本注入，自带回退值） ── */
+.explain{background:var(--surface,#ffffff);border:1px solid var(--border,#e0ddd6);border-radius:var(--radius,14px);padding:11px 14px;font-family:'Noto Sans SC',system-ui,sans-serif;text-align:left;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:#2a5c8f;outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'\25B8 ';}
+.explain[open] summary::before{content:'\25BE ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:#0f6e56;margin:0 0 3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2,#5a5650);margin:0;}
+.explain-item b{color:var(--ink,#1a1814);}
+.explain-wrap{max-width:760px;margin:0 auto 28px;padding:0 16px;width:100%;}
+@media(max-width:560px){.explain-grid{grid-template-columns:1fr;}}
+  </style>
 </head>
 <body>
 <header>
@@ -71,6 +86,7 @@ body.classroom .explain summary{display:none;}
     <button class="pr-btn" onclick="loadPreset('random')">随机数据</button>
   </div>
   <div class="fb" id="fb">用鼠标拖动任意数据点（蓝色圆点）上下移动，观察方差的变化。</div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>方差 s² = [(x₁−x̄)² + … + (xₙ−x̄)²] / n 衡量数据偏离平均数的平均程度；标准差 s = √s²，与原数据同单位；方差越大波动越大。</p></div><div class="explain-item"><h4>操作与观察</h4><p>用鼠标上下拖动蓝色数据点，看均值、方差、标准差、极差实时变化；再点“紧密聚集/极端分散/含异常值”对比。</p></div><div class="explain-item"><h4>结论</h4><p>均值反映集中趋势，方差、标准差反映离散程度；数据整体平移方差不变，个别点拉远方差变大（平方放大）。</p></div><div class="explain-item"><h4>易错点</h4><p>方差单位是原单位的平方，比较波动用标准差更直观；方差为 0 表示所有数据相等，不是没有数据。</p></div></div></details>
 </main>
 <script>
 // PEDAGOGY V1 动态跃迁: 方差随数据变化的实时响应是静态无法做到的

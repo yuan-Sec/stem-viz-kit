@@ -50,6 +50,21 @@ body.classroom .explain summary{display:none;}
 .cls-exit{color:var(--red);border-color:#f0c9c9;}
 
   </style>
+  <style>
+
+/* ── 实验讲解（数学副本注入，自带回退值） ── */
+.explain{background:var(--surface,#ffffff);border:1px solid var(--border,#e0ddd6);border-radius:var(--radius,14px);padding:11px 14px;font-family:'Noto Sans SC',system-ui,sans-serif;text-align:left;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:#2a5c8f;outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'\25B8 ';}
+.explain[open] summary::before{content:'\25BE ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:#0f6e56;margin:0 0 3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2,#5a5650);margin:0;}
+.explain-item b{color:var(--ink,#1a1814);}
+.explain-wrap{max-width:760px;margin:0 auto 28px;padding:0 16px;width:100%;}
+@media(max-width:560px){.explain-grid{grid-template-columns:1fr;}}
+  </style>
 </head>
 <body>
 <header>
@@ -78,6 +93,7 @@ body.classroom .explain summary{display:none;}
     </div>
   </div>
   <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>两直线平行，同位角相等、内错角相等、同旁内角互补；反过来，这些关系成立也能判定两直线平行。</p></div><div class="explain-item"><h4>操作与观察</h4><p>拖截线角度或改平行线间距，看同位角、内错角、同旁内角三组角的高亮与度数。</p></div><div class="explain-item"><h4>结论</h4><p>平行线里的角关系都建立在“两直线平行”这个前提上；对顶角永远相等，与平行无关。</p></div><div class="explain-item"><h4>易错点</h4><p>同旁内角是互补（和 180°）不是相等；内错角是“Z”形、同位角是“F”形，别找错位置。</p></div></div></details>
 </main>
 <script>
 // PEDAGOGY V1 动态跃迁: 角的等量关系只有动态截线才能直观体验

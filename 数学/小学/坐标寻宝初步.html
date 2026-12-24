@@ -50,6 +50,21 @@ body.classroom .explain summary{display:none;}
 .cls-exit{color:var(--red);border-color:#f0c9c9;}
 
   </style>
+  <style>
+
+/* ── 实验讲解（数学副本注入，自带回退值） ── */
+.explain{background:var(--surface,#ffffff);border:1px solid var(--border,#e0ddd6);border-radius:var(--radius,14px);padding:11px 14px;font-family:'Noto Sans SC',system-ui,sans-serif;text-align:left;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:#2a5c8f;outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'\25B8 ';}
+.explain[open] summary::before{content:'\25BE ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:#0f6e56;margin:0 0 3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2,#5a5650);margin:0;}
+.explain-item b{color:var(--ink,#1a1814);}
+.explain-wrap{max-width:760px;margin:0 auto 28px;padding:0 16px;width:100%;}
+@media(max-width:560px){.explain-grid{grid-template-columns:1fr;}}
+  </style>
 </head>
 <body>
 <header>
@@ -70,6 +85,7 @@ body.classroom .explain summary{display:none;}
     <button class="btn" onclick="toggleHelp()">显示/隐藏投影线</button>
   </div>
   <div class="fb" id="fb">坐标 (x, y) 表示横向x格、纵向y格的位置。先数横（x轴），再数纵（y轴）！</div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>用有序数对 (x, y) 表示位置：x 表示横向第几列，y 表示纵向第几行，先横后纵。</p></div><div class="explain-item"><h4>操作与观察</h4><p>点格子输入 (x, y) 猜宝藏位置，打开“投影线”看两个坐标分别对应哪条线。</p></div><div class="explain-item"><h4>结论</h4><p>一个数对唯一确定一个位置；(x, y) 与 (y, x) 通常是两个不同的位置。</p></div><div class="explain-item"><h4>易错点</h4><p>顺序不能颠倒，先说列（横向 x）再说行（纵向 y）；起点从 0 还是从 1 数，要看题目规定。</p></div></div></details>
 </main>
 <script>
 // PEDAGOGY V1 动态跃迁: 点击位置→坐标读取是静态图无法传达的动作
