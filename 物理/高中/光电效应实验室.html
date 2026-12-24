@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>光电效应实验室 · 物理可视化</title>
+  <meta name="grade" content="高中">
+  <meta name="topic" content="近代物理">
+  <meta name="difficulty" content="高">
+  <meta name="priority" content="A">
+  <meta name="cognitive" content="变换">
+  <meta name="desc" content="改变入射光频率、光强和材料，观察光电子能否逸出及最大初动能的变化">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+
+:root{--bg:#f7f6f2;--surface:#fff;--ink:#1a1814;--ink2:#6b6860;--ink3:#a8a69f;--border:#e4e2da;--blue:#2a5c8f;--blue-light:#e8f0f8;--blue-dark:#0c447c;--teal:#0f6e56;--teal-light:#e1f5ee;--amber:#854f0b;--amber-light:#faeeda;--red:#b84040;--radius:12px;--radius-sm:8px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:'Noto Sans SC',sans-serif;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+header{width:100%;max-width:860px;padding:22px 20px 0;}
+.badge{font-size:12px;color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:4px 12px;display:inline-block;margin-bottom:8px;}
+h1{font-size:22px;font-weight:700;line-height:1.3;}
+.sub{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.6;}
+main{width:100%;max-width:860px;padding:14px 20px 36px;display:flex;flex-direction:column;gap:12px;}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;text-align:center;}
+.stat-lbl{font-size:11px;color:var(--ink2);line-height:1.4;}
+.stat-val{font-size:16px;font-weight:700;font-family:'JetBrains Mono',monospace;line-height:1.5;word-break:break-all;}
+canvas{width:100%;display:block;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);touch-action:none;}
+.controls{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;}
+.ctrl{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.ctrl-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.ctrl-lbl{font-size:13px;color:var(--ink2);}
+.ctrl-val{font-size:15px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--blue);white-space:nowrap;}
+input[type=range]{accent-color:var(--blue);cursor:pointer;width:100%;}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{padding:6px 13px;border:2px solid var(--border);border-radius:20px;font-size:13px;font-family:inherit;cursor:pointer;background:var(--surface);color:var(--ink2);transition:all .18s;white-space:nowrap;}
+.btn:hover{border-color:var(--blue);color:var(--blue);}
+.btn.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.btn.teal.active{background:var(--teal);border-color:var(--teal);}
+.fb{background:var(--teal-light);border-left:4px solid var(--teal);border-radius:var(--radius-sm);padding:11px 14px;font-size:14px;line-height:1.7;color:var(--ink);}
+.fb b{color:var(--teal);}
+.math-link{font-size:12px;color:var(--ink2);line-height:1.7;padding-top:2px;}
+.math-link a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue);}
+.note{font-size:12px;color:var(--ink3);line-height:1.6;}
+.explain{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:11px 14px;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--blue);outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'▸ ';}
+.explain[open] summary::before{content:'▾ ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2);}
+.explain-item b{color:var(--ink);}
+@media(max-width:560px){
+  header{padding:16px 14px 0;}
+  h1{font-size:19px;}
+  main{padding:10px 12px 28px;}
+  .controls{grid-template-columns:1fr;}
+  .stat-row{grid-template-columns:repeat(2,1fr);}
+  .explain-grid{grid-template-columns:1fr;}
+}
+
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="badge">高中 · 物理 · 近代物理 · 认知动作：变换</div>
+  <h1>光电效应实验室</h1>
+  <p class="sub">频率不够高，光再强也打不出电子？看 Ek-ν 图像怎样验证光电效应方程</p>
+</header>
+<main>
+
+  <div class="stat-row">
+    <div class="stat"><div class="stat-lbl">材料 / 逸出功 W₀</div><div class="stat-val" id="wS" style="color:var(--blue)">钠 2.29 eV</div></div>
+    <div class="stat"><div class="stat-lbl">入射光频率 ν</div><div class="stat-val" id="nS">6.0×10¹⁴ Hz</div></div>
+    <div class="stat"><div class="stat-lbl">光子能量 hν</div><div class="stat-val" id="hS">2.48 eV</div></div>
+    <div class="stat"><div class="stat-lbl">最大初动能 Ek</div><div class="stat-val" id="eS" style="color:var(--teal)">0.19 eV</div></div>
+    <div class="stat"><div class="stat-lbl">光电子</div><div class="stat-val" id="stS" style="color:var(--teal)">有</div></div>
+  </div>
+  <canvas id="cvs"></canvas>
+  <div class="controls">
+    <div class="ctrl"><div class="ctrl-head"><span class="ctrl-lbl">入射光频率 ν（×10¹⁴ Hz）</span><span class="ctrl-val" id="nV">6.0</span></div><input type="range" id="nSl" min="3" max="15" step="0.1" value="6"></div>
+    <div class="ctrl"><div class="ctrl-head"><span class="ctrl-lbl">光强（相对值）</span><span class="ctrl-val" id="iV">5</span></div><input type="range" id="iSl" min="1" max="10" step="1" value="5"></div>
+  </div>
+  <div class="btn-row">
+    <button class="btn active" data-m="钠" data-w="2.29">钠 2.29 eV</button>
+    <button class="btn" data-m="锌" data-w="3.34">锌 3.34 eV</button>
+    <button class="btn" data-m="铜" data-w="4.65">铜 4.65 eV</button>
+    <button class="btn" id="resetBtn">↺ 重置</button>
+  </div>
+  <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>光电效应：照射光的频率大于截止频率时，金属中的电子吸收一个光子逸出，最大初动能 Ek = hν − W₀（爱因斯坦方程）。h = 6.63×10⁻³⁴ J·s，W₀ 是金属的逸出功，ν₀ = W₀/h 是截止频率。</p></div><div class="explain-item"><h4>操作与观察</h4><p>选材料（钠/锌/铜），拖动入射光频率 ν 与光强，观察光电子是否逸出、动能与 Ek-ν 图线上红点的位置。</p></div><div class="explain-item"><h4>结论</h4><p>只有 hν > W₀（ν > ν₀）才有光电子逸出，与光强无关；ν 越大，Ek 越大；光强只改变逸出电子的数目；Ek-ν 图线斜率是 h，横截距是 ν₀。</p></div><div class="explain-item"><h4>易错点</h4><p>光电效应具有瞬时性（几乎不需要积累能量），不能用波动说解释；电子吸收光子是“一对一”的；最大初动能不是光电子动能，有些电子需要克服更多束缚，动能更小。</p></div></div></details>
+<div class="math-link">🔗 数学连接：<a href="../../数学/初中/一次函数滑杆实验室.html" target="_blank">一次函数滑杆实验室</a> — Ek = hν − W₀ 是一次函数：横轴 ν，斜率是普朗克常量 h，截距是 −W₀</div>
+</main>
+<script>
+// PEDAGOGY V1 动态跃迁: 频率变化时电子逸出与速度实时变化
+// PEDAGOGY V2 表征桥接: 光电子、Ek-ν 图线、逸出功与频率读数同步
+// PEDAGOGY V4 信号聚焦: 蓝=入射光、红=光电子、青绿=Ek-ν 图线
+// PEDAGOGY V6 动作-数学一致: 频率升高→电子动能增大；光强只改变电子数目
+// PEDAGOGY V7 单一认知动作: 变换（ν → Ek）
+// PEDAGOGY V8 概念反馈: 揭示“Ek = hν − W₀，斜率是普朗克常量 h”
+
+const C = {blue:'#2a5c8f', blueL:'#e8f0f8', blueD:'#0c447c', teal:'#0f6e56', tealL:'#e1f5ee', amber:'#854f0b', amberL:'#faeeda', red:'#b84040', ink:'#1a1814', ink2:'#6b6860', ink3:'#a8a69f', border:'#e4e2da', surf:'#fff'};
+function fitCanvas(cvs, h){
+  const r = cvs.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.max(1, Math.round(r.width * dpr));
+  cvs.width = w; cvs.height = Math.round(h * dpr);
+  cvs.style.height = h + 'px';
+  const ctx = cvs.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
+}
+function fx(v, d){ d = (d === undefined) ? 2 : d; return (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+const $ = id => document.getElementById(id);
+function bind(id, fn){ const el = $(id); el.addEventListener('input', () => fn(+el.value)); return el; }
+function btn(id, fn){ const el = $(id); if(el) el.addEventListener('click', () => fn(el)); return el; }
+function setStat(id, text, color){ const el = $(id); if(!el) return; el.textContent = text; if(color) el.style.color = color; }
+function arrow(ctx, x1, y1, x2, y2, color, lw, head){
+  lw = lw || 2; head = head || 8;
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(a - 0.4), y2 - head * Math.sin(a - 0.4));
+  ctx.lineTo(x2 - head * Math.cos(a + 0.4), y2 - head * Math.sin(a + 0.4));
+  ctx.closePath(); ctx.fill();
+}
+function rr(ctx, x, y, w, h, r){
+  if(w <= 0 || h <= 0) return;
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+
+const cvs = $('cvs'), H = 350;
+let ctx, mat = '钠', W0 = 2.29, nu = 6, inten = 5, last = 0, tAnim = 0;
+const h = 4.1357; // eV / (10^14 Hz)
+function draw(){
+  const W = cvs.getBoundingClientRect().width;
+  ctx.clearRect(0, 0, W, H);
+  const E = h * nu, Ek = Math.max(0, E - W0);
+  // 左：金属板与光电子
+  const px = W * 0.22, py = 110, pw = 26, ph = 160;
+  ctx.fillStyle = '#d9d4c8'; ctx.strokeStyle = C.ink3; ctx.lineWidth = 2; rr(ctx, px, py, pw, ph, 4); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = C.ink2; ctx.font = "12px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  ctx.fillText(mat + '板', px + pw / 2, py + ph + 8);
+  // 入射光（蓝色波浪线从左射向金属板）
+  ctx.strokeStyle = C.blue; ctx.lineWidth = 2;
+  for(let k = 0; k < inten; k++){
+    const yy = py + 16 + k * 14;
+    ctx.beginPath();
+    for(let x = 20; x <= px - 6; x += 2){
+      const y = yy + Math.sin((x + tAnim * 60) * 0.25) * 3;
+      if(x === 20) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+  ctx.fillStyle = C.blue; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+  ctx.fillText('入射光（光强=' + inten + '）', 20, 78);
+  // 光电子（数量随光强，速度随 Ek）
+  const nEl = Ek > 0 ? Math.min(10, 2 + inten) : 0;
+  for(let i = 0; i < nEl; i++){
+    const phase = ((tAnim * (0.4 + Math.sqrt(Ek) * 0.35) + i * 0.37) % 1);
+    const ex = px + pw + 8 + phase * (W * 0.22);
+    const ey = py + 20 + (i * 37) % (ph - 30) - phase * 20;
+    ctx.fillStyle = C.red; ctx.beginPath(); ctx.arc(ex, ey, 4, 0, Math.PI * 2); ctx.fill();
+  }
+  if(Ek > 0){
+    ctx.fillStyle = C.red; ctx.font = "12px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    ctx.fillText('光电子最大初动能 ' + Ek.toFixed(2) + ' eV', px + pw + 14, py + ph + 8);
+  } else {
+    ctx.fillStyle = C.ink3; ctx.font = "12px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    ctx.fillText('频率低于截止频率，没有光电子逸出', px + pw + 14, py + ph + 8);
+  }
+  // 右：Ek-ν 图像
+  const L = W * 0.5, R = W - 26, Tp = 46, B = 290;
+  const nuMax = 15, EkMax = 5;
+  const x = v => L + (R - L) * v / nuMax;
+  const y = e => B - (B - Tp) * Math.max(0, Math.min(EkMax, e)) / EkMax;
+  ctx.strokeStyle = C.border; ctx.lineWidth = 1;
+  for(let q = 0; q <= 5; q++){ ctx.beginPath(); ctx.moveTo(L, y(q)); ctx.lineTo(R, y(q)); ctx.stroke(); }
+  ctx.strokeStyle = C.ink2; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(L, Tp); ctx.lineTo(L, B); ctx.lineTo(R, B); ctx.stroke();
+  ctx.fillStyle = C.ink2; ctx.font = "11px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  ctx.fillText('ν / 10¹⁴ Hz', R - 30, B + 8);
+  ctx.save(); ctx.translate(L - 8, Tp + 40); ctx.rotate(-Math.PI / 2); ctx.textBaseline = 'bottom'; ctx.fillText('Ek / eV', 0, 0); ctx.restore();
+  ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = C.ink2; ctx.font = "10px 'JetBrains Mono',monospace";
+  for(let q = 0; q <= 5; q++) ctx.fillText(q + '', L - 4, y(q));
+  ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  for(let q = 0; q <= 15; q += 3) ctx.fillText(q + '', x(q), B + 4);
+  // 截止频率与直线
+  const nu0 = W0 / h;
+  ctx.strokeStyle = C.teal; ctx.lineWidth = 2.5; ctx.beginPath();
+  ctx.moveTo(x(nu0), y(0)); ctx.lineTo(x(nuMax), y(h * nuMax - W0)); ctx.stroke();
+  ctx.strokeStyle = C.ink3; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(x(nu0), y(0)); ctx.lineTo(x(nu0), Tp); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle = C.amber; ctx.font = "11px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+  ctx.fillText('ν₀=' + nu0.toFixed(1), x(nu0), B - 6);
+  // 当前点
+  ctx.fillStyle = C.red; ctx.beginPath(); ctx.arc(x(nu), y(Ek), 6, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = C.red; ctx.setLineDash([3, 3]); ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(x(nu), y(Ek)); ctx.lineTo(x(nu), B); ctx.moveTo(x(nu), y(Ek)); ctx.lineTo(L, y(Ek)); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle = C.ink2; ctx.font = "11px 'JetBrains Mono',monospace"; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
+  ctx.fillText('斜率 = h = 4.14×10⁻¹⁵ eV·s', L + 10, Tp + 14);
+}
+function update(){
+  const E = h * nu, Ek = Math.max(0, E - W0), nu0 = W0 / h;
+  $('wS').textContent = mat + ' ' + W0.toFixed(2) + ' eV';
+  $('nS').textContent = nu.toFixed(1) + '×10¹⁴ Hz';
+  $('hS').textContent = E.toFixed(2) + ' eV';
+  $('eS').textContent = Ek.toFixed(2) + ' eV';
+  $('stS').textContent = Ek > 0 ? '有' : '无';
+  $('stS').style.color = Ek > 0 ? 'var(--teal)' : 'var(--red)';
+  $('nV').textContent = nu.toFixed(1);
+  $('iV').textContent = inten;
+  $('fb').innerHTML = '爱因斯坦光电效应方程：<b>Ek = hν − W₀</b>，截止频率 <b>ν₀ = W₀/h = ' + nu0.toFixed(1) + '×10¹⁴ Hz</b>。' +
+    (Ek > 0 ? ' 当前 hν = ' + E.toFixed(2) + ' eV > W₀ = ' + W0.toFixed(2) + ' eV，有光电子逸出，最大初动能 <b>' + Ek.toFixed(2) + ' eV</b>。' : ' 当前 hν = ' + E.toFixed(2) + ' eV ≤ W₀，无论光多强都没有光电子逸出。') +
+    ' 光强只影响光电子数目（光电流），不改变最大初动能；Ek-ν 图线斜率是普朗克常量 h，横截距是截止频率。';
+}
+function loop(ts){
+  const dt = Math.min(0.05, (ts - last) / 1000 || 0); last = ts;
+  tAnim += dt;
+  draw();
+  requestAnimationFrame(loop);
+}
+function init(){ ctx = fitCanvas(cvs, H); draw(); update(); requestAnimationFrame(loop); }
+bind('nSl', v => { nu = v; update(); });
+bind('iSl', v => { inten = v; update(); });
+document.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => {
+  mat = b.dataset.m; W0 = +b.dataset.w;
+  document.querySelectorAll('[data-m]').forEach(x => x.classList.toggle('active', x === b)); update();
+}));
+$('resetBtn').addEventListener('click', () => {
+  mat = '钠'; W0 = 2.29; nu = 6; inten = 5; $('nSl').value = 6; $('iSl').value = 5;
+  document.querySelectorAll('[data-m]').forEach(x => x.classList.toggle('active', x.dataset.m === '钠')); update();
+});
+window.addEventListener('resize', () => { ctx = fitCanvas(cvs, H); draw(); });
+init();
+</script>
+</body>
+</html>

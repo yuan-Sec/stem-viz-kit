@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>欧姆定律实验室 · 物理可视化</title>
+  <meta name="grade" content="初中">
+  <meta name="topic" content="欧姆定律">
+  <meta name="difficulty" content="中">
+  <meta name="priority" content="A">
+  <meta name="cognitive" content="变换">
+  <meta name="desc" content="调节电压与电阻，观察电流表读数与 I-U 图像同步变化，理解 I=U/R 的正比与反比关系">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+
+:root{--bg:#f7f6f2;--surface:#fff;--ink:#1a1814;--ink2:#6b6860;--ink3:#a8a69f;--border:#e4e2da;--blue:#2a5c8f;--blue-light:#e8f0f8;--blue-dark:#0c447c;--teal:#0f6e56;--teal-light:#e1f5ee;--amber:#854f0b;--amber-light:#faeeda;--red:#b84040;--radius:12px;--radius-sm:8px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:'Noto Sans SC',sans-serif;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+header{width:100%;max-width:860px;padding:22px 20px 0;}
+.badge{font-size:12px;color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:4px 12px;display:inline-block;margin-bottom:8px;}
+h1{font-size:22px;font-weight:700;line-height:1.3;}
+.sub{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.6;}
+main{width:100%;max-width:860px;padding:14px 20px 36px;display:flex;flex-direction:column;gap:12px;}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;text-align:center;}
+.stat-lbl{font-size:11px;color:var(--ink2);line-height:1.4;}
+.stat-val{font-size:16px;font-weight:700;font-family:'JetBrains Mono',monospace;line-height:1.5;word-break:break-all;}
+canvas{width:100%;display:block;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);touch-action:none;}
+.controls{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;}
+.ctrl{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.ctrl-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.ctrl-lbl{font-size:13px;color:var(--ink2);}
+.ctrl-val{font-size:15px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--blue);white-space:nowrap;}
+input[type=range]{accent-color:var(--blue);cursor:pointer;width:100%;}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{padding:6px 13px;border:2px solid var(--border);border-radius:20px;font-size:13px;font-family:inherit;cursor:pointer;background:var(--surface);color:var(--ink2);transition:all .18s;white-space:nowrap;}
+.btn:hover{border-color:var(--blue);color:var(--blue);}
+.btn.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.btn.teal.active{background:var(--teal);border-color:var(--teal);}
+.fb{background:var(--teal-light);border-left:4px solid var(--teal);border-radius:var(--radius-sm);padding:11px 14px;font-size:14px;line-height:1.7;color:var(--ink);}
+.fb b{color:var(--teal);}
+.math-link{font-size:12px;color:var(--ink2);line-height:1.7;padding-top:2px;}
+.math-link a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue);}
+.note{font-size:12px;color:var(--ink3);line-height:1.6;}
+.explain{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:11px 14px;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--blue);outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'▸ ';}
+.explain[open] summary::before{content:'▾ ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2);}
+.explain-item b{color:var(--ink);}
+@media(max-width:560px){
+  header{padding:16px 14px 0;}
+  h1{font-size:19px;}
+  main{padding:10px 12px 28px;}
+  .controls{grid-template-columns:1fr;}
+  .stat-row{grid-template-columns:repeat(2,1fr);}
+  .explain-grid{grid-template-columns:1fr;}
+}
+
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="badge">初中 · 物理 · 欧姆定律 · 认知动作：变换</div>
+  <h1>欧姆定律实验室</h1>
+  <p class="sub">改变电压和电阻，看电流表指针和 I-U 图像怎样联动</p>
+</header>
+<main>
+
+  <div class="stat-row">
+    <div class="stat"><div class="stat-lbl">电压 U</div><div class="stat-val" id="uStat" style="color:var(--blue)">6.0 V</div></div>
+    <div class="stat"><div class="stat-lbl">电阻 R</div><div class="stat-val" id="rStat" style="color:var(--ink)">6 Ω</div></div>
+    <div class="stat"><div class="stat-lbl">电流 I = U/R</div><div class="stat-val" id="iStat" style="color:var(--teal)">1.00 A</div></div>
+    <div class="stat"><div class="stat-lbl">I-U 图斜率 1/R</div><div class="stat-val" id="kStat" style="color:var(--amber)">0.167 A/V</div></div>
+  </div>
+  <canvas id="cvs"></canvas>
+  <div class="controls">
+    <div class="ctrl">
+      <div class="ctrl-head"><span class="ctrl-lbl">电压 U</span><span class="ctrl-val" id="uLbl">6.0 V</span></div>
+      <input type="range" id="uSl" min="0" max="12" step="0.5" value="6">
+    </div>
+    <div class="ctrl">
+      <div class="ctrl-head"><span class="ctrl-lbl">电阻 R</span><span class="ctrl-val" id="rLbl">6 Ω</span></div>
+      <input type="range" id="rSl" min="2" max="30" step="1" value="6">
+    </div>
+    <div class="ctrl" style="grid-column:1/-1">
+      <div class="btn-row"><button class="btn" id="resetBtn">↺ 重置</button>
+      <span class="note">保持 R 不变，I 与 U 成正比；保持 U 不变，I 与 R 成反比</span></div>
+    </div>
+  </div>
+  <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>I = U/R；电阻一定时电流与电压成正比，I-U 图是过原点的直线，斜率等于 1/R。</p></div><div class="explain-item"><h4>操作与观察</h4><p>调节电压 U 与电阻 R，看电流表指针、电流读数与 I-U 图线的联动。</p></div><div class="explain-item"><h4>结论</h4><p>U 增大 I 成正比增大；R 增大 I 减小、I-U 图线变平；斜率 1/R 反映导体导电能力。</p></div><div class="explain-item"><h4>易错点</h4><p>电阻 R 是导体本身的性质，不随 U、I 改变；不能说“电阻与电压成正比”。</p></div></div></details>
+<div class="math-link">🔗 数学连接：<a href="../../数学/初中/一次函数滑杆实验室.html" target="_blank">一次函数滑杆实验室</a> — I = (1/R)·U 是一次函数 y=kx，斜率 k=1/R</div>
+</main>
+<script>
+// PEDAGOGY V1 动态跃迁: 电压/电阻变化→电流与 I-U 直线同步变化
+// PEDAGOGY V2 表征桥接: 电路、电流表、I-U 图像、数值四层联动
+// PEDAGOGY V5 操作先于符号: 先调滑杆观察图像，再由反馈归纳 I=U/R
+// PEDAGOGY V6 动作-数学一致: 电压增大→电流增大→图像上的点沿直线上升
+// PEDAGOGY V7 单一认知动作: 变换（U、R 如何控制电流与图像）
+// PEDAGOGY V8 概念反馈: 揭示"I 与 U 成正比、与 R 成反比，斜率=1/R"
+
+const C = {blue:'#2a5c8f', blueL:'#e8f0f8', blueD:'#0c447c', teal:'#0f6e56', tealL:'#e1f5ee', amber:'#854f0b', amberL:'#faeeda', red:'#b84040', ink:'#1a1814', ink2:'#6b6860', ink3:'#a8a69f', border:'#e4e2da', surf:'#fff'};
+function fitCanvas(cvs, h){
+  const r = cvs.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.max(1, Math.round(r.width * dpr));
+  cvs.width = w; cvs.height = Math.round(h * dpr);
+  cvs.style.height = h + 'px';
+  const ctx = cvs.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
+}
+function fx(v, d){ d = (d === undefined) ? 2 : d; return (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+const $ = id => document.getElementById(id);
+function bind(id, fn){ const el = $(id); el.addEventListener('input', () => fn(+el.value)); return el; }
+function btn(id, fn){ const el = $(id); if(el) el.addEventListener('click', () => fn(el)); return el; }
+function setStat(id, text, color){ const el = $(id); if(!el) return; el.textContent = text; if(color) el.style.color = color; }
+function arrow(ctx, x1, y1, x2, y2, color, lw, head){
+  lw = lw || 2; head = head || 8;
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(a - 0.4), y2 - head * Math.sin(a - 0.4));
+  ctx.lineTo(x2 - head * Math.cos(a + 0.4), y2 - head * Math.sin(a + 0.4));
+  ctx.closePath(); ctx.fill();
+}
+function rr(ctx, x, y, w, h, r){
+  if(w <= 0 || h <= 0) return;
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+
+const cvs = document.getElementById('cvs');
+const H = 420;
+let ctx;
+const uSl = document.getElementById('uSl'), rSl = document.getElementById('rSl');
+
+function draw(){
+  const W = cvs.getBoundingClientRect().width;
+  ctx.clearRect(0, 0, W, H);
+  const U = +uSl.value, R = +rSl.value, I = U / R;
+  const maxI = 6;
+
+  // ── 左侧电路 ──
+  const x0 = 26, x1 = W * 0.50, yTop = 120, yBot = 300;
+  ctx.strokeStyle = C.ink2; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.moveTo(x0, yTop); ctx.lineTo(x1, yTop); ctx.lineTo(x1, yBot); ctx.lineTo(x0, yBot); ctx.lineTo(x0, yTop); ctx.stroke();
+  // 电池
+  const by = (yTop + yBot) / 2;
+  ctx.fillStyle = C.surface; ctx.fillRect(x0 - 20, by - 26, 40, 52);
+  ctx.strokeStyle = C.ink; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.moveTo(x0 - 13, by - 14); ctx.lineTo(x0 + 13, by - 14); ctx.stroke();
+  ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(x0 - 6, by + 14); ctx.lineTo(x0 + 6, by + 14); ctx.stroke();
+  ctx.fillStyle = C.blue; ctx.font = "bold 12px 'JetBrains Mono',monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('U=' + fx(U, 1) + 'V', x0, by + 40);
+  // 电阻
+  const rx = (x0 + x1) / 2;
+  ctx.fillStyle = C.blue; rr(ctx, rx - 38, yTop - 18, 76, 36, 8); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.font = "bold 13px 'JetBrains Mono',monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('R=' + R + 'Ω', rx, yTop + 1);
+  // 电流表
+  const ax = rx, ay = yBot;
+  ctx.fillStyle = C.surface; ctx.strokeStyle = C.ink2; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.arc(ax, ay, 30, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  const ang = -Math.PI * 0.78 + Math.min(1, I / maxI) * Math.PI * 0.56;
+  ctx.strokeStyle = C.teal; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.moveTo(ax, ay + 6); ctx.lineTo(ax + 22 * Math.cos(ang), ay + 6 + 22 * Math.sin(ang)); ctx.stroke();
+  ctx.fillStyle = C.teal; ctx.font = "bold 11px 'JetBrains Mono',monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(fx(I, 2) + 'A', ax, ay + 18);
+  ctx.fillStyle = C.ink2; ctx.font = "11px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+  ctx.fillText('电流表', ax, ay + 48);
+  // 电流方向箭头
+  arrow(ctx, x1 - 30, yTop, x1 - 55, yTop, C.teal, 2, 7);
+
+  // ── 右侧 I-U 图像 ──
+  const gx0 = W * 0.60, gx1 = W - 18, gy0 = 80, gy1 = H - 42;
+  const xToP = uu => gx0 + uu / 12 * (gx1 - gx0);
+  const yToP = ii => gy1 - ii / maxI * (gy1 - gy0);
+  ctx.strokeStyle = C.border; ctx.lineWidth = 1;
+  for(let uu = 0; uu <= 12; uu += 2){ ctx.beginPath(); ctx.moveTo(xToP(uu), gy0); ctx.lineTo(xToP(uu), gy1); ctx.stroke(); }
+  for(let ii = 0; ii <= maxI; ii++){ ctx.beginPath(); ctx.moveTo(gx0, yToP(ii)); ctx.lineTo(gx1, yToP(ii)); ctx.stroke(); }
+  ctx.strokeStyle = C.ink2; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(gx0, gy0); ctx.lineTo(gx0, gy1); ctx.lineTo(gx1, gy1); ctx.stroke();
+  ctx.fillStyle = C.ink3; ctx.font = "10px 'JetBrains Mono',monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  for(let uu = 0; uu <= 12; uu += 2) ctx.fillText(String(uu), xToP(uu), gy1 + 4);
+  ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+  for(let ii = 0; ii <= maxI; ii++) ctx.fillText(String(ii), gx0 - 5, yToP(ii));
+  ctx.fillStyle = C.ink2; ctx.font = "11px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+  ctx.fillText('I/A', gx0 - 2, gy0 - 18);
+  ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
+  ctx.fillText('U/V', gx1, gy1 + 22);
+  // I-U 直线
+  ctx.save(); ctx.beginPath(); ctx.rect(gx0, gy0, gx1 - gx0, gy1 - gy0); ctx.clip();
+  ctx.strokeStyle = C.teal; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(xToP(0), yToP(0)); ctx.lineTo(xToP(12), yToP(12 / R)); ctx.stroke();
+  ctx.restore();
+  // 当前点
+  ctx.fillStyle = C.blue;
+  ctx.beginPath(); ctx.arc(xToP(U), yToP(Math.min(I, maxI)), 5, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = C.blue; ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
+  ctx.beginPath(); ctx.moveTo(xToP(U), gy1); ctx.lineTo(xToP(U), yToP(Math.min(I, maxI))); ctx.lineTo(gx0, yToP(Math.min(I, maxI))); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = C.ink; ctx.font = "bold 12px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+  ctx.fillText('I-U 图像（过原点的直线）', gx0, gy0 - 20);
+
+  // 面板
+  document.getElementById('uStat').textContent = fx(U, 1) + ' V';
+  document.getElementById('rStat').textContent = R + ' Ω';
+  document.getElementById('iStat').textContent = fx(I, 2) + ' A';
+  document.getElementById('kStat').textContent = fx(1 / R, 3) + ' A/V';
+  document.getElementById('uLbl').textContent = fx(U, 1) + ' V';
+  document.getElementById('rLbl').textContent = R + ' Ω';
+  document.getElementById('fb').innerHTML =
+    `U = ${fx(U, 1)} V，R = ${R} Ω → I = U/R = <b>${fx(I, 2)} A</b>。电阻不变时，电流与电压成<b>正比</b>，I-U 图像是过原点的直线，斜率 = 1/R = ${fx(1 / R, 3)} A/V；` +
+    `把 R 调大，直线变平缓、电流变小——电压一定时，电流与电阻成<b>反比</b>。`;
+}
+
+uSl.addEventListener('input', draw);
+rSl.addEventListener('input', draw);
+document.getElementById('resetBtn').addEventListener('click', () => { uSl.value = '6'; rSl.value = '6'; draw(); });
+
+function setup(){ ctx = fitCanvas(cvs, H); draw(); }
+window.addEventListener('resize', setup);
+setup();
+
+</script>
+</body>
+</html>

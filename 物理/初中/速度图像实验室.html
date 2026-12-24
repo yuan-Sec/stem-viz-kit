@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>速度图像实验室 · 物理可视化</title>
+  <meta name="grade" content="初中">
+  <meta name="topic" content="机械运动">
+  <meta name="difficulty" content="中">
+  <meta name="priority" content="A">
+  <meta name="cognitive" content="变换">
+  <meta name="desc" content="拖动速度与时间滑杆，道路、s-t 图、v-t 图同步联动，理解 s=vt 与图像斜率、面积的含义">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+
+:root{--bg:#f7f6f2;--surface:#fff;--ink:#1a1814;--ink2:#6b6860;--ink3:#a8a69f;--border:#e4e2da;--blue:#2a5c8f;--blue-light:#e8f0f8;--blue-dark:#0c447c;--teal:#0f6e56;--teal-light:#e1f5ee;--amber:#854f0b;--amber-light:#faeeda;--red:#b84040;--radius:12px;--radius-sm:8px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:'Noto Sans SC',sans-serif;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+header{width:100%;max-width:860px;padding:22px 20px 0;}
+.badge{font-size:12px;color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:4px 12px;display:inline-block;margin-bottom:8px;}
+h1{font-size:22px;font-weight:700;line-height:1.3;}
+.sub{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.6;}
+main{width:100%;max-width:860px;padding:14px 20px 36px;display:flex;flex-direction:column;gap:12px;}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;text-align:center;}
+.stat-lbl{font-size:11px;color:var(--ink2);line-height:1.4;}
+.stat-val{font-size:16px;font-weight:700;font-family:'JetBrains Mono',monospace;line-height:1.5;word-break:break-all;}
+canvas{width:100%;display:block;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);touch-action:none;}
+.controls{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;}
+.ctrl{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.ctrl-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.ctrl-lbl{font-size:13px;color:var(--ink2);}
+.ctrl-val{font-size:15px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--blue);white-space:nowrap;}
+input[type=range]{accent-color:var(--blue);cursor:pointer;width:100%;}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{padding:6px 13px;border:2px solid var(--border);border-radius:20px;font-size:13px;font-family:inherit;cursor:pointer;background:var(--surface);color:var(--ink2);transition:all .18s;white-space:nowrap;}
+.btn:hover{border-color:var(--blue);color:var(--blue);}
+.btn.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.btn.teal.active{background:var(--teal);border-color:var(--teal);}
+.fb{background:var(--teal-light);border-left:4px solid var(--teal);border-radius:var(--radius-sm);padding:11px 14px;font-size:14px;line-height:1.7;color:var(--ink);}
+.fb b{color:var(--teal);}
+.math-link{font-size:12px;color:var(--ink2);line-height:1.7;padding-top:2px;}
+.math-link a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue);}
+.note{font-size:12px;color:var(--ink3);line-height:1.6;}
+.explain{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:11px 14px;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--blue);outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'▸ ';}
+.explain[open] summary::before{content:'▾ ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2);}
+.explain-item b{color:var(--ink);}
+@media(max-width:560px){
+  header{padding:16px 14px 0;}
+  h1{font-size:19px;}
+  main{padding:10px 12px 28px;}
+  .controls{grid-template-columns:1fr;}
+  .stat-row{grid-template-columns:repeat(2,1fr);}
+  .explain-grid{grid-template-columns:1fr;}
+}
+
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="badge">初中 · 物理 · 机械运动 · 认知动作：变换</div>
+  <h1>速度图像实验室</h1>
+  <p class="sub">拖动滑杆改变速度和时间，看小车的位置、s-t 图像和 v-t 图像怎样一起变化</p>
+</header>
+<main>
+
+  <div class="stat-row">
+    <div class="stat"><div class="stat-lbl">速度 v</div><div class="stat-val" id="vStat" style="color:var(--blue)">2.0 m/s</div></div>
+    <div class="stat"><div class="stat-lbl">时间 t</div><div class="stat-val" id="tStat" style="color:var(--ink)">4.0 s</div></div>
+    <div class="stat"><div class="stat-lbl">位移 s = vt</div><div class="stat-val" id="sStat" style="color:var(--teal)">8.0 m</div></div>
+    <div class="stat"><div class="stat-lbl">s-t 图斜率</div><div class="stat-val" id="kStat" style="color:var(--amber)">2.0 m/s</div></div>
+  </div>
+  <canvas id="cvs"></canvas>
+  <div class="controls">
+    <div class="ctrl">
+      <div class="ctrl-head"><span class="ctrl-lbl">速度 v</span><span class="ctrl-val" id="vLbl">2.0 m/s</span></div>
+      <input type="range" id="vSl" min="0.5" max="5" step="0.1" value="2">
+    </div>
+    <div class="ctrl">
+      <div class="ctrl-head"><span class="ctrl-lbl">时间 t</span><span class="ctrl-val" id="tLbl">4.0 s</span></div>
+      <input type="range" id="tSl" min="0" max="10" step="0.1" value="4">
+    </div>
+    <div class="ctrl" style="grid-column:1/-1">
+      <div class="btn-row">
+        <button class="btn" id="playBtn">▶ 播放</button>
+        <button class="btn" id="resetBtn">↺ 重置</button>
+        <span class="note">拖动滑杆或点播放，观察小车与两幅图像同步变化</span>
+      </div>
+    </div>
+  </div>
+  <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>匀速直线运动 s=vt：s-t 图是过原点的直线，斜率等于速度 v；v-t 图是水平线，图线与 t 轴围成的矩形面积等于位移 s。</p></div><div class="explain-item"><h4>操作与观察</h4><p>拖动速度 v 与时间 t 滑杆（或点“播放”），看小车前进的同时，s-t 图与 v-t 图怎样同步变化。</p></div><div class="explain-item"><h4>结论</h4><p>v 越大，s-t 图线越陡、相同时间位移越大；v 不变时 v-t 图是水平线，位移 = v×t（线下面积）。</p></div><div class="explain-item"><h4>易错点</h4><p>s-t 图与 v-t 图容易混：s-t 的斜率才是速度；v-t 的纵坐标是速度，线下面积才是位移。</p></div></div></details>
+<div class="math-link">🔗 数学连接：<a href="../../数学/初中/一次函数滑杆实验室.html" target="_blank">一次函数滑杆实验室</a> — s = vt 就是过原点的正比例函数，斜率 k 在这里是速度 v</div>
+</main>
+<script>
+// PEDAGOGY V1 动态跃迁: v 改变时 s-t 图斜率变陡、v-t 图高度改变，静态图无法展示"斜率=速度"
+// PEDAGOGY V2 表征桥接: 道路位置、s-t 图、v-t 图、数值四层同步更新
+// PEDAGOGY V5 操作先于符号: 先拖滑杆观察图像，再由反馈归纳 s=vt
+// PEDAGOGY V6 动作-数学一致: 滑杆向右=v 增大=小车跑得更快=直线更陡
+// PEDAGOGY V7 单一认知动作: 变换（参数 v 如何控制图像形态）
+// PEDAGOGY V8 概念反馈: 揭示"s-t 图斜率就是速度、v-t 图面积就是位移"
+
+const C = {blue:'#2a5c8f', blueL:'#e8f0f8', blueD:'#0c447c', teal:'#0f6e56', tealL:'#e1f5ee', amber:'#854f0b', amberL:'#faeeda', red:'#b84040', ink:'#1a1814', ink2:'#6b6860', ink3:'#a8a69f', border:'#e4e2da', surf:'#fff'};
+function fitCanvas(cvs, h){
+  const r = cvs.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.max(1, Math.round(r.width * dpr));
+  cvs.width = w; cvs.height = Math.round(h * dpr);
+  cvs.style.height = h + 'px';
+  const ctx = cvs.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
+}
+function fx(v, d){ d = (d === undefined) ? 2 : d; return (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+const $ = id => document.getElementById(id);
+function bind(id, fn){ const el = $(id); el.addEventListener('input', () => fn(+el.value)); return el; }
+function btn(id, fn){ const el = $(id); if(el) el.addEventListener('click', () => fn(el)); return el; }
+function setStat(id, text, color){ const el = $(id); if(!el) return; el.textContent = text; if(color) el.style.color = color; }
+function arrow(ctx, x1, y1, x2, y2, color, lw, head){
+  lw = lw || 2; head = head || 8;
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(a - 0.4), y2 - head * Math.sin(a - 0.4));
+  ctx.lineTo(x2 - head * Math.cos(a + 0.4), y2 - head * Math.sin(a + 0.4));
+  ctx.closePath(); ctx.fill();
+}
+function rr(ctx, x, y, w, h, r){
+  if(w <= 0 || h <= 0) return;
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+
+const cvs = document.getElementById('cvs');
+const H = 430;
+let ctx;
+const vSl = document.getElementById('vSl'), tSl = document.getElementById('tSl');
+const playBtn = document.getElementById('playBtn');
+let playing = false, timer = null;
+
+function draw(){
+  const W = cvs.getBoundingClientRect().width;
+  ctx.clearRect(0, 0, W, H);
+  const v = +vSl.value, t = +tSl.value, s = v * t;
+  const maxS = 50;
+
+  // ── 顶部道路：小车位置 ──
+  const roadY = 64, roadX0 = 30, roadX1 = W - 30;
+  ctx.strokeStyle = C.border; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(roadX0, roadY); ctx.lineTo(roadX1, roadY); ctx.stroke();
+  ctx.strokeStyle = C.ink3; ctx.lineWidth = 1;
+  for(let i = 0; i <= 10; i++){
+    const x = roadX0 + (roadX1 - roadX0) * i / 10;
+    ctx.beginPath(); ctx.moveTo(x, roadY - 4); ctx.lineTo(x, roadY + 4); ctx.stroke();
+    ctx.fillStyle = C.ink3; ctx.font = "10px 'JetBrains Mono',monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    ctx.fillText(String(i * 5), x, roadY + 7);
+  }
+  const carX = roadX0 + (roadX1 - roadX0) * Math.min(1, s / maxS);
+  ctx.fillStyle = C.blue;
+  rr(ctx, carX - 16, roadY - 20, 32, 16, 4); ctx.fill();
+  ctx.fillStyle = C.blueD;
+  ctx.beginPath(); ctx.arc(carX - 9, roadY - 3, 4, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(carX + 9, roadY - 3, 4, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = C.ink2; ctx.font = "12px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
+  ctx.fillText('小车位置 s = ' + fx(s, 1) + ' m', roadX0, roadY - 26);
+
+  // ── 两幅图像 ──
+  const top = 105, bottom = H - 34, mid = W / 2;
+  const gap = 18;
+  const panels = [
+    {x0: 46, x1: mid - gap / 2, title: 's-t 图像（斜率 = 速度）', color: C.blue},
+    {x0: mid + gap / 2 + 8, x1: W - 16, title: 'v-t 图像（面积 = 位移）', color: C.teal}
+  ];
+
+  // s-t 图
+  {
+    const p = panels[0], pw = p.x1 - p.x0, ph = bottom - top;
+    const xToP = tt => p.x0 + tt / 10 * pw;
+    const yToP = ss => bottom - ss / maxS * ph;
+    ctx.strokeStyle = C.border; ctx.lineWidth = 1;
+    for(let i = 0; i <= 10; i++){ ctx.beginPath(); ctx.moveTo(xToP(i), top); ctx.lineTo(xToP(i), bottom); ctx.stroke(); }
+    for(let ss = 0; ss <= maxS; ss += 10){ ctx.beginPath(); ctx.moveTo(p.x0, yToP(ss)); ctx.lineTo(p.x1, yToP(ss)); ctx.stroke(); }
+    ctx.strokeStyle = C.ink2; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(p.x0, top); ctx.lineTo(p.x0, bottom); ctx.lineTo(p.x1, bottom); ctx.stroke();
+    ctx.fillStyle = C.ink3; ctx.font = "10px 'JetBrains Mono',monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    for(let i = 0; i <= 10; i += 2) ctx.fillText(String(i), xToP(i), bottom + 4);
+    ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+    for(let ss = 0; ss <= maxS; ss += 10) ctx.fillText(String(ss), p.x0 - 5, yToP(ss));
+    // 直线（裁剪到图框）
+    ctx.save(); ctx.beginPath(); ctx.rect(p.x0, top, pw, ph); ctx.clip();
+    ctx.strokeStyle = C.blue; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(xToP(0), yToP(0)); ctx.lineTo(xToP(10), yToP(10 * v)); ctx.stroke();
+    ctx.restore();
+    // 当前点
+    ctx.fillStyle = C.blue;
+    ctx.beginPath(); ctx.arc(xToP(t), yToP(Math.min(s, maxS)), 5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = C.ink; ctx.font = "bold 12px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    ctx.fillText(p.title, p.x0, top - 20);
+    ctx.fillStyle = C.ink2; ctx.font = "11px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'right'; ctx.textBaseline = 'top';
+    ctx.fillText('s/m', p.x1, top - 20);
+    ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
+    ctx.fillText('t/s', p.x1, bottom - 2);
+  }
+
+  // v-t 图
+  {
+    const p = panels[1], pw = p.x1 - p.x0, ph = bottom - top;
+    const vMax = 5.5;
+    const xToP = tt => p.x0 + tt / 10 * pw;
+    const yToP = vv => bottom - vv / vMax * ph;
+    ctx.strokeStyle = C.border; ctx.lineWidth = 1;
+    for(let i = 0; i <= 10; i++){ ctx.beginPath(); ctx.moveTo(xToP(i), top); ctx.lineTo(xToP(i), bottom); ctx.stroke(); }
+    for(let vv = 0; vv <= 5; vv += 1){ ctx.beginPath(); ctx.moveTo(p.x0, yToP(vv)); ctx.lineTo(p.x1, yToP(vv)); ctx.stroke(); }
+    // 面积
+    ctx.fillStyle = 'rgba(15,110,86,0.16)';
+    ctx.fillRect(xToP(0), yToP(v), xToP(t) - xToP(0), yToP(0) - yToP(v));
+    ctx.strokeStyle = C.ink2; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(p.x0, top); ctx.lineTo(p.x0, bottom); ctx.lineTo(p.x1, bottom); ctx.stroke();
+    ctx.fillStyle = C.ink3; ctx.font = "10px 'JetBrains Mono',monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    for(let i = 0; i <= 10; i += 2) ctx.fillText(String(i), xToP(i), bottom + 4);
+    ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+    for(let vv = 0; vv <= 5; vv++) ctx.fillText(String(vv), p.x0 - 5, yToP(vv));
+    ctx.strokeStyle = C.teal; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(xToP(0), yToP(v)); ctx.lineTo(xToP(10), yToP(v)); ctx.stroke();
+    ctx.fillStyle = C.teal;
+    ctx.beginPath(); ctx.arc(xToP(t), yToP(v), 5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = C.ink; ctx.font = "bold 12px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    ctx.fillText(p.title, p.x0, top - 20);
+    ctx.fillStyle = C.ink2; ctx.font = "11px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'right'; ctx.textBaseline = 'top';
+    ctx.fillText('v/(m/s)', p.x1, top - 20);
+    ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
+    ctx.fillText('t/s', p.x1, bottom - 2);
+    // 面积标注
+    ctx.fillStyle = C.teal; ctx.font = "bold 12px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    if(t > 1.2) ctx.fillText('面积 = ' + fx(s, 1) + ' m', (xToP(0) + xToP(t)) / 2, (yToP(0) + yToP(v)) / 2);
+  }
+
+  // ── 数值与反馈 ──
+  document.getElementById('vStat').textContent = fx(v, 1) + ' m/s';
+  document.getElementById('tStat').textContent = fx(t, 1) + ' s';
+  document.getElementById('sStat').textContent = fx(s, 1) + ' m';
+  document.getElementById('kStat').textContent = fx(v, 1) + ' m/s';
+  document.getElementById('vLbl').textContent = fx(v, 1) + ' m/s';
+  document.getElementById('tLbl').textContent = fx(t, 1) + ' s';
+  document.getElementById('fb').innerHTML =
+    `v = <b>${fx(v, 1)} m/s</b>，t = <b>${fx(t, 1)} s</b> → s = vt = <b>${fx(s, 1)} m</b>。` +
+    `s-t 图像是过原点的直线，斜率就是速度 ${fx(v, 1)} m/s；v-t 图像是一条水平线，它与时间轴围成的面积 = ${fx(s, 1)} m，正好等于位移。` +
+    `速度越大，s-t 直线越陡，相同时间内的位移越大。`;
+}
+
+function tick(){
+  let t = +tSl.value + 0.1;
+  if(t > 10) t = 0;
+  tSl.value = t.toFixed(1);
+  draw();
+}
+
+playBtn.addEventListener('click', () => {
+  playing = !playing;
+  playBtn.textContent = playing ? '⏸ 暂停' : '▶ 播放';
+  if(playing){ timer = setInterval(tick, 90); }
+  else { clearInterval(timer); timer = null; }
+});
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  playing = false; playBtn.textContent = '▶ 播放';
+  if(timer){ clearInterval(timer); timer = null; }
+  vSl.value = '2'; tSl.value = '4';
+  draw();
+});
+
+vSl.addEventListener('input', draw);
+tSl.addEventListener('input', draw);
+
+function setup(){ ctx = fitCanvas(cvs, H); draw(); }
+window.addEventListener('resize', setup);
+setup();
+
+</script>
+</body>
+</html>

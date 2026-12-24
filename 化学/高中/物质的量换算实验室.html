@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>物质的量换算实验室 · 化学可视化</title>
+  <meta name="grade" content="高中">
+  <meta name="topic" content="物质的量">
+  <meta name="difficulty" content="中">
+  <meta name="priority" content="A">
+  <meta name="cognitive" content="变换">
+  <meta name="desc" content="以物质的量为中心，联动质量、粒子数与标准状况体积，理解 n=m/M、N=nN_A、V=22.4n 的换算关系">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+
+:root{--bg:#f7f6f2;--surface:#fff;--ink:#1a1814;--ink2:#6b6860;--ink3:#a8a69f;--border:#e4e2da;--blue:#2a5c8f;--blue-light:#e8f0f8;--blue-dark:#0c447c;--teal:#0f6e56;--teal-light:#e1f5ee;--amber:#854f0b;--amber-light:#faeeda;--red:#b84040;--radius:12px;--radius-sm:8px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:'Noto Sans SC',sans-serif;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+header{width:100%;max-width:860px;padding:22px 20px 0;}
+.badge{font-size:12px;color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:4px 12px;display:inline-block;margin-bottom:8px;}
+h1{font-size:22px;font-weight:700;line-height:1.3;}
+.sub{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.6;}
+main{width:100%;max-width:860px;padding:14px 20px 36px;display:flex;flex-direction:column;gap:12px;}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;text-align:center;}
+.stat-lbl{font-size:11px;color:var(--ink2);line-height:1.4;}
+.stat-val{font-size:16px;font-weight:700;font-family:'JetBrains Mono',monospace;line-height:1.5;word-break:break-all;}
+canvas{width:100%;display:block;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);touch-action:none;}
+.controls{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;}
+.ctrl{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.ctrl-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.ctrl-lbl{font-size:13px;color:var(--ink2);}
+.ctrl-val{font-size:15px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--blue);white-space:nowrap;}
+input[type=range]{accent-color:var(--blue);cursor:pointer;width:100%;}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{padding:6px 13px;border:2px solid var(--border);border-radius:20px;font-size:13px;font-family:inherit;cursor:pointer;background:var(--surface);color:var(--ink2);transition:all .18s;white-space:nowrap;}
+.btn:hover{border-color:var(--blue);color:var(--blue);}
+.btn.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.btn.teal.active{background:var(--teal);border-color:var(--teal);}
+.fb{background:var(--teal-light);border-left:4px solid var(--teal);border-radius:var(--radius-sm);padding:11px 14px;font-size:14px;line-height:1.7;color:var(--ink);}
+.fb b{color:var(--teal);}
+.math-link{font-size:12px;color:var(--ink2);line-height:1.7;padding-top:2px;}
+.math-link a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue);}
+.note{font-size:12px;color:var(--ink3);line-height:1.6;}
+.explain{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:11px 14px;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--blue);outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'▸ ';}
+.explain[open] summary::before{content:'▾ ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2);}
+.explain-item b{color:var(--ink);}
+@media(max-width:560px){
+  header{padding:16px 14px 0;}
+  h1{font-size:19px;}
+  main{padding:10px 12px 28px;}
+  .controls{grid-template-columns:1fr;}
+  .stat-row{grid-template-columns:repeat(2,1fr);}
+  .explain-grid{grid-template-columns:1fr;}
+}
+
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="badge">高中 · 化学 · 物质的量 · 认知动作：变换</div>
+  <h1>物质的量换算实验室</h1>
+  <p class="sub">改变物质的量和物质种类，看质量、粒子数、气体体积怎样跟着变</p>
+</header>
+<main>
+
+  <div class="stat-row">
+    <div class="stat"><div class="stat-lbl">物质 / 摩尔质量 M</div><div class="stat-val" id="mStat" style="font-size:13px;color:var(--ink)">H₂O / 18 g·mol⁻¹</div></div>
+    <div class="stat"><div class="stat-lbl">物质的量 n</div><div class="stat-val" id="nStat" style="color:var(--blue)">1.0 mol</div></div>
+    <div class="stat"><div class="stat-lbl">质量 m = nM</div><div class="stat-val" id="massStat" style="color:var(--teal)">18.0 g</div></div>
+    <div class="stat"><div class="stat-lbl">粒子数 N = nN_A</div><div class="stat-val" id="nStat2" style="color:var(--amber)">6.02×10²³</div></div>
+    <div class="stat"><div class="stat-lbl">标况体积 V</div><div class="stat-val" id="vStat" style="color:var(--ink)">—</div></div>
+  </div>
+  <canvas id="cvs"></canvas>
+  <div class="controls">
+    <div class="ctrl" style="grid-column:1/-1">
+      <div class="btn-row" id="subRow">
+        <button class="btn active" data-s="0">H₂O</button>
+        <button class="btn" data-s="1">CO₂</button>
+        <button class="btn" data-s="2">O₂</button>
+        <button class="btn" data-s="3">NaCl</button>
+        <button class="btn" data-s="4">H₂SO₄</button>
+        <button class="btn" data-s="5">Fe</button>
+      </div>
+    </div>
+    <div class="ctrl" style="grid-column:1/-1">
+      <div class="ctrl-head"><span class="ctrl-lbl">物质的量 n</span><span class="ctrl-val" id="nLbl">1.0 mol</span></div>
+      <input type="range" id="nSl" min="0.1" max="5" step="0.1" value="1">
+    </div>
+    <div class="ctrl" style="grid-column:1/-1">
+      <div class="btn-row"><button class="btn" id="resetBtn">↺ 重置</button>
+      <span class="note">N_A ≈ 6.02×10²³ mol⁻¹；标准状况下气体摩尔体积 V_m ≈ 22.4 L/mol</span></div>
+    </div>
+  </div>
+  <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>物质的量 n = m/M = N/N_A = V/Vm（标准状况下 Vm≈22.4 L/mol）；摩尔质量 M 以 g/mol 为单位时数值等于相对分子（原子）质量。</p></div><div class="explain-item"><h4>操作与观察</h4><p>选择物质并调节物质的量 n，看质量、粒子数、标准状况下气体体积怎样同步换算。</p></div><div class="explain-item"><h4>结论</h4><p>n 相同时，质量与摩尔质量成正比；粒子数 N = n×6.02×10²³；标准状况下气体体积 V = n×22.4 L。</p></div><div class="explain-item"><h4>易错点</h4><p>22.4 L/mol 只适用于标准状况（0°C、101 kPa）下的气体；摩尔质量单位是 g/mol，与相对分子质量数值相同但含义不同。</p></div></div></details>
+<div class="math-link">🔗 数学连接：<a href="../../数学/初中/一次函数滑杆实验室.html" target="_blank">一次函数滑杆实验室</a> — m = M·n 是正比例函数，斜率就是摩尔质量 M</div>
+</main>
+<script>
+// PEDAGOGY V1 动态跃迁: 物质的量变化→质量、粒子数、体积同步变化
+// PEDAGOGY V2 表征桥接: 中心 n、三个换算量、公式与数值同步更新
+// PEDAGOGY V5 操作先于符号: 先拖动 n 看数值变化，再由反馈归纳换算公式
+// PEDAGOGY V7 单一认知动作: 变换（以 n 为中心的单位换算）
+// PEDAGOGY V8 概念反馈: 揭示"物质的量是连接质量、粒子数和气体体积的桥梁"
+
+const C = {blue:'#2a5c8f', blueL:'#e8f0f8', blueD:'#0c447c', teal:'#0f6e56', tealL:'#e1f5ee', amber:'#854f0b', amberL:'#faeeda', red:'#b84040', ink:'#1a1814', ink2:'#6b6860', ink3:'#a8a69f', border:'#e4e2da', surf:'#fff'};
+function fitCanvas(cvs, h){
+  const r = cvs.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.max(1, Math.round(r.width * dpr));
+  cvs.width = w; cvs.height = Math.round(h * dpr);
+  cvs.style.height = h + 'px';
+  const ctx = cvs.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
+}
+function fx(v, d){ d = (d === undefined) ? 2 : d; return (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+const $ = id => document.getElementById(id);
+function bind(id, fn){ const el = $(id); el.addEventListener('input', () => fn(+el.value)); return el; }
+function btn(id, fn){ const el = $(id); if(el) el.addEventListener('click', () => fn(el)); return el; }
+function setStat(id, text, color){ const el = $(id); if(!el) return; el.textContent = text; if(color) el.style.color = color; }
+function arrow(ctx, x1, y1, x2, y2, color, lw, head){
+  lw = lw || 2; head = head || 8;
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(a - 0.4), y2 - head * Math.sin(a - 0.4));
+  ctx.lineTo(x2 - head * Math.cos(a + 0.4), y2 - head * Math.sin(a + 0.4));
+  ctx.closePath(); ctx.fill();
+}
+function rr(ctx, x, y, w, h, r){
+  if(w <= 0 || h <= 0) return;
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+
+const cvs = document.getElementById('cvs');
+const H = 390;
+let ctx;
+const nSl = document.getElementById('nSl');
+const SUBS = [
+  {name:'H₂O', M:18, gas:false}, {name:'CO₂', M:44, gas:true}, {name:'O₂', M:32, gas:true},
+  {name:'NaCl', M:58.5, gas:false}, {name:'H₂SO₄', M:98, gas:false}, {name:'Fe', M:56, gas:false}
+];
+let si = 0;
+
+function draw(){
+  const W = cvs.getBoundingClientRect().width;
+  ctx.clearRect(0, 0, W, H);
+  const s = SUBS[si], n = +nSl.value;
+  const m = n * s.M;
+  const N = n * 6.02;
+  const V = n * 22.4;
+
+  // 中心 n
+  const cx = W / 2, cy = 176;
+  ctx.fillStyle = C.blue;
+  ctx.beginPath(); ctx.arc(cx, cy, 44, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.font = "bold 11px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('物质的量 n', cx, cy - 20);
+  ctx.font = "bold 19px 'JetBrains Mono',monospace";
+  ctx.fillText(fx(n, 1) + ' mol', cx, cy + 6);
+
+  function box(x, y, w, h, title, val, color){
+    ctx.fillStyle = C.surface; ctx.strokeStyle = color; ctx.lineWidth = 2;
+    rr(ctx, x, y, w, h, 10); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = C.ink2; ctx.font = "11px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    ctx.fillText(title, x + w / 2, y + 8);
+    ctx.fillStyle = color; ctx.font = "bold 16px 'JetBrains Mono',monospace"; ctx.textBaseline = 'middle';
+    ctx.fillText(val, x + w / 2, y + h / 2 + 8);
+  }
+  const bw = Math.min(190, W * 0.42), bh = 62;
+  // 质量（上）
+  box(cx - bw / 2, 22, bw, bh, '质量 m（g）', fx(m, 1) + ' g', C.teal);
+  // 粒子数（左下）
+  const lx = W * 0.04, rx = W * 0.54, by = 282;
+  box(lx, by, W * 0.42, bh, '粒子数 N（个）', fx(N, 2) + '×10²³', C.amber);
+  box(rx, by, W * 0.42, bh, '标况体积 V（L）', s.gas ? fx(V, 1) + ' L' : '非气体 —', C.blue);
+
+  // 箭头与公式
+  arrow(ctx, cx, cy - 46, cx, 88, C.teal, 2.5, 9);
+  arrow(ctx, cx, 88, cx, cy - 46, C.teal, 2.5, 9);
+  ctx.fillStyle = C.teal; ctx.font = "bold 12px 'JetBrains Mono',monospace"; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText('×M', cx + 8, 116);
+  ctx.fillText('÷M', cx + 8, 140);
+
+  arrow(ctx, cx - 40, cy + 40, lx + W * 0.42 - 24, by - 4, C.amber, 2.5, 9);
+  arrow(ctx, cx + 40, cy + 40, rx + 24, by - 4, C.blue, 2.5, 9);
+  ctx.fillStyle = C.amber; ctx.font = "bold 12px 'JetBrains Mono',monospace"; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+  ctx.fillText('×N_A', cx - 66, cy + 66);
+  ctx.fillStyle = C.blue; ctx.textAlign = 'left';
+  ctx.fillText(s.gas ? '×22.4' : '（气体才适用）', cx + 56, cy + 66);
+
+  // 面板
+  document.getElementById('mStat').textContent = s.name + ' / ' + s.M + ' g·mol⁻¹';
+  document.getElementById('nStat').textContent = fx(n, 1) + ' mol';
+  document.getElementById('massStat').textContent = fx(m, 1) + ' g';
+  document.getElementById('nStat2').textContent = fx(N, 2) + '×10²³';
+  document.getElementById('vStat').textContent = s.gas ? fx(V, 1) + ' L' : '—（非气体）';
+  document.getElementById('nLbl').textContent = fx(n, 1) + ' mol';
+
+  let fb = `n = ${fx(n, 1)} mol ${s.name}：质量 m = n·M = ${fx(n, 1)} × ${s.M} = <b>${fx(m, 1)} g</b>；粒子数 N = n·N_A = ${fx(n, 1)} × 6.02×10²³ = <b>${fx(N, 2)}×10²³ 个</b>；`;
+  if(s.gas) fb += `标准状况下体积 V = n × 22.4 = <b>${fx(V, 1)} L</b>。`;
+  else fb += `${s.name} 在标准状况下不是气体，不能用 22.4 L/mol 计算体积。`;
+  fb += ` 物质的量是连接质量、粒子数和气体体积的<b>桥梁</b>：n = m/M = N/N_A = V/V_m。`;
+  document.getElementById('fb').innerHTML = fb;
+}
+
+document.querySelectorAll('.btn[data-s]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.btn[data-s]').forEach(x => x.classList.remove('active'));
+  b.classList.add('active'); si = +b.dataset.s; draw();
+}));
+nSl.addEventListener('input', draw);
+document.getElementById('resetBtn').addEventListener('click', () => {
+  nSl.value = '1'; si = 0;
+  document.querySelectorAll('.btn[data-s]').forEach(x => x.classList.toggle('active', x.dataset.s === '0'));
+  draw();
+});
+
+function setup(){ ctx = fitCanvas(cvs, H); draw(); }
+window.addEventListener('resize', setup);
+setup();
+
+</script>
+</body>
+</html>

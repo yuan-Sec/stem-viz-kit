@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>力的三要素实验室 · 物理可视化</title>
+  <meta name="grade" content="初中">
+  <meta name="topic" content="力">
+  <meta name="difficulty" content="低">
+  <meta name="priority" content="A">
+  <meta name="cognitive" content="变换">
+  <meta name="desc" content="改变力的大小、方向和作用点，看门绕轴转动的效果怎样变化">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+
+:root{--bg:#f7f6f2;--surface:#fff;--ink:#1a1814;--ink2:#6b6860;--ink3:#a8a69f;--border:#e4e2da;--blue:#2a5c8f;--blue-light:#e8f0f8;--blue-dark:#0c447c;--teal:#0f6e56;--teal-light:#e1f5ee;--amber:#854f0b;--amber-light:#faeeda;--red:#b84040;--radius:12px;--radius-sm:8px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:'Noto Sans SC',sans-serif;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+header{width:100%;max-width:860px;padding:22px 20px 0;}
+.badge{font-size:12px;color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:4px 12px;display:inline-block;margin-bottom:8px;}
+h1{font-size:22px;font-weight:700;line-height:1.3;}
+.sub{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.6;}
+main{width:100%;max-width:860px;padding:14px 20px 36px;display:flex;flex-direction:column;gap:12px;}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;text-align:center;}
+.stat-lbl{font-size:11px;color:var(--ink2);line-height:1.4;}
+.stat-val{font-size:16px;font-weight:700;font-family:'JetBrains Mono',monospace;line-height:1.5;word-break:break-all;}
+canvas{width:100%;display:block;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);touch-action:none;}
+.controls{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;}
+.ctrl{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.ctrl-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.ctrl-lbl{font-size:13px;color:var(--ink2);}
+.ctrl-val{font-size:15px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--blue);white-space:nowrap;}
+input[type=range]{accent-color:var(--blue);cursor:pointer;width:100%;}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{padding:6px 13px;border:2px solid var(--border);border-radius:20px;font-size:13px;font-family:inherit;cursor:pointer;background:var(--surface);color:var(--ink2);transition:all .18s;white-space:nowrap;}
+.btn:hover{border-color:var(--blue);color:var(--blue);}
+.btn.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.btn.teal.active{background:var(--teal);border-color:var(--teal);}
+.fb{background:var(--teal-light);border-left:4px solid var(--teal);border-radius:var(--radius-sm);padding:11px 14px;font-size:14px;line-height:1.7;color:var(--ink);}
+.fb b{color:var(--teal);}
+.math-link{font-size:12px;color:var(--ink2);line-height:1.7;padding-top:2px;}
+.math-link a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue);}
+.note{font-size:12px;color:var(--ink3);line-height:1.6;}
+.explain{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:11px 14px;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--blue);outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'▸ ';}
+.explain[open] summary::before{content:'▾ ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2);}
+.explain-item b{color:var(--ink);}
+@media(max-width:560px){
+  header{padding:16px 14px 0;}
+  h1{font-size:19px;}
+  main{padding:10px 12px 28px;}
+  .controls{grid-template-columns:1fr;}
+  .stat-row{grid-template-columns:repeat(2,1fr);}
+  .explain-grid{grid-template-columns:1fr;}
+}
+
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="badge">初中 · 物理 · 力 · 认知动作：变换</div>
+  <h1>力的三要素实验室</h1>
+  <p class="sub">拖一拖力的箭头，看同样大小的力作用在门的不同位置、不同方向会怎样</p>
+</header>
+<main>
+
+  <div class="stat-row">
+    <div class="stat"><div class="stat-lbl">力 F</div><div class="stat-val" id="fS" style="color:var(--blue)">10 N</div></div>
+    <div class="stat"><div class="stat-lbl">方向 θ（与门面夹角）</div><div class="stat-val" id="thS">90°</div></div>
+    <div class="stat"><div class="stat-lbl">作用点到轴距离 L</div><div class="stat-val" id="lS">50 cm</div></div>
+    <div class="stat"><div class="stat-lbl">转动效果 F·L·sinθ</div><div class="stat-val" id="eS" style="color:var(--teal)">5.0</div></div>
+  </div>
+  <canvas id="cvs"></canvas>
+  <div class="controls">
+    <div class="ctrl"><div class="ctrl-head"><span class="ctrl-lbl">力 F</span><span class="ctrl-val" id="fV">10 N</span></div><input type="range" id="fSl" min="0" max="20" step="1" value="10"></div>
+    <div class="ctrl"><div class="ctrl-head"><span class="ctrl-lbl">方向 θ（相对门面）</span><span class="ctrl-val" id="thV">90°</span></div><input type="range" id="thSl" min="-90" max="90" step="5" value="90"></div>
+    <div class="ctrl"><div class="ctrl-head"><span class="ctrl-lbl">作用点位置 L</span><span class="ctrl-val" id="lV">50 cm</span></div><input type="range" id="lSl" min="10" max="100" step="5" value="50"></div>
+    <div class="ctrl" style="justify-content:flex-end"><button class="btn" id="resetBtn">↺ 重置</button></div>
+  </div>
+  <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>力的三要素：大小、方向、作用点，它们共同影响力的作用效果（力可以改变物体的形状，也可以改变物体的运动状态）。画力的示意图时，用带箭头的线段表示力，箭头方向表示力的方向，起点表示作用点。</p></div><div class="explain-item"><h4>操作与观察</h4><p>拖动 F、θ、L 三个滑杆，看门绕转轴转动角度与转动效果读数怎样变化；试试把 θ 调到 0°（力沿门面）会怎样。</p></div><div class="explain-item"><h4>结论</h4><p>力越大、作用点离转轴越远、力的方向越垂直于门面，转动效果越明显；当力的作用线通过转轴（θ=0°）时不能使门转动。</p></div><div class="explain-item"><h4>易错点</h4><p>力的作用效果不只由大小决定，方向和作用点同样重要；力的示意图要标出作用点、箭头和符号（如 F=10 N），不能只画一条线；转动效果 F·L·sinθ 是高中力矩的雏形，初中只需知道“方向、作用点会影响效果”。</p></div></div></details>
+<div class="math-link">🔗 数学连接：<a href="../../数学/初中/三角函数坡度实验室.html" target="_blank">三角函数坡度实验室</a> — 转动效果 F·L·sinθ 中，方向角 θ 的正弦值决定“垂直于门面”的那部分力</div>
+</main>
+<script>
+// PEDAGOGY V1 动态跃迁: 力的三要素改变，门的转动效果实时变化
+// PEDAGOGY V2 表征桥接: 力的箭头、作用点、转动效果与读数同步
+// PEDAGOGY V4 信号聚焦: 蓝色力箭头 + 青色转动效果
+// PEDAGOGY V6 动作-数学一致: 力越大/力臂越长→转动效果越明显
+// PEDAGOGY V7 单一认知动作: 变换（三要素 → 作用效果）
+// PEDAGOGY V8 概念反馈: 揭示“力的作用效果由大小、方向、作用点共同决定”
+
+const C = {blue:'#2a5c8f', blueL:'#e8f0f8', blueD:'#0c447c', teal:'#0f6e56', tealL:'#e1f5ee', amber:'#854f0b', amberL:'#faeeda', red:'#b84040', ink:'#1a1814', ink2:'#6b6860', ink3:'#a8a69f', border:'#e4e2da', surf:'#fff'};
+function fitCanvas(cvs, h){
+  const r = cvs.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.max(1, Math.round(r.width * dpr));
+  cvs.width = w; cvs.height = Math.round(h * dpr);
+  cvs.style.height = h + 'px';
+  const ctx = cvs.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
+}
+function fx(v, d){ d = (d === undefined) ? 2 : d; return (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+const $ = id => document.getElementById(id);
+function bind(id, fn){ const el = $(id); el.addEventListener('input', () => fn(+el.value)); return el; }
+function btn(id, fn){ const el = $(id); if(el) el.addEventListener('click', () => fn(el)); return el; }
+function setStat(id, text, color){ const el = $(id); if(!el) return; el.textContent = text; if(color) el.style.color = color; }
+function arrow(ctx, x1, y1, x2, y2, color, lw, head){
+  lw = lw || 2; head = head || 8;
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(a - 0.4), y2 - head * Math.sin(a - 0.4));
+  ctx.lineTo(x2 - head * Math.cos(a + 0.4), y2 - head * Math.sin(a + 0.4));
+  ctx.closePath(); ctx.fill();
+}
+function rr(ctx, x, y, w, h, r){
+  if(w <= 0 || h <= 0) return;
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+
+const cvs = $('cvs'), H = 320;
+let ctx, F = 10, th = 90, L = 50;
+function draw(){
+  const W = cvs.getBoundingClientRect().width;
+  ctx.clearRect(0, 0, W, H);
+  const hinge = {x: W * 0.24, y: 200};
+  const doorLen = Math.min(360, W * 0.52);
+  const eff = F * (L / 100) * Math.sin(th * Math.PI / 180);
+  const rot = Math.max(-0.55, Math.min(0.55, eff / 14));
+  // 地面线
+  ctx.strokeStyle = C.border; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(30, 250); ctx.lineTo(W - 30, 250); ctx.stroke();
+  // 门（绕铰链旋转）
+  ctx.save(); ctx.translate(hinge.x, hinge.y); ctx.rotate(rot);
+  ctx.fillStyle = C.blueL; ctx.strokeStyle = C.blue; ctx.lineWidth = 2.5;
+  rr(ctx, 0, -26, doorLen, 52, 6); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = C.blue; ctx.beginPath(); ctx.arc(doorLen - 18, 0, 5, 0, Math.PI * 2); ctx.fill();
+  // 作用点
+  const px = doorLen * L / 100;
+  ctx.fillStyle = C.amber; ctx.beginPath(); ctx.arc(px, 0, 6, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+  // 力箭头（从作用点按世界角度 θ 画出，长度随 F）
+  const ang = rot + th * Math.PI / 180;
+  const ox = hinge.x + Math.cos(rot) * doorLen * L / 100;
+  const oy = hinge.y + Math.sin(rot) * doorLen * L / 100;
+  const len = 18 + F * 7;
+  const tx = ox + Math.cos(ang) * len, ty = oy + Math.sin(ang) * len;
+  if(F > 0) arrow(ctx, ox, oy, tx, ty, C.blue, 3, 10);
+  ctx.fillStyle = C.blue; ctx.font = "bold 13px 'JetBrains Mono',monospace"; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  if(F > 0) ctx.fillText('F=' + F + 'N', tx + 8, ty);
+  // 标注
+  ctx.fillStyle = C.ink2; ctx.font = "12px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  ctx.fillText('门（俯视图，左端为转轴）', hinge.x + doorLen / 2, 260);
+  ctx.fillText('作用点', ox, oy + 26);
+  // 转动方向提示
+  ctx.fillStyle = C.teal; ctx.font = "bold 13px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(Math.abs(eff) < 0.2 ? '没有转动效果' : (eff > 0 ? '逆时针转动 ↺' : '顺时针转动 ↻'), W / 2, 46);
+}
+function update(){
+  const eff = F * (L / 100) * Math.sin(th * Math.PI / 180);
+  $('fS').textContent = F + ' N';
+  $('thS').textContent = th + '°';
+  $('lS').textContent = L + ' cm';
+  $('eS').textContent = eff.toFixed(1);
+  $('fV').textContent = F + ' N';
+  $('thV').textContent = th + '°';
+  $('lV').textContent = L + ' cm';
+  let fb = '力的三要素是<b>大小、方向、作用点</b>，它们都会影响力的作用效果。';
+  if(F === 0) fb += ' 现在 F=0，门不会被推动。';
+  else if(th === 0) fb += ' 力的方向正好沿着门面（θ=0°），力的作用线通过转轴，<b>不能使门转动</b>。';
+  else fb += ' 当前转动效果 = F·L·sinθ = ' + F + '×' + (L / 100).toFixed(2) + '×sin' + th + '° = <b>' + eff.toFixed(1) + '</b>；力越大、作用点离轴越远、力越垂直于门面，转动效果越明显。';
+  $('fb').innerHTML = fb;
+}
+function init(){ ctx = fitCanvas(cvs, H); draw(); update(); }
+bind('fSl', v => { F = v; update(); });
+bind('thSl', v => { th = v; update(); });
+bind('lSl', v => { L = v; update(); });
+$('resetBtn').addEventListener('click', () => {
+  F = 10; th = 90; L = 50; $('fSl').value = 10; $('thSl').value = 90; $('lSl').value = 50; update();
+});
+window.addEventListener('resize', () => { ctx = fitCanvas(cvs, H); draw(); });
+init();
+</script>
+</body>
+</html>

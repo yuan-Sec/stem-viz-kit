@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>凸透镜成像规律实验室 · 物理可视化</title>
+  <meta name="grade" content="初中">
+  <meta name="topic" content="透镜及其应用">
+  <meta name="difficulty" content="高">
+  <meta name="priority" content="A">
+  <meta name="cognitive" content="变换">
+  <meta name="desc" content="拖动蜡烛（物距）与焦距，观察像的位置、大小、倒正变化，归纳凸透镜成像规律">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+
+:root{--bg:#f7f6f2;--surface:#fff;--ink:#1a1814;--ink2:#6b6860;--ink3:#a8a69f;--border:#e4e2da;--blue:#2a5c8f;--blue-light:#e8f0f8;--blue-dark:#0c447c;--teal:#0f6e56;--teal-light:#e1f5ee;--amber:#854f0b;--amber-light:#faeeda;--red:#b84040;--radius:12px;--radius-sm:8px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:'Noto Sans SC',sans-serif;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+header{width:100%;max-width:860px;padding:22px 20px 0;}
+.badge{font-size:12px;color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:4px 12px;display:inline-block;margin-bottom:8px;}
+h1{font-size:22px;font-weight:700;line-height:1.3;}
+.sub{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.6;}
+main{width:100%;max-width:860px;padding:14px 20px 36px;display:flex;flex-direction:column;gap:12px;}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;text-align:center;}
+.stat-lbl{font-size:11px;color:var(--ink2);line-height:1.4;}
+.stat-val{font-size:16px;font-weight:700;font-family:'JetBrains Mono',monospace;line-height:1.5;word-break:break-all;}
+canvas{width:100%;display:block;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);touch-action:none;}
+.controls{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;}
+.ctrl{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.ctrl-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.ctrl-lbl{font-size:13px;color:var(--ink2);}
+.ctrl-val{font-size:15px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--blue);white-space:nowrap;}
+input[type=range]{accent-color:var(--blue);cursor:pointer;width:100%;}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{padding:6px 13px;border:2px solid var(--border);border-radius:20px;font-size:13px;font-family:inherit;cursor:pointer;background:var(--surface);color:var(--ink2);transition:all .18s;white-space:nowrap;}
+.btn:hover{border-color:var(--blue);color:var(--blue);}
+.btn.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.btn.teal.active{background:var(--teal);border-color:var(--teal);}
+.fb{background:var(--teal-light);border-left:4px solid var(--teal);border-radius:var(--radius-sm);padding:11px 14px;font-size:14px;line-height:1.7;color:var(--ink);}
+.fb b{color:var(--teal);}
+.math-link{font-size:12px;color:var(--ink2);line-height:1.7;padding-top:2px;}
+.math-link a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue);}
+.note{font-size:12px;color:var(--ink3);line-height:1.6;}
+.explain{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:11px 14px;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--blue);outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'▸ ';}
+.explain[open] summary::before{content:'▾ ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2);}
+.explain-item b{color:var(--ink);}
+@media(max-width:560px){
+  header{padding:16px 14px 0;}
+  h1{font-size:19px;}
+  main{padding:10px 12px 28px;}
+  .controls{grid-template-columns:1fr;}
+  .stat-row{grid-template-columns:repeat(2,1fr);}
+  .explain-grid{grid-template-columns:1fr;}
+}
+
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="badge">初中 · 物理 · 透镜及其应用 · 认知动作：变换</div>
+  <h1>凸透镜成像规律实验室</h1>
+  <p class="sub">拖动滑杆改变物距和焦距，看像怎样在透镜另一侧移动、放大或缩小</p>
+</header>
+<main>
+
+  <div class="stat-row">
+    <div class="stat"><div class="stat-lbl">物距 u</div><div class="stat-val" id="uStat" style="color:var(--blue)">25.0 cm</div></div>
+    <div class="stat"><div class="stat-lbl">像距 v</div><div class="stat-val" id="vStat" style="color:var(--teal)">16.7 cm</div></div>
+    <div class="stat"><div class="stat-lbl">放大率 |v/u|</div><div class="stat-val" id="mStat" style="color:var(--amber)">0.67</div></div>
+    <div class="stat"><div class="stat-lbl">像的性质</div><div class="stat-val" id="nStat" style="font-size:13px;color:var(--ink)">倒立缩小实像</div></div>
+  </div>
+  <canvas id="cvs"></canvas>
+  <div class="controls">
+    <div class="ctrl">
+      <div class="ctrl-head"><span class="ctrl-lbl">物距 u（物体到透镜的距离）</span><span class="ctrl-val" id="uLbl">25.0 cm</span></div>
+      <input type="range" id="uSl" min="2" max="40" step="0.5" value="25">
+    </div>
+    <div class="ctrl">
+      <div class="ctrl-head"><span class="ctrl-lbl">焦距 f</span><span class="ctrl-val" id="fLbl">10.0 cm</span></div>
+      <input type="range" id="fSl" min="5" max="15" step="0.5" value="10">
+    </div>
+    <div class="ctrl" style="grid-column:1/-1">
+      <div class="btn-row"><button class="btn" id="resetBtn">↺ 重置</button>
+      <span class="note">蓝色箭头是物体，绿色箭头是像（虚线表示虚像）；F 为焦点，2F 为二倍焦距处</span></div>
+    </div>
+  </div>
+  <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>薄透镜成像公式 1/u + 1/v = 1/f，放大率 |v/u|；u>2f 成倒立缩小实像（照相机），f<u<2f 成倒立放大实像（投影仪），u<f 成正立放大虚像（放大镜）。</p></div><div class="explain-item"><h4>操作与观察</h4><p>拖动物距 u 与焦距 f，看像在透镜另一侧的位置、大小、正倒与虚实怎样变化。</p></div><div class="explain-item"><h4>结论</h4><p>物近像远像变大；实像倒立、虚像正立；u=2f 是放大与缩小的分界，u=f 是实像与虚像的分界（不成像）。</p></div><div class="explain-item"><h4>易错点</h4><p>虚像不能用光屏承接，且与物同侧；作图要画三条特殊光线：平行主轴、过光心、过焦点。</p></div></div></details>
+<div class="math-link">🔗 数学连接：<a href="../../数学/初中/相似三角形缩放器.html" target="_blank">相似三角形缩放器</a> — 像的大小 = 物的大小 × v/u，放大率来自相似三角形</div>
+</main>
+<script>
+// PEDAGOGY V1 动态跃迁: 物距连续变化时像的位置和大小连续改变，静态图无法展示临界点
+// PEDAGOGY V2 表征桥接: 物体、光线、像、物距/像距数值同步更新
+// PEDAGOGY V5 操作先于符号: 先拖动物距观察像，再由反馈归纳成像规律
+// PEDAGOGY V6 动作-数学一致: 滑杆向右=物距增大=物体远离透镜
+// PEDAGOGY V7 单一认知动作: 变换（物距如何控制像的性质）
+// PEDAGOGY V8 概念反馈: 揭示 u>2f / f<u<2f / u<f 三类成像规律
+
+const C = {blue:'#2a5c8f', blueL:'#e8f0f8', blueD:'#0c447c', teal:'#0f6e56', tealL:'#e1f5ee', amber:'#854f0b', amberL:'#faeeda', red:'#b84040', ink:'#1a1814', ink2:'#6b6860', ink3:'#a8a69f', border:'#e4e2da', surf:'#fff'};
+function fitCanvas(cvs, h){
+  const r = cvs.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.max(1, Math.round(r.width * dpr));
+  cvs.width = w; cvs.height = Math.round(h * dpr);
+  cvs.style.height = h + 'px';
+  const ctx = cvs.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
+}
+function fx(v, d){ d = (d === undefined) ? 2 : d; return (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+const $ = id => document.getElementById(id);
+function bind(id, fn){ const el = $(id); el.addEventListener('input', () => fn(+el.value)); return el; }
+function btn(id, fn){ const el = $(id); if(el) el.addEventListener('click', () => fn(el)); return el; }
+function setStat(id, text, color){ const el = $(id); if(!el) return; el.textContent = text; if(color) el.style.color = color; }
+function arrow(ctx, x1, y1, x2, y2, color, lw, head){
+  lw = lw || 2; head = head || 8;
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(a - 0.4), y2 - head * Math.sin(a - 0.4));
+  ctx.lineTo(x2 - head * Math.cos(a + 0.4), y2 - head * Math.sin(a + 0.4));
+  ctx.closePath(); ctx.fill();
+}
+function rr(ctx, x, y, w, h, r){
+  if(w <= 0 || h <= 0) return;
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+
+const cvs = document.getElementById('cvs');
+const H = 430;
+let ctx;
+const uSl = document.getElementById('uSl'), fSl = document.getElementById('fSl');
+
+function draw(){
+  const W = cvs.getBoundingClientRect().width;
+  ctx.clearRect(0, 0, W, H);
+  const u = +uSl.value, f = +fSl.value;
+  const cx = W / 2, cy = H / 2 + 18;
+  const worldHalf = 46;
+  const scale = Math.min((W / 2 - 14) / worldHalf, (H * 0.30) / 8);
+  const hObj = 4;
+  const objX = cx - u * scale, objTop = cy - hObj * scale;
+
+  // 主光轴
+  ctx.strokeStyle = C.ink3; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(8, cy); ctx.lineTo(W - 8, cy); ctx.stroke();
+  // 透镜
+  ctx.strokeStyle = C.ink2; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(cx, cy - 108); ctx.lineTo(cx, cy + 108); ctx.stroke();
+  ctx.fillStyle = C.ink2;
+  ctx.beginPath(); ctx.moveTo(cx, cy - 116); ctx.lineTo(cx - 6, cy - 104); ctx.lineTo(cx + 6, cy - 104); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(cx, cy + 116); ctx.lineTo(cx - 6, cy + 104); ctx.lineTo(cx + 6, cy + 104); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = C.ink3; ctx.font = "10px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  ctx.fillText('凸透镜', cx, cy + 122);
+
+  // 焦点与 2F
+  ctx.font = "10px 'JetBrains Mono',monospace"; ctx.textBaseline = 'bottom';
+  [['F', f], ['2F', 2 * f]].forEach(([name, d]) => {
+    [-1, 1].forEach(sgn => {
+      const x = cx + sgn * d * scale;
+      ctx.fillStyle = C.ink3;
+      ctx.beginPath(); ctx.arc(x, cy, 3, 0, Math.PI * 2); ctx.fill();
+      ctx.fillText(name, x, cy - 6);
+    });
+  });
+
+  // 物体
+  arrow(ctx, objX, cy, objX, objTop, C.blue, 4, 9);
+  ctx.fillStyle = C.blue; ctx.font = "bold 11px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  ctx.fillText('物体', objX, cy + 6);
+
+  // 成像计算
+  const nearFocus = Math.abs(u - f) < 0.26;
+  let v = nearFocus ? Infinity : (u * f) / (u - f);
+  const m = nearFocus ? Infinity : -v / u; // 负=倒立
+  const nature = nearFocus ? '不成像（平行光）'
+    : (u > 2 * f + 0.01) ? '倒立缩小实像'
+    : (Math.abs(u - 2 * f) <= 0.01) ? '倒立等大实像'
+    : (u > f) ? '倒立放大实像'
+    : '正立放大虚像';
+
+  // 光线
+  ctx.lineWidth = 1.6;
+  function rayToX(x1, y1, x2, y2, xEnd, color, dash){
+    if(Math.abs(x2 - x1) < 1e-6) return;
+    const tt = (xEnd - x1) / (x2 - x1);
+    const yEnd = y1 + (y2 - y1) * tt;
+    ctx.strokeStyle = color; ctx.setLineDash(dash || []);
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(xEnd, yEnd); ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  const rightX = W - 8, leftX = 8;
+  const fRightX = cx + f * scale;
+  // 平行光线 → 经焦点
+  ctx.strokeStyle = C.amber; ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.moveTo(objX, objTop); ctx.lineTo(cx, objTop); ctx.stroke();
+  rayToX(cx, objTop, fRightX, cy, rightX, C.amber);
+  // 过光心光线
+  rayToX(objX, objTop, cx, cy, rightX, C.blue);
+  // 虚像：反向延长
+  if(!nearFocus && v < 0){
+    rayToX(cx, objTop, fRightX, cy, leftX, C.amber, [5, 5]);
+    rayToX(objX, objTop, cx, cy, leftX, C.blue, [5, 5]);
+  }
+
+  // 像
+  let vTxt = '—';
+  if(!nearFocus){
+    const ix = cx + v * scale;
+    const iy = cy - m * hObj * scale;
+    const clampedX = Math.max(10, Math.min(W - 10, ix));
+    const real = v > 0;
+    ctx.strokeStyle = real ? C.teal : C.amber; ctx.lineWidth = 4;
+    ctx.setLineDash(real ? [] : [6, 5]);
+    arrow(ctx, clampedX, cy, clampedX, iy, real ? C.teal : C.amber, 4, 9);
+    ctx.setLineDash([]);
+    ctx.fillStyle = real ? C.teal : C.amber; ctx.font = "bold 11px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    ctx.fillText(real ? '实像' : '虚像', clampedX, cy + 6);
+    vTxt = fx(v, 1) + ' cm' + (Math.abs(v) > worldHalf ? '（超出画面）' : '');
+  }
+
+  // 物距/像距标注
+  ctx.strokeStyle = C.ink3; ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
+  ctx.beginPath(); ctx.moveTo(objX, cy + 26); ctx.lineTo(cx, cy + 26); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx, cy + 26); ctx.lineTo(Math.min(W - 8, cx + (nearFocus ? 0 : v * scale)), cy + 26); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = C.ink2; ctx.font = "11px 'JetBrains Mono',monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+  ctx.fillText('u=' + fx(u, 1), (objX + cx) / 2, cy + 23);
+  if(!nearFocus && Math.abs(v) < worldHalf) ctx.fillText('v=' + fx(v, 1), cx + v * scale / 2, cy + 23);
+
+  // 面板
+  document.getElementById('uStat').textContent = fx(u, 1) + ' cm';
+  document.getElementById('vStat').textContent = vTxt;
+  document.getElementById('mStat').textContent = nearFocus ? '—' : fx(Math.abs(m), 2);
+  document.getElementById('nStat').textContent = nature;
+  document.getElementById('uLbl').textContent = fx(u, 1) + ' cm';
+  document.getElementById('fLbl').textContent = fx(f, 1) + ' cm';
+
+  // 反馈
+  const fb = document.getElementById('fb');
+  let tip;
+  if(nearFocus){
+    tip = `u = f = ${fx(f, 1)} cm 时，从焦点发出的光经凸透镜后变成平行光，<b>不成像</b>。`;
+  } else if(u > 2 * f + 0.01){
+    tip = `u = ${fx(u, 1)} cm > 2f = ${fx(2 * f, 1)} cm → 像距 v = ${fx(v, 1)} cm，成<b>倒立、缩小的实像</b>（照相机原理）。`;
+  } else if(Math.abs(u - 2 * f) <= 0.01){
+    tip = `u = 2f = ${fx(u, 1)} cm → 像距 v = ${fx(v, 1)} cm，成<b>倒立、等大的实像</b>，这是放大和缩小的分界点。`;
+  } else if(u > f){
+    tip = `f = ${fx(f, 1)} cm < u = ${fx(u, 1)} cm < 2f = ${fx(2 * f, 1)} cm → 像距 v = ${fx(v, 1)} cm，成<b>倒立、放大的实像</b>（投影仪原理）。`;
+  } else {
+    tip = `u = ${fx(u, 1)} cm < f = ${fx(f, 1)} cm → 成正立、放大的<b>虚像</b>（放大镜原理），像与物在透镜同侧，光屏承接不到。`;
+  }
+  fb.innerHTML = tip + ` 规律：物近像远像变大；u = 2f 是缩小与放大的分界，u = f 是实像与虚像的分界。满足 1/u + 1/v = 1/f。`;
+}
+
+uSl.addEventListener('input', draw);
+fSl.addEventListener('input', draw);
+document.getElementById('resetBtn').addEventListener('click', () => { uSl.value = '25'; fSl.value = '10'; draw(); });
+
+function setup(){ ctx = fitCanvas(cvs, H); draw(); }
+window.addEventListener('resize', setup);
+setup();
+
+</script>
+</body>
+</html>

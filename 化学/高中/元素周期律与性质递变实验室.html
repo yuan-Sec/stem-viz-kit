@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>元素周期律与性质递变实验室 · 化学可视化</title>
+  <meta name="grade" content="高中">
+  <meta name="topic" content="元素周期律">
+  <meta name="difficulty" content="中">
+  <meta name="priority" content="A">
+  <meta name="cognitive" content="归纳">
+  <meta name="desc" content="沿同周期或同主族移动，观察原子结构、原子半径、金属性与非金属性的递变规律">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+
+:root{--bg:#f7f6f2;--surface:#fff;--ink:#1a1814;--ink2:#6b6860;--ink3:#a8a69f;--border:#e4e2da;--blue:#2a5c8f;--blue-light:#e8f0f8;--blue-dark:#0c447c;--teal:#0f6e56;--teal-light:#e1f5ee;--amber:#854f0b;--amber-light:#faeeda;--red:#b84040;--radius:12px;--radius-sm:8px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:'Noto Sans SC',sans-serif;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+header{width:100%;max-width:860px;padding:22px 20px 0;}
+.badge{font-size:12px;color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:4px 12px;display:inline-block;margin-bottom:8px;}
+h1{font-size:22px;font-weight:700;line-height:1.3;}
+.sub{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.6;}
+main{width:100%;max-width:860px;padding:14px 20px 36px;display:flex;flex-direction:column;gap:12px;}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;text-align:center;}
+.stat-lbl{font-size:11px;color:var(--ink2);line-height:1.4;}
+.stat-val{font-size:16px;font-weight:700;font-family:'JetBrains Mono',monospace;line-height:1.5;word-break:break-all;}
+canvas{width:100%;display:block;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);touch-action:none;}
+.controls{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;}
+.ctrl{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.ctrl-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.ctrl-lbl{font-size:13px;color:var(--ink2);}
+.ctrl-val{font-size:15px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--blue);white-space:nowrap;}
+input[type=range]{accent-color:var(--blue);cursor:pointer;width:100%;}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{padding:6px 13px;border:2px solid var(--border);border-radius:20px;font-size:13px;font-family:inherit;cursor:pointer;background:var(--surface);color:var(--ink2);transition:all .18s;white-space:nowrap;}
+.btn:hover{border-color:var(--blue);color:var(--blue);}
+.btn.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.btn.teal.active{background:var(--teal);border-color:var(--teal);}
+.fb{background:var(--teal-light);border-left:4px solid var(--teal);border-radius:var(--radius-sm);padding:11px 14px;font-size:14px;line-height:1.7;color:var(--ink);}
+.fb b{color:var(--teal);}
+.math-link{font-size:12px;color:var(--ink2);line-height:1.7;padding-top:2px;}
+.math-link a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue);}
+.note{font-size:12px;color:var(--ink3);line-height:1.6;}
+.explain{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:11px 14px;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--blue);outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'▸ ';}
+.explain[open] summary::before{content:'▾ ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2);}
+.explain-item b{color:var(--ink);}
+@media(max-width:560px){
+  header{padding:16px 14px 0;}
+  h1{font-size:19px;}
+  main{padding:10px 12px 28px;}
+  .controls{grid-template-columns:1fr;}
+  .stat-row{grid-template-columns:repeat(2,1fr);}
+  .explain-grid{grid-template-columns:1fr;}
+}
+
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="badge">高中 · 化学 · 元素周期律 · 认知动作：归纳</div>
+  <h1>元素周期律与性质递变实验室</h1>
+  <p class="sub">同周期从左到右、同主族从上到下，原子半径和金属性到底怎么变？</p>
+</header>
+<main>
+
+  <div class="stat-row">
+    <div class="stat"><div class="stat-lbl">当前元素</div><div class="stat-val" id="elS" style="color:var(--blue)">Na</div></div>
+    <div class="stat"><div class="stat-lbl">核电荷数 / 电子层数</div><div class="stat-val" id="zS">11 / 3</div></div>
+    <div class="stat"><div class="stat-lbl">最外层电子数</div><div class="stat-val" id="vS">1</div></div>
+    <div class="stat"><div class="stat-lbl">最高价氧化物对应水化物</div><div class="stat-val" id="oxS" style="color:var(--teal);font-size:13px">NaOH（强碱）</div></div>
+  </div>
+  <canvas id="cvs"></canvas>
+  <div class="controls">
+    <div class="ctrl"><div class="ctrl-head"><span class="ctrl-lbl" id="idxLbl">第三周期：Na → Cl</span><span class="ctrl-val" id="idxV">Na</span></div><input type="range" id="idxSl" min="0" max="6" step="1" value="0"></div>
+    <div class="ctrl" style="grid-column:1/-1"><div class="ctrl-head"><span class="ctrl-lbl">选择规律</span></div><div class="btn-row">
+      <button class="btn active" data-m="period">同周期（第三周期）</button>
+      <button class="btn" data-m="ia">同主族（ⅠA）</button>
+      <button class="btn" data-m="viia">同主族（ⅦA）</button>
+    </div></div>
+  </div>
+  <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>元素的性质随核电荷数递增呈周期性变化，根本原因是原子核外电子排布呈周期性变化。同周期从左到右：核电荷数增大、电子层数不变，原子半径减小，失电子能力减弱、得电子能力增强，金属性减弱、非金属性增强；同主族从上到下：电子层数增多、原子半径增大，失电子能力增强，金属性增强、非金属性减弱。</p></div><div class="explain-item"><h4>操作与观察</h4><p>先选“同周期（第三周期）”，把滑杆从 Na 慢慢拖到 Cl，看左侧原子结构（最外层电子 1→7）和右侧三条性质条的变化；再切到“同主族（ⅠA）”“同主族（ⅦA）”，从上到下拖动，对比半径与金属性/非金属性的反向变化。</p></div><div class="explain-item"><h4>结论</h4><p>同周期从左到右：原子半径减小，金属性减弱，非金属性增强，最高价氧化物对应水化物碱性减弱、酸性增强（NaOH 强碱 → HClO₄ 最强酸）；同主族从上到下：原子半径增大，金属性增强（Li→Cs），非金属性减弱（F→I），气态氢化物稳定性减弱（HF>HCl>HBr>HI）。</p></div><div class="explain-item"><h4>易错点</h4><p>原子半径比较要先看电子层数，电子层数多的一般半径大（如 Li 152 pm < Na 186 pm）；同周期比较才是从左到右减小。F 没有正价，不存在“最高价含氧酸”，不要写成 HFO₄。金属性/非金属性强弱看的是失/得电子能力，不是单看最外层电子数；判断依据可用：与水或酸反应剧烈程度、最高价氧化物对应水化物的酸碱性、气态氢化物的稳定性。</p></div></div></details>
+<div class="math-link">🔗 数学连接：<a href="../../数学/初中/一次函数滑杆实验室.html" target="_blank">一次函数滑杆实验室</a> — 滑杆驱动数值与图形同步变化，这里用来体会“位置→性质”的单调递变</div>
+</main>
+<script>
+// PEDAGOGY V1 动态跃迁: 拖动滑杆沿周期表逐格移动，原子结构与性质条同步变化
+// PEDAGOGY V2 表征桥接: 原子结构示意图、半径/金属性/非金属性条形与文字结论同步
+// PEDAGOGY V4 信号聚焦: 蓝=原子半径，琥珀=金属性，青绿=非金属性
+// PEDAGOGY V6 动作-数学一致: 滑杆位置对应元素序号，条形长度对应性质强弱
+// PEDAGOGY V7 单一认知动作: 归纳（元素周期律）
+// PEDAGOGY V8 概念反馈: 切换周期/主族后即时对比出“同周期减弱、同主族增强”的结论
+
+const C = {blue:'#2a5c8f', blueL:'#e8f0f8', blueD:'#0c447c', teal:'#0f6e56', tealL:'#e1f5ee', amber:'#854f0b', amberL:'#faeeda', red:'#b84040', ink:'#1a1814', ink2:'#6b6860', ink3:'#a8a69f', border:'#e4e2da', surf:'#fff'};
+function fitCanvas(cvs, h){
+  const r = cvs.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.max(1, Math.round(r.width * dpr));
+  cvs.width = w; cvs.height = Math.round(h * dpr);
+  cvs.style.height = h + 'px';
+  const ctx = cvs.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
+}
+function fx(v, d){ d = (d === undefined) ? 2 : d; return (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+const $ = id => document.getElementById(id);
+function bind(id, fn){ const el = $(id); el.addEventListener('input', () => fn(+el.value)); return el; }
+function btn(id, fn){ const el = $(id); if(el) el.addEventListener('click', () => fn(el)); return el; }
+function setStat(id, text, color){ const el = $(id); if(!el) return; el.textContent = text; if(color) el.style.color = color; }
+function arrow(ctx, x1, y1, x2, y2, color, lw, head){
+  lw = lw || 2; head = head || 8;
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(a - 0.4), y2 - head * Math.sin(a - 0.4));
+  ctx.lineTo(x2 - head * Math.cos(a + 0.4), y2 - head * Math.sin(a + 0.4));
+  ctx.closePath(); ctx.fill();
+}
+function rr(ctx, x, y, w, h, r){
+  if(w <= 0 || h <= 0) return;
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+
+const cvs = $('cvs'), H = 350;
+let ctx, mode = 'period', idx = 0;
+const SETS = {
+  period: {label: '第三周期：Na → Cl', short: '同周期：半径↓ 金属性↓ 非金属性↑', tip: '同周期从左到右：核电荷数增大，原子半径逐渐减小，金属性减弱，非金属性增强', items: [
+    {sym: 'Na', name: '钠', z: 11, shells: [2, 8, 1], r: 186, metal: 5, nonmetal: 1, ox: 'NaOH（强碱）', hyd: '—', note: '最外层 1 个电子，易失电子，强还原性'},
+    {sym: 'Mg', name: '镁', z: 12, shells: [2, 8, 2], r: 160, metal: 4, nonmetal: 2, ox: 'Mg(OH)₂（中强碱）', hyd: '—', note: '失 2 个电子，金属性比 Na 弱'},
+    {sym: 'Al', name: '铝', z: 13, shells: [2, 8, 3], r: 143, metal: 3, nonmetal: 3, ox: 'Al(OH)₃（两性）', hyd: '—', note: '既溶于强酸又溶于强碱，处于金属与非金属交界'},
+    {sym: 'Si', name: '硅', z: 14, shells: [2, 8, 4], r: 117, metal: 2, nonmetal: 4, ox: 'H₂SiO₃（弱酸）', hyd: 'SiH₄（很不稳定）', note: '最外层 4 个电子，非金属性开始显现'},
+    {sym: 'P', name: '磷', z: 15, shells: [2, 8, 5], r: 110, metal: 1, nonmetal: 4, ox: 'H₃PO₄（中强酸）', hyd: 'PH₃（不稳定）', note: '易得 3 个电子，非金属性较强'},
+    {sym: 'S', name: '硫', z: 16, shells: [2, 8, 6], r: 104, metal: 1, nonmetal: 5, ox: 'H₂SO₄（强酸）', hyd: 'H₂S（较不稳定）', note: '易得 2 个电子，氧化性较强'},
+    {sym: 'Cl', name: '氯', z: 17, shells: [2, 8, 7], r: 99, metal: 1, nonmetal: 5, ox: 'HClO₄（最强酸）', hyd: 'HCl（稳定）', note: '最外层 7 个电子，非金属性最强'}
+  ]},
+  ia: {label: '第ⅠA 族：Li → Cs', short: '同主族：半径↑ 金属性↑ 碱性↑', tip: '同主族从上到下：电子层数增多，原子半径增大，金属性增强，最高价氧化物对应水化物碱性增强', items: [
+    {sym: 'Li', name: '锂', z: 3, shells: [2, 1], r: 152, metal: 2, nonmetal: 1, ox: 'LiOH（中强碱）', hyd: '—', note: '电子层最少，金属性在碱金属中最弱'},
+    {sym: 'Na', name: '钠', z: 11, shells: [2, 8, 1], r: 186, metal: 3, nonmetal: 1, ox: 'NaOH（强碱）', hyd: '—', note: '与水剧烈反应，浮熔游响红'},
+    {sym: 'K', name: '钾', z: 19, shells: [2, 8, 8, 1], r: 227, metal: 4, nonmetal: 1, ox: 'KOH（强碱）', hyd: '—', note: '比钠更活泼，与氧气反应更剧烈'},
+    {sym: 'Rb', name: '铷', z: 37, shells: [2, 8, 18, 8, 1], r: 248, metal: 4, nonmetal: 1, ox: 'RbOH（强碱）', hyd: '—', note: '遇水立即反应，甚至爆炸'},
+    {sym: 'Cs', name: '铯', z: 55, shells: [2, 8, 18, 18, 8, 1], r: 265, metal: 5, nonmetal: 1, ox: 'CsOH（最强碱）', hyd: '—', note: '最活泼的碱金属，金属性最强'}
+  ]},
+  viia: {label: '第ⅦA 族：F → I', short: '同主族：半径↑ 非金属性↓ 氢化物稳定性↓', tip: '同主族从上到下：电子层数增多，原子半径增大，非金属性减弱，气态氢化物稳定性减弱', items: [
+    {sym: 'F', name: '氟', z: 9, shells: [2, 7], r: 71, metal: 1, nonmetal: 5, ox: '无含氧酸（F 无正价）', hyd: 'HF（很稳定）', note: '非金属性最强，只能得电子'},
+    {sym: 'Cl', name: '氯', z: 17, shells: [2, 8, 7], r: 99, metal: 1, nonmetal: 5, ox: 'HClO₄（最强酸）', hyd: 'HCl（稳定）', note: '黄绿色气体，氧化性强'},
+    {sym: 'Br', name: '溴', z: 35, shells: [2, 8, 18, 7], r: 114, metal: 1, nonmetal: 4, ox: 'HBrO₄（强酸）', hyd: 'HBr（较稳定）', note: '红棕色液体，氧化性弱于氯'},
+    {sym: 'I', name: '碘', z: 53, shells: [2, 8, 18, 18, 7], r: 133, metal: 1, nonmetal: 3, ox: 'HIO₄（强酸，弱于 HBrO₄）', hyd: 'HI（不稳定）', note: '紫黑色固体，易升华，非金属性最弱'}
+  ]}
+};
+function draw(){
+  const W = cvs.getBoundingClientRect().width;
+  ctx.clearRect(0, 0, W, H);
+  const set = SETS[mode], it = set.items[idx];
+  const cx0 = Math.min(170, W * 0.30), cy0 = 180;
+  // 分隔线
+  ctx.strokeStyle = C.border; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(cx0 + 142, 24); ctx.lineTo(cx0 + 142, H - 24); ctx.stroke();
+  // 原子核
+  ctx.fillStyle = C.blue; ctx.beginPath(); ctx.arc(cx0, cy0, 19, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.font = "bold 12px 'JetBrains Mono',monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('+' + it.z, cx0, cy0);
+  // 电子层
+  it.shells.forEach((n, si) => {
+    const rad = 30 + si * 20;
+    ctx.strokeStyle = C.ink3; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.arc(cx0, cy0, rad, 0, Math.PI * 2); ctx.stroke();
+    for(let k = 0; k < n; k++){
+      const a = -Math.PI / 2 + k * 2 * Math.PI / n + si * 0.35;
+      ctx.fillStyle = C.teal; ctx.beginPath(); ctx.arc(cx0 + Math.cos(a) * rad, cy0 + Math.sin(a) * rad, 2.6, 0, Math.PI * 2); ctx.fill();
+    }
+  });
+  ctx.fillStyle = C.ink2; ctx.font = "12px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  ctx.fillText(it.sym + ' 原子结构', cx0, 322);
+  // 右侧条形
+  const rx = cx0 + 162, rw = W - rx - 18;
+  const bars = [
+    {name: '原子半径', val: it.r, max: 280, text: it.r + ' pm', color: C.blue},
+    {name: '金属性', val: it.metal, max: 5, text: '★'.repeat(it.metal), color: C.amber},
+    {name: '非金属性', val: it.nonmetal, max: 5, text: '★'.repeat(it.nonmetal), color: C.teal}
+  ];
+  bars.forEach((b, i) => {
+    const y = 54 + i * 92;
+    ctx.fillStyle = C.ink2; ctx.font = "12px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
+    ctx.fillText(b.name, rx, y - 6);
+    ctx.textAlign = 'right'; ctx.fillStyle = C.ink; ctx.font = "bold 12px 'JetBrains Mono',monospace";
+    ctx.fillText(b.text, rx + rw, y - 6);
+    ctx.fillStyle = '#eeede7'; rr(ctx, rx, y, rw, 16, 8); ctx.fill();
+    const w = Math.max(6, rw * b.val / b.max);
+    ctx.fillStyle = b.color; rr(ctx, rx, y, w, 16, 8); ctx.fill();
+  });
+  ctx.fillStyle = C.ink3; ctx.font = "11px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+  ctx.fillStyle = C.ink2; ctx.font = "12px 'Noto Sans SC',sans-serif";
+  ctx.fillText(set.short, rx, 306);
+}
+function update(){
+  const set = SETS[mode], it = set.items[idx];
+  $('elS').textContent = it.sym + ' ' + it.name;
+  $('zS').textContent = it.z + ' / ' + it.shells.length;
+  $('vS').textContent = it.shells[it.shells.length - 1];
+  $('oxS').textContent = it.ox;
+  $('idxV').textContent = it.sym;
+  $('idxLbl').textContent = set.label;
+  $('fb').innerHTML = '<b>' + it.sym + '（' + it.name + '）</b>：' + it.note + '。最高价氧化物对应水化物：<b>' + it.ox + '</b>；气态氢化物：' + it.hyd + '。' + set.tip + '。';
+  draw();
+}
+function setMode(m){
+  mode = m; idx = 0;
+  const set = SETS[m];
+  $('idxSl').max = set.items.length - 1; $('idxSl').value = 0;
+  document.querySelectorAll('[data-m]').forEach(x => x.classList.toggle('active', x.dataset.m === m));
+  update();
+}
+$('idxSl').addEventListener('input', e => { idx = +e.target.value; update(); });
+document.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.m)));
+window.addEventListener('resize', () => { ctx = fitCanvas(cvs, H); draw(); });
+ctx = fitCanvas(cvs, H);
+update();
+</script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>原子的构成实验室 · 化学可视化</title>
+  <meta name="grade" content="初中">
+  <meta name="topic" content="原子的构成">
+  <meta name="difficulty" content="低">
+  <meta name="priority" content="A">
+  <meta name="cognitive" content="分解">
+  <meta name="desc" content="调节质子数与中子数，观察原子核与核外电子的结构，理解质子数=电子数及相对原子质量的近似计算">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+
+:root{--bg:#f7f6f2;--surface:#fff;--ink:#1a1814;--ink2:#6b6860;--ink3:#a8a69f;--border:#e4e2da;--blue:#2a5c8f;--blue-light:#e8f0f8;--blue-dark:#0c447c;--teal:#0f6e56;--teal-light:#e1f5ee;--amber:#854f0b;--amber-light:#faeeda;--red:#b84040;--radius:12px;--radius-sm:8px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:'Noto Sans SC',sans-serif;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+header{width:100%;max-width:860px;padding:22px 20px 0;}
+.badge{font-size:12px;color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:4px 12px;display:inline-block;margin-bottom:8px;}
+h1{font-size:22px;font-weight:700;line-height:1.3;}
+.sub{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.6;}
+main{width:100%;max-width:860px;padding:14px 20px 36px;display:flex;flex-direction:column;gap:12px;}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;text-align:center;}
+.stat-lbl{font-size:11px;color:var(--ink2);line-height:1.4;}
+.stat-val{font-size:16px;font-weight:700;font-family:'JetBrains Mono',monospace;line-height:1.5;word-break:break-all;}
+canvas{width:100%;display:block;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);touch-action:none;}
+.controls{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;}
+.ctrl{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.ctrl-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.ctrl-lbl{font-size:13px;color:var(--ink2);}
+.ctrl-val{font-size:15px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--blue);white-space:nowrap;}
+input[type=range]{accent-color:var(--blue);cursor:pointer;width:100%;}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{padding:6px 13px;border:2px solid var(--border);border-radius:20px;font-size:13px;font-family:inherit;cursor:pointer;background:var(--surface);color:var(--ink2);transition:all .18s;white-space:nowrap;}
+.btn:hover{border-color:var(--blue);color:var(--blue);}
+.btn.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.btn.teal.active{background:var(--teal);border-color:var(--teal);}
+.fb{background:var(--teal-light);border-left:4px solid var(--teal);border-radius:var(--radius-sm);padding:11px 14px;font-size:14px;line-height:1.7;color:var(--ink);}
+.fb b{color:var(--teal);}
+.math-link{font-size:12px;color:var(--ink2);line-height:1.7;padding-top:2px;}
+.math-link a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue);}
+.note{font-size:12px;color:var(--ink3);line-height:1.6;}
+.explain{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:11px 14px;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--blue);outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'▸ ';}
+.explain[open] summary::before{content:'▾ ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2);}
+.explain-item b{color:var(--ink);}
+@media(max-width:560px){
+  header{padding:16px 14px 0;}
+  h1{font-size:19px;}
+  main{padding:10px 12px 28px;}
+  .controls{grid-template-columns:1fr;}
+  .stat-row{grid-template-columns:repeat(2,1fr);}
+  .explain-grid{grid-template-columns:1fr;}
+}
+
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="badge">初中 · 化学 · 原子的构成 · 认知动作：分解</div>
+  <h1>原子的构成实验室</h1>
+  <p class="sub">改变质子数和中子数，看原子核和核外电子怎样组成一个原子</p>
+</header>
+<main>
+
+  <div class="stat-row">
+    <div class="stat"><div class="stat-lbl">质子数 Z</div><div class="stat-val" id="zStat" style="color:var(--blue)">11</div></div>
+    <div class="stat"><div class="stat-lbl">中子数 N</div><div class="stat-val" id="nStat" style="color:var(--amber)">12</div></div>
+    <div class="stat"><div class="stat-lbl">核外电子数</div><div class="stat-val" id="eStat" style="color:var(--teal)">11</div></div>
+    <div class="stat"><div class="stat-lbl">相对原子质量 ≈ Z+N</div><div class="stat-val" id="aStat" style="color:var(--ink)">23</div></div>
+    <div class="stat"><div class="stat-lbl">电子排布</div><div class="stat-val" id="cfgStat" style="font-size:15px">2, 8, 1</div></div>
+  </div>
+  <canvas id="cvs"></canvas>
+  <div class="controls">
+    <div class="ctrl">
+      <div class="ctrl-head"><span class="ctrl-lbl">质子数 Z（决定元素种类）</span><span class="ctrl-val" id="zLbl">11</span></div>
+      <input type="range" id="zSl" min="1" max="20" step="1" value="11">
+    </div>
+    <div class="ctrl">
+      <div class="ctrl-head"><span class="ctrl-lbl">中子数 N</span><span class="ctrl-val" id="nLbl">12</span></div>
+      <input type="range" id="nSl" min="0" max="22" step="1" value="12">
+    </div>
+    <div class="ctrl" style="grid-column:1/-1">
+      <div class="btn-row"><button class="btn" id="resetBtn">↺ 重置</button>
+      <span class="note">蓝色小球带正电（质子），黄色小球不带电（中子），绿色小球带负电（电子）</span></div>
+    </div>
+  </div>
+  <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>原子由原子核（质子+中子）和核外电子构成；核电荷数 = 质子数 = 核外电子数 = 原子序数；相对原子质量 ≈ 质子数 + 中子数。</p></div><div class="explain-item"><h4>操作与观察</h4><p>调节质子数 Z 与中子数 N，看原子核组成、核外电子排布与各读数怎样变化。</p></div><div class="explain-item"><h4>结论</h4><p>质子数决定元素种类；质子数相同、中子数不同的是同位素；原子不显电性是因为质子数与电子数相等。</p></div><div class="explain-item"><h4>易错点</h4><p>相对原子质量近似等于质子数加中子数（电子质量可忽略）；电子排布随质子数增加，不是随意排的。</p></div></div></details>
+<div class="math-link">🔗 数学连接：<a href="../../数学/小学/数的分解与组成.html" target="_blank">数的分解与组成</a> — 质量数 = 质子数 + 中子数，原子核的构成就是一次数的分解</div>
+</main>
+<script>
+// PEDAGOGY V1 动态跃迁: 质子数变化→元素种类与电子层排布实时变化
+// PEDAGOGY V2 表征桥接: 原子结构模型、粒子数、元素名称、电子排布同步更新
+// PEDAGOGY V5 操作先于符号: 先调质子数看结构，再由反馈归纳数量关系
+// PEDAGOGY V7 单一认知动作: 分解（把原子分解为原子核与核外电子）
+// PEDAGOGY V8 概念反馈: 揭示"质子数=核外电子数、质子数决定元素种类"
+
+const C = {blue:'#2a5c8f', blueL:'#e8f0f8', blueD:'#0c447c', teal:'#0f6e56', tealL:'#e1f5ee', amber:'#854f0b', amberL:'#faeeda', red:'#b84040', ink:'#1a1814', ink2:'#6b6860', ink3:'#a8a69f', border:'#e4e2da', surf:'#fff'};
+function fitCanvas(cvs, h){
+  const r = cvs.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.max(1, Math.round(r.width * dpr));
+  cvs.width = w; cvs.height = Math.round(h * dpr);
+  cvs.style.height = h + 'px';
+  const ctx = cvs.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
+}
+function fx(v, d){ d = (d === undefined) ? 2 : d; return (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+const $ = id => document.getElementById(id);
+function bind(id, fn){ const el = $(id); el.addEventListener('input', () => fn(+el.value)); return el; }
+function btn(id, fn){ const el = $(id); if(el) el.addEventListener('click', () => fn(el)); return el; }
+function setStat(id, text, color){ const el = $(id); if(!el) return; el.textContent = text; if(color) el.style.color = color; }
+function arrow(ctx, x1, y1, x2, y2, color, lw, head){
+  lw = lw || 2; head = head || 8;
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(a - 0.4), y2 - head * Math.sin(a - 0.4));
+  ctx.lineTo(x2 - head * Math.cos(a + 0.4), y2 - head * Math.sin(a + 0.4));
+  ctx.closePath(); ctx.fill();
+}
+function rr(ctx, x, y, w, h, r){
+  if(w <= 0 || h <= 0) return;
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+
+const cvs = document.getElementById('cvs');
+const H = 420;
+let ctx;
+const zSl = document.getElementById('zSl'), nSl = document.getElementById('nSl');
+const NAMES = ['', '氢', '氦', '锂', '铍', '硼', '碳', '氮', '氧', '氟', '氖', '钠', '镁', '铝', '硅', '磷', '硫', '氯', '氩', '钾', '钙'];
+const SYMS = ['', 'H', 'He', 'Li', 'Be', 'B', 'C', 'N', 'O', 'F', 'Ne', 'Na', 'Mg', 'Al', 'Si', 'P', 'S', 'Cl', 'Ar', 'K', 'Ca'];
+
+function shellsOf(z){
+  const s = [];
+  s.push(Math.min(z, 2));
+  if(z > 2) s.push(Math.min(z - 2, 8));
+  if(z > 10) s.push(Math.min(z - 10, 8));
+  return s;
+}
+
+function draw(){
+  const W = cvs.getBoundingClientRect().width;
+  ctx.clearRect(0, 0, W, H);
+  const Z = +zSl.value, N = +nSl.value;
+  const shells = shellsOf(Z);
+  const cx = W / 2, cy = H / 2 + 6;
+  const baseR = Math.min(74, W * 0.17);
+
+  // 电子层
+  shells.forEach((cnt, si) => {
+    const R = baseR + si * 42;
+    ctx.strokeStyle = C.border; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+    for(let i = 0; i < cnt; i++){
+      const ang = (i / cnt) * Math.PI * 2 + (performance.now() / 2600) * (si % 2 === 0 ? 1 : -1) + si * 0.5;
+      const ex = cx + R * Math.cos(ang), ey = cy + R * Math.sin(ang);
+      ctx.fillStyle = C.teal;
+      ctx.beginPath(); ctx.arc(ex, ey, 4.5, 0, Math.PI * 2); ctx.fill();
+    }
+  });
+
+  // 原子核：质子 + 中子按黄金角螺旋排列
+  const total = Z + N;
+  const maxR = 40;
+  for(let i = 0; i < total; i++){
+    const r = total > 1 ? maxR * Math.sqrt(i / total) : 0;
+    const ang = i * 2.39996;
+    const x = cx + r * Math.cos(ang), y = cy + r * Math.sin(ang);
+    const isP = i < Z;
+    ctx.fillStyle = isP ? C.blue : C.amber;
+    ctx.beginPath(); ctx.arc(x, y, 5.2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = "bold 8px 'JetBrains Mono',monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(isP ? '+' : '0', x, y);
+  }
+  // 图例
+  ctx.font = "11px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = C.blue; ctx.beginPath(); ctx.arc(20, 22, 5, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = C.ink2; ctx.fillText('质子 ' + Z, 32, 22);
+  ctx.fillStyle = C.amber; ctx.beginPath(); ctx.arc(100, 22, 5, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = C.ink2; ctx.fillText('中子 ' + N, 112, 22);
+  ctx.fillStyle = C.teal; ctx.beginPath(); ctx.arc(180, 22, 5, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = C.ink2; ctx.fillText('电子 ' + Z, 192, 22);
+  // 元素符号
+  ctx.fillStyle = C.ink; ctx.font = "bold 22px 'JetBrains Mono',monospace"; ctx.textAlign = 'right'; ctx.textBaseline = 'top';
+  ctx.fillText(SYMS[Z], W - 22, 12);
+  ctx.fillStyle = C.ink2; ctx.font = "12px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'right';
+  ctx.fillText(NAMES[Z] + '（Z=' + Z + '）', W - 22, 40);
+
+  // 面板
+  document.getElementById('zStat').textContent = Z;
+  document.getElementById('nStat').textContent = N;
+  document.getElementById('eStat').textContent = Z;
+  document.getElementById('aStat').textContent = Z + N;
+  document.getElementById('cfgStat').textContent = shells.join(', ');
+  document.getElementById('zLbl').textContent = Z;
+  document.getElementById('nLbl').textContent = N;
+
+  document.getElementById('fb').innerHTML =
+    `原子核内有 <b>${Z} 个质子</b>、${N} 个中子；核外有 <b>${Z} 个电子</b>。质子数 = 核外电子数，正负电荷总量相等，所以整个原子不显电性。质子数 ${Z} 决定它是<b>${NAMES[Z]}（${SYMS[Z]}）</b>；相对原子质量 ≈ 质子数 + 中子数 = ${Z} + ${N} = <b>${Z + N}</b>。电子按能量由低到高分层排布：${shells.join('、')}。`;
+}
+
+[zSl, nSl].forEach(s => s.addEventListener('input', draw));
+document.getElementById('resetBtn').addEventListener('click', () => { zSl.value = '11'; nSl.value = '12'; draw(); });
+
+function setup(){ ctx = fitCanvas(cvs, H); draw(); }
+window.addEventListener('resize', setup);
+setup();
+setInterval(draw, 90);
+
+</script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>钠及其化合物实验室 · 化学可视化</title>
+  <meta name="grade" content="高中">
+  <meta name="topic" content="钠及其化合物">
+  <meta name="difficulty" content="中">
+  <meta name="priority" content="A">
+  <meta name="cognitive" content="模拟">
+  <meta name="desc" content="观察钠与水、氧气反应及过氧化钠的性质，认识钠的活泼性">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+
+:root{--bg:#f7f6f2;--surface:#fff;--ink:#1a1814;--ink2:#6b6860;--ink3:#a8a69f;--border:#e4e2da;--blue:#2a5c8f;--blue-light:#e8f0f8;--blue-dark:#0c447c;--teal:#0f6e56;--teal-light:#e1f5ee;--amber:#854f0b;--amber-light:#faeeda;--red:#b84040;--radius:12px;--radius-sm:8px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:'Noto Sans SC',sans-serif;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+header{width:100%;max-width:860px;padding:22px 20px 0;}
+.badge{font-size:12px;color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:4px 12px;display:inline-block;margin-bottom:8px;}
+h1{font-size:22px;font-weight:700;line-height:1.3;}
+.sub{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.6;}
+main{width:100%;max-width:860px;padding:14px 20px 36px;display:flex;flex-direction:column;gap:12px;}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;text-align:center;}
+.stat-lbl{font-size:11px;color:var(--ink2);line-height:1.4;}
+.stat-val{font-size:16px;font-weight:700;font-family:'JetBrains Mono',monospace;line-height:1.5;word-break:break-all;}
+canvas{width:100%;display:block;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);touch-action:none;}
+.controls{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;}
+.ctrl{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.ctrl-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.ctrl-lbl{font-size:13px;color:var(--ink2);}
+.ctrl-val{font-size:15px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--blue);white-space:nowrap;}
+input[type=range]{accent-color:var(--blue);cursor:pointer;width:100%;}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{padding:6px 13px;border:2px solid var(--border);border-radius:20px;font-size:13px;font-family:inherit;cursor:pointer;background:var(--surface);color:var(--ink2);transition:all .18s;white-space:nowrap;}
+.btn:hover{border-color:var(--blue);color:var(--blue);}
+.btn.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.btn.teal.active{background:var(--teal);border-color:var(--teal);}
+.fb{background:var(--teal-light);border-left:4px solid var(--teal);border-radius:var(--radius-sm);padding:11px 14px;font-size:14px;line-height:1.7;color:var(--ink);}
+.fb b{color:var(--teal);}
+.math-link{font-size:12px;color:var(--ink2);line-height:1.7;padding-top:2px;}
+.math-link a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue);}
+.note{font-size:12px;color:var(--ink3);line-height:1.6;}
+.explain{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:11px 14px;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--blue);outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'▸ ';}
+.explain[open] summary::before{content:'▾ ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2);}
+.explain-item b{color:var(--ink);}
+@media(max-width:560px){
+  header{padding:16px 14px 0;}
+  h1{font-size:19px;}
+  main{padding:10px 12px 28px;}
+  .controls{grid-template-columns:1fr;}
+  .stat-row{grid-template-columns:repeat(2,1fr);}
+  .explain-grid{grid-template-columns:1fr;}
+}
+
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="badge">高中 · 化学 · 钠及其化合物 · 认知动作：模拟</div>
+  <h1>钠及其化合物实验室</h1>
+  <p class="sub">一小块钠投入滴有酚酞的水中，为什么会浮、熔、游、响、红？</p>
+</header>
+<main>
+
+  <div class="stat-row">
+    <div class="stat"><div class="stat-lbl">实验</div><div class="stat-val" id="expS" style="color:var(--blue)">钠与水</div></div>
+    <div class="stat"><div class="stat-lbl">现象</div><div class="stat-val" id="phS">浮、熔、游、响、红</div></div>
+    <div class="stat"><div class="stat-lbl">化学方程式</div><div class="stat-val" id="eqS" style="color:var(--teal)">2Na+2H₂O=2NaOH+H₂↑</div></div>
+    <div class="stat"><div class="stat-lbl">结论</div><div class="stat-val" id="ccS" style="color:var(--amber)">钠很活泼</div></div>
+  </div>
+  <canvas id="cvs"></canvas>
+  <div class="btn-row">
+    <button class="btn active" data-e="water">钠与水</button>
+    <button class="btn" data-e="o2">钠在空气中燃烧</button>
+    <button class="btn" data-e="na2o2h2o">Na₂O₂ 与水</button>
+    <button class="btn" data-e="na2o2co2">Na₂O₂ 与 CO₂</button>
+    <button class="btn" id="resetBtn">↺ 重置</button>
+  </div>
+  <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>钠是活泼金属，原子最外层只有 1 个电子，易失去电子表现强还原性：与水反应 2Na+2H₂O=2NaOH+H₂↑；常温与 O₂ 生成 Na₂O（4Na+O₂=2Na₂O），点燃生成 Na₂O₂（2Na+O₂→Na₂O₂）；Na₂O₂ 与 H₂O、CO₂ 反应均放出 O₂。</p></div><div class="explain-item"><h4>操作与观察</h4><p>依次选择“钠与水”“钠在空气中燃烧”“Na₂O₂ 与水”“Na₂O₂ 与 CO₂”，观察实验现象、方程式与结论；钠与水实验注意看钠球浮熔游响与酚酞变红。</p></div><div class="explain-item"><h4>结论</h4><p>钠与水“浮、熔、游、响、红”；Na₂O₂ 是淡黄色固体，与 H₂O 反应 2Na₂O₂+2H₂O=4NaOH+O₂↑，与 CO₂ 反应 2Na₂O₂+2CO₂=2Na₂CO₃+O₂，可作供氧剂。</p></div><div class="explain-item"><h4>易错点</h4><p>钠着火不能用水或 CO₂ 灭火（会生成 H₂/O₂ 加剧燃烧），应用干燥沙土扑灭；Na₂O₂ 中氧元素为 −1 价，不是 −2 价；Na₂O₂ 与 H₂O 反应中 Na₂O₂ 既是氧化剂又是还原剂；钠保存在煤油中。</p></div></div></details>
+
+</main>
+<script>
+// PEDAGOGY V1 动态跃迁: 钠球在水面游动、熔化成球、溶液变红的过程动态呈现
+// PEDAGOGY V2 表征桥接: 实验现象、方程式与性质结论同步
+// PEDAGOGY V4 信号聚焦: 钠（银白）、氢气气泡（蓝）、酚酞变红（红）
+// PEDAGOGY V7 单一认知动作: 模拟（钠及其化合物的性质）
+// PEDAGOGY V8 概念反馈: 揭示“浮、熔、游、响、红”对应的性质
+
+const C = {blue:'#2a5c8f', blueL:'#e8f0f8', blueD:'#0c447c', teal:'#0f6e56', tealL:'#e1f5ee', amber:'#854f0b', amberL:'#faeeda', red:'#b84040', ink:'#1a1814', ink2:'#6b6860', ink3:'#a8a69f', border:'#e4e2da', surf:'#fff'};
+function fitCanvas(cvs, h){
+  const r = cvs.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.max(1, Math.round(r.width * dpr));
+  cvs.width = w; cvs.height = Math.round(h * dpr);
+  cvs.style.height = h + 'px';
+  const ctx = cvs.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
+}
+function fx(v, d){ d = (d === undefined) ? 2 : d; return (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+const $ = id => document.getElementById(id);
+function bind(id, fn){ const el = $(id); el.addEventListener('input', () => fn(+el.value)); return el; }
+function btn(id, fn){ const el = $(id); if(el) el.addEventListener('click', () => fn(el)); return el; }
+function setStat(id, text, color){ const el = $(id); if(!el) return; el.textContent = text; if(color) el.style.color = color; }
+function arrow(ctx, x1, y1, x2, y2, color, lw, head){
+  lw = lw || 2; head = head || 8;
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(a - 0.4), y2 - head * Math.sin(a - 0.4));
+  ctx.lineTo(x2 - head * Math.cos(a + 0.4), y2 - head * Math.sin(a + 0.4));
+  ctx.closePath(); ctx.fill();
+}
+function rr(ctx, x, y, w, h, r){
+  if(w <= 0 || h <= 0) return;
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+
+const cvs = $('cvs'), H = 320;
+let ctx, exp = 'water', t = 0, last = 0;
+const EXPS = {
+  water: {name: '钠与水', phen: '浮、熔、游、响、红', eq: '2Na + 2H₂O = 2NaOH + H₂↑', cc: '钠很活泼，密度比水小、熔点低', color: '#fff'},
+  o2: {name: '钠在空气中燃烧', phen: '剧烈燃烧，黄色火焰，生成淡黄色固体', eq: '2Na + O₂ --△--> Na₂O₂', cc: '常温生成 Na₂O（白色），点燃生成 Na₂O₂（淡黄色）', color: '#f5e6a8'},
+  na2o2h2o: {name: 'Na₂O₂ 与水', phen: '剧烈反应，产生大量气泡，放出热量', eq: '2Na₂O₂ + 2H₂O = 4NaOH + O₂↑', cc: 'Na₂O₂ 与水反应放 O₂，可作供氧剂', color: '#eef4fb'},
+  na2o2co2: {name: 'Na₂O₂ 与 CO₂', phen: '淡黄色固体逐渐变白，生成 O₂', eq: '2Na₂O₂ + 2CO₂ = 2Na₂CO₃ + O₂', cc: '用于呼吸面具、潜水艇供氧', color: '#f5e6a8'}
+};
+function draw(){
+  const W = cvs.getBoundingClientRect().width;
+  ctx.clearRect(0, 0, W, H);
+  const info = EXPS[exp];
+  const cx = W / 2;
+  if(exp === 'water'){
+    // 烧杯 + 水 + 钠球游动
+    const bx = cx - 110, by = 110, bw = 220, bh = 150;
+    ctx.fillStyle = '#fff'; ctx.strokeStyle = C.ink3; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx, by + bh); ctx.lineTo(bx + bw, by + bh); ctx.lineTo(bx + bw, by); ctx.stroke();
+    ctx.fillStyle = 'rgba(201,74,74,.16)'; ctx.fillRect(bx + 3, by + 36, bw - 6, bh - 38);
+    // 钠球
+    const sx = cx + Math.sin(t * 2.2) * 46, sy = by + 34 + Math.sin(t * 5) * 3;
+    ctx.fillStyle = '#d8d8d8'; ctx.strokeStyle = C.ink3; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(sx, sy, 10, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    // 气泡
+    for(let i = 0; i < 12; i++){
+      const ph = (t * 0.9 + i * 0.29) % 1;
+      ctx.fillStyle = 'rgba(42,92,143,.55)';
+      ctx.beginPath(); ctx.arc(sx + Math.sin(i * 2 + t * 4) * 8, sy + 8 + ph * 60, 2 + (i % 2), 0, Math.PI * 2); ctx.fill();
+    }
+    // 酚酞红晕
+    ctx.fillStyle = 'rgba(201,74,74,.35)'; ctx.beginPath(); ctx.arc(sx, sy + 6, 22 + Math.sin(t * 3) * 3, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = C.ink2; ctx.font = "12px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    ctx.fillText('滴有酚酞的水（变红）', cx, by + bh + 12);
+    ctx.fillText('浮 · 熔 · 游 · 响 · 红', cx, by + bh + 32);
+  } else if(exp === 'o2'){
+    // 坩埚 + 黄色火焰 + 淡黄色固体
+    ctx.fillStyle = '#fff'; ctx.strokeStyle = C.ink3; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(cx - 70, 190); ctx.lineTo(cx - 50, 250); ctx.lineTo(cx + 50, 250); ctx.lineTo(cx + 70, 190); ctx.stroke();
+    ctx.fillStyle = '#f5e6a8'; ctx.beginPath(); ctx.ellipse(cx, 236, 34, 10, 0, 0, Math.PI * 2); ctx.fill();
+    const fl = 0.7 + Math.sin(t * 8) * 0.25;
+    ctx.fillStyle = 'rgba(255,200,60,.9)'; ctx.beginPath(); ctx.ellipse(cx, 190, 26, 46 * fl, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(255,240,180,.9)'; ctx.beginPath(); ctx.ellipse(cx, 196, 12, 24 * fl, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = C.ink2; ctx.font = "12px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    ctx.fillText('黄色火焰，生成淡黄色 Na₂O₂', cx, 270);
+  } else {
+    // 集气瓶/烧杯 + 气泡
+    const bx = cx - 80, by = 100, bw = 160, bh = 150;
+    ctx.fillStyle = '#fff'; ctx.strokeStyle = C.ink3; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx, by + bh); ctx.lineTo(bx + bw, by + bh); ctx.lineTo(bx + bw, by); ctx.stroke();
+    ctx.fillStyle = exp === 'na2o2h2o' ? 'rgba(42,92,143,.14)' : 'rgba(42,92,143,.08)';
+    ctx.fillRect(bx + 3, by + 40, bw - 6, bh - 42);
+    // 固体
+    ctx.fillStyle = exp === 'na2o2co2' ? '#f5e6a8' : '#f0e2a0';
+    ctx.beginPath(); ctx.ellipse(cx, by + bh - 16, 40, 12, 0, 0, Math.PI * 2); ctx.fill();
+    for(let i = 0; i < 16; i++){
+      const ph = (t * 0.9 + i * 0.23) % 1;
+      ctx.fillStyle = 'rgba(42,92,143,.55)';
+      ctx.beginPath(); ctx.arc(cx - 44 + (i * 17) % 88, by + bh - 18 - ph * 100, 2.5 + (i % 3), 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.fillStyle = C.ink2; ctx.font = "12px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    ctx.fillText(exp === 'na2o2h2o' ? 'Na₂O₂ 与水：产生大量气泡（O₂）' : 'Na₂O₂ 与 CO₂：淡黄色固体变白，放出 O₂', cx, by + bh + 14);
+  }
+}
+function update(){
+  const info = EXPS[exp];
+  $('expS').textContent = info.name;
+  $('phS').textContent = info.phen;
+  $('eqS').textContent = info.eq;
+  $('ccS').textContent = info.cc.split('，')[0];
+  let extra = {
+    water: '“浮”说明钠密度比水小；“熔”说明反应放热且钠熔点低；“游、响”说明产生气体 H₂ 并推动钠球游动；“红”说明生成了碱 NaOH 使酚酞变红。',
+    o2: '钠在常温下与 O₂ 反应生成白色 Na₂O：4Na+O₂=2Na₂O；点燃时生成淡黄色 Na₂O₂：2Na+O₂→Na₂O₂（条件点燃）。',
+    na2o2h2o: 'Na₂O₂ 中氧为 −1 价，与水反应时一部分升为 0 价（O₂）、一部分降为 −2 价（NaOH），是歧化反应；每生成 1 mol O₂ 转移 2 mol 电子。',
+    na2o2co2: 'Na₂O₂ 与 CO₂ 反应生成 Na₂CO₃ 和 O₂，相同条件下消耗 CO₂ 与生成 O₂ 的体积比为 2:1，因此可用于供氧。'
+  }[exp];
+  $('fb').innerHTML = '<b>' + info.name + '</b>：' + info.phen + '。方程式：<b>' + info.eq + '</b>。' + extra;
+}
+function loop(ts){
+  const dt = Math.min(0.05, (ts - last) / 1000 || 0); last = ts;
+  t += dt; draw(); requestAnimationFrame(loop);
+}
+function init(){ ctx = fitCanvas(cvs, H); draw(); update(); requestAnimationFrame(loop); }
+document.querySelectorAll('[data-e]').forEach(b => b.addEventListener('click', () => {
+  exp = b.dataset.e; t = 0;
+  document.querySelectorAll('[data-e]').forEach(x => x.classList.toggle('active', x === b)); update();
+}));
+$('resetBtn').addEventListener('click', () => {
+  exp = 'water'; t = 0;
+  document.querySelectorAll('[data-e]').forEach(x => x.classList.toggle('active', x.dataset.e === 'water')); update();
+});
+window.addEventListener('resize', () => { ctx = fitCanvas(cvs, H); draw(); });
+init();
+</script>
+</body>
+</html>

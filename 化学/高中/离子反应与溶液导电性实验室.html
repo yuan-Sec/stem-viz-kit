@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>离子反应与溶液导电性实验室 · 化学可视化</title>
+  <meta name="grade" content="高中">
+  <meta name="topic" content="离子反应">
+  <meta name="difficulty" content="高">
+  <meta name="priority" content="A">
+  <meta name="cognitive" content="模拟">
+  <meta name="desc" content="向 Ba(OH)₂ 溶液滴加稀硫酸，观察电导率、离子浓度与灯泡亮度的变化">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+
+:root{--bg:#f7f6f2;--surface:#fff;--ink:#1a1814;--ink2:#6b6860;--ink3:#a8a69f;--border:#e4e2da;--blue:#2a5c8f;--blue-light:#e8f0f8;--blue-dark:#0c447c;--teal:#0f6e56;--teal-light:#e1f5ee;--amber:#854f0b;--amber-light:#faeeda;--red:#b84040;--radius:12px;--radius-sm:8px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:'Noto Sans SC',sans-serif;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+header{width:100%;max-width:860px;padding:22px 20px 0;}
+.badge{font-size:12px;color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:4px 12px;display:inline-block;margin-bottom:8px;}
+h1{font-size:22px;font-weight:700;line-height:1.3;}
+.sub{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.6;}
+main{width:100%;max-width:860px;padding:14px 20px 36px;display:flex;flex-direction:column;gap:12px;}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;text-align:center;}
+.stat-lbl{font-size:11px;color:var(--ink2);line-height:1.4;}
+.stat-val{font-size:16px;font-weight:700;font-family:'JetBrains Mono',monospace;line-height:1.5;word-break:break-all;}
+canvas{width:100%;display:block;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);touch-action:none;}
+.controls{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;}
+.ctrl{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.ctrl-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.ctrl-lbl{font-size:13px;color:var(--ink2);}
+.ctrl-val{font-size:15px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--blue);white-space:nowrap;}
+input[type=range]{accent-color:var(--blue);cursor:pointer;width:100%;}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{padding:6px 13px;border:2px solid var(--border);border-radius:20px;font-size:13px;font-family:inherit;cursor:pointer;background:var(--surface);color:var(--ink2);transition:all .18s;white-space:nowrap;}
+.btn:hover{border-color:var(--blue);color:var(--blue);}
+.btn.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.btn.teal.active{background:var(--teal);border-color:var(--teal);}
+.fb{background:var(--teal-light);border-left:4px solid var(--teal);border-radius:var(--radius-sm);padding:11px 14px;font-size:14px;line-height:1.7;color:var(--ink);}
+.fb b{color:var(--teal);}
+.math-link{font-size:12px;color:var(--ink2);line-height:1.7;padding-top:2px;}
+.math-link a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue);}
+.note{font-size:12px;color:var(--ink3);line-height:1.6;}
+.explain{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:11px 14px;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--blue);outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'▸ ';}
+.explain[open] summary::before{content:'▾ ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2);}
+.explain-item b{color:var(--ink);}
+@media(max-width:560px){
+  header{padding:16px 14px 0;}
+  h1{font-size:19px;}
+  main{padding:10px 12px 28px;}
+  .controls{grid-template-columns:1fr;}
+  .stat-row{grid-template-columns:repeat(2,1fr);}
+  .explain-grid{grid-template-columns:1fr;}
+}
+
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="badge">高中 · 化学 · 离子反应 · 认知动作：模拟</div>
+  <h1>离子反应与溶液导电性实验室</h1>
+  <p class="sub">滴入稀硫酸，灯泡为什么先变暗熄灭，又慢慢变亮？</p>
+</header>
+<main>
+
+  <div class="stat-row">
+    <div class="stat"><div class="stat-lbl">滴入 H₂SO₄ 体积</div><div class="stat-val" id="vS" style="color:var(--blue)">0 mL</div></div>
+    <div class="stat"><div class="stat-lbl">主要离子</div><div class="stat-val" id="ionS">Ba²⁺、OH⁻</div></div>
+    <div class="stat"><div class="stat-lbl">相对导电性</div><div class="stat-val" id="cS" style="color:var(--teal)">100%</div></div>
+    <div class="stat"><div class="stat-lbl">灯泡</div><div class="stat-val" id="bS" style="color:var(--amber)">亮</div></div>
+  </div>
+  <canvas id="cvs"></canvas>
+  <div class="controls">
+    <div class="ctrl"><div class="ctrl-head"><span class="ctrl-lbl">滴入 0.1 mol/L H₂SO₄ 体积（原 20 mL 0.1 mol/L Ba(OH)₂）</span><span class="ctrl-val" id="vV">0 mL</span></div><input type="range" id="vSl" min="0" max="40" step="1" value="0"></div>
+    <div class="ctrl" style="justify-content:flex-end"><button class="btn" id="resetBtn">↺ 重置</button></div>
+  </div>
+  <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>电解质在水溶液中电离成离子，溶液导电性取决于离子浓度与离子所带电荷。Ba(OH)₂ 与稀硫酸发生离子反应：Ba²⁺+2OH⁻+2H⁺+SO₄²⁻=BaSO₄↓+2H₂O，恰好完全反应时溶液中离子极少，导电性最弱。</p></div><div class="explain-item"><h4>操作与观察</h4><p>拖动滴入稀硫酸体积滑杆（0~40 mL），观察烧杯内离子种类与数量、BaSO₄ 沉淀、灯泡亮度以及右侧电导率曲线的变化。</p></div><div class="explain-item"><h4>结论</h4><p>滴加过程中导电性先下降（离子被消耗）后上升（过量酸提供 H⁺、SO₄²⁻），呈 V 形曲线；20 mL 时恰好完全反应，灯泡几乎熄灭；离子方程式只保留实际参加反应的离子。</p></div><div class="explain-item"><h4>易错点</h4><p>导电性强弱取决于离子浓度和电荷，不是电解质的强弱；BaSO₄ 难溶但仍是强电解质；写离子方程式时难溶物、气体、水保留化学式，可溶性强电解质拆成离子；H⁺+OH⁻=H₂O 表示强酸强碱中和反应的实质。</p></div></div></details>
+
+</main>
+<script>
+// PEDAGOGY V1 动态跃迁: 滴加过程中离子、沉淀、灯泡亮度连续变化
+// PEDAGOGY V2 表征桥接: 烧杯离子、灯泡、电导率曲线与读数同步
+// PEDAGOGY V4 信号聚焦: 蓝=离子、青绿=沉淀、亮度只表示导电性
+// PEDAGOGY V6 动作-数学一致: 滴入体积增大→离子先减少后增多
+// PEDAGOGY V7 单一认知动作: 模拟（离子反应与导电性）
+// PEDAGOGY V8 概念反馈: 揭示“恰好完全反应时离子浓度最低，导电性最弱”
+
+const C = {blue:'#2a5c8f', blueL:'#e8f0f8', blueD:'#0c447c', teal:'#0f6e56', tealL:'#e1f5ee', amber:'#854f0b', amberL:'#faeeda', red:'#b84040', ink:'#1a1814', ink2:'#6b6860', ink3:'#a8a69f', border:'#e4e2da', surf:'#fff'};
+function fitCanvas(cvs, h){
+  const r = cvs.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.max(1, Math.round(r.width * dpr));
+  cvs.width = w; cvs.height = Math.round(h * dpr);
+  cvs.style.height = h + 'px';
+  const ctx = cvs.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
+}
+function fx(v, d){ d = (d === undefined) ? 2 : d; return (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+const $ = id => document.getElementById(id);
+function bind(id, fn){ const el = $(id); el.addEventListener('input', () => fn(+el.value)); return el; }
+function btn(id, fn){ const el = $(id); if(el) el.addEventListener('click', () => fn(el)); return el; }
+function setStat(id, text, color){ const el = $(id); if(!el) return; el.textContent = text; if(color) el.style.color = color; }
+function arrow(ctx, x1, y1, x2, y2, color, lw, head){
+  lw = lw || 2; head = head || 8;
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(a - 0.4), y2 - head * Math.sin(a - 0.4));
+  ctx.lineTo(x2 - head * Math.cos(a + 0.4), y2 - head * Math.sin(a + 0.4));
+  ctx.closePath(); ctx.fill();
+}
+function rr(ctx, x, y, w, h, r){
+  if(w <= 0 || h <= 0) return;
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+
+const cvs = $('cvs'), H = 340;
+let ctx, v = 0;
+function cond(v){
+  // 0~20 mL 线性下降到 2%，20~40 线性上升到 100%
+  return v <= 20 ? 100 - (v / 20) * 98 : 2 + ((v - 20) / 20) * 98;
+}
+function draw(){
+  const W = cvs.getBoundingClientRect().width;
+  ctx.clearRect(0, 0, W, H);
+  const c = cond(v);
+  // 烧杯
+  const bx = 70, by = 100, bw = 180, bh = 180;
+  ctx.fillStyle = '#fff'; ctx.strokeStyle = C.ink3; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx, by + bh); ctx.lineTo(bx + bw, by + bh); ctx.lineTo(bx + bw, by); ctx.stroke();
+  ctx.fillStyle = 'rgba(42,92,143,.12)'; ctx.fillRect(bx + 3, by + 40, bw - 6, bh - 42);
+  // 沉淀
+  if(v > 2){
+    const prec = Math.min(1, v / 20);
+    ctx.fillStyle = 'rgba(15,110,86,.35)';
+    ctx.fillRect(bx + 6, by + bh - 6 - prec * 22, bw - 12, prec * 20);
+    ctx.fillStyle = C.teal; ctx.font = "11px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+    ctx.fillText('BaSO₄ 白色沉淀', bx + bw / 2, by + bh - 30);
+  }
+  // 离子
+  const nBa = Math.max(0, 20 - v) / 20, nOH = nBa * 2;
+  const nH = Math.max(0, v - 20) / 20 * 2, nSO4 = Math.max(0, v - 20) / 20;
+  const ions = [];
+  for(let i = 0; i < Math.round(nBa * 6); i++) ions.push(['Ba²⁺', C.blue]);
+  for(let i = 0; i < Math.round(nOH * 6); i++) ions.push(['OH⁻', C.teal]);
+  for(let i = 0; i < Math.round(nH * 6); i++) ions.push(['H⁺', C.red]);
+  for(let i = 0; i < Math.round(nSO4 * 6); i++) ions.push(['SO₄²⁻', C.amber]);
+  ions.slice(0, 36).forEach(([t, col], i) => {
+    const ix = bx + 22 + (i * 47) % (bw - 40), iy = by + 58 + (i * 31) % (bh - 86);
+    ctx.fillStyle = col; ctx.font = "bold 12px 'JetBrains Mono',monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(t, ix, iy);
+  });
+  // 电极与导线
+  ctx.fillStyle = C.ink3; ctx.fillRect(bx + 40, by + 20, 6, 110); ctx.fillRect(bx + bw - 46, by + 20, 6, 110);
+  ctx.strokeStyle = C.ink2; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(bx + 43, by + 20); ctx.lineTo(bx + 43, 50); ctx.lineTo(W * 0.66, 50); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(bx + bw - 43, by + 20); ctx.lineTo(bx + bw - 43, 50); ctx.lineTo(W * 0.66 - 90, 50); ctx.stroke();
+  // 灯泡
+  const lx = W * 0.66 - 40, ly = 50;
+  const bright = c / 100;
+  if(bright > 0.05){
+    const grd = ctx.createRadialGradient(lx, ly, 2, lx, ly, 46);
+    grd.addColorStop(0, 'rgba(255,210,90,' + (0.25 + bright * 0.65) + ')'); grd.addColorStop(1, 'rgba(255,210,90,0)');
+    ctx.fillStyle = grd; ctx.beginPath(); ctx.arc(lx, ly, 46, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.fillStyle = bright > 0.05 ? 'rgba(255,215,100,' + (0.25 + bright * 0.7) + ')' : '#eee';
+  ctx.strokeStyle = C.ink2; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(lx, ly, 16, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = C.ink2; ctx.font = "11px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  ctx.fillText('灯泡', lx, ly + 22);
+  // 右：电导率曲线
+  const L = W * 0.54, R = W - 24, Tp = 120, B = 290;
+  const x = vv => L + (R - L) * vv / 40;
+  const y = cc => B - (B - Tp) * cc / 100;
+  ctx.strokeStyle = C.border; ctx.lineWidth = 1;
+  for(let q = 0; q <= 4; q++){ ctx.beginPath(); ctx.moveTo(L, y(q * 25)); ctx.lineTo(R, y(q * 25)); ctx.stroke(); }
+  ctx.strokeStyle = C.ink2; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(L, Tp); ctx.lineTo(L, B); ctx.lineTo(R, B); ctx.stroke();
+  ctx.fillStyle = C.ink2; ctx.font = "11px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  ctx.fillText('V(H₂SO₄) / mL', (L + R) / 2, B + 8);
+  ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.font = "10px 'JetBrains Mono',monospace";
+  for(let q = 0; q <= 4; q++) ctx.fillText((q * 25) + '%', L - 4, y(q * 25));
+  ctx.strokeStyle = C.teal; ctx.lineWidth = 2.5; ctx.beginPath();
+  for(let i = 0; i <= 80; i++){
+    const vv = 40 * i / 80, cc = cond(vv);
+    if(i === 0) ctx.moveTo(x(vv), y(cc)); else ctx.lineTo(x(vv), y(cc));
+  }
+  ctx.stroke();
+  ctx.fillStyle = C.blue; ctx.beginPath(); ctx.arc(x(v), y(c), 5, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = C.ink3; ctx.setLineDash([3, 3]); ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(x(v), y(c)); ctx.lineTo(x(v), B); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle = C.amber; ctx.font = "11px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+  ctx.fillText('恰好完全反应 20 mL', x(20), y(2) - 6);
+  // 左上标题
+  ctx.fillStyle = C.ink2; ctx.font = "12px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+  ctx.fillText('Ba(OH)₂ 溶液中滴加稀硫酸', 22, 20);
+}
+function update(){
+  const c = cond(v);
+  const ionText = v < 20 ? 'Ba²⁺、OH⁻（逐渐减少）' : Math.abs(v - 20) < 0.5 ? '极少（BaSO₄ 沉淀 + 水）' : 'H⁺、SO₄²⁻（过量 H₂SO₄）';
+  $('vS').textContent = v + ' mL';
+  $('ionS').textContent = ionText;
+  $('cS').textContent = c.toFixed(0) + '%';
+  $('bS').textContent = c > 55 ? '亮' : c > 15 ? '变暗' : '几乎熄灭';
+  $('vV').textContent = v + ' mL';
+  $('fb').innerHTML = '向 Ba(OH)₂ 溶液滴加稀硫酸：<b>Ba²⁺ + 2OH⁻ + 2H⁺ + SO₄²⁻ = BaSO₄↓ + 2H₂O</b>。0~20 mL 时 Ba²⁺、OH⁻ 不断被消耗生成沉淀和水，离子浓度减小，灯泡变暗；' +
+    '恰好反应（20 mL）时溶液中离子极少，导电性最弱、灯泡几乎熄灭；继续滴加，过量的 H₂SO₄ 电离出 H⁺ 和 SO₄²⁻，导电性又增强、灯泡重新变亮。';
+}
+function init(){ ctx = fitCanvas(cvs, H); draw(); update(); }
+bind('vSl', x => { v = x; update(); });
+$('resetBtn').addEventListener('click', () => { v = 0; $('vSl').value = 0; update(); });
+window.addEventListener('resize', () => { ctx = fitCanvas(cvs, H); draw(); });
+init();
+</script>
+</body>
+</html>

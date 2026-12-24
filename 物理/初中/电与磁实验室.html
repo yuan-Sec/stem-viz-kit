@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>电与磁实验室 · 物理可视化</title>
+  <meta name="grade" content="初中">
+  <meta name="topic" content="电与磁">
+  <meta name="difficulty" content="中">
+  <meta name="priority" content="A">
+  <meta name="cognitive" content="模拟">
+  <meta name="desc" content="改变电流方向、大小和匝数，观察通电螺线管的磁极与磁性强弱">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+
+:root{--bg:#f7f6f2;--surface:#fff;--ink:#1a1814;--ink2:#6b6860;--ink3:#a8a69f;--border:#e4e2da;--blue:#2a5c8f;--blue-light:#e8f0f8;--blue-dark:#0c447c;--teal:#0f6e56;--teal-light:#e1f5ee;--amber:#854f0b;--amber-light:#faeeda;--red:#b84040;--radius:12px;--radius-sm:8px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:'Noto Sans SC',sans-serif;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+header{width:100%;max-width:860px;padding:22px 20px 0;}
+.badge{font-size:12px;color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:4px 12px;display:inline-block;margin-bottom:8px;}
+h1{font-size:22px;font-weight:700;line-height:1.3;}
+.sub{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.6;}
+main{width:100%;max-width:860px;padding:14px 20px 36px;display:flex;flex-direction:column;gap:12px;}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;text-align:center;}
+.stat-lbl{font-size:11px;color:var(--ink2);line-height:1.4;}
+.stat-val{font-size:16px;font-weight:700;font-family:'JetBrains Mono',monospace;line-height:1.5;word-break:break-all;}
+canvas{width:100%;display:block;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);touch-action:none;}
+.controls{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;}
+.ctrl{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.ctrl-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.ctrl-lbl{font-size:13px;color:var(--ink2);}
+.ctrl-val{font-size:15px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--blue);white-space:nowrap;}
+input[type=range]{accent-color:var(--blue);cursor:pointer;width:100%;}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{padding:6px 13px;border:2px solid var(--border);border-radius:20px;font-size:13px;font-family:inherit;cursor:pointer;background:var(--surface);color:var(--ink2);transition:all .18s;white-space:nowrap;}
+.btn:hover{border-color:var(--blue);color:var(--blue);}
+.btn.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.btn.teal.active{background:var(--teal);border-color:var(--teal);}
+.fb{background:var(--teal-light);border-left:4px solid var(--teal);border-radius:var(--radius-sm);padding:11px 14px;font-size:14px;line-height:1.7;color:var(--ink);}
+.fb b{color:var(--teal);}
+.math-link{font-size:12px;color:var(--ink2);line-height:1.7;padding-top:2px;}
+.math-link a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue);}
+.note{font-size:12px;color:var(--ink3);line-height:1.6;}
+.explain{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:11px 14px;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--blue);outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'▸ ';}
+.explain[open] summary::before{content:'▾ ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2);}
+.explain-item b{color:var(--ink);}
+@media(max-width:560px){
+  header{padding:16px 14px 0;}
+  h1{font-size:19px;}
+  main{padding:10px 12px 28px;}
+  .controls{grid-template-columns:1fr;}
+  .stat-row{grid-template-columns:repeat(2,1fr);}
+  .explain-grid{grid-template-columns:1fr;}
+}
+
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="badge">初中 · 物理 · 电与磁 · 认知动作：模拟</div>
+  <h1>电与磁实验室</h1>
+  <p class="sub">给螺线管通电，看小磁针怎样偏转、电磁铁能吸起多少大头针</p>
+</header>
+<main>
+
+  <div class="stat-row">
+    <div class="stat"><div class="stat-lbl">电流 I</div><div class="stat-val" id="iS" style="color:var(--blue)">1.0 A</div></div>
+    <div class="stat"><div class="stat-lbl">匝数 N</div><div class="stat-val" id="nS">200</div></div>
+    <div class="stat"><div class="stat-lbl">铁芯</div><div class="stat-val" id="coreS">有</div></div>
+    <div class="stat"><div class="stat-lbl">左端磁极</div><div class="stat-val" id="poleS" style="color:var(--red)">N 极</div></div>
+    <div class="stat"><div class="stat-lbl">吸起大头针</div><div class="stat-val" id="pinS" style="color:var(--teal)">12 枚</div></div>
+  </div>
+  <canvas id="cvs"></canvas>
+  <div class="controls">
+    <div class="ctrl"><div class="ctrl-head"><span class="ctrl-lbl">电流 I</span><span class="ctrl-val" id="iV">1.0 A</span></div><input type="range" id="iSl" min="0.2" max="2" step="0.1" value="1"></div>
+    <div class="ctrl"><div class="ctrl-head"><span class="ctrl-lbl">匝数 N</span><span class="ctrl-val" id="nV">200</span></div><input type="range" id="nSl" min="50" max="500" step="10" value="200"></div>
+  </div>
+  <div class="btn-row">
+    <button class="btn" id="dirBtn">⇄ 改变电流方向</button>
+    <button class="btn teal" id="coreBtn">抽走铁芯</button>
+    <button class="btn" id="resetBtn">↺ 重置</button>
+  </div>
+  <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>奥斯特实验证明通电导线周围存在磁场；通电螺线管外部磁场与条形磁铁相似，磁极由电流方向决定（安培定则）；电磁铁磁性强弱与电流大小、线圈匝数、有无铁芯有关。</p></div><div class="explain-item"><h4>操作与观察</h4><p>拖动电流 I 与匝数 N 滑杆，点“改变电流方向”看磁极与磁针偏转，“抽走铁芯”看吸起大头针数量变化。</p></div><div class="explain-item"><h4>结论</h4><p>电流方向改变，磁极对调；电流越大、匝数越多、插入铁芯，吸起大头针越多、磁性越强；通电螺线管相当于一个电磁铁。</p></div><div class="explain-item"><h4>易错点</h4><p>磁极由电流方向决定，与电流大小无关；电磁铁的优点是可以控制磁性的有无、强弱和极性；小磁针 N 极所指方向是该点磁场方向。</p></div></div></details>
+
+</main>
+<script>
+// PEDAGOGY V1 动态跃迁: 电流方向、大小、匝数改变时磁极与磁性实时变化
+// PEDAGOGY V2 表征桥接: 电流方向箭头、磁极标记、小磁针、吸针数同步
+// PEDAGOGY V4 信号聚焦: 红=N 极、蓝=S 极，磁性强度用大头针数量表示
+// PEDAGOGY V7 单一认知动作: 模拟（通电螺线管的磁场）
+// PEDAGOGY V8 概念反馈: 揭示“电流方向决定磁极，电流越大、匝数越多磁性越强”
+
+const C = {blue:'#2a5c8f', blueL:'#e8f0f8', blueD:'#0c447c', teal:'#0f6e56', tealL:'#e1f5ee', amber:'#854f0b', amberL:'#faeeda', red:'#b84040', ink:'#1a1814', ink2:'#6b6860', ink3:'#a8a69f', border:'#e4e2da', surf:'#fff'};
+function fitCanvas(cvs, h){
+  const r = cvs.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.max(1, Math.round(r.width * dpr));
+  cvs.width = w; cvs.height = Math.round(h * dpr);
+  cvs.style.height = h + 'px';
+  const ctx = cvs.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
+}
+function fx(v, d){ d = (d === undefined) ? 2 : d; return (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+const $ = id => document.getElementById(id);
+function bind(id, fn){ const el = $(id); el.addEventListener('input', () => fn(+el.value)); return el; }
+function btn(id, fn){ const el = $(id); if(el) el.addEventListener('click', () => fn(el)); return el; }
+function setStat(id, text, color){ const el = $(id); if(!el) return; el.textContent = text; if(color) el.style.color = color; }
+function arrow(ctx, x1, y1, x2, y2, color, lw, head){
+  lw = lw || 2; head = head || 8;
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(a - 0.4), y2 - head * Math.sin(a - 0.4));
+  ctx.lineTo(x2 - head * Math.cos(a + 0.4), y2 - head * Math.sin(a + 0.4));
+  ctx.closePath(); ctx.fill();
+}
+function rr(ctx, x, y, w, h, r){
+  if(w <= 0 || h <= 0) return;
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+
+const cvs = $('cvs'), H = 320;
+let ctx, I = 1, N = 200, dir = 1, core = true;
+function draw(){
+  const W = cvs.getBoundingClientRect().width;
+  ctx.clearRect(0, 0, W, H);
+  const cx = W / 2, cy = 150, cw = 250, ch = 62;
+  const leftN = dir > 0;
+  // 螺线管外框
+  ctx.fillStyle = core ? '#d9d4c8' : '#f2f0ea';
+  ctx.strokeStyle = C.ink3; ctx.lineWidth = 2; rr(ctx, cx - cw / 2, cy - ch / 2, cw, ch, 10); ctx.fill(); ctx.stroke();
+  // 线圈（示意 8 匝）
+  ctx.strokeStyle = C.blue; ctx.lineWidth = 3;
+  const turns = 8;
+  for(let i = 0; i < turns; i++){
+    const x = cx - cw / 2 + 18 + i * (cw - 36) / (turns - 1);
+    ctx.beginPath(); ctx.ellipse(x, cy, 8, ch / 2 + 10, 0, -Math.PI / 2, Math.PI / 2, dir < 0); ctx.stroke();
+  }
+  // 磁极标记
+  const lc = leftN ? C.red : C.blue, rc = leftN ? C.blue : C.red;
+  ctx.fillStyle = lc; ctx.font = "bold 16px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(leftN ? 'N' : 'S', cx - cw / 2 - 22, cy);
+  ctx.fillStyle = rc; ctx.fillText(leftN ? 'S' : 'N', cx + cw / 2 + 22, cy);
+  // 导线与电流方向
+  ctx.strokeStyle = C.ink2; ctx.lineWidth = 2;
+  const yBot = cy + 92;
+  ctx.beginPath(); ctx.moveTo(cx - cw / 2 + 8, cy + ch / 2 + 10); ctx.lineTo(cx - cw / 2 + 8, yBot); ctx.lineTo(cx - 40, yBot); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx + cw / 2 - 8, cy + ch / 2 + 10); ctx.lineTo(cx + cw / 2 - 8, yBot); ctx.lineTo(cx + 40, yBot); ctx.stroke();
+  // 电池
+  ctx.fillStyle = C.blue; ctx.fillRect(cx - 40, yBot - 12, 80, 24);
+  ctx.fillStyle = '#fff'; ctx.font = "bold 12px 'JetBrains Mono',monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(dir > 0 ? '＋ | －' : '－ | ＋', cx, yBot);
+  // 电流箭头
+  const ay = yBot - 30;
+  if(dir > 0) arrow(ctx, cx - 70, ay, cx - 120, ay, C.blue, 2.5, 8); else arrow(ctx, cx - 120, ay, cx - 70, ay, C.blue, 2.5, 8);
+  ctx.fillStyle = C.blue; ctx.font = "11px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+  ctx.fillText('电流方向', cx - 95, ay - 6);
+  // 小磁针
+  function compass(x, y){
+    ctx.fillStyle = '#fff'; ctx.strokeStyle = C.ink3; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(x, y, 15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    const a = leftN ? 0 : Math.PI;
+    ctx.strokeStyle = C.red; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + Math.cos(a) * 12, y + Math.sin(a) * 12); ctx.stroke();
+    ctx.fillStyle = C.ink2; ctx.font = "10px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    ctx.fillText('小磁针', x, y + 18);
+  }
+  compass(cx - cw / 2 - 72, cy - 40);
+  compass(cx + cw / 2 + 72, cy - 40);
+  // 大头针（磁性越强吸起越多）
+  const pins = Math.round(I * N / 16 * (core ? 1 : 0.25));
+  const show = Math.min(24, pins);
+  ctx.fillStyle = C.ink2; ctx.font = "12px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+  ctx.fillText('吸起大头针：' + pins + ' 枚' + (core ? '（有铁芯）' : '（无铁芯）'), cx - cw / 2, cy + 130);
+  for(let i = 0; i < show; i++){
+    const px = cx - cw / 2 + 24 + (i % 12) * 18, py = cy + 160 + Math.floor(i / 12) * 10;
+    ctx.strokeStyle = C.ink3; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px + 10, py - 6); ctx.stroke();
+  }
+}
+function update(){
+  const pins = Math.round(I * N / 16 * (core ? 1 : 0.25));
+  const leftN = dir > 0;
+  $('iS').textContent = I.toFixed(1) + ' A';
+  $('nS').textContent = N;
+  $('coreS').textContent = core ? '有' : '无';
+  $('poleS').textContent = (leftN ? 'N' : 'S') + ' 极';
+  $('poleS').style.color = leftN ? 'var(--red)' : 'var(--blue)';
+  $('pinS').textContent = pins + ' 枚';
+  $('iV').textContent = I.toFixed(1) + ' A';
+  $('nV').textContent = N;
+  $('coreBtn').textContent = core ? '抽走铁芯' : '插入铁芯';
+  $('fb').innerHTML = '通电螺线管外部的磁场与<b>条形磁铁</b>相似，左端为 <b>' + (leftN ? 'N' : 'S') + ' 极</b>，右端为 <b>' + (leftN ? 'S' : 'N') +
+    ' 极</b>。用安培定则（右手螺旋）：右手握住螺线管，四指指向电流方向，大拇指所指的一端就是 N 极。电流越大、匝数越多、插入铁芯，磁性越强——当前吸起 <b>' + pins + ' 枚</b>大头针。';
+}
+function init(){ ctx = fitCanvas(cvs, H); draw(); update(); }
+bind('iSl', v => { I = v; update(); });
+bind('nSl', v => { N = v; update(); });
+$('dirBtn').addEventListener('click', () => { dir = -dir; update(); });
+$('coreBtn').addEventListener('click', () => { core = !core; update(); });
+$('resetBtn').addEventListener('click', () => {
+  I = 1; N = 200; dir = 1; core = true; $('iSl').value = 1; $('nSl').value = 200; update();
+});
+window.addEventListener('resize', () => { ctx = fitCanvas(cvs, H); draw(); });
+init();
+</script>
+</body>
+</html>

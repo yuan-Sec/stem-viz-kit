@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>匀变速直线运动 v-t 图像 · 物理可视化</title>
+  <meta name="grade" content="高中">
+  <meta name="topic" content="匀变速直线运动">
+  <meta name="difficulty" content="中">
+  <meta name="priority" content="A">
+  <meta name="cognitive" content="累积">
+  <meta name="desc" content="拖动初速度、加速度与时间，观察 v-t 图线斜率与阴影面积，理解斜率=加速度、面积=位移">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+
+:root{--bg:#f7f6f2;--surface:#fff;--ink:#1a1814;--ink2:#6b6860;--ink3:#a8a69f;--border:#e4e2da;--blue:#2a5c8f;--blue-light:#e8f0f8;--blue-dark:#0c447c;--teal:#0f6e56;--teal-light:#e1f5ee;--amber:#854f0b;--amber-light:#faeeda;--red:#b84040;--radius:12px;--radius-sm:8px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:'Noto Sans SC',sans-serif;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+header{width:100%;max-width:860px;padding:22px 20px 0;}
+.badge{font-size:12px;color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:4px 12px;display:inline-block;margin-bottom:8px;}
+h1{font-size:22px;font-weight:700;line-height:1.3;}
+.sub{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.6;}
+main{width:100%;max-width:860px;padding:14px 20px 36px;display:flex;flex-direction:column;gap:12px;}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;text-align:center;}
+.stat-lbl{font-size:11px;color:var(--ink2);line-height:1.4;}
+.stat-val{font-size:16px;font-weight:700;font-family:'JetBrains Mono',monospace;line-height:1.5;word-break:break-all;}
+canvas{width:100%;display:block;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);touch-action:none;}
+.controls{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;}
+.ctrl{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.ctrl-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.ctrl-lbl{font-size:13px;color:var(--ink2);}
+.ctrl-val{font-size:15px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--blue);white-space:nowrap;}
+input[type=range]{accent-color:var(--blue);cursor:pointer;width:100%;}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{padding:6px 13px;border:2px solid var(--border);border-radius:20px;font-size:13px;font-family:inherit;cursor:pointer;background:var(--surface);color:var(--ink2);transition:all .18s;white-space:nowrap;}
+.btn:hover{border-color:var(--blue);color:var(--blue);}
+.btn.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.btn.teal.active{background:var(--teal);border-color:var(--teal);}
+.fb{background:var(--teal-light);border-left:4px solid var(--teal);border-radius:var(--radius-sm);padding:11px 14px;font-size:14px;line-height:1.7;color:var(--ink);}
+.fb b{color:var(--teal);}
+.math-link{font-size:12px;color:var(--ink2);line-height:1.7;padding-top:2px;}
+.math-link a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue);}
+.note{font-size:12px;color:var(--ink3);line-height:1.6;}
+.explain{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:11px 14px;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--blue);outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'▸ ';}
+.explain[open] summary::before{content:'▾ ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2);}
+.explain-item b{color:var(--ink);}
+@media(max-width:560px){
+  header{padding:16px 14px 0;}
+  h1{font-size:19px;}
+  main{padding:10px 12px 28px;}
+  .controls{grid-template-columns:1fr;}
+  .stat-row{grid-template-columns:repeat(2,1fr);}
+  .explain-grid{grid-template-columns:1fr;}
+}
+
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="badge">高中 · 物理 · 匀变速直线运动 · 认知动作：累积</div>
+  <h1>匀变速直线运动 v-t 图像</h1>
+  <p class="sub">改变初速度和加速度，看 v-t 图线的倾斜程度与图线下方的面积怎样变化</p>
+</header>
+<main>
+
+  <div class="stat-row">
+    <div class="stat"><div class="stat-lbl">初速度 v₀</div><div class="stat-val" id="v0Stat" style="color:var(--ink)">4.0 m/s</div></div>
+    <div class="stat"><div class="stat-lbl">加速度 a</div><div class="stat-val" id="aStat" style="color:var(--blue)">2.0 m/s²</div></div>
+    <div class="stat"><div class="stat-lbl">时间 t</div><div class="stat-val" id="tStat" style="color:var(--ink)">4.0 s</div></div>
+    <div class="stat"><div class="stat-lbl">末速度 v</div><div class="stat-val" id="vStat" style="color:var(--teal)">12.0 m/s</div></div>
+    <div class="stat"><div class="stat-lbl">位移 x（面积）</div><div class="stat-val" id="xStat" style="color:var(--amber)">32.0 m</div></div>
+  </div>
+  <canvas id="cvs"></canvas>
+  <div class="controls">
+    <div class="ctrl">
+      <div class="ctrl-head"><span class="ctrl-lbl">初速度 v₀</span><span class="ctrl-val" id="v0Lbl">4.0 m/s</span></div>
+      <input type="range" id="v0Sl" min="0" max="10" step="0.5" value="4">
+    </div>
+    <div class="ctrl">
+      <div class="ctrl-head"><span class="ctrl-lbl">加速度 a</span><span class="ctrl-val" id="aLbl">2.0 m/s²</span></div>
+      <input type="range" id="aSl" min="-3" max="3" step="0.5" value="2">
+    </div>
+    <div class="ctrl">
+      <div class="ctrl-head"><span class="ctrl-lbl">时间 t</span><span class="ctrl-val" id="tLbl">4.0 s</span></div>
+      <input type="range" id="tSl" min="0" max="8" step="0.1" value="4">
+    </div>
+    <div class="ctrl" style="align-self:end">
+      <div class="btn-row">
+        <button class="btn" id="playBtn">▶ 播放</button>
+        <button class="btn" id="resetBtn">↺ 重置</button>
+      </div>
+    </div>
+  </div>
+  <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>匀变速直线运动 v = v₀ + at；v-t 图是直线，斜率等于加速度 a，图线与 t 轴围成的面积等于位移 x = v₀t + ½at²。</p></div><div class="explain-item"><h4>操作与观察</h4><p>调初速度 v₀、加速度 a、时间 t（或点“播放”），看速度矢量与 v-t 图线、阴影面积的变化。</p></div><div class="explain-item"><h4>结论</h4><p>a 越大图线越陡；a 与 v₀ 同号时加速、异号时减速；图线下面积给出位移。</p></div><div class="explain-item"><h4>易错点</h4><p>图线在 t 轴下方表示负位移（反向运动）；a 的正负表示方向，不表示大小。</p></div></div></details>
+<div class="math-link">🔗 数学连接：<a href="../../数学/初中/一次函数滑杆实验室.html" target="_blank">一次函数滑杆实验室</a> — v = v₀ + at 是一次函数，斜率就是加速度 a，截距是 v₀</div>
+</main>
+<script>
+// PEDAGOGY V1 动态跃迁: 图线斜率与面积随参数连续变化，静态图只能给出单个时刻
+// PEDAGOGY V2 表征桥接: 公式、v-t 图、阴影面积、数值同步更新
+// PEDAGOGY V5 操作先于符号: 先拖动看面积变化，再由反馈归纳 v=v₀+at 与 x=v₀t+½at²
+// PEDAGOGY V6 动作-数学一致: a>0 图线上倾，a<0 图线下倾
+// PEDAGOGY V7 单一认知动作: 累积（图线下方面积累积成位移）
+// PEDAGOGY V8 概念反馈: 揭示"斜率=加速度、面积=位移"
+
+const C = {blue:'#2a5c8f', blueL:'#e8f0f8', blueD:'#0c447c', teal:'#0f6e56', tealL:'#e1f5ee', amber:'#854f0b', amberL:'#faeeda', red:'#b84040', ink:'#1a1814', ink2:'#6b6860', ink3:'#a8a69f', border:'#e4e2da', surf:'#fff'};
+function fitCanvas(cvs, h){
+  const r = cvs.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.max(1, Math.round(r.width * dpr));
+  cvs.width = w; cvs.height = Math.round(h * dpr);
+  cvs.style.height = h + 'px';
+  const ctx = cvs.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
+}
+function fx(v, d){ d = (d === undefined) ? 2 : d; return (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+const $ = id => document.getElementById(id);
+function bind(id, fn){ const el = $(id); el.addEventListener('input', () => fn(+el.value)); return el; }
+function btn(id, fn){ const el = $(id); if(el) el.addEventListener('click', () => fn(el)); return el; }
+function setStat(id, text, color){ const el = $(id); if(!el) return; el.textContent = text; if(color) el.style.color = color; }
+function arrow(ctx, x1, y1, x2, y2, color, lw, head){
+  lw = lw || 2; head = head || 8;
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(a - 0.4), y2 - head * Math.sin(a - 0.4));
+  ctx.lineTo(x2 - head * Math.cos(a + 0.4), y2 - head * Math.sin(a + 0.4));
+  ctx.closePath(); ctx.fill();
+}
+function rr(ctx, x, y, w, h, r){
+  if(w <= 0 || h <= 0) return;
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+
+const cvs = document.getElementById('cvs');
+const H = 440;
+let ctx;
+const v0Sl = document.getElementById('v0Sl'), aSl = document.getElementById('aSl'), tSl = document.getElementById('tSl');
+const playBtn = document.getElementById('playBtn');
+let playing = false, timer = null;
+
+function draw(){
+  const W = cvs.getBoundingClientRect().width;
+  ctx.clearRect(0, 0, W, H);
+  const v0 = +v0Sl.value, a = +aSl.value, t = +tSl.value;
+  const v = v0 + a * t;
+  const x = v0 * t + 0.5 * a * t * t;
+
+  const mL = 58, mR = 26, mT = 46, mB = 46;
+  const gx0 = mL, gx1 = W - mR, gy0 = mT, gy1 = H - mB;
+  const tMax = 8, vMin = -25, vMax = 35;
+  const xToP = tt => gx0 + tt / tMax * (gx1 - gx0);
+  const yToP = vv => gy1 - (vv - vMin) / (vMax - vMin) * (gy1 - gy0);
+
+  // 网格
+  ctx.strokeStyle = C.border; ctx.lineWidth = 1;
+  for(let tt = 0; tt <= tMax; tt++){ ctx.beginPath(); ctx.moveTo(xToP(tt), gy0); ctx.lineTo(xToP(tt), gy1); ctx.stroke(); }
+  for(let vv = vMin; vv <= vMax; vv += 5){ ctx.beginPath(); ctx.moveTo(gx0, yToP(vv)); ctx.lineTo(gx1, yToP(vv)); ctx.stroke(); }
+  // 坐标轴
+  ctx.strokeStyle = C.ink2; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(gx0, gy0); ctx.lineTo(gx0, gy1); ctx.lineTo(gx1, gy1); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(gx0, yToP(0)); ctx.lineTo(gx1, yToP(0)); ctx.stroke();
+  ctx.fillStyle = C.ink3; ctx.font = "10px 'JetBrains Mono',monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  for(let tt = 0; tt <= tMax; tt += 1) ctx.fillText(String(tt), xToP(tt), gy1 + 4);
+  ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+  for(let vv = vMin; vv <= vMax; vv += 10) if(vv !== 0) ctx.fillText(String(vv), gx0 - 5, yToP(vv));
+  ctx.fillStyle = C.ink2; ctx.font = "11px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+  ctx.fillText('v / (m·s⁻¹)', gx0 - 4, gy0 - 22);
+  ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
+  ctx.fillText('t / s', gx1, gy1 + 24);
+
+  // 面积（位移）
+  ctx.save(); ctx.beginPath(); ctx.rect(gx0, gy0, gx1 - gx0, gy1 - gy0); ctx.clip();
+  ctx.fillStyle = 'rgba(133,79,11,0.16)';
+  ctx.beginPath();
+  ctx.moveTo(xToP(0), yToP(0));
+  for(let k = 0; k <= 40; k++){
+    const tt = t * k / 40;
+    ctx.lineTo(xToP(tt), yToP(v0 + a * tt));
+  }
+  ctx.lineTo(xToP(t), yToP(0));
+  ctx.closePath(); ctx.fill();
+  // 图线
+  ctx.strokeStyle = C.blue; ctx.lineWidth = 3.5;
+  ctx.beginPath(); ctx.moveTo(xToP(0), yToP(v0)); ctx.lineTo(xToP(tMax), yToP(v0 + a * tMax)); ctx.stroke();
+  ctx.restore();
+
+  // 当前点
+  ctx.fillStyle = C.teal;
+  ctx.beginPath(); ctx.arc(xToP(t), yToP(v), 6, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = C.teal; ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
+  ctx.beginPath(); ctx.moveTo(xToP(t), gy1); ctx.lineTo(xToP(t), yToP(v)); ctx.lineTo(gx0, yToP(v)); ctx.stroke();
+  ctx.setLineDash([]);
+  // 斜率标注
+  ctx.fillStyle = C.blue; ctx.font = "bold 12px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
+  ctx.fillText('v = v₀ + at（斜率 = a）', gx0 + 6, gy0 + 14);
+  // 面积标注
+  if(t > 0.8){
+    const mx = xToP(t * 0.45), my = yToP(v0 + a * t * 0.45) + 16;
+    ctx.fillStyle = C.amber; ctx.font = "bold 12px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('面积 = 位移 ' + fx(x, 1) + ' m', mx, Math.min(gy1 - 14, Math.max(gy0 + 30, my)));
+  }
+
+  // 面板
+  document.getElementById('v0Stat').textContent = fx(v0, 1) + ' m/s';
+  document.getElementById('aStat').textContent = fx(a, 1) + ' m/s²';
+  document.getElementById('tStat').textContent = fx(t, 1) + ' s';
+  document.getElementById('vStat').textContent = fx(v, 1) + ' m/s';
+  document.getElementById('xStat').textContent = fx(x, 1) + ' m';
+  document.getElementById('v0Lbl').textContent = fx(v0, 1) + ' m/s';
+  document.getElementById('aLbl').textContent = fx(a, 1) + ' m/s²';
+  document.getElementById('tLbl').textContent = fx(t, 1) + ' s';
+
+  let desc;
+  if(a > 0) desc = '图线上倾，速度均匀增大（匀加速）。';
+  else if(a < 0) desc = '图线下倾，速度均匀减小（匀减速）。注意 t 轴下方的面积表示负位移。';
+  else desc = '图线水平，加速度为 0，物体做匀速直线运动。';
+  document.getElementById('fb').innerHTML =
+    `v-t 图线的斜率 = 加速度 a = <b>${fx(a, 1)} m/s²</b>；0~${fx(t, 1)} s 内图线与 t 轴围成的面积 = 位移 x = v₀t + ½at² = <b>${fx(x, 1)} m</b>。` + desc;
+}
+
+function tick(){
+  let t = +tSl.value + 0.1;
+  if(t > 8) t = 0;
+  tSl.value = t.toFixed(1);
+  draw();
+}
+playBtn.addEventListener('click', () => {
+  playing = !playing;
+  playBtn.textContent = playing ? '⏸ 暂停' : '▶ 播放';
+  if(playing){ timer = setInterval(tick, 90); } else { clearInterval(timer); timer = null; }
+});
+document.getElementById('resetBtn').addEventListener('click', () => {
+  playing = false; playBtn.textContent = '▶ 播放';
+  if(timer){ clearInterval(timer); timer = null; }
+  v0Sl.value = '4'; aSl.value = '2'; tSl.value = '4'; draw();
+});
+[v0Sl, aSl, tSl].forEach(s => s.addEventListener('input', draw));
+
+function setup(){ ctx = fitCanvas(cvs, H); draw(); }
+window.addEventListener('resize', setup);
+setup();
+
+</script>
+</body>
+</html>

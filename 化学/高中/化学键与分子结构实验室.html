@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>化学键与分子结构实验室 · 化学可视化</title>
+  <meta name="grade" content="高中">
+  <meta name="topic" content="化学键与分子结构">
+  <meta name="difficulty" content="中">
+  <meta name="priority" content="A">
+  <meta name="cognitive" content="空间想象">
+  <meta name="desc" content="旋转观察 CH₄、NH₃、H₂O、CO₂、BF₃ 的球棍模型，理解杂化、孤对电子与空间构型">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+
+:root{--bg:#f7f6f2;--surface:#fff;--ink:#1a1814;--ink2:#6b6860;--ink3:#a8a69f;--border:#e4e2da;--blue:#2a5c8f;--blue-light:#e8f0f8;--blue-dark:#0c447c;--teal:#0f6e56;--teal-light:#e1f5ee;--amber:#854f0b;--amber-light:#faeeda;--red:#b84040;--radius:12px;--radius-sm:8px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:'Noto Sans SC',sans-serif;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+header{width:100%;max-width:860px;padding:22px 20px 0;}
+.badge{font-size:12px;color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:4px 12px;display:inline-block;margin-bottom:8px;}
+h1{font-size:22px;font-weight:700;line-height:1.3;}
+.sub{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.6;}
+main{width:100%;max-width:860px;padding:14px 20px 36px;display:flex;flex-direction:column;gap:12px;}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;text-align:center;}
+.stat-lbl{font-size:11px;color:var(--ink2);line-height:1.4;}
+.stat-val{font-size:16px;font-weight:700;font-family:'JetBrains Mono',monospace;line-height:1.5;word-break:break-all;}
+canvas{width:100%;display:block;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);touch-action:none;}
+.controls{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;}
+.ctrl{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.ctrl-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.ctrl-lbl{font-size:13px;color:var(--ink2);}
+.ctrl-val{font-size:15px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--blue);white-space:nowrap;}
+input[type=range]{accent-color:var(--blue);cursor:pointer;width:100%;}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{padding:6px 13px;border:2px solid var(--border);border-radius:20px;font-size:13px;font-family:inherit;cursor:pointer;background:var(--surface);color:var(--ink2);transition:all .18s;white-space:nowrap;}
+.btn:hover{border-color:var(--blue);color:var(--blue);}
+.btn.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.btn.teal.active{background:var(--teal);border-color:var(--teal);}
+.fb{background:var(--teal-light);border-left:4px solid var(--teal);border-radius:var(--radius-sm);padding:11px 14px;font-size:14px;line-height:1.7;color:var(--ink);}
+.fb b{color:var(--teal);}
+.math-link{font-size:12px;color:var(--ink2);line-height:1.7;padding-top:2px;}
+.math-link a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue);}
+.note{font-size:12px;color:var(--ink3);line-height:1.6;}
+.explain{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:11px 14px;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--blue);outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'▸ ';}
+.explain[open] summary::before{content:'▾ ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2);}
+.explain-item b{color:var(--ink);}
+@media(max-width:560px){
+  header{padding:16px 14px 0;}
+  h1{font-size:19px;}
+  main{padding:10px 12px 28px;}
+  .controls{grid-template-columns:1fr;}
+  .stat-row{grid-template-columns:repeat(2,1fr);}
+  .explain-grid{grid-template-columns:1fr;}
+}
+
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="badge">高中 · 化学 · 化学键与分子结构 · 认知动作：空间想象</div>
+  <h1>化学键与分子结构实验室</h1>
+  <p class="sub">同样是 4 对价层电子对，为什么 CH₄ 是正四面体、NH₃ 是三角锥、H₂O 是 V 形？</p>
+</header>
+<main>
+
+  <div class="stat-row">
+    <div class="stat"><div class="stat-lbl">分子</div><div class="stat-val" id="molS" style="color:var(--blue)">CH₄</div></div>
+    <div class="stat"><div class="stat-lbl">中心原子杂化</div><div class="stat-val" id="hybS" style="color:var(--teal)">sp³</div></div>
+    <div class="stat"><div class="stat-lbl">空间构型</div><div class="stat-val" id="shapeS" style="font-size:14px">正四面体</div></div>
+    <div class="stat"><div class="stat-lbl">键角</div><div class="stat-val" id="angS" style="color:var(--amber)">109°28′</div></div>
+  </div>
+  <canvas id="cvs"></canvas>
+  <div class="btn-row">
+    <button class="btn active" data-m="ch4">CH₄</button>
+    <button class="btn" data-m="nh3">NH₃</button>
+    <button class="btn" data-m="h2o">H₂O</button>
+    <button class="btn" data-m="co2">CO₂</button>
+    <button class="btn" data-m="bf3">BF₃</button>
+  </div>
+  <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>价层电子对互斥理论（VSEPR）：中心原子价层电子对（成键电子对 + 孤对电子）相互排斥，尽可能远离，从而决定空间构型。2 对 → 直线形（sp，180°）；3 对 → 平面三角形（sp²，120°）；4 对 → 四面体（sp³，109°28′）。孤对电子排斥力比成键电子对大，会把键角压小：CH₄ 109°28′ > NH₃ 107° > H₂O 104.5°。</p></div><div class="explain-item"><h4>操作与观察</h4><p>依次点击 CH₄、NH₃、H₂O、CO₂、BF₃，观察球棍模型旋转时的空间排布；注意 NH₃ 和 H₂O 上青绿色的孤对电子云，以及下方键角、构型与杂化类型的变化。</p></div><div class="explain-item"><h4>结论</h4><p>CH₄：sp³、正四面体、109°28′、非极性；NH₃：sp³、三角锥、107°、极性；H₂O：sp³、V 形、104.5°、极性；CO₂：sp、直线形、180°、非极性；BF₃：sp²、平面三角形、120°、非极性。</p></div><div class="explain-item"><h4>易错点</h4><p>价层电子对数 = σ 键电子对数 + 孤对电子数，双键/三键只按 1 对 σ 键算（CO₂ 中 C 是 2 对，不是 4 对）；杂化类型看价层电子对数而不是看分子构型（H₂O 是 V 形但 O 仍是 sp³）；键有极性 ≠ 分子有极性，要看空间是否对称（CO₂ 有极性键但是非极性分子）；NH₃ 的孤对电子在 N 上，不是“第四个 H”。</p></div></div></details>
+<div class="math-link">🔗 数学连接：<a href="../../数学/初中/几何体表面积探索器.html" target="_blank">几何体表面积探索器</a> — 旋转三维几何体观察空间关系，这里用来建立分子空间构型的直觉</div>
+</main>
+<script>
+// PEDAGOGY V1 动态跃迁: 分子模型持续旋转，可切换 5 种分子观察空间构型
+// PEDAGOGY V2 表征桥接: 球棍模型、孤对电子云、键角与杂化类型同步呈现
+// PEDAGOGY V4 信号聚焦: 青绿半透明=孤对电子，灰杆=共价键，彩色球=原子
+// PEDAGOGY V7 单一认知动作: 空间想象（价层电子对互斥理论）
+// PEDAGOGY V8 概念反馈: 切换分子后即时给出价层电子对数、孤对数与构型结论
+
+const C = {blue:'#2a5c8f', blueL:'#e8f0f8', blueD:'#0c447c', teal:'#0f6e56', tealL:'#e1f5ee', amber:'#854f0b', amberL:'#faeeda', red:'#b84040', ink:'#1a1814', ink2:'#6b6860', ink3:'#a8a69f', border:'#e4e2da', surf:'#fff'};
+function fitCanvas(cvs, h){
+  const r = cvs.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.max(1, Math.round(r.width * dpr));
+  cvs.width = w; cvs.height = Math.round(h * dpr);
+  cvs.style.height = h + 'px';
+  const ctx = cvs.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
+}
+function fx(v, d){ d = (d === undefined) ? 2 : d; return (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+const $ = id => document.getElementById(id);
+function bind(id, fn){ const el = $(id); el.addEventListener('input', () => fn(+el.value)); return el; }
+function btn(id, fn){ const el = $(id); if(el) el.addEventListener('click', () => fn(el)); return el; }
+function setStat(id, text, color){ const el = $(id); if(!el) return; el.textContent = text; if(color) el.style.color = color; }
+function arrow(ctx, x1, y1, x2, y2, color, lw, head){
+  lw = lw || 2; head = head || 8;
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(a - 0.4), y2 - head * Math.sin(a - 0.4));
+  ctx.lineTo(x2 - head * Math.cos(a + 0.4), y2 - head * Math.sin(a + 0.4));
+  ctx.closePath(); ctx.fill();
+}
+function rr(ctx, x, y, w, h, r){
+  if(w <= 0 || h <= 0) return;
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+
+const cvs = $('cvs'), H = 390;
+let ctx, mol = 'ch4', t = 0, last = 0;
+const MOLS = {
+  ch4: {name: 'CH₄', center: 'C', hyb: 'sp³', shape: '正四面体', angle: '109°28′', polar: '非极性分子（正负电荷中心重合）',
+        pairs: '4 对成键电子，0 对孤对电子',
+        atoms: [{e: 'H', d: [1, 1, 1]}, {e: 'H', d: [1, -1, -1]}, {e: 'H', d: [-1, 1, -1]}, {e: 'H', d: [-1, -1, 1]}], lp: [], dbl: false},
+  nh3: {name: 'NH₃', center: 'N', hyb: 'sp³', shape: '三角锥形', angle: '107°', polar: '极性分子（孤对电子使正负电荷中心不重合）',
+        pairs: '3 对成键电子 + 1 对孤对电子',
+        atoms: [{e: 'H', d: [0.94, -0.35, 0]}, {e: 'H', d: [-0.47, -0.35, 0.814]}, {e: 'H', d: [-0.47, -0.35, -0.814]}], lp: [[0, 1, 0]], dbl: false},
+  h2o: {name: 'H₂O', center: 'O', hyb: 'sp³', shape: 'V 形（角形）', angle: '104.5°', polar: '极性分子（孤对电子排斥使键角变小）',
+        pairs: '2 对成键电子 + 2 对孤对电子',
+        atoms: [{e: 'H', d: [-0.79, -0.61, 0]}, {e: 'H', d: [0.79, -0.61, 0]}], lp: [[-0.55, 0.75, 0.35], [0.55, 0.75, -0.35]], dbl: false},
+  co2: {name: 'CO₂', center: 'C', hyb: 'sp', shape: '直线形', angle: '180°', polar: '非极性分子（两个 C=O 极性键对称抵消）',
+        pairs: '2 对成键电子（两个 σ 键 + 两个 π 键），0 对孤对电子',
+        atoms: [{e: 'O', d: [1, 0, 0]}, {e: 'O', d: [-1, 0, 0]}], lp: [], dbl: true},
+  bf3: {name: 'BF₃', center: 'B', hyb: 'sp²', shape: '平面三角形', angle: '120°', polar: '非极性分子（平面内对称分布）',
+        pairs: '3 对成键电子，0 对孤对电子',
+        atoms: [{e: 'F', d: [1, 0, 0]}, {e: 'F', d: [-0.5, 0, 0.866]}, {e: 'F', d: [-0.5, 0, -0.866]}], lp: [], dbl: false}
+};
+const COL = {C: '#3d3a35', H: '#f4f3ee', N: '#2a5c8f', O: '#b84040', B: '#b58a5a', F: '#0f6e56'};
+function draw(){
+  const W = cvs.getBoundingClientRect().width;
+  ctx.clearRect(0, 0, W, H);
+  const m = MOLS[mol], cx = W / 2, cy = 186, S = 130;
+  const a = t * 0.55, b = 0.36;
+  const ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b);
+  function proj(d, len){
+    const x = d[0] * len, y = d[1] * len, z = d[2] * len;
+    const x1 = x * ca - z * sa, z1 = x * sa + z * ca;
+    const y1 = y * cb - z1 * sb, z2 = y * sb + z1 * cb;
+    const p = 1 + z2 * 0.16;
+    return {x: cx + x1 * S * p, y: cy - y1 * S * p, z: z2, p: p};
+  }
+  // 孤对电子云
+  m.lp.forEach(d => {
+    const p = proj(d, 0.95);
+    const rx = 20 * p.p, ry = 28 * p.p;
+    ctx.fillStyle = 'rgba(15,110,86,.16)';
+    ctx.beginPath(); ctx.ellipse(p.x, p.y, rx, ry, Math.atan2(p.y - cy, p.x - cx) + Math.PI / 2, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = 'rgba(15,110,86,.45)'; ctx.lineWidth = 1.2; ctx.stroke();
+    ctx.fillStyle = C.teal;
+    ctx.beginPath(); ctx.arc(p.x - 5 * p.p, p.y, 2.6 * p.p, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(p.x + 5 * p.p, p.y, 2.6 * p.p, 0, Math.PI * 2); ctx.fill();
+  });
+  // 键
+  m.atoms.forEach(at => {
+    const p = proj(at.d, 1);
+    ctx.strokeStyle = '#8a877f'; ctx.lineWidth = 4.5; ctx.lineCap = 'round';
+    if(m.dbl){
+      const dx = p.x - cx, dy = p.y - cy, L = Math.hypot(dx, dy) || 1;
+      const nx = -dy / L * 3.2, ny = dx / L * 3.2;
+      ctx.lineWidth = 3.2;
+      ctx.beginPath(); ctx.moveTo(cx + nx, cy + ny); ctx.lineTo(p.x + nx, p.y + ny); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx - nx, cy - ny); ctx.lineTo(p.x - nx, p.y - ny); ctx.stroke();
+    } else {
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(p.x, p.y); ctx.stroke();
+    }
+  });
+  // 中心原子
+  const rc = 15 * (1 + 0 * 0.16);
+  ctx.fillStyle = COL[m.center]; ctx.beginPath(); ctx.arc(cx, cy, rc, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.font = "bold 13px 'JetBrains Mono',monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(m.center, cx, cy);
+  // 配位原子（按深度排序）
+  const list = m.atoms.map(at => ({at: at, p: proj(at.d, 1)})).sort((u, v) => u.p.z - v.p.z);
+  list.forEach(o => {
+    const r = 12 * o.p.p;
+    ctx.beginPath(); ctx.arc(o.p.x, o.p.y, r, 0, Math.PI * 2);
+    ctx.fillStyle = COL[o.at.e]; ctx.fill();
+    if(o.at.e === 'H'){ ctx.strokeStyle = '#b8b6ae'; ctx.lineWidth = 1.5; ctx.stroke(); }
+    ctx.fillStyle = o.at.e === 'H' ? C.ink : '#fff';
+    ctx.font = "bold 11px 'JetBrains Mono',monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(o.at.e, o.p.x, o.p.y);
+  });
+  // 底部说明
+  ctx.fillStyle = C.ink2; ctx.font = "12px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+  ctx.fillText(m.shape + ' · 键角 ' + m.angle + ' · 中心原子 ' + m.hyb + ' 杂化', cx, H - 10);
+}
+function update(){
+  const m = MOLS[mol];
+  $('molS').textContent = m.name;
+  $('hybS').textContent = m.hyb;
+  $('shapeS').textContent = m.shape;
+  $('angS').textContent = m.angle;
+  $('fb').innerHTML = '<b>' + m.name + '</b>：中心原子 ' + m.center + '，价层电子对：' + m.pairs + '；空间构型 <b>' + m.shape + '</b>，键角 ' + m.angle + '，' + m.hyb + ' 杂化；' + m.polar + '。';
+}
+function loop(ts){
+  const dt = Math.min(0.05, (ts - last) / 1000 || 0); last = ts;
+  t += dt; draw(); requestAnimationFrame(loop);
+}
+document.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => {
+  mol = b.dataset.m;
+  document.querySelectorAll('[data-m]').forEach(x => x.classList.toggle('active', x === b));
+  update();
+}));
+window.addEventListener('resize', () => { ctx = fitCanvas(cvs, H); draw(); });
+ctx = fitCanvas(cvs, H);
+update(); requestAnimationFrame(loop);
+</script>
+</body>
+</html>

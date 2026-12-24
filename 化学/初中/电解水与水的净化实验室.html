@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>电解水与水的净化实验室 · 化学可视化</title>
+  <meta name="grade" content="初中">
+  <meta name="topic" content="自然界的水">
+  <meta name="difficulty" content="中">
+  <meta name="priority" content="A">
+  <meta name="cognitive" content="分解">
+  <meta name="desc" content="通电分解水，观察正负极气体体积比 2:1，认识水的组成">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+
+:root{--bg:#f7f6f2;--surface:#fff;--ink:#1a1814;--ink2:#6b6860;--ink3:#a8a69f;--border:#e4e2da;--blue:#2a5c8f;--blue-light:#e8f0f8;--blue-dark:#0c447c;--teal:#0f6e56;--teal-light:#e1f5ee;--amber:#854f0b;--amber-light:#faeeda;--red:#b84040;--radius:12px;--radius-sm:8px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:'Noto Sans SC',sans-serif;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+header{width:100%;max-width:860px;padding:22px 20px 0;}
+.badge{font-size:12px;color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:4px 12px;display:inline-block;margin-bottom:8px;}
+h1{font-size:22px;font-weight:700;line-height:1.3;}
+.sub{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.6;}
+main{width:100%;max-width:860px;padding:14px 20px 36px;display:flex;flex-direction:column;gap:12px;}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;text-align:center;}
+.stat-lbl{font-size:11px;color:var(--ink2);line-height:1.4;}
+.stat-val{font-size:16px;font-weight:700;font-family:'JetBrains Mono',monospace;line-height:1.5;word-break:break-all;}
+canvas{width:100%;display:block;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);touch-action:none;}
+.controls{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;}
+.ctrl{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.ctrl-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.ctrl-lbl{font-size:13px;color:var(--ink2);}
+.ctrl-val{font-size:15px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--blue);white-space:nowrap;}
+input[type=range]{accent-color:var(--blue);cursor:pointer;width:100%;}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{padding:6px 13px;border:2px solid var(--border);border-radius:20px;font-size:13px;font-family:inherit;cursor:pointer;background:var(--surface);color:var(--ink2);transition:all .18s;white-space:nowrap;}
+.btn:hover{border-color:var(--blue);color:var(--blue);}
+.btn.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.btn.teal.active{background:var(--teal);border-color:var(--teal);}
+.fb{background:var(--teal-light);border-left:4px solid var(--teal);border-radius:var(--radius-sm);padding:11px 14px;font-size:14px;line-height:1.7;color:var(--ink);}
+.fb b{color:var(--teal);}
+.math-link{font-size:12px;color:var(--ink2);line-height:1.7;padding-top:2px;}
+.math-link a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue);}
+.note{font-size:12px;color:var(--ink3);line-height:1.6;}
+.explain{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:11px 14px;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--blue);outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'▸ ';}
+.explain[open] summary::before{content:'▾ ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2);}
+.explain-item b{color:var(--ink);}
+@media(max-width:560px){
+  header{padding:16px 14px 0;}
+  h1{font-size:19px;}
+  main{padding:10px 12px 28px;}
+  .controls{grid-template-columns:1fr;}
+  .stat-row{grid-template-columns:repeat(2,1fr);}
+  .explain-grid{grid-template-columns:1fr;}
+}
+
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="badge">初中 · 化学 · 自然界的水 · 认知动作：分解</div>
+  <h1>电解水与水的净化实验室</h1>
+  <p class="sub">通电后两个电极都冒气泡，为什么负极的气体体积是正极的两倍？</p>
+</header>
+<main>
+
+  <div class="stat-row">
+    <div class="stat"><div class="stat-lbl">通电时间</div><div class="stat-val" id="tS" style="color:var(--blue)">0.0 s</div></div>
+    <div class="stat"><div class="stat-lbl">负极（H₂）体积</div><div class="stat-val" id="hS" style="color:var(--teal)">0.0 mL</div></div>
+    <div class="stat"><div class="stat-lbl">正极（O₂）体积</div><div class="stat-val" id="oS" style="color:var(--amber)">0.0 mL</div></div>
+    <div class="stat"><div class="stat-lbl">体积比 V(H₂):V(O₂)</div><div class="stat-val" id="rS">—</div></div>
+  </div>
+  <canvas id="cvs"></canvas>
+  <div class="controls">
+    <div class="ctrl"><div class="ctrl-head"><span class="ctrl-lbl">电解时间</span><span class="ctrl-val" id="tV">0.0 s</span></div><input type="range" id="tSl" min="0" max="20" step="0.5" value="0"></div>
+    <div class="ctrl" style="justify-content:flex-end"><div class="btn-row"><button class="btn teal" id="playBtn">▶ 通电</button><button class="btn" id="resetBtn">↺ 重置</button></div></div>
+  </div>
+  <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>电解水：2H₂O --通电--> 2H₂↑ + O₂↑。负极产生氢气、正极产生氧气，体积比 V(H₂):V(O₂)=2:1（质量比 1:8）。实验证明水由氢、氧两种元素组成。</p></div><div class="explain-item"><h4>操作与观察</h4><p>点“通电”或拖动电解时间滑杆，观察两极气泡、管内气体体积与 2:1 的体积比读数；也可手动拖到不同时间看比例是否保持。</p></div><div class="explain-item"><h4>结论</h4><p>正氧负氢、氢二氧一：负极气体体积是正极的 2 倍；O₂ 能使带火星木条复燃，H₂ 能燃烧产生淡蓝色火焰；水分解说明水不是一种元素，而是由氢、氧元素组成的化合物。</p></div><div class="explain-item"><h4>易错点</h4><p>水中加少量 Na₂SO₄ 或 NaOH 是为了增强导电性，不是改变生成物；电解水是化学变化（分子改变），而水的蒸发/蒸馏是物理变化；氧气体积偏小可能是因为氧气微溶于水或电极被氧化消耗。</p></div></div></details>
+<div class="math-link">🔗 数学连接：<a href="../../数学/小学/分数条比较器.html" target="_blank">分数条比较器</a> — H₂ 与 O₂ 体积比 2:1，用分数条看“部分与整体”的比例关系</div>
+</main>
+<script>
+// PEDAGOGY V1 动态跃迁: 通电后两极气泡与气体体积连续增长
+// PEDAGOGY V2 表征桥接: 两极气体体积、比例读数与化学方程式同步
+// PEDAGOGY V6 动作-数学一致: 通电时间越长，气体体积按 2:1 成比例增加
+// PEDAGOGY V7 单一认知动作: 分解（水分解为氢气与氧气）
+// PEDAGOGY V8 概念反馈: 揭示“正氧负氢，体积比 1:2；水由氢、氧元素组成”
+
+const C = {blue:'#2a5c8f', blueL:'#e8f0f8', blueD:'#0c447c', teal:'#0f6e56', tealL:'#e1f5ee', amber:'#854f0b', amberL:'#faeeda', red:'#b84040', ink:'#1a1814', ink2:'#6b6860', ink3:'#a8a69f', border:'#e4e2da', surf:'#fff'};
+function fitCanvas(cvs, h){
+  const r = cvs.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.max(1, Math.round(r.width * dpr));
+  cvs.width = w; cvs.height = Math.round(h * dpr);
+  cvs.style.height = h + 'px';
+  const ctx = cvs.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
+}
+function fx(v, d){ d = (d === undefined) ? 2 : d; return (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+const $ = id => document.getElementById(id);
+function bind(id, fn){ const el = $(id); el.addEventListener('input', () => fn(+el.value)); return el; }
+function btn(id, fn){ const el = $(id); if(el) el.addEventListener('click', () => fn(el)); return el; }
+function setStat(id, text, color){ const el = $(id); if(!el) return; el.textContent = text; if(color) el.style.color = color; }
+function arrow(ctx, x1, y1, x2, y2, color, lw, head){
+  lw = lw || 2; head = head || 8;
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(a - 0.4), y2 - head * Math.sin(a - 0.4));
+  ctx.lineTo(x2 - head * Math.cos(a + 0.4), y2 - head * Math.sin(a + 0.4));
+  ctx.closePath(); ctx.fill();
+}
+function rr(ctx, x, y, w, h, r){
+  if(w <= 0 || h <= 0) return;
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+
+const cvs = $('cvs'), H = 360;
+let ctx, t = 0, playing = false, last = 0;
+function draw(){
+  const W = cvs.getBoundingClientRect().width;
+  ctx.clearRect(0, 0, W, H);
+  // 霍夫曼电解器：两根竖直管 + 中间漏斗
+  const cx = W / 2, topY = 46, botY = 300, tubeH = 200, tubeW = 56;
+  const leftX = cx - 120, rightX = cx + 120;
+  // 连通底座
+  ctx.fillStyle = 'rgba(42,92,143,.16)'; rr(ctx, leftX - 20, botY - 34, rightX - leftX + 40, 34, 8); ctx.fill();
+  ctx.strokeStyle = C.ink3; ctx.lineWidth = 2; rr(ctx, leftX - 20, botY - 34, rightX - leftX + 40, 34, 8); ctx.stroke();
+  // 中间漏斗
+  ctx.fillStyle = 'rgba(42,92,143,.12)'; ctx.beginPath(); ctx.moveTo(cx - 26, topY + 20); ctx.lineTo(cx + 26, topY + 20); ctx.lineTo(cx + 8, botY - 34); ctx.lineTo(cx - 8, botY - 34); ctx.closePath(); ctx.fill(); ctx.stroke();
+  // 两根管
+  function tube(x, gasH, color, label, gasName){
+    ctx.fillStyle = '#fff'; ctx.strokeStyle = C.ink3; ctx.lineWidth = 2; rr(ctx, x - tubeW / 2, topY, tubeW, tubeH, 6); ctx.stroke();
+    // 管内水（下部）
+    ctx.fillStyle = 'rgba(42,92,143,.18)'; ctx.fillRect(x - tubeW / 2 + 2, topY + gasH, tubeW - 4, tubeH - gasH - 2);
+    // 气体（上部）
+    ctx.fillStyle = color; ctx.globalAlpha = .35; ctx.fillRect(x - tubeW / 2 + 2, topY + 2, tubeW - 4, Math.max(0, gasH - 2)); ctx.globalAlpha = 1;
+    // 刻度
+    ctx.strokeStyle = C.ink3; ctx.lineWidth = 1; ctx.fillStyle = C.ink3; ctx.font = "9px 'JetBrains Mono',monospace"; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    for(let q = 0; q <= 4; q++){
+      const yy = topY + tubeH * q / 4;
+      ctx.beginPath(); ctx.moveTo(x + tubeW / 2 - 8, yy); ctx.lineTo(x + tubeW / 2, yy); ctx.stroke();
+    }
+    ctx.fillStyle = C.ink; ctx.font = "bold 13px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    ctx.fillText(label, x, topY + tubeH + 14);
+    ctx.fillStyle = C.ink2; ctx.font = "11px 'Noto Sans SC',sans-serif";
+    ctx.fillText(gasName, x, topY + tubeH + 34);
+  }
+  const hGas = Math.min(tubeH - 20, t * 5.5);
+  const oGas = hGas / 2;
+  tube(leftX, hGas, C.teal, '负极（−）', '氢气 H₂');
+  tube(rightX, oGas, C.amber, '正极（+）', '氧气 O₂');
+  // 电极
+  ctx.fillStyle = C.ink3; ctx.fillRect(leftX - 3, botY - 60, 6, 30); ctx.fillRect(rightX - 3, botY - 60, 6, 30);
+  // 气泡动画
+  if(playing || t > 0){
+    const now = performance.now() / 300;
+    for(let i = 0; i < 10; i++){
+      const ph = (now + i * 0.37) % 1;
+      const ly = botY - 30 - ph * hGas, oy = botY - 30 - ph * oGas;
+      ctx.fillStyle = 'rgba(15,110,86,.7)'; ctx.beginPath(); ctx.arc(leftX - 10 + (i % 3) * 10, ly, 2.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(133,79,11,.7)'; ctx.beginPath(); ctx.arc(rightX - 10 + (i % 3) * 10, oy, 2.5, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  // 顶部标题
+  ctx.fillStyle = C.ink2; ctx.font = "12px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  ctx.fillText('电解水装置（水中加少量 Na₂SO₄ 增强导电性）', cx, 16);
+  // 方程式
+  ctx.fillStyle = C.blue; ctx.font = "bold 13px 'JetBrains Mono',monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('2H₂O --通电--> 2H₂↑ + O₂↑', cx, H - 20);
+}
+function update(){
+  const vH = t * 5.5, vO = vH / 2;
+  $('tS').textContent = t.toFixed(1) + ' s';
+  $('hS').textContent = vH.toFixed(1) + ' mL';
+  $('oS').textContent = vO.toFixed(1) + ' mL';
+  $('rS').textContent = t > 0 ? '2 : 1' : '—';
+  $('tV').textContent = t.toFixed(1) + ' s';
+  $('playBtn').textContent = playing ? '⏸ 暂停' : '▶ 通电';
+  $('fb').innerHTML = '电解水：<b>2H₂O --通电--> 2H₂↑ + O₂↑</b>。与电源负极相连的试管产生 <b>H₂</b>，正极产生 <b>O₂</b>，体积比 <b>V(H₂):V(O₂) ≈ 2:1</b>（口诀“正氧负氢，氢二氧一”）。' +
+    ' 氢气在负极燃烧产生淡蓝色火焰，氧气能使带火星木条复燃；该实验证明<b>水由氢、氧两种元素组成</b>。';
+}
+function loop(ts){
+  const dt = Math.min(0.05, (ts - last) / 1000 || 0); last = ts;
+  if(playing){ t = Math.min(20, t + dt * 2); if(t >= 20) playing = false; $('tSl').value = t; update(); }
+  draw();
+  requestAnimationFrame(loop);
+}
+function init(){ ctx = fitCanvas(cvs, H); draw(); update(); requestAnimationFrame(loop); }
+bind('tSl', v => { t = v; playing = false; update(); });
+$('playBtn').addEventListener('click', () => { if(t >= 20) t = 0; playing = !playing; update(); });
+$('resetBtn').addEventListener('click', () => { t = 0; playing = false; $('tSl').value = 0; update(); });
+window.addEventListener('resize', () => { ctx = fitCanvas(cvs, H); draw(); });
+init();
+</script>
+</body>
+</html>

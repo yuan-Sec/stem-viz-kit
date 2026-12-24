@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>电子排布与能级实验室 · 化学可视化</title>
+  <meta name="grade" content="高中">
+  <meta name="topic" content="原子结构与性质">
+  <meta name="difficulty" content="高">
+  <meta name="priority" content="B">
+  <meta name="cognitive" content="累积">
+  <meta name="desc" content="逐级填充电子，观察 1s→2s→2p→3s→3p→4s→3d→4p 能级顺序与轨道表示式，理解构造原理、泡利原理与洪特规则">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+
+:root{--bg:#f7f6f2;--surface:#fff;--ink:#1a1814;--ink2:#6b6860;--ink3:#a8a69f;--border:#e4e2da;--blue:#2a5c8f;--blue-light:#e8f0f8;--blue-dark:#0c447c;--teal:#0f6e56;--teal-light:#e1f5ee;--amber:#854f0b;--amber-light:#faeeda;--red:#b84040;--radius:12px;--radius-sm:8px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:'Noto Sans SC',sans-serif;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+header{width:100%;max-width:860px;padding:22px 20px 0;}
+.badge{font-size:12px;color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:4px 12px;display:inline-block;margin-bottom:8px;}
+h1{font-size:22px;font-weight:700;line-height:1.3;}
+.sub{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.6;}
+main{width:100%;max-width:860px;padding:14px 20px 36px;display:flex;flex-direction:column;gap:12px;}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;text-align:center;}
+.stat-lbl{font-size:11px;color:var(--ink2);line-height:1.4;}
+.stat-val{font-size:16px;font-weight:700;font-family:'JetBrains Mono',monospace;line-height:1.5;word-break:break-all;}
+canvas{width:100%;display:block;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);touch-action:none;}
+.controls{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;}
+.ctrl{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.ctrl-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.ctrl-lbl{font-size:13px;color:var(--ink2);}
+.ctrl-val{font-size:15px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--blue);white-space:nowrap;}
+input[type=range]{accent-color:var(--blue);cursor:pointer;width:100%;}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{padding:6px 13px;border:2px solid var(--border);border-radius:20px;font-size:13px;font-family:inherit;cursor:pointer;background:var(--surface);color:var(--ink2);transition:all .18s;white-space:nowrap;}
+.btn:hover{border-color:var(--blue);color:var(--blue);}
+.btn.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.btn.teal.active{background:var(--teal);border-color:var(--teal);}
+.fb{background:var(--teal-light);border-left:4px solid var(--teal);border-radius:var(--radius-sm);padding:11px 14px;font-size:14px;line-height:1.7;color:var(--ink);}
+.fb b{color:var(--teal);}
+.math-link{font-size:12px;color:var(--ink2);line-height:1.7;padding-top:2px;}
+.math-link a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue);}
+.note{font-size:12px;color:var(--ink3);line-height:1.6;}
+.explain{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:11px 14px;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--blue);outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'▸ ';}
+.explain[open] summary::before{content:'▾ ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2);}
+.explain-item b{color:var(--ink);}
+@media(max-width:560px){
+  header{padding:16px 14px 0;}
+  h1{font-size:19px;}
+  main{padding:10px 12px 28px;}
+  .controls{grid-template-columns:1fr;}
+  .stat-row{grid-template-columns:repeat(2,1fr);}
+  .explain-grid{grid-template-columns:1fr;}
+}
+
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="badge">高中 · 化学 · 原子结构与性质 · 认知动作：累积</div>
+  <h1>电子排布与能级实验室</h1>
+  <p class="sub">一个一个往能级里填电子，看电子怎样按能量最低原理排布到各个轨道</p>
+</header>
+<main>
+
+  <div class="stat-row">
+    <div class="stat"><div class="stat-lbl">原子序数 Z</div><div class="stat-val" id="zStat" style="color:var(--blue)">26</div></div>
+    <div class="stat"><div class="stat-lbl">元素</div><div class="stat-val" id="elStat" style="font-size:15px">铁 Fe</div></div>
+    <div class="stat"><div class="stat-lbl">电子排布式</div><div class="stat-val" id="cfgStat" style="font-size:11px;color:var(--teal)">1s² 2s² 2p⁶ …</div></div>
+    <div class="stat"><div class="stat-lbl">电子层排布</div><div class="stat-val" id="shStat" style="font-size:13px;color:var(--ink)">2, 8, 14, 2</div></div>
+    <div class="stat"><div class="stat-lbl">未成对电子数</div><div class="stat-val" id="uStat" style="color:var(--amber)">4</div></div>
+  </div>
+  <canvas id="cvs"></canvas>
+  <div class="controls">
+    <div class="ctrl" style="grid-column:1/-1">
+      <div class="ctrl-head"><span class="ctrl-lbl">原子序数 Z（1–36）</span><span class="ctrl-val" id="zLbl">26</span></div>
+      <input type="range" id="zSl" min="1" max="36" step="1" value="26">
+    </div>
+    <div class="ctrl" style="grid-column:1/-1">
+      <div class="btn-row">
+        <button class="btn" id="prevBtn">← 减一个电子</button>
+        <button class="btn" id="nextBtn">加一个电子 →</button>
+        <button class="btn" id="playBtn">▶ 逐个填充</button>
+        <button class="btn" id="resetBtn">↺ 重置</button>
+      </div>
+    </div>
+  </div>
+  <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>电子按能量最低原理、泡利不相容原理、洪特规则依次填入能级：1s 2s 2p 3s 3p 4s 3d 4p…；s 能级容纳 2 个电子、p 能级 6 个、d 能级 10 个。</p></div><div class="explain-item"><h4>操作与观察</h4><p>调节原子序数 Z 或点“逐个填充”，看电子排布式、电子层排布与未成对电子数的变化。</p></div><div class="explain-item"><h4>结论</h4><p>存在能级交错：4s 先于 3d 填充；Cr、Cu 有半满/全满特例；最外层电子数决定元素的化学性质。</p></div><div class="explain-item"><h4>易错点</h4><p>电子层排布不是能级排布（如 Fe 电子层为 2,8,14,2）；3d 与 4s 的填充顺序容易写反。</p></div></div></details>
+<div class="math-link">🔗 数学连接：<a href="../../数学/高中/数列求和堆叠图工具.html" target="_blank">数列求和堆叠图</a> — 电子逐个填入能级，像数列逐项累加堆叠成总数</div>
+</main>
+<script>
+// PEDAGOGY V1 动态跃迁: 电子逐个填充的过程动态可见，静态排布式难以展示顺序
+// PEDAGOGY V2 表征桥接: 能级轨道图、电子层示意图、排布式、未成对电子数同步更新
+// PEDAGOGY V5 操作先于符号: 先逐个填充看顺序，再由反馈归纳三条规则
+// PEDAGOGY V7 单一认知动作: 累积（电子按能级顺序逐个累积填充）
+// PEDAGOGY V8 概念反馈: 揭示"构造原理、泡利原理、洪特规则"
+
+const C = {blue:'#2a5c8f', blueL:'#e8f0f8', blueD:'#0c447c', teal:'#0f6e56', tealL:'#e1f5ee', amber:'#854f0b', amberL:'#faeeda', red:'#b84040', ink:'#1a1814', ink2:'#6b6860', ink3:'#a8a69f', border:'#e4e2da', surf:'#fff'};
+function fitCanvas(cvs, h){
+  const r = cvs.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.max(1, Math.round(r.width * dpr));
+  cvs.width = w; cvs.height = Math.round(h * dpr);
+  cvs.style.height = h + 'px';
+  const ctx = cvs.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
+}
+function fx(v, d){ d = (d === undefined) ? 2 : d; return (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+const $ = id => document.getElementById(id);
+function bind(id, fn){ const el = $(id); el.addEventListener('input', () => fn(+el.value)); return el; }
+function btn(id, fn){ const el = $(id); if(el) el.addEventListener('click', () => fn(el)); return el; }
+function setStat(id, text, color){ const el = $(id); if(!el) return; el.textContent = text; if(color) el.style.color = color; }
+function arrow(ctx, x1, y1, x2, y2, color, lw, head){
+  lw = lw || 2; head = head || 8;
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(a - 0.4), y2 - head * Math.sin(a - 0.4));
+  ctx.lineTo(x2 - head * Math.cos(a + 0.4), y2 - head * Math.sin(a + 0.4));
+  ctx.closePath(); ctx.fill();
+}
+function rr(ctx, x, y, w, h, r){
+  if(w <= 0 || h <= 0) return;
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+
+const cvs = document.getElementById('cvs');
+const H = 460;
+let ctx;
+const zSl = document.getElementById('zSl');
+const playBtn = document.getElementById('playBtn');
+const NAMES = ['', '氢', '氦', '锂', '铍', '硼', '碳', '氮', '氧', '氟', '氖', '钠', '镁', '铝', '硅', '磷', '硫', '氯', '氩', '钾', '钙', '钪', '钛', '钒', '铬', '锰', '铁', '钴', '镍', '铜', '锌', '镓', '锗', '砷', '硒', '溴', '氪'];
+const SYMS = ['', 'H', 'He', 'Li', 'Be', 'B', 'C', 'N', 'O', 'F', 'Ne', 'Na', 'Mg', 'Al', 'Si', 'P', 'S', 'Cl', 'Ar', 'K', 'Ca', 'Sc', 'Ti', 'V', 'Cr', 'Mn', 'Fe', 'Co', 'Ni', 'Cu', 'Zn', 'Ga', 'Ge', 'As', 'Se', 'Br', 'Kr'];
+const ORDER = [
+  {name:'1s', cap:2}, {name:'2s', cap:2}, {name:'2p', cap:6}, {name:'3s', cap:2},
+  {name:'3p', cap:6}, {name:'4s', cap:2}, {name:'3d', cap:10}, {name:'4p', cap:6}
+];
+const LADDER = ['4p', '3d', '4s', '3p', '3s', '2p', '2s', '1s'];
+const SUP = {1:'¹', 2:'²', 3:'³', 4:'⁴', 5:'⁵', 6:'⁶', 10:'¹⁰'};
+let timer = null;
+
+function configOf(Z){
+  let left = Z;
+  const map = {};
+  ORDER.forEach(o => {
+    const take = Math.min(left, o.cap);
+    left -= take;
+    const orbitals = o.cap / 2;
+    const arr = new Array(orbitals).fill(0);
+    const single = Math.min(take, orbitals);
+    for(let i = 0; i < single; i++) arr[i] = 1;
+    let rest = take - single;
+    for(let i = 0; rest > 0; i++){ arr[i] = 2; rest--; }
+    map[o.name] = arr;
+  });
+  // 特例：Cr、Cu 的半充满/全充满更稳定
+  if(Z === 24){ map['4s'] = [1]; map['3d'] = [1, 1, 1, 1, 1]; }
+  if(Z === 29){ map['4s'] = [1]; map['3d'] = [2, 2, 2, 2, 2]; }
+  return map;
+}
+function cfgString(map){
+  const order = ['1s', '2s', '2p', '3s', '3p', '3d', '4s', '4p'];
+  return order.map(name => {
+    const e = map[name].reduce((a, b) => a + b, 0);
+    return e ? name + SUP[e] : '';
+  }).filter(Boolean).join(' ');
+}
+function shellsOf(map){
+  const sh = [0, 0, 0, 0];
+  Object.keys(map).forEach(name => {
+    const n = +name[0];
+    sh[n - 1] += map[name].reduce((a, b) => a + b, 0);
+  });
+  while(sh.length && sh[sh.length - 1] === 0) sh.pop();
+  return sh;
+}
+
+function draw(){
+  const W = cvs.getBoundingClientRect().width;
+  ctx.clearRect(0, 0, W, H);
+  const Z = +zSl.value;
+  const map = configOf(Z);
+  const shells = shellsOf(map);
+  const unpaired = Object.keys(map).reduce((s, k) => s + map[k].filter(v => v === 1).length, 0);
+
+  // ── 能级图（左） ──
+  const lx = 16, boxW = 13, boxH = 22, gap = 4;
+  const topY = 62, rowH = 46;
+  ctx.fillStyle = C.ink; ctx.font = "bold 12px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+  ctx.fillText('能级轨道（能量由低到高）', lx, 18);
+  LADDER.forEach((name, idx) => {
+    const y = topY + idx * rowH;
+    const arr = map[name] || [];
+    ctx.fillStyle = C.ink2; ctx.font = "bold 11px 'JetBrains Mono',monospace"; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText(name, lx, y + boxH / 2);
+    const startX = lx + 34;
+    arr.forEach((v, oi) => {
+      const bx = startX + oi * (boxW + gap);
+      ctx.fillStyle = C.surface; ctx.strokeStyle = C.ink3; ctx.lineWidth = 1.2;
+      ctx.strokeRect(bx, y, boxW, boxH);
+      if(v >= 1){
+        ctx.fillStyle = C.blue; ctx.font = "bold 11px 'JetBrains Mono',monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(v === 1 ? '↑' : '↑↓', bx + boxW / 2, y + boxH / 2);
+      }
+    });
+  });
+
+  // ── 电子层图（右） ──
+  const cx = W * 0.79, cy = 214;
+  const baseR = Math.min(22, W * 0.055);
+  const stepR = baseR * 0.9;
+  shells.forEach((cnt, si) => {
+    const R = baseR + si * stepR;
+    ctx.strokeStyle = C.border; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+    for(let i = 0; i < cnt; i++){
+      const ang = (i / cnt) * Math.PI * 2 - Math.PI / 2 + si * 0.3;
+      const ex = cx + R * Math.cos(ang), ey = cy + R * Math.sin(ang);
+      ctx.fillStyle = C.teal;
+      ctx.beginPath(); ctx.arc(ex, ey, Math.max(2.2, baseR * 0.1), 0, Math.PI * 2); ctx.fill();
+    }
+  });
+  ctx.fillStyle = C.blue;
+  ctx.beginPath(); ctx.arc(cx, cy, 15, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.font = "bold 11px 'JetBrains Mono',monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('+' + Z, cx, cy);
+  ctx.fillStyle = C.ink2; ctx.font = "11px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  ctx.fillText('电子层示意', cx, cy + baseR + (shells.length - 1) * stepR + 16);
+  ctx.fillStyle = C.ink; ctx.font = "bold 22px 'JetBrains Mono',monospace"; ctx.textAlign = 'right'; ctx.textBaseline = 'top';
+  ctx.fillText(SYMS[Z], W - 16, 16);
+  ctx.fillStyle = C.ink2; ctx.font = "12px 'Noto Sans SC',sans-serif";
+  ctx.fillText(NAMES[Z], W - 16, 44);
+
+  // 面板
+  document.getElementById('zStat').textContent = Z;
+  document.getElementById('elStat').textContent = NAMES[Z] + ' ' + SYMS[Z];
+  document.getElementById('cfgStat').textContent = cfgString(map);
+  document.getElementById('shStat').textContent = shells.join(', ');
+  document.getElementById('uStat').textContent = unpaired;
+  document.getElementById('zLbl').textContent = Z;
+
+  let special = '';
+  if(Z === 24) special = ' 注意：Cr 的 3d 轨道半充满（3d⁵4s¹）更稳定，是构造原理的特例。';
+  if(Z === 29) special = ' 注意：Cu 的 3d 轨道全充满（3d¹⁰4s¹）更稳定，是构造原理的特例。';
+  document.getElementById('fb').innerHTML =
+    `Z = ${Z}（${NAMES[Z]} ${SYMS[Z]}）：电子排布式 <b>${cfgString(map)}</b>，电子层排布 ${shells.join(', ')}，未成对电子 ${unpaired} 个。电子总是先占据能量最低的轨道（<b>构造原理</b>，填充顺序 1s→2s→2p→3s→3p→4s→3d→4p）；每个轨道最多容纳 2 个自旋相反的电子（<b>泡利原理</b>）；能量相同的轨道先各占一个、自旋平行（<b>洪特规则</b>）。${special}`;
+}
+
+function stopPlay(){
+  if(timer){ clearInterval(timer); timer = null; }
+  playBtn.textContent = '▶ 逐个填充';
+}
+playBtn.addEventListener('click', () => {
+  if(timer){ stopPlay(); return; }
+  zSl.value = '1'; draw();
+  playBtn.textContent = '⏸ 填充中…';
+  timer = setInterval(() => {
+    let z = +zSl.value;
+    if(z >= 36){ stopPlay(); return; }
+    zSl.value = String(z + 1); draw();
+  }, 110);
+});
+document.getElementById('prevBtn').addEventListener('click', () => { stopPlay(); zSl.value = String(Math.max(1, +zSl.value - 1)); draw(); });
+document.getElementById('nextBtn').addEventListener('click', () => { stopPlay(); zSl.value = String(Math.min(36, +zSl.value + 1)); draw(); });
+zSl.addEventListener('input', () => { stopPlay(); draw(); });
+document.getElementById('resetBtn').addEventListener('click', () => { stopPlay(); zSl.value = '26'; draw(); });
+
+function setup(){ ctx = fitCanvas(cvs, H); draw(); }
+window.addEventListener('resize', setup);
+setup();
+
+</script>
+</body>
+</html>

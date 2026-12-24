@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>金属活动性顺序实验室 · 化学可视化</title>
+  <meta name="grade" content="初中">
+  <meta name="topic" content="金属活动性顺序">
+  <meta name="difficulty" content="中">
+  <meta name="priority" content="A">
+  <meta name="cognitive" content="比较">
+  <meta name="desc" content="选择金属与溶液，观察能否发生置换反应，比较金属活动性强弱并验证金属活动性顺序">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+
+:root{--bg:#f7f6f2;--surface:#fff;--ink:#1a1814;--ink2:#6b6860;--ink3:#a8a69f;--border:#e4e2da;--blue:#2a5c8f;--blue-light:#e8f0f8;--blue-dark:#0c447c;--teal:#0f6e56;--teal-light:#e1f5ee;--amber:#854f0b;--amber-light:#faeeda;--red:#b84040;--radius:12px;--radius-sm:8px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:'Noto Sans SC',sans-serif;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+header{width:100%;max-width:860px;padding:22px 20px 0;}
+.badge{font-size:12px;color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:4px 12px;display:inline-block;margin-bottom:8px;}
+h1{font-size:22px;font-weight:700;line-height:1.3;}
+.sub{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.6;}
+main{width:100%;max-width:860px;padding:14px 20px 36px;display:flex;flex-direction:column;gap:12px;}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;text-align:center;}
+.stat-lbl{font-size:11px;color:var(--ink2);line-height:1.4;}
+.stat-val{font-size:16px;font-weight:700;font-family:'JetBrains Mono',monospace;line-height:1.5;word-break:break-all;}
+canvas{width:100%;display:block;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);touch-action:none;}
+.controls{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;}
+.ctrl{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.ctrl-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.ctrl-lbl{font-size:13px;color:var(--ink2);}
+.ctrl-val{font-size:15px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--blue);white-space:nowrap;}
+input[type=range]{accent-color:var(--blue);cursor:pointer;width:100%;}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{padding:6px 13px;border:2px solid var(--border);border-radius:20px;font-size:13px;font-family:inherit;cursor:pointer;background:var(--surface);color:var(--ink2);transition:all .18s;white-space:nowrap;}
+.btn:hover{border-color:var(--blue);color:var(--blue);}
+.btn.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.btn.teal.active{background:var(--teal);border-color:var(--teal);}
+.fb{background:var(--teal-light);border-left:4px solid var(--teal);border-radius:var(--radius-sm);padding:11px 14px;font-size:14px;line-height:1.7;color:var(--ink);}
+.fb b{color:var(--teal);}
+.math-link{font-size:12px;color:var(--ink2);line-height:1.7;padding-top:2px;}
+.math-link a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue);}
+.note{font-size:12px;color:var(--ink3);line-height:1.6;}
+.explain{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:11px 14px;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--blue);outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'▸ ';}
+.explain[open] summary::before{content:'▾ ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2);}
+.explain-item b{color:var(--ink);}
+@media(max-width:560px){
+  header{padding:16px 14px 0;}
+  h1{font-size:19px;}
+  main{padding:10px 12px 28px;}
+  .controls{grid-template-columns:1fr;}
+  .stat-row{grid-template-columns:repeat(2,1fr);}
+  .explain-grid{grid-template-columns:1fr;}
+}
+
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="badge">初中 · 化学 · 金属活动性顺序 · 认知动作：比较</div>
+  <h1>金属活动性顺序实验室</h1>
+  <p class="sub">把不同金属放进不同溶液里，看谁会把谁置换出来、谁又能冒出气泡</p>
+</header>
+<main>
+
+  <div class="stat-row">
+    <div class="stat"><div class="stat-lbl">金属</div><div class="stat-val" id="mStat" style="color:var(--blue)">镁 Mg</div></div>
+    <div class="stat"><div class="stat-lbl">溶液</div><div class="stat-val" id="sStat" style="font-size:14px">稀盐酸</div></div>
+    <div class="stat"><div class="stat-lbl">是否反应</div><div class="stat-val" id="rStat" style="color:var(--teal)">反应</div></div>
+    <div class="stat"><div class="stat-lbl">活动性比较</div><div class="stat-val" id="cStat" style="font-size:13px">Mg &gt; H</div></div>
+  </div>
+  <canvas id="cvs"></canvas>
+  <div class="controls">
+    <div class="ctrl" style="grid-column:1/-1">
+      <div class="btn-row">
+        <span class="note" style="margin-right:2px">金属：</span>
+        <button class="btn active" data-metal="Mg">镁 Mg</button>
+        <button class="btn" data-metal="Zn">锌 Zn</button>
+        <button class="btn" data-metal="Fe">铁 Fe</button>
+        <button class="btn" data-metal="Cu">铜 Cu</button>
+        <button class="btn" data-metal="Ag">银 Ag</button>
+      </div>
+    </div>
+    <div class="ctrl" style="grid-column:1/-1">
+      <div class="btn-row">
+        <span class="note" style="margin-right:2px">溶液：</span>
+        <button class="btn active" data-sol="HCl">稀盐酸</button>
+        <button class="btn" data-sol="CuSO4">CuSO₄ 溶液</button>
+        <button class="btn" data-sol="AgNO3">AgNO₃ 溶液</button>
+        <button class="btn" id="resetBtn">↺ 重置</button>
+      </div>
+    </div>
+  </div>
+  <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>金属活动性顺序：K Ca Na Mg Al Zn Fe Sn Pb (H) Cu Hg Ag Pt Au；活动性强的金属能把活动性弱的金属从其盐溶液中置换出来，排在 H 前的金属能与稀酸反应放出 H₂。</p></div><div class="explain-item"><h4>操作与观察</h4><p>选择金属与溶液，观察是否反应、有什么现象，并比较活动性强弱。</p></div><div class="explain-item"><h4>结论</h4><p>活动性 Mg>Zn>Fe>Cu>Ag；Fe 能置换 Cu²⁺、Cu 不能置换 Fe²⁺；Mg、Zn、Fe 与稀盐酸反应生成 H₂。</p></div><div class="explain-item"><h4>易错点</h4><p>Cu 与稀盐酸不反应；Fe 与酸反应生成 Fe²⁺ 而不是 Fe³⁺；铁锈主要成分是 Fe₂O₃。</p></div></div></details>
+<div class="math-link">🔗 数学连接：<a href="../../数学/初中/不等式数轴工具.html" target="_blank">不等式数轴工具</a> — 金属活动性顺序就是按活动性大小排成的一条有序数轴</div>
+</main>
+<script>
+// PEDAGOGY V1 动态跃迁: 更换金属/溶液→反应现象与结论即时变化
+// PEDAGOGY V2 表征桥接: 试管现象、活动性顺序表高亮、结论文字同步更新
+// PEDAGOGY V5 操作先于符号: 先观察现象，再由反馈归纳活动性顺序
+// PEDAGOGY V7 单一认知动作: 比较（比较不同金属的活动性强弱）
+// PEDAGOGY V8 概念反馈: 揭示"排在氢前的金属能置换出酸中的氢，活动性强的置换活动性弱的"
+
+const C = {blue:'#2a5c8f', blueL:'#e8f0f8', blueD:'#0c447c', teal:'#0f6e56', tealL:'#e1f5ee', amber:'#854f0b', amberL:'#faeeda', red:'#b84040', ink:'#1a1814', ink2:'#6b6860', ink3:'#a8a69f', border:'#e4e2da', surf:'#fff'};
+function fitCanvas(cvs, h){
+  const r = cvs.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.max(1, Math.round(r.width * dpr));
+  cvs.width = w; cvs.height = Math.round(h * dpr);
+  cvs.style.height = h + 'px';
+  const ctx = cvs.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
+}
+function fx(v, d){ d = (d === undefined) ? 2 : d; return (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+const $ = id => document.getElementById(id);
+function bind(id, fn){ const el = $(id); el.addEventListener('input', () => fn(+el.value)); return el; }
+function btn(id, fn){ const el = $(id); if(el) el.addEventListener('click', () => fn(el)); return el; }
+function setStat(id, text, color){ const el = $(id); if(!el) return; el.textContent = text; if(color) el.style.color = color; }
+function arrow(ctx, x1, y1, x2, y2, color, lw, head){
+  lw = lw || 2; head = head || 8;
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(a - 0.4), y2 - head * Math.sin(a - 0.4));
+  ctx.lineTo(x2 - head * Math.cos(a + 0.4), y2 - head * Math.sin(a + 0.4));
+  ctx.closePath(); ctx.fill();
+}
+function rr(ctx, x, y, w, h, r){
+  if(w <= 0 || h <= 0) return;
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+
+const cvs = document.getElementById('cvs');
+const H = 420;
+let ctx;
+const SERIES = ['K','Ca','Na','Mg','Al','Zn','Fe','Sn','Pb','(H)','Cu','Hg','Ag','Pt','Au'];
+const META = {
+  Mg: {name:'镁 Mg', rank:3, color:'#9aa3ad'},
+  Zn: {name:'锌 Zn', rank:5, color:'#9aa3ad'},
+  Fe: {name:'铁 Fe', rank:6, color:'#8a8f98'},
+  Cu: {name:'铜 Cu', rank:10, color:'#b06a3b'},
+  Ag: {name:'银 Ag', rank:12, color:'#c9ccd1'}
+};
+const SOLS = {
+  HCl:   {name:'稀盐酸', target:'H', targetRank:9, color:'rgba(42,92,143,0.08)', eq:{Mg:'Mg + 2HCl → MgCl₂ + H₂↑', Zn:'Zn + 2HCl → ZnCl₂ + H₂↑', Fe:'Fe + 2HCl → FeCl₂ + H₂↑'}},
+  CuSO4: {name:'CuSO₄ 溶液', target:'Cu', targetRank:10, color:'rgba(42,92,143,0.38)', eq:{Mg:'Mg + CuSO₄ → MgSO₄ + Cu', Zn:'Zn + CuSO₄ → ZnSO₄ + Cu', Fe:'Fe + CuSO₄ → FeSO₄ + Cu'}},
+  AgNO3: {name:'AgNO₃ 溶液', target:'Ag', targetRank:12, color:'rgba(107,104,96,0.10)', eq:{Mg:'Mg + 2AgNO₃ → Mg(NO₃)₂ + 2Ag', Zn:'Zn + 2AgNO₃ → Zn(NO₃)₂ + 2Ag', Fe:'Fe + 2AgNO₃ → Fe(NO₃)₂ + 2Ag', Cu:'Cu + 2AgNO₃ → Cu(NO₃)₂ + 2Ag'}}
+};
+let metal = 'Mg', sol = 'HCl', progress = 0, time = 0, lastTs = 0, raf = null, lastW = 0;
+
+function reacts(){ return META[metal].rank < SOLS[sol].targetRank; }
+
+function draw(){
+  const W = cvs.getBoundingClientRect().width;
+  ctx.clearRect(0, 0, W, H);
+  const m = META[metal], s = SOLS[sol];
+  const ok = reacts();
+
+  // 烧杯
+  const bx0 = W * 0.12, bx1 = W * 0.50, bTop = 84, bBot = 330;
+  const surf = 138;
+  let liq = s.color;
+  if(ok && sol === 'CuSO4'){
+    const a = 0.38 * (1 - progress * 0.92);
+    if(metal === 'Fe') liq = `rgba(15,110,86,${0.10 + progress * 0.16})`;
+    else liq = `rgba(42,92,143,${a})`;
+  }
+  if(ok && sol === 'AgNO3'){
+    liq = `rgba(42,92,143,${0.05 + progress * 0.10})`;
+  }
+  ctx.fillStyle = liq;
+  ctx.fillRect(bx0 + 4, surf, bx1 - bx0 - 8, bBot - surf - 4);
+  ctx.strokeStyle = C.blue; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(bx0 + 4, surf); ctx.lineTo(bx1 - 4, surf); ctx.stroke();
+  ctx.strokeStyle = C.ink2; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.moveTo(bx0, bTop); ctx.lineTo(bx0, bBot); ctx.lineTo(bx1, bBot); ctx.lineTo(bx1, bTop); ctx.stroke();
+
+  // 金属片
+  const px = W * 0.31, pw = 26, pTop = 62, pBot = 268;
+  ctx.fillStyle = m.color;
+  rr(ctx, px - pw / 2, pTop, pw, pBot - pTop, 4); ctx.fill();
+  ctx.strokeStyle = 'rgba(0,0,0,0.15)'; ctx.lineWidth = 1; ctx.stroke();
+  ctx.fillStyle = C.ink; ctx.font = "bold 12px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+  ctx.fillText(m.name, px, pTop - 6);
+
+  // 现象
+  if(ok && sol === 'HCl'){
+    // 气泡
+    for(let i = 0; i < 18; i++){
+      const ph = (time * (0.6 + (i % 5) * 0.12) + i * 0.37) % 1;
+      const side = i % 2 === 0 ? -1 : 1;
+      const bxp = px + side * (pw / 2 + 4 + (i * 7) % 16);
+      const byp = pBot - 10 - ph * (pBot - surf - 20);
+      ctx.strokeStyle = 'rgba(42,92,143,0.55)'; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.arc(bxp, byp, 2 + (i % 3), 0, Math.PI * 2); ctx.stroke();
+    }
+  }
+  if(ok && (sol === 'CuSO4' || sol === 'AgNO3')){
+    const n = Math.floor(progress * 26);
+    const depColor = sol === 'CuSO4' ? '#b06a3b' : '#9aa3ad';
+    for(let i = 0; i < n; i++){
+      const side = i % 2 === 0 ? -1 : 1;
+      const dx = px + side * (pw / 2 + 2 + (i % 3) * 4);
+      const dy = surf + 16 + ((i * 29) % 100) / 100 * (pBot - surf - 30);
+      ctx.fillStyle = depColor;
+      ctx.beginPath(); ctx.arc(dx, dy, 3.2, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  if(!ok){
+    ctx.fillStyle = C.ink3; ctx.font = "12px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('无明显现象', px, (surf + bBot) / 2);
+  }
+
+  // 活动性顺序表
+  const tx = W * 0.57, ty0 = 76, lh = Math.min(19, (H - 110) / SERIES.length);
+  ctx.fillStyle = C.ink; ctx.font = "bold 12px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+  ctx.fillText('金属活动性顺序（由强到弱）', tx, 44);
+  SERIES.forEach((el, i) => {
+    const yy = ty0 + i * lh;
+    const isSel = el === metal;
+    const isH = el === '(H)';
+    if(isSel){
+      ctx.fillStyle = C.blue;
+      rr(ctx, tx - 6, yy - 2, 116, lh - 1, 5); ctx.fill();
+    } else if(isH){
+      ctx.fillStyle = C.amberL;
+      rr(ctx, tx - 6, yy - 2, 116, lh - 1, 5); ctx.fill();
+    }
+    ctx.fillStyle = isSel ? '#fff' : isH ? C.amber : C.ink2;
+    ctx.font = (isSel ? "bold " : "") + "12px 'JetBrains Mono',monospace";
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText(el, tx + 4, yy + lh / 2 - 2);
+  });
+
+  // 面板
+  const targetName = s.target === 'H' ? 'H' : s.target;
+  document.getElementById('mStat').textContent = m.name;
+  document.getElementById('sStat').textContent = s.name;
+  document.getElementById('rStat').textContent = ok ? '反应' : '不反应';
+  document.getElementById('rStat').style.color = ok ? C.teal : C.ink3;
+  document.getElementById('cStat').textContent = ok ? (metal + ' > ' + targetName) : (metal + ' < ' + targetName);
+
+  let fb;
+  if(ok){
+    fb = `${m.name} 排在 ${targetName} 前面，活动性更强，能发生置换反应：<b>${s.eq[metal]}</b>。`;
+    if(sol === 'HCl') fb += ' 现象：金属表面产生大量气泡（H₂），金属逐渐溶解。排在氢前面的金属能置换出酸中的氢。';
+    else if(sol === 'CuSO4') fb += ' 现象：金属表面析出红色固体（Cu），蓝色溶液逐渐变浅' + (metal === 'Fe' ? '并变为浅绿色（Fe²⁺）' : '') + '。';
+    else fb += ' 现象：金属表面析出银白色固体（Ag），溶液颜色变浅。';
+  } else {
+    fb = `${m.name} 排在 ${targetName} 后面，活动性较弱，<b>不能</b>把 ${targetName} 从${sol === 'HCl' ? '酸' : '盐溶液'}中置换出来，没有明显现象。`;
+  }
+  fb += ' 规律：金属活动性顺序 K Ca Na Mg Al Zn Fe Sn Pb (H) Cu Hg Ag Pt Au——排在氢前的金属能置换出酸中的氢，活动性强的金属能把活动性弱的金属从其盐溶液中置换出来。';
+  document.getElementById('fb').innerHTML = fb;
+}
+
+function loop(ts){
+  if(!lastTs) lastTs = ts;
+  const dt = Math.min(0.05, (ts - lastTs) / 1000);
+  lastTs = ts;
+  time += dt;
+  if(reacts() && progress < 1) progress = Math.min(1, progress + dt * 0.35);
+  const W = cvs.getBoundingClientRect().width;
+  if(Math.abs(W - lastW) > 1){ lastW = W; ctx = fitCanvas(cvs, H); }
+  draw();
+  raf = requestAnimationFrame(loop);
+}
+
+document.querySelectorAll('.btn[data-metal]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.btn[data-metal]').forEach(x => x.classList.remove('active'));
+  b.classList.add('active'); metal = b.dataset.metal; progress = 0;
+}));
+document.querySelectorAll('.btn[data-sol]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.btn[data-sol]').forEach(x => x.classList.remove('active'));
+  b.classList.add('active'); sol = b.dataset.sol; progress = 0;
+}));
+document.getElementById('resetBtn').addEventListener('click', () => {
+  metal = 'Mg'; sol = 'HCl'; progress = 0;
+  document.querySelectorAll('.btn[data-metal]').forEach(x => x.classList.toggle('active', x.dataset.metal === 'Mg'));
+  document.querySelectorAll('.btn[data-sol]').forEach(x => x.classList.toggle('active', x.dataset.sol === 'HCl'));
+});
+
+function setup(){ lastW = cvs.getBoundingClientRect().width; ctx = fitCanvas(cvs, H); }
+window.addEventListener('resize', setup);
+setup();
+raf = requestAnimationFrame(loop);
+
+</script>
+</body>
+</html>

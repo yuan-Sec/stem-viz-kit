@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>化学反应速率实验室 · 化学可视化</title>
+  <meta name="grade" content="高中">
+  <meta name="topic" content="化学反应速率">
+  <meta name="difficulty" content="中">
+  <meta name="priority" content="A">
+  <meta name="cognitive" content="比较">
+  <meta name="desc" content="调节过氧化氢浓度、温度与催化剂，观察气泡快慢与 V-t 曲线，理解浓度、温度、催化剂对速率的影响">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+
+:root{--bg:#f7f6f2;--surface:#fff;--ink:#1a1814;--ink2:#6b6860;--ink3:#a8a69f;--border:#e4e2da;--blue:#2a5c8f;--blue-light:#e8f0f8;--blue-dark:#0c447c;--teal:#0f6e56;--teal-light:#e1f5ee;--amber:#854f0b;--amber-light:#faeeda;--red:#b84040;--radius:12px;--radius-sm:8px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:'Noto Sans SC',sans-serif;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+header{width:100%;max-width:860px;padding:22px 20px 0;}
+.badge{font-size:12px;color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:4px 12px;display:inline-block;margin-bottom:8px;}
+h1{font-size:22px;font-weight:700;line-height:1.3;}
+.sub{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.6;}
+main{width:100%;max-width:860px;padding:14px 20px 36px;display:flex;flex-direction:column;gap:12px;}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;text-align:center;}
+.stat-lbl{font-size:11px;color:var(--ink2);line-height:1.4;}
+.stat-val{font-size:16px;font-weight:700;font-family:'JetBrains Mono',monospace;line-height:1.5;word-break:break-all;}
+canvas{width:100%;display:block;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);touch-action:none;}
+.controls{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;}
+.ctrl{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.ctrl-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.ctrl-lbl{font-size:13px;color:var(--ink2);}
+.ctrl-val{font-size:15px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--blue);white-space:nowrap;}
+input[type=range]{accent-color:var(--blue);cursor:pointer;width:100%;}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{padding:6px 13px;border:2px solid var(--border);border-radius:20px;font-size:13px;font-family:inherit;cursor:pointer;background:var(--surface);color:var(--ink2);transition:all .18s;white-space:nowrap;}
+.btn:hover{border-color:var(--blue);color:var(--blue);}
+.btn.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.btn.teal.active{background:var(--teal);border-color:var(--teal);}
+.fb{background:var(--teal-light);border-left:4px solid var(--teal);border-radius:var(--radius-sm);padding:11px 14px;font-size:14px;line-height:1.7;color:var(--ink);}
+.fb b{color:var(--teal);}
+.math-link{font-size:12px;color:var(--ink2);line-height:1.7;padding-top:2px;}
+.math-link a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue);}
+.note{font-size:12px;color:var(--ink3);line-height:1.6;}
+.explain{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:11px 14px;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--blue);outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'▸ ';}
+.explain[open] summary::before{content:'▾ ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2);}
+.explain-item b{color:var(--ink);}
+@media(max-width:560px){
+  header{padding:16px 14px 0;}
+  h1{font-size:19px;}
+  main{padding:10px 12px 28px;}
+  .controls{grid-template-columns:1fr;}
+  .stat-row{grid-template-columns:repeat(2,1fr);}
+  .explain-grid{grid-template-columns:1fr;}
+}
+
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="badge">高中 · 化学 · 化学反应速率 · 认知动作：比较</div>
+  <h1>化学反应速率实验室</h1>
+  <p class="sub">改变浓度、温度和催化剂，看气泡冒得快不快、收集到的氧气曲线怎样变化</p>
+</header>
+<main>
+
+  <div class="stat-row">
+    <div class="stat"><div class="stat-lbl">H₂O₂ 浓度 c</div><div class="stat-val" id="cStat" style="color:var(--blue)">1.0 mol/L</div></div>
+    <div class="stat"><div class="stat-lbl">温度 T</div><div class="stat-val" id="tStat" style="color:var(--ink)">25 °C</div></div>
+    <div class="stat"><div class="stat-lbl">催化剂</div><div class="stat-val" id="catStat" style="font-size:15px;color:var(--ink2)">无</div></div>
+    <div class="stat"><div class="stat-lbl">速率倍数</div><div class="stat-val" id="multStat" style="color:var(--amber)">1.0×</div></div>
+    <div class="stat"><div class="stat-lbl">已收集 O₂</div><div class="stat-val" id="vStat" style="color:var(--teal)">0.0 mL</div></div>
+  </div>
+  <canvas id="cvs"></canvas>
+  <div class="controls">
+    <div class="ctrl">
+      <div class="ctrl-head"><span class="ctrl-lbl">H₂O₂ 浓度 c</span><span class="ctrl-val" id="cLbl">1.0 mol/L</span></div>
+      <input type="range" id="cSl" min="0.5" max="2" step="0.1" value="1">
+    </div>
+    <div class="ctrl">
+      <div class="ctrl-head"><span class="ctrl-lbl">温度 T</span><span class="ctrl-val" id="tLbl">25 °C</span></div>
+      <input type="range" id="tSl" min="20" max="60" step="1" value="25">
+    </div>
+    <div class="ctrl" style="grid-column:1/-1">
+      <div class="btn-row">
+        <button class="btn" id="catBtn">加入 MnO₂ 催化剂</button>
+        <button class="btn" id="playBtn">⏸ 暂停</button>
+        <button class="btn" id="resetBtn">↺ 重置</button>
+      </div>
+    </div>
+  </div>
+  <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>H₂O₂ 分解：2H₂O₂ → 2H₂O + O₂↑；增大浓度、升高温度、加入 MnO₂ 催化剂，都能加快反应速率。</p></div><div class="explain-item"><h4>操作与观察</h4><p>调节 H₂O₂ 浓度与温度、点“加入 MnO₂ 催化剂”，看气泡快慢与收集 O₂ 的曲线。</p></div><div class="explain-item"><h4>结论</h4><p>升温、增大浓度、加催化剂都使反应加快；催化剂降低活化能，但不改变生成物的总量。</p></div><div class="explain-item"><h4>易错点</h4><p>催化剂不改变产率；速率快慢不等于平衡移动；固体表面积、气体压强也会影响速率。</p></div></div></details>
+<div class="math-link">🔗 数学连接：<a href="../../数学/高中/指数增长衰减模拟器.html" target="_blank">指数增长衰减模拟器</a> — V(t)=Vmax(1−e^(−kt)) 是趋于上限的指数曲线，k 越大越快接近 Vmax</div>
+</main>
+<script>
+// PEDAGOGY V1 动态跃迁: 速率随条件变化，静态图无法展示"快慢"
+// PEDAGOGY V2 表征桥接: 气泡、V-t 曲线、速率倍数同步更新
+// PEDAGOGY V5 操作先于符号: 先看气泡快慢，再由反馈归纳影响速率的因素
+// PEDAGOGY V7 单一认知动作: 比较（比较不同条件对速率的影响）
+// PEDAGOGY V8 概念反馈: 揭示"浓度大、温度高、有催化剂，速率更快；催化剂不改变平衡"
+
+const C = {blue:'#2a5c8f', blueL:'#e8f0f8', blueD:'#0c447c', teal:'#0f6e56', tealL:'#e1f5ee', amber:'#854f0b', amberL:'#faeeda', red:'#b84040', ink:'#1a1814', ink2:'#6b6860', ink3:'#a8a69f', border:'#e4e2da', surf:'#fff'};
+function fitCanvas(cvs, h){
+  const r = cvs.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.max(1, Math.round(r.width * dpr));
+  cvs.width = w; cvs.height = Math.round(h * dpr);
+  cvs.style.height = h + 'px';
+  const ctx = cvs.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
+}
+function fx(v, d){ d = (d === undefined) ? 2 : d; return (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+const $ = id => document.getElementById(id);
+function bind(id, fn){ const el = $(id); el.addEventListener('input', () => fn(+el.value)); return el; }
+function btn(id, fn){ const el = $(id); if(el) el.addEventListener('click', () => fn(el)); return el; }
+function setStat(id, text, color){ const el = $(id); if(!el) return; el.textContent = text; if(color) el.style.color = color; }
+function arrow(ctx, x1, y1, x2, y2, color, lw, head){
+  lw = lw || 2; head = head || 8;
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(a - 0.4), y2 - head * Math.sin(a - 0.4));
+  ctx.lineTo(x2 - head * Math.cos(a + 0.4), y2 - head * Math.sin(a + 0.4));
+  ctx.closePath(); ctx.fill();
+}
+function rr(ctx, x, y, w, h, r){
+  if(w <= 0 || h <= 0) return;
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+
+const cvs = document.getElementById('cvs');
+const H = 430;
+let ctx;
+const cSl = document.getElementById('cSl'), tSl = document.getElementById('tSl');
+const catBtn = document.getElementById('catBtn'), playBtn = document.getElementById('playBtn');
+const VMAX = 50;
+let cat = false, t = 0, playing = true, lastTs = 0, raf = null;
+let bubbles = [];
+
+function params(){
+  const c = +cSl.value, T = +tSl.value;
+  const tempFactor = Math.pow(2, (T - 25) / 10);
+  const concFactor = c / 1.0;
+  const catFactor = cat ? 4 : 1;
+  const mult = tempFactor * concFactor * catFactor;
+  const k = 0.12 * mult;
+  return {c, T, tempFactor, concFactor, catFactor, mult, k};
+}
+
+function draw(){
+  const W = cvs.getBoundingClientRect().width;
+  ctx.clearRect(0, 0, W, H);
+  const p = params();
+  const V = VMAX * (1 - Math.exp(-p.k * t));
+
+  // 左侧烧杯
+  const bx0 = W * 0.10, bx1 = W * 0.44, bTop = 80, bBot = 330;
+  const surf = 140;
+  ctx.fillStyle = 'rgba(42,92,143,0.10)';
+  ctx.fillRect(bx0 + 4, surf, bx1 - bx0 - 8, bBot - surf - 4);
+  ctx.strokeStyle = C.ink2; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.moveTo(bx0, bTop); ctx.lineTo(bx0, bBot); ctx.lineTo(bx1, bBot); ctx.lineTo(bx1, bTop); ctx.stroke();
+  ctx.fillStyle = C.ink2; ctx.font = "11px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  ctx.fillText('H₂O₂ 溶液', (bx0 + bx1) / 2, bBot + 8);
+  // 催化剂粉末
+  if(cat){
+    ctx.fillStyle = '#3a3a3a';
+    for(let i = 0; i < 26; i++){
+      const px = (bx0 + bx1) / 2 - 34 + (i * 37) % 68;
+      const py = bBot - 8 - (i % 3) * 4;
+      ctx.beginPath(); ctx.arc(px, py, 2.6, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  // 气泡
+  bubbles.forEach(b => {
+    ctx.strokeStyle = 'rgba(42,92,143,0.6)'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.stroke();
+  });
+
+  // 右侧 V-t 曲线
+  const gx0 = W * 0.55, gx1 = W - 20, gy0 = 78, gy1 = H - 44;
+  const xToP = tt => gx0 + Math.min(30, tt) / 30 * (gx1 - gx0);
+  const yToP = vv => gy1 - vv / VMAX * (gy1 - gy0);
+  ctx.strokeStyle = C.border; ctx.lineWidth = 1;
+  for(let tt = 0; tt <= 30; tt += 5){ ctx.beginPath(); ctx.moveTo(xToP(tt), gy0); ctx.lineTo(xToP(tt), gy1); ctx.stroke(); }
+  for(let vv = 0; vv <= VMAX; vv += 10){ ctx.beginPath(); ctx.moveTo(gx0, yToP(vv)); ctx.lineTo(gx1, yToP(vv)); ctx.stroke(); }
+  ctx.strokeStyle = C.ink2; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(gx0, gy0); ctx.lineTo(gx0, gy1); ctx.lineTo(gx1, gy1); ctx.stroke();
+  ctx.fillStyle = C.ink3; ctx.font = "10px 'JetBrains Mono',monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  for(let tt = 0; tt <= 30; tt += 5) ctx.fillText(String(tt), xToP(tt), gy1 + 4);
+  ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+  for(let vv = 0; vv <= VMAX; vv += 10) ctx.fillText(String(vv), gx0 - 5, yToP(vv));
+  ctx.fillStyle = C.ink2; ctx.font = "11px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+  ctx.fillText('V(O₂)/mL', gx0 - 6, gy0 - 18);
+  ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
+  ctx.fillText('t/s', gx1, gy1 + 22);
+  // 曲线（浅色完整 30s + 已走部分）
+  ctx.strokeStyle = 'rgba(42,92,143,0.25)'; ctx.lineWidth = 2;
+  ctx.beginPath();
+  for(let i = 0; i <= 200; i++){
+    const tt = 30 * i / 200;
+    const vv = VMAX * (1 - Math.exp(-p.k * tt));
+    i === 0 ? ctx.moveTo(xToP(tt), yToP(vv)) : ctx.lineTo(xToP(tt), yToP(vv));
+  }
+  ctx.stroke();
+  ctx.strokeStyle = C.blue; ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  for(let i = 0; i <= 200; i++){
+    const tt = Math.min(t, 30) * i / 200;
+    const vv = VMAX * (1 - Math.exp(-p.k * tt));
+    i === 0 ? ctx.moveTo(xToP(tt), yToP(vv)) : ctx.lineTo(xToP(tt), yToP(vv));
+  }
+  ctx.stroke();
+  ctx.fillStyle = C.teal;
+  ctx.beginPath(); ctx.arc(xToP(Math.min(t, 30)), yToP(V), 5.5, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = C.ink; ctx.font = "bold 12px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+  ctx.fillText('V-t 曲线（斜率 = 反应速率）', gx0, gy0 - 20);
+
+  // 面板
+  document.getElementById('cStat').textContent = fx(p.c, 1) + ' mol/L';
+  document.getElementById('tStat').textContent = p.T + ' °C';
+  document.getElementById('catStat').textContent = cat ? 'MnO₂' : '无';
+  document.getElementById('catStat').style.color = cat ? C.teal : C.ink2;
+  document.getElementById('multStat').textContent = fx(p.mult, 1) + '×';
+  document.getElementById('vStat').textContent = fx(V, 1) + ' mL';
+  document.getElementById('cLbl').textContent = fx(p.c, 1) + ' mol/L';
+  document.getElementById('tLbl').textContent = p.T + ' °C';
+  catBtn.textContent = cat ? '移除 MnO₂ 催化剂' : '加入 MnO₂ 催化剂';
+  catBtn.classList.toggle('active', cat);
+
+  document.getElementById('fb').innerHTML =
+    `2H₂O₂ —MnO₂→ 2H₂O + O₂↑。当前浓度 ${fx(p.c, 1)} mol/L（速率 ×${fx(p.concFactor, 1)}）、温度 ${p.T}°C（约 ×${fx(p.tempFactor, 1)}）、${cat ? '加入催化剂（×4）' : '无催化剂'} → 速率约为基准的 <b>${fx(p.mult, 1)} 倍</b>。浓度越大、温度越高、使用催化剂，反应速率越快：温度每升高 10°C 速率约增大到 2~4 倍，催化剂降低活化能但不改变反应前后质量。`;
+}
+
+function loop(ts){
+  if(!lastTs) lastTs = ts;
+  const dt = Math.min(0.05, (ts - lastTs) / 1000);
+  lastTs = ts;
+  const p = params();
+  if(playing && t < 30){
+    t = Math.min(30, t + dt);
+    // 生成气泡
+    if(Math.random() < Math.min(1, p.k * 0.22)){
+      const W = cvs.getBoundingClientRect().width;
+      const bx0 = W * 0.10, bx1 = W * 0.44;
+      bubbles.push({x: bx0 + 14 + Math.random() * (bx1 - bx0 - 28), y: 320, r: 2 + Math.random() * 3, vy: 30 + p.k * 30 + Math.random() * 20});
+    }
+  }
+  bubbles.forEach(b => { b.y -= b.vy * dt; });
+  bubbles = bubbles.filter(b => b.y > 140);
+  const W = cvs.getBoundingClientRect().width;
+  draw();
+  raf = requestAnimationFrame(loop);
+}
+
+cSl.addEventListener('input', () => { t = 0; bubbles = []; });
+tSl.addEventListener('input', () => { t = 0; bubbles = []; });
+catBtn.addEventListener('click', () => { cat = !cat; t = 0; bubbles = []; });
+playBtn.addEventListener('click', () => {
+  playing = !playing;
+  playBtn.textContent = playing ? '⏸ 暂停' : '▶ 播放';
+});
+document.getElementById('resetBtn').addEventListener('click', () => {
+  cSl.value = '1'; tSl.value = '25'; cat = false; t = 0; bubbles = [];
+  playing = true; playBtn.textContent = '⏸ 暂停';
+});
+
+function setup(){ ctx = fitCanvas(cvs, H); draw(); }
+window.addEventListener('resize', setup);
+setup();
+raf = requestAnimationFrame(loop);
+
+</script>
+</body>
+</html>

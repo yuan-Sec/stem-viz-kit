@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>电解池与电镀实验室 · 化学可视化</title>
+  <meta name="grade" content="高中">
+  <meta name="topic" content="电解池">
+  <meta name="difficulty" content="中">
+  <meta name="priority" content="A">
+  <meta name="cognitive" content="模拟">
+  <meta name="desc" content="切换电解 CuCl₂、电镀铜、氯碱工业、电解水四个装置，观察阴阳极产物与电极反应">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+
+:root{--bg:#f7f6f2;--surface:#fff;--ink:#1a1814;--ink2:#6b6860;--ink3:#a8a69f;--border:#e4e2da;--blue:#2a5c8f;--blue-light:#e8f0f8;--blue-dark:#0c447c;--teal:#0f6e56;--teal-light:#e1f5ee;--amber:#854f0b;--amber-light:#faeeda;--red:#b84040;--radius:12px;--radius-sm:8px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:'Noto Sans SC',sans-serif;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+header{width:100%;max-width:860px;padding:22px 20px 0;}
+.badge{font-size:12px;color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:4px 12px;display:inline-block;margin-bottom:8px;}
+h1{font-size:22px;font-weight:700;line-height:1.3;}
+.sub{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.6;}
+main{width:100%;max-width:860px;padding:14px 20px 36px;display:flex;flex-direction:column;gap:12px;}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;text-align:center;}
+.stat-lbl{font-size:11px;color:var(--ink2);line-height:1.4;}
+.stat-val{font-size:16px;font-weight:700;font-family:'JetBrains Mono',monospace;line-height:1.5;word-break:break-all;}
+canvas{width:100%;display:block;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);touch-action:none;}
+.controls{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;}
+.ctrl{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.ctrl-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.ctrl-lbl{font-size:13px;color:var(--ink2);}
+.ctrl-val{font-size:15px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--blue);white-space:nowrap;}
+input[type=range]{accent-color:var(--blue);cursor:pointer;width:100%;}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{padding:6px 13px;border:2px solid var(--border);border-radius:20px;font-size:13px;font-family:inherit;cursor:pointer;background:var(--surface);color:var(--ink2);transition:all .18s;white-space:nowrap;}
+.btn:hover{border-color:var(--blue);color:var(--blue);}
+.btn.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.btn.teal.active{background:var(--teal);border-color:var(--teal);}
+.fb{background:var(--teal-light);border-left:4px solid var(--teal);border-radius:var(--radius-sm);padding:11px 14px;font-size:14px;line-height:1.7;color:var(--ink);}
+.fb b{color:var(--teal);}
+.math-link{font-size:12px;color:var(--ink2);line-height:1.7;padding-top:2px;}
+.math-link a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue);}
+.note{font-size:12px;color:var(--ink3);line-height:1.6;}
+.explain{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:11px 14px;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--blue);outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'▸ ';}
+.explain[open] summary::before{content:'▾ ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2);}
+.explain-item b{color:var(--ink);}
+@media(max-width:560px){
+  header{padding:16px 14px 0;}
+  h1{font-size:19px;}
+  main{padding:10px 12px 28px;}
+  .controls{grid-template-columns:1fr;}
+  .stat-row{grid-template-columns:repeat(2,1fr);}
+  .explain-grid{grid-template-columns:1fr;}
+}
+
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="badge">高中 · 化学 · 电解池 · 认知动作：模拟</div>
+  <h1>电解池与电镀实验室</h1>
+  <p class="sub">接通直流电后，为什么阳极和阴极上发生的反应完全不同？</p>
+</header>
+<main>
+
+  <div class="stat-row">
+    <div class="stat"><div class="stat-lbl">装置</div><div class="stat-val" id="devS" style="color:var(--blue);font-size:13px">电解 CuCl₂ 溶液</div></div>
+    <div class="stat"><div class="stat-lbl">阳极（+）产物</div><div class="stat-val" id="anS" style="color:var(--teal);font-size:13px">Cl₂</div></div>
+    <div class="stat"><div class="stat-lbl">阴极（−）产物</div><div class="stat-val" id="caS" style="color:var(--amber);font-size:13px">Cu</div></div>
+    <div class="stat"><div class="stat-lbl">反应类型</div><div class="stat-val" id="eqS" style="font-size:13px">阳极氧化 · 阴极还原</div></div>
+  </div>
+  <canvas id="cvs"></canvas>
+  <div class="btn-row">
+    <button class="btn active" data-d="cucl2">电解 CuCl₂ 溶液</button>
+    <button class="btn" data-d="plating">电镀铜（铁钉镀铜）</button>
+    <button class="btn" data-d="chloralkali">氯碱工业</button>
+    <button class="btn" data-d="water">电解水</button>
+  </div>
+  <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>电解池把电能转化为化学能：与电源正极相连的是阳极，发生氧化反应（失电子）；与电源负极相连的是阴极，发生还原反应（得电子）。阳离子移向阴极、阴离子移向阳极。惰性电极电解时，阳极看阴离子放电顺序（S²⁻ > I⁻ > Br⁻ > Cl⁻ > OH⁻ > 含氧酸根），阴极看阳离子放电顺序（Ag⁺ > Cu²⁺ > H⁺ > Na⁺）。</p></div><div class="explain-item"><h4>操作与观察</h4><p>依次切换“电解 CuCl₂ 溶液”“电镀铜”“氯碱工业”“电解水”，观察阴阳极的气泡或析出物、蓝色阳离子向阴极移动与青绿色阴离子向阳极移动的方向；对照下方说明中的电极反应式。</p></div><div class="explain-item"><h4>结论</h4><p>电解 CuCl₂：阳极 2Cl⁻−2e⁻=Cl₂↑、阴极 Cu²⁺+2e⁻=Cu，总反应 CuCl₂→Cu+Cl₂↑；电镀铜：阳极为铜片溶解、阴极为铁钉镀铜，电镀液浓度基本不变；氯碱工业：阳极 Cl₂、阴极 H₂ 和 NaOH；电解水：阳极 O₂、阴极 H₂，体积比 1:2。</p></div><div class="explain-item"><h4>易错点</h4><p>阳极不一定是“正极材料溶解”：惰性电极（石墨、Pt）电解时阳极是溶液中的阴离子放电；电镀时阳极必须是镀层金属且本身溶解；电解水时 H₂ 在阴极、O₂ 在阳极，体积比 2:1 不要记反；阴极区生成 NaOH 是因为 H⁺ 放电后留下 OH⁻，不是 Na⁺ 放电；书写电极反应要配平电荷（电子数 = 化合价变化 × 原子数）。</p></div></div></details>
+<div class="math-link">🔗 数学连接：<a href="../../数学/初中/有理数数轴实验室.html" target="_blank">有理数数轴实验室</a> — 电子转移与化合价升降对应正负电荷的得失，用数轴理解电荷守恒</div>
+</main>
+<script>
+// PEDAGOGY V1 动态跃迁: 离子定向移动、电极气泡与析出物持续动画
+// PEDAGOGY V2 表征桥接: 装置图、阴阳极产物、电极反应式与总反应同步
+// PEDAGOGY V4 信号聚焦: 蓝=阳离子/阴极，青绿=阴离子/阳极，气泡=气体产物
+// PEDAGOGY V7 单一认知动作: 模拟（电解池原理）
+// PEDAGOGY V8 概念反馈: 切换装置后即时归纳“阳极氧化、阴极还原”
+
+const C = {blue:'#2a5c8f', blueL:'#e8f0f8', blueD:'#0c447c', teal:'#0f6e56', tealL:'#e1f5ee', amber:'#854f0b', amberL:'#faeeda', red:'#b84040', ink:'#1a1814', ink2:'#6b6860', ink3:'#a8a69f', border:'#e4e2da', surf:'#fff'};
+function fitCanvas(cvs, h){
+  const r = cvs.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.max(1, Math.round(r.width * dpr));
+  cvs.width = w; cvs.height = Math.round(h * dpr);
+  cvs.style.height = h + 'px';
+  const ctx = cvs.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
+}
+function fx(v, d){ d = (d === undefined) ? 2 : d; return (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+const $ = id => document.getElementById(id);
+function bind(id, fn){ const el = $(id); el.addEventListener('input', () => fn(+el.value)); return el; }
+function btn(id, fn){ const el = $(id); if(el) el.addEventListener('click', () => fn(el)); return el; }
+function setStat(id, text, color){ const el = $(id); if(!el) return; el.textContent = text; if(color) el.style.color = color; }
+function arrow(ctx, x1, y1, x2, y2, color, lw, head){
+  lw = lw || 2; head = head || 8;
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(a - 0.4), y2 - head * Math.sin(a - 0.4));
+  ctx.lineTo(x2 - head * Math.cos(a + 0.4), y2 - head * Math.sin(a + 0.4));
+  ctx.closePath(); ctx.fill();
+}
+function rr(ctx, x, y, w, h, r){
+  if(w <= 0 || h <= 0) return;
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+
+const cvs = $('cvs'), H = 340;
+let ctx, dev = 'cucl2', t = 0, last = 0;
+const DEVS = {
+  cucl2: {name: '电解 CuCl₂ 溶液', anode: '2Cl⁻ − 2e⁻ = Cl₂↑', cathode: 'Cu²⁺ + 2e⁻ = Cu',
+          total: 'CuCl₂ --电解--> Cu + Cl₂↑', anP: 'Cl₂（黄绿色气体）', caP: 'Cu（红色固体）',
+          note: '惰性电极电解 CuCl₂：阳极 Cl⁻ 失电子生成 Cl₂，阴极 Cu²⁺ 得电子析出红色的铜，溶液蓝色逐渐变浅',
+          gasA: true, gasC: false, depC: true, depColor: '#c0603a', anColor: '#5a9e3a'},
+  plating: {name: '电镀铜（铁钉镀铜）', anode: 'Cu − 2e⁻ = Cu²⁺（铜片溶解）', cathode: 'Cu²⁺ + 2e⁻ = Cu（铁钉表面析出铜）',
+            total: '电镀：阳极铜片溶解、阴极铁钉镀铜，CuSO₄ 溶液浓度基本不变', anP: '铜片溶解（Cu²⁺ 进入溶液）', caP: '铁钉表面析出红色铜',
+            note: '电镀时镀层金属（铜）作阳极、待镀金属（铁钉）作阴极，电镀液含 Cu²⁺；阳极溶解的 Cu 与阴极析出的 Cu 相等，溶液中 c(Cu²⁺) 基本不变',
+            gasA: false, gasC: false, depC: true, depColor: '#c0603a', anColor: '#c0603a'},
+  chloralkali: {name: '氯碱工业（电解饱和食盐水）', anode: '2Cl⁻ − 2e⁻ = Cl₂↑', cathode: '2H₂O + 2e⁻ = H₂↑ + 2OH⁻',
+                total: '2NaCl + 2H₂O --电解--> 2NaOH + H₂↑ + Cl₂↑', anP: 'Cl₂（黄绿色气体）', caP: 'H₂（无色气体），阴极区生成 NaOH',
+                note: '饱和食盐水电解：阳极 Cl⁻ 失电子生成 Cl₂，阴极 H⁺ 得电子生成 H₂、同时留下 OH⁻；用阳离子交换膜隔开两极，得到 NaOH、H₂、Cl₂',
+                gasA: true, gasC: true, depC: false, depColor: '#c0603a', anColor: '#5a9e3a'},
+  water: {name: '电解水（加少量 NaOH 增强导电性）', anode: '4OH⁻ − 4e⁻ = O₂↑ + 2H₂O', cathode: '4H⁺ + 4e⁻ = 2H₂↑',
+          total: '2H₂O --电解--> 2H₂↑ + O₂↑（体积比 2:1）', anP: 'O₂（无色气体）', caP: 'H₂（无色气体）',
+          note: '电解水时阳极产生 O₂、阴极产生 H₂，体积比 V(H₂):V(O₂) = 2:1；加少量 NaOH 或 Na₂SO₄ 只是为了增强导电性',
+          gasA: true, gasC: true, depC: false, depColor: '#c0603a', anColor: '#2a5c8f'}
+};
+function draw(){
+  const W = cvs.getBoundingClientRect().width;
+  ctx.clearRect(0, 0, W, H);
+  const d = DEVS[dev];
+  const cx = W / 2;
+  const bx = cx - 130, by = 108, bw = 260, bh = 168;
+  // 烧杯
+  ctx.fillStyle = '#fff'; ctx.strokeStyle = C.ink3; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx, by + bh); ctx.lineTo(bx + bw, by + bh); ctx.lineTo(bx + bw, by); ctx.stroke();
+  ctx.fillStyle = dev === 'cucl2' ? 'rgba(42,92,143,.18)' : 'rgba(42,92,143,.10)';
+  ctx.fillRect(bx + 3, by + 26, bw - 6, bh - 28);
+  // 电极
+  const exL = cx - 74, exR = cx + 58, ew = 16, ey = 76, eh = 158;
+  ctx.fillStyle = dev === 'plating' ? '#8a6a4a' : '#5a5852';
+  rr(ctx, exL, ey, ew, eh, 3); ctx.fill();
+  ctx.fillStyle = dev === 'plating' ? '#c0603a' : '#3d3a35';
+  rr(ctx, exR, ey, ew, eh, 3); ctx.fill();
+  if(dev === 'plating'){
+    // 阳极铜片变薄，阴极铁钉镀铜层变厚
+    const k = 0.5 + 0.5 * Math.sin(t * 0.6);
+    ctx.fillStyle = '#c0603a';
+    ctx.fillRect(exR - 3, ey + 20, ew + 6, eh - 30);
+  }
+  // 电源
+  ctx.fillStyle = '#fff'; ctx.strokeStyle = C.ink3; ctx.lineWidth = 2;
+  rr(ctx, cx - 44, 20, 88, 30, 6); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = C.ink; ctx.font = "bold 12px 'JetBrains Mono',monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('−  ═══  +', cx, 36);
+  // 导线
+  ctx.strokeStyle = C.ink2; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(cx - 44, 36); ctx.lineTo(exL + ew / 2, 36); ctx.lineTo(exL + ew / 2, ey); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx + 44, 36); ctx.lineTo(exR + ew / 2, 36); ctx.lineTo(exR + ew / 2, ey); ctx.stroke();
+  // 电极标签
+  ctx.fillStyle = C.ink2; ctx.font = "12px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  ctx.fillText('阴极（−）', exL + ew / 2, by + bh + 8);
+  ctx.fillText('阳极（+）', exR + ew / 2, by + bh + 8);
+  // 离子定向移动
+  for(let i = 0; i < 8; i++){
+    const ph = (t * 0.35 + i / 8) % 1;
+    // 阳离子 → 阴极（向左）
+    const x1 = bx + 20 + (1 - ph) * (exL - bx - 26);
+    const y1 = by + 50 + ((i * 31) % (bh - 74));
+    ctx.fillStyle = C.blue; ctx.beginPath(); ctx.arc(x1, y1, 4, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = "bold 7px 'JetBrains Mono',monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('+', x1, y1);
+    // 阴离子 → 阳极（向右）
+    const x2 = exR + ew + 12 + ph * (bx + bw - exR - ew - 26);
+    const y2 = by + 50 + (((i + 3) * 29) % (bh - 74));
+    ctx.fillStyle = C.teal; ctx.beginPath(); ctx.arc(x2, y2, 4, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.fillText('−', x2, y2);
+  }
+  // 阳极气泡
+  if(d.gasA){
+    for(let i = 0; i < 10; i++){
+      const ph = (t * 0.9 + i * 0.13) % 1;
+      ctx.fillStyle = d.anColor; ctx.globalAlpha = 0.75;
+      ctx.beginPath(); ctx.arc(exR + ew / 2 + Math.sin(i * 2 + t * 3) * 7, ey + eh - 12 - ph * 120, 3 + (i % 2), 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+  }
+  // 阴极气泡 / 析出物
+  if(d.gasC){
+    for(let i = 0; i < 10; i++){
+      const ph = (t * 0.8 + i * 0.15) % 1;
+      ctx.fillStyle = C.blue; ctx.globalAlpha = 0.55;
+      ctx.beginPath(); ctx.arc(exL + ew / 2 + Math.sin(i * 3 + t * 2) * 7, ey + eh - 12 - ph * 120, 3 + (i % 2), 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+  }
+  if(d.depC){
+    const k = Math.min(1, t * 0.25);
+    ctx.fillStyle = d.depColor;
+    for(let i = 0; i < 26; i++){
+      if(i / 26 > k) break;
+      const yy = ey + 26 + ((i * 17) % (eh - 40));
+      ctx.beginPath(); ctx.arc(exL - 3 + (i % 2) * 5, yy, 3, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  // 底部装置名
+  ctx.fillStyle = C.ink2; ctx.font = "12px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  ctx.fillText(d.name, cx, by + bh + 30);
+}
+function update(){
+  const d = DEVS[dev];
+  $('devS').textContent = d.name;
+  $('anS').textContent = d.anP;
+  $('caS').textContent = d.caP;
+  $('eqS').textContent = '阳极氧化 · 阴极还原';
+  $('fb').innerHTML = '<b>' + d.name + '</b>：' + d.note + '。<br>阳极（+，氧化反应）：<b>' + d.anode + '</b>；阴极（−，还原反应）：<b>' + d.cathode + '</b>。总反应：<b>' + d.total + '</b>。';
+}
+function loop(ts){
+  const dt = Math.min(0.05, (ts - last) / 1000 || 0); last = ts;
+  t += dt; draw(); requestAnimationFrame(loop);
+}
+document.querySelectorAll('[data-d]').forEach(b => b.addEventListener('click', () => {
+  dev = b.dataset.d; t = 0;
+  document.querySelectorAll('[data-d]').forEach(x => x.classList.toggle('active', x === b));
+  update();
+}));
+window.addEventListener('resize', () => { ctx = fitCanvas(cvs, H); draw(); });
+ctx = fitCanvas(cvs, H);
+update(); requestAnimationFrame(loop);
+</script>
+</body>
+</html>

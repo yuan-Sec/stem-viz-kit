@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>氧气的实验室制取实验室 · 化学可视化</title>
+  <meta name="grade" content="初中">
+  <meta name="topic" content="空气与氧气">
+  <meta name="difficulty" content="中">
+  <meta name="priority" content="A">
+  <meta name="cognitive" content="模拟">
+  <meta name="desc" content="选择过氧化氢或高锰酸钾制取氧气，比较反应条件、装置与收集方法">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+
+:root{--bg:#f7f6f2;--surface:#fff;--ink:#1a1814;--ink2:#6b6860;--ink3:#a8a69f;--border:#e4e2da;--blue:#2a5c8f;--blue-light:#e8f0f8;--blue-dark:#0c447c;--teal:#0f6e56;--teal-light:#e1f5ee;--amber:#854f0b;--amber-light:#faeeda;--red:#b84040;--radius:12px;--radius-sm:8px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:'Noto Sans SC',sans-serif;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+header{width:100%;max-width:860px;padding:22px 20px 0;}
+.badge{font-size:12px;color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:4px 12px;display:inline-block;margin-bottom:8px;}
+h1{font-size:22px;font-weight:700;line-height:1.3;}
+.sub{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.6;}
+main{width:100%;max-width:860px;padding:14px 20px 36px;display:flex;flex-direction:column;gap:12px;}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;text-align:center;}
+.stat-lbl{font-size:11px;color:var(--ink2);line-height:1.4;}
+.stat-val{font-size:16px;font-weight:700;font-family:'JetBrains Mono',monospace;line-height:1.5;word-break:break-all;}
+canvas{width:100%;display:block;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);touch-action:none;}
+.controls{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;}
+.ctrl{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.ctrl-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.ctrl-lbl{font-size:13px;color:var(--ink2);}
+.ctrl-val{font-size:15px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--blue);white-space:nowrap;}
+input[type=range]{accent-color:var(--blue);cursor:pointer;width:100%;}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{padding:6px 13px;border:2px solid var(--border);border-radius:20px;font-size:13px;font-family:inherit;cursor:pointer;background:var(--surface);color:var(--ink2);transition:all .18s;white-space:nowrap;}
+.btn:hover{border-color:var(--blue);color:var(--blue);}
+.btn.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.btn.teal.active{background:var(--teal);border-color:var(--teal);}
+.fb{background:var(--teal-light);border-left:4px solid var(--teal);border-radius:var(--radius-sm);padding:11px 14px;font-size:14px;line-height:1.7;color:var(--ink);}
+.fb b{color:var(--teal);}
+.math-link{font-size:12px;color:var(--ink2);line-height:1.7;padding-top:2px;}
+.math-link a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue);}
+.note{font-size:12px;color:var(--ink3);line-height:1.6;}
+.explain{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:11px 14px;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--blue);outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'▸ ';}
+.explain[open] summary::before{content:'▾ ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2);}
+.explain-item b{color:var(--ink);}
+@media(max-width:560px){
+  header{padding:16px 14px 0;}
+  h1{font-size:19px;}
+  main{padding:10px 12px 28px;}
+  .controls{grid-template-columns:1fr;}
+  .stat-row{grid-template-columns:repeat(2,1fr);}
+  .explain-grid{grid-template-columns:1fr;}
+}
+
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="badge">初中 · 化学 · 空气与氧气 · 认知动作：模拟</div>
+  <h1>氧气的实验室制取实验室</h1>
+  <p class="sub">过氧化氢加二氧化锰，常温就能冒泡；加热高锰酸钾又需要什么装置？</p>
+</header>
+<main>
+
+  <div class="stat-row">
+    <div class="stat"><div class="stat-lbl">药品</div><div class="stat-val" id="drugS" style="color:var(--blue)">过氧化氢 + MnO₂</div></div>
+    <div class="stat"><div class="stat-lbl">反应条件</div><div class="stat-val" id="condS">常温、催化剂</div></div>
+    <div class="stat"><div class="stat-lbl">收集方法</div><div class="stat-val" id="colS">排水法</div></div>
+    <div class="stat"><div class="stat-lbl">收集到的 O₂</div><div class="stat-val" id="volS" style="color:var(--teal)">0%</div></div>
+  </div>
+  <canvas id="cvs"></canvas>
+  <div class="controls">
+    <div class="ctrl"><div class="ctrl-head"><span class="ctrl-lbl">制取方法</span><span class="ctrl-val" id="mthV">过氧化氢法</span></div>
+      <div class="btn-row" style="margin-top:2px">
+        <button class="btn active" data-m="h2o2">H₂O₂ + MnO₂</button>
+        <button class="btn" data-m="kmno4">加热 KMnO₄</button>
+      </div>
+    </div>
+    <div class="ctrl"><div class="ctrl-head"><span class="ctrl-lbl">收集方法</span><span class="ctrl-val" id="colV">排水法</span></div>
+      <div class="btn-row" style="margin-top:2px">
+        <button class="btn active" data-c="water">排水法</button>
+        <button class="btn" data-c="air">向上排空气法</button>
+      </div>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn teal" id="playBtn">▶ 开始制取</button>
+    <button class="btn" id="resetBtn">↺ 重置</button>
+  </div>
+  <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>实验室制取氧气：①过氧化氢在二氧化锰催化下常温分解 2H₂O₂→2H₂O+O₂↑；②加热高锰酸钾 2KMnO₄→K₂MnO₄+MnO₂+O₂↑。氧气不易溶于水、密度比空气大，可用排水法或向上排空气法收集。</p></div><div class="explain-item"><h4>操作与观察</h4><p>选制取方法（H₂O₂+MnO₂ 或加热 KMnO₄）与收集方法（排水法/向上排空气法），点“开始制取”，观察气泡、集气瓶内气体与验满提示。</p></div><div class="explain-item"><h4>结论</h4><p>过氧化氢法常温即可、操作简便；高锰酸钾法需要加热；O₂ 可用排水法（不易溶于水）或向上排空气法（密度比空气大）收集；验满用带火星木条放瓶口看是否复燃。</p></div><div class="explain-item"><h4>易错点</h4><p>排水法收集时导管只需伸到集气瓶口，向上排空气法导管要伸到瓶底；加热高锰酸钾试管口略向下倾斜、塞棉花；过氧化氢法中 MnO₂ 是催化剂，反应前后质量和化学性质不变；不能写“MnO₂ 是反应物”。</p></div></div></details>
+
+</main>
+<script>
+// PEDAGOGY V1 动态跃迁: 气泡产生、气体收集过程随反应进行动态变化
+// PEDAGOGY V2 表征桥接: 装置、气泡、收集方法、方程式同步
+// PEDAGOGY V5 操作先于符号: 先看反应条件与装置，再看化学方程式
+// PEDAGOGY V7 单一认知动作: 模拟（制取装置与收集过程）
+// PEDAGOGY V8 概念反馈: 揭示“过氧化氢需催化剂、高锰酸钾需加热，O₂ 可用排水法/向上排空气法收集”
+
+const C = {blue:'#2a5c8f', blueL:'#e8f0f8', blueD:'#0c447c', teal:'#0f6e56', tealL:'#e1f5ee', amber:'#854f0b', amberL:'#faeeda', red:'#b84040', ink:'#1a1814', ink2:'#6b6860', ink3:'#a8a69f', border:'#e4e2da', surf:'#fff'};
+function fitCanvas(cvs, h){
+  const r = cvs.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.max(1, Math.round(r.width * dpr));
+  cvs.width = w; cvs.height = Math.round(h * dpr);
+  cvs.style.height = h + 'px';
+  const ctx = cvs.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
+}
+function fx(v, d){ d = (d === undefined) ? 2 : d; return (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+const $ = id => document.getElementById(id);
+function bind(id, fn){ const el = $(id); el.addEventListener('input', () => fn(+el.value)); return el; }
+function btn(id, fn){ const el = $(id); if(el) el.addEventListener('click', () => fn(el)); return el; }
+function setStat(id, text, color){ const el = $(id); if(!el) return; el.textContent = text; if(color) el.style.color = color; }
+function arrow(ctx, x1, y1, x2, y2, color, lw, head){
+  lw = lw || 2; head = head || 8;
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(a - 0.4), y2 - head * Math.sin(a - 0.4));
+  ctx.lineTo(x2 - head * Math.cos(a + 0.4), y2 - head * Math.sin(a + 0.4));
+  ctx.closePath(); ctx.fill();
+}
+function rr(ctx, x, y, w, h, r){
+  if(w <= 0 || h <= 0) return;
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+
+const cvs = $('cvs'), H = 340;
+let ctx, mth = 'h2o2', col = 'water', prog = 0, running = false, last = 0;
+function draw(){
+  const W = cvs.getBoundingClientRect().width;
+  ctx.clearRect(0, 0, W, H);
+  // 发生装置
+  const fx = 90, fy = 150;
+  if(mth === 'h2o2'){
+    // 锥形瓶
+    ctx.fillStyle = '#fff'; ctx.strokeStyle = C.ink3; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.moveTo(fx, fy); ctx.lineTo(fx - 46, fy + 100); ctx.lineTo(fx + 46, fy + 100); ctx.lineTo(fx, fy); ctx.stroke();
+    ctx.fillStyle = 'rgba(42,92,143,.18)'; ctx.beginPath(); ctx.moveTo(fx - 8, fy + 44); ctx.lineTo(fx - 42, fy + 96); ctx.lineTo(fx + 42, fy + 96); ctx.lineTo(fx + 8, fy + 44); ctx.closePath(); ctx.fill();
+    // 液体与气泡
+    if(running){
+      for(let i = 0; i < 14; i++){
+        const t = performance.now() / 400 + i;
+        const bx = fx - 28 + (i * 13) % 56, by = fy + 92 - (t % 1) * 46;
+        ctx.fillStyle = 'rgba(42,92,143,.55)'; ctx.beginPath(); ctx.arc(bx, by, 3 + (i % 3), 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    // 分液漏斗/长颈漏斗
+    ctx.strokeStyle = C.ink3; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(fx, fy); ctx.lineTo(fx, fy - 40); ctx.stroke();
+    ctx.fillStyle = C.blueL; ctx.beginPath(); ctx.ellipse(fx, fy - 56, 22, 18, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = C.ink2; ctx.font = "11px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    ctx.fillText('H₂O₂ 溶液', fx, fy - 80);
+    ctx.fillText('锥形瓶 + MnO₂', fx, fy + 108);
+  } else {
+    // 试管略向下倾斜 + 酒精灯
+    ctx.save(); ctx.translate(fx, fy + 60); ctx.rotate(-0.18);
+    ctx.fillStyle = '#fff'; ctx.strokeStyle = C.ink3; ctx.lineWidth = 2.5;
+    rr(ctx, -70, -16, 140, 32, 14); ctx.stroke();
+    ctx.fillStyle = '#d9d4c8'; ctx.beginPath(); ctx.arc(-52, 0, 10, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+    // 酒精灯火焰
+    const fl = 0.7 + Math.sin(performance.now() / 100) * 0.2;
+    ctx.fillStyle = 'rgba(255,170,60,.9)'; ctx.beginPath(); ctx.ellipse(fx - 56, fy + 118, 10, 20 * fl, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = C.ink3; rr(ctx, fx - 68, fy + 134, 24, 22, 4); ctx.fill();
+    ctx.fillStyle = C.ink2; ctx.font = "11px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    ctx.fillText('试管 + 酒精灯加热', fx, fy + 166);
+  }
+  // 导管到收集装置
+  const cx = W * 0.68;
+  ctx.strokeStyle = C.ink2; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.moveTo(fx + 46, fy + 10); ctx.lineTo(cx - 70, fy + 10); ctx.lineTo(cx - 70, fy + 60); ctx.stroke();
+  if(col === 'water'){
+    // 水槽 + 倒置集气瓶
+    const ty = fy + 90;
+    ctx.fillStyle = 'rgba(42,92,143,.18)'; ctx.fillRect(cx - 90, ty, 180, 70);
+    ctx.strokeStyle = C.ink3; ctx.lineWidth = 2; ctx.strokeRect(cx - 90, ty, 180, 70);
+    ctx.fillStyle = '#fff'; ctx.strokeStyle = C.ink3; rr(ctx, cx - 30, ty - 70, 60, 100, 4); ctx.stroke();
+    // 瓶内水被气体排出
+    const gasH = 96 * prog;
+    ctx.fillStyle = 'rgba(15,110,86,.25)'; ctx.fillRect(cx - 28, ty - 68, 56, gasH);
+    ctx.fillStyle = C.ink2; ctx.font = "11px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    ctx.fillText('排水法收集（O₂ 不易溶于水）', cx, ty + 78);
+  } else {
+    // 向上排空气法：正放集气瓶，导管伸到瓶底
+    const by = fy + 40;
+    ctx.fillStyle = '#fff'; ctx.strokeStyle = C.ink3; ctx.lineWidth = 2; rr(ctx, cx - 34, by, 68, 110, 4); ctx.stroke();
+    ctx.fillStyle = 'rgba(15,110,86,.25)'; ctx.fillRect(cx - 32, by + 108 - 106 * prog, 64, 106 * prog);
+    ctx.strokeStyle = C.ink2; ctx.beginPath(); ctx.moveTo(cx - 70, fy + 60); ctx.lineTo(cx - 70, by + 100); ctx.lineTo(cx, by + 100); ctx.stroke();
+    ctx.fillStyle = C.ink2; ctx.font = "11px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    ctx.fillText('向上排空气法（O₂ 密度比空气大）', cx, by + 118);
+  }
+  // 验满
+  if(prog >= 1){
+    ctx.fillStyle = C.teal; ctx.font = "bold 12px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    ctx.fillText('带火星的木条放瓶口 → 复燃，已集满', 24, 24);
+  }
+}
+function update(){
+  const isH = mth === 'h2o2';
+  $('drugS').textContent = isH ? '过氧化氢 + MnO₂' : '高锰酸钾 KMnO₄';
+  $('condS').textContent = isH ? '常温、催化剂' : '加热';
+  $('colS').textContent = col === 'water' ? '排水法' : '向上排空气法';
+  $('volS').textContent = Math.round(prog * 100) + '%';
+  $('mthV').textContent = isH ? '过氧化氢法' : '高锰酸钾法';
+  $('colV').textContent = col === 'water' ? '排水法' : '向上排空气法';
+  $('playBtn').textContent = running ? '⏸ 暂停' : '▶ 开始制取';
+  let eq = isH ? '2H₂O₂ --MnO₂--> 2H₂O + O₂↑（常温，MnO₂ 作催化剂）' : '2KMnO₄ --△--> K₂MnO₄ + MnO₂ + O₂↑（需要加热）';
+  $('fb').innerHTML = '制取氧气：<b>' + eq + '</b>。氧气不易溶于水且密度比空气大，可用<b>排水法</b>或<b>向上排空气法</b>收集；验满方法：把带火星的木条放在集气瓶口，若复燃则已集满。' +
+    (isH ? ' 过氧化氢法不需要加热，操作简便、节能。' : ' 高锰酸钾法需要加热，试管口要略向下倾斜并塞一团棉花，防止粉末进入导管。');
+}
+function loop(ts){
+  const dt = Math.min(0.05, (ts - last) / 1000 || 0); last = ts;
+  if(running){ prog = Math.min(1, prog + dt * 0.25); if(prog >= 1) running = false; update(); }
+  draw();
+  requestAnimationFrame(loop);
+}
+function init(){ ctx = fitCanvas(cvs, H); draw(); update(); requestAnimationFrame(loop); }
+document.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => {
+  mth = b.dataset.m; prog = 0; running = false;
+  document.querySelectorAll('[data-m]').forEach(x => x.classList.toggle('active', x === b)); update();
+}));
+document.querySelectorAll('[data-c]').forEach(b => b.addEventListener('click', () => {
+  col = b.dataset.c; prog = 0; running = false;
+  document.querySelectorAll('[data-c]').forEach(x => x.classList.toggle('active', x === b)); update();
+}));
+$('playBtn').addEventListener('click', () => { if(prog >= 1) prog = 0; running = !running; update(); });
+$('resetBtn').addEventListener('click', () => {
+  mth = 'h2o2'; col = 'water'; prog = 0; running = false;
+  document.querySelectorAll('[data-m]').forEach(x => x.classList.toggle('active', x.dataset.m === 'h2o2'));
+  document.querySelectorAll('[data-c]').forEach(x => x.classList.toggle('active', x.dataset.c === 'water'));
+  update();
+});
+window.addEventListener('resize', () => { ctx = fitCanvas(cvs, H); draw(); });
+init();
+</script>
+</body>
+</html>

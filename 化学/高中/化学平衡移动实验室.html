@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>化学平衡移动实验室 · 化学可视化</title>
+  <meta name="grade" content="高中">
+  <meta name="topic" content="化学平衡">
+  <meta name="difficulty" content="高">
+  <meta name="priority" content="A">
+  <meta name="cognitive" content="模拟">
+  <meta name="desc" content="调节温度与压强，观察 NO₂ 与 N₂O₄ 平衡体系的颜色与组成变化，理解勒夏特列原理">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+
+:root{--bg:#f7f6f2;--surface:#fff;--ink:#1a1814;--ink2:#6b6860;--ink3:#a8a69f;--border:#e4e2da;--blue:#2a5c8f;--blue-light:#e8f0f8;--blue-dark:#0c447c;--teal:#0f6e56;--teal-light:#e1f5ee;--amber:#854f0b;--amber-light:#faeeda;--red:#b84040;--radius:12px;--radius-sm:8px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:'Noto Sans SC',sans-serif;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+header{width:100%;max-width:860px;padding:22px 20px 0;}
+.badge{font-size:12px;color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:4px 12px;display:inline-block;margin-bottom:8px;}
+h1{font-size:22px;font-weight:700;line-height:1.3;}
+.sub{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.6;}
+main{width:100%;max-width:860px;padding:14px 20px 36px;display:flex;flex-direction:column;gap:12px;}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;text-align:center;}
+.stat-lbl{font-size:11px;color:var(--ink2);line-height:1.4;}
+.stat-val{font-size:16px;font-weight:700;font-family:'JetBrains Mono',monospace;line-height:1.5;word-break:break-all;}
+canvas{width:100%;display:block;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);touch-action:none;}
+.controls{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;}
+.ctrl{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.ctrl-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.ctrl-lbl{font-size:13px;color:var(--ink2);}
+.ctrl-val{font-size:15px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--blue);white-space:nowrap;}
+input[type=range]{accent-color:var(--blue);cursor:pointer;width:100%;}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{padding:6px 13px;border:2px solid var(--border);border-radius:20px;font-size:13px;font-family:inherit;cursor:pointer;background:var(--surface);color:var(--ink2);transition:all .18s;white-space:nowrap;}
+.btn:hover{border-color:var(--blue);color:var(--blue);}
+.btn.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.btn.teal.active{background:var(--teal);border-color:var(--teal);}
+.fb{background:var(--teal-light);border-left:4px solid var(--teal);border-radius:var(--radius-sm);padding:11px 14px;font-size:14px;line-height:1.7;color:var(--ink);}
+.fb b{color:var(--teal);}
+.math-link{font-size:12px;color:var(--ink2);line-height:1.7;padding-top:2px;}
+.math-link a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue);}
+.note{font-size:12px;color:var(--ink3);line-height:1.6;}
+.explain{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:11px 14px;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--blue);outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'▸ ';}
+.explain[open] summary::before{content:'▾ ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2);}
+.explain-item b{color:var(--ink);}
+@media(max-width:560px){
+  header{padding:16px 14px 0;}
+  h1{font-size:19px;}
+  main{padding:10px 12px 28px;}
+  .controls{grid-template-columns:1fr;}
+  .stat-row{grid-template-columns:repeat(2,1fr);}
+  .explain-grid{grid-template-columns:1fr;}
+}
+
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="badge">高中 · 化学 · 化学平衡 · 认知动作：模拟</div>
+  <h1>化学平衡移动实验室</h1>
+  <p class="sub">改变温度和压强，看红棕色的 NO₂ 是变多还是变少，平衡向哪边移动</p>
+</header>
+<main>
+
+  <div class="stat-row">
+    <div class="stat"><div class="stat-lbl">温度 T</div><div class="stat-val" id="tStat" style="color:var(--blue)">298 K</div></div>
+    <div class="stat"><div class="stat-lbl">压强 P</div><div class="stat-val" id="pStat" style="color:var(--ink)">1.0 bar</div></div>
+    <div class="stat"><div class="stat-lbl">平衡常数 K</div><div class="stat-val" id="kStat" style="color:var(--teal)">6.9</div></div>
+    <div class="stat"><div class="stat-lbl">n(NO₂) / n(N₂O₄)</div><div class="stat-val" id="nStat" style="font-size:13px">0.59 / 0.41 mol</div></div>
+    <div class="stat"><div class="stat-lbl">NO₂ 体积分数</div><div class="stat-val" id="xStat" style="color:var(--amber)">32%</div></div>
+  </div>
+  <canvas id="cvs"></canvas>
+  <div class="controls">
+    <div class="ctrl">
+      <div class="ctrl-head"><span class="ctrl-lbl">温度 T</span><span class="ctrl-val" id="tLbl">298 K</span></div>
+      <input type="range" id="tSl" min="250" max="400" step="5" value="298">
+    </div>
+    <div class="ctrl">
+      <div class="ctrl-head"><span class="ctrl-lbl">压强 P</span><span class="ctrl-val" id="pLbl">1.0 bar</span></div>
+      <input type="range" id="pSl" min="0.5" max="5" step="0.1" value="1">
+    </div>
+    <div class="ctrl" style="grid-column:1/-1">
+      <div class="btn-row"><button class="btn" id="resetBtn">↺ 重置</button>
+      <span class="note">反应：2NO₂(g，红棕色) ⇌ N₂O₄(g，无色)　ΔH = −57.2 kJ/mol（正反应放热、气体分子数减少）</span></div>
+    </div>
+  </div>
+  <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>2NO₂(g) ⇌ N₂O₄(g)（ΔH<0，放热、正向气体分子数减少）；升温平衡向吸热（逆向）移动，加压平衡向气体分子数减少（正向）移动；K 只随温度改变。</p></div><div class="explain-item"><h4>操作与观察</h4><p>调节温度 T 与压强 P，观察红棕色 NO₂ 颜色、n(NO₂)/n(N₂O₄) 与平衡常数 K 的变化。</p></div><div class="explain-item"><h4>结论</h4><p>升温颜色变深（NO₂ 增多）、K 减小；加压颜色先变深后变浅、平衡正向移动、NO₂ 体积分数减小。</p></div><div class="explain-item"><h4>易错点</h4><p>平衡移动只能减弱不能抵消外界改变；催化剂不改变平衡位置；K 只与温度有关，与浓度、压强无关。</p></div></div></details>
+<div class="math-link">🔗 数学连接：<a href="../../数学/高中/单调性与极值实验室.html" target="_blank">单调性与极值实验室</a> — Q 与 K 的大小决定移动方向，像函数在极值点两侧的增减方向</div>
+</main>
+<script>
+// PEDAGOGY V1 动态跃迁: 温度/压强变化→平衡组成与气体颜色连续变化
+// PEDAGOGY V2 表征桥接: 烧瓶颜色、组成条形图、K 与体积分数同步更新
+// PEDAGOGY V5 操作先于符号: 先看颜色变化，再由反馈归纳勒夏特列原理
+// PEDAGOGY V7 单一认知动作: 模拟（平衡移动的动态模拟）
+// PEDAGOGY V8 概念反馈: 揭示"升温向吸热方向、加压向气体分子数减少方向移动"
+
+const C = {blue:'#2a5c8f', blueL:'#e8f0f8', blueD:'#0c447c', teal:'#0f6e56', tealL:'#e1f5ee', amber:'#854f0b', amberL:'#faeeda', red:'#b84040', ink:'#1a1814', ink2:'#6b6860', ink3:'#a8a69f', border:'#e4e2da', surf:'#fff'};
+function fitCanvas(cvs, h){
+  const r = cvs.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.max(1, Math.round(r.width * dpr));
+  cvs.width = w; cvs.height = Math.round(h * dpr);
+  cvs.style.height = h + 'px';
+  const ctx = cvs.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
+}
+function fx(v, d){ d = (d === undefined) ? 2 : d; return (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+const $ = id => document.getElementById(id);
+function bind(id, fn){ const el = $(id); el.addEventListener('input', () => fn(+el.value)); return el; }
+function btn(id, fn){ const el = $(id); if(el) el.addEventListener('click', () => fn(el)); return el; }
+function setStat(id, text, color){ const el = $(id); if(!el) return; el.textContent = text; if(color) el.style.color = color; }
+function arrow(ctx, x1, y1, x2, y2, color, lw, head){
+  lw = lw || 2; head = head || 8;
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(a - 0.4), y2 - head * Math.sin(a - 0.4));
+  ctx.lineTo(x2 - head * Math.cos(a + 0.4), y2 - head * Math.sin(a + 0.4));
+  ctx.closePath(); ctx.fill();
+}
+function rr(ctx, x, y, w, h, r){
+  if(w <= 0 || h <= 0) return;
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+
+const cvs = document.getElementById('cvs');
+const H = 420;
+let ctx;
+const tSl = document.getElementById('tSl'), pSl = document.getElementById('pSl');
+const DH = -57200, Rg = 8.314, K298 = 6.9;
+
+function Kof(T){ return K298 * Math.exp(-DH / Rg * (1 / T - 1 / 298)); }
+function solveXi(K, P){
+  function f(xi){
+    const xNO2 = (1 - 2 * xi) / (1 - xi);
+    const xN2O4 = xi / (1 - xi);
+    return xN2O4 / (xNO2 * xNO2 * P) - K;
+  }
+  let lo = 1e-9, hi = 0.499999;
+  for(let i = 0; i < 80; i++){
+    const mid = (lo + hi) / 2;
+    if(f(mid) < 0) lo = mid; else hi = mid;
+  }
+  return (lo + hi) / 2;
+}
+
+function draw(){
+  const W = cvs.getBoundingClientRect().width;
+  ctx.clearRect(0, 0, W, H);
+  const T = +tSl.value, P = +pSl.value;
+  const K = Kof(T);
+  const xi = solveXi(K, P);
+  const nNO2 = 1 - 2 * xi, nN2O4 = xi, total = 1 - xi;
+  const xNO2 = nNO2 / total;
+
+  // 烧瓶
+  const fx0 = W * 0.30, fy0 = 196, fr = Math.min(72, W * 0.17);
+  // 瓶颈
+  ctx.fillStyle = C.surface; ctx.strokeStyle = C.ink2; ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.moveTo(fx0 - 18, 68); ctx.lineTo(fx0 - 18, fy0 - fr + 8);
+  ctx.lineTo(fx0 + 18, fy0 - fr + 8); ctx.lineTo(fx0 + 18, 68);
+  ctx.stroke();
+  // 瓶身气体
+  const alpha = 0.06 + 0.66 * xNO2;
+  ctx.fillStyle = `rgba(150,62,32,${alpha})`;
+  ctx.beginPath(); ctx.arc(fx0, fy0, fr, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = C.ink2; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.arc(fx0, fy0, fr, 0, Math.PI * 2); ctx.stroke();
+  // 瓶塞
+  ctx.fillStyle = C.amber; rr(ctx, fx0 - 22, 58, 44, 12, 4); ctx.fill();
+  ctx.fillStyle = C.ink2; ctx.font = "11px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  ctx.fillText('2NO₂ ⇌ N₂O₄', fx0, fy0 + fr + 10);
+  // 颜色说明
+  ctx.fillStyle = C.ink3; ctx.font = "10px 'Noto Sans SC',sans-serif";
+  ctx.fillText('气体颜色随 NO₂ 含量变化', fx0, fy0 + fr + 28);
+
+  // 组成条形图
+  const gx = W * 0.60, gw = Math.min(150, W * 0.32), gy = 110;
+  ctx.fillStyle = C.ink; ctx.font = "bold 12px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+  ctx.fillText('平衡组成（mol）', gx, 70);
+  const bars = [
+    {label: 'NO₂', val: nNO2, color: '#96512e'},
+    {label: 'N₂O₄', val: nN2O4, color: C.teal}
+  ];
+  bars.forEach((b, i) => {
+    const y = gy + i * 54;
+    ctx.fillStyle = C.ink2; ctx.font = "11px 'JetBrains Mono',monospace"; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
+    ctx.fillText(b.label, gx, y - 4);
+    ctx.fillStyle = C.border; rr(ctx, gx, y, gw, 20, 5); ctx.fill();
+    ctx.fillStyle = b.color; rr(ctx, gx, y, Math.max(3, gw * b.val), 20, 5); ctx.fill();
+    ctx.fillStyle = C.ink; ctx.font = "bold 11px 'JetBrains Mono',monospace"; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+    ctx.fillText(fx(b.val, 2), gx + gw, y + 32);
+  });
+  // 体积分数
+  ctx.fillStyle = C.ink2; ctx.font = "11px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+  ctx.fillText('NO₂ 体积分数 ' + (xNO2 * 100).toFixed(0) + '%', gx, gy + 124);
+
+  // 面板
+  document.getElementById('tStat').textContent = T + ' K';
+  document.getElementById('pStat').textContent = fx(P, 1) + ' bar';
+  document.getElementById('kStat').textContent = K >= 100 ? fx(K, 0) : fx(K, 2);
+  document.getElementById('nStat').textContent = fx(nNO2, 2) + ' / ' + fx(nN2O4, 2) + ' mol';
+  document.getElementById('xStat').textContent = (xNO2 * 100).toFixed(0) + '%';
+  document.getElementById('tLbl').textContent = T + ' K';
+  document.getElementById('pLbl').textContent = fx(P, 1) + ' bar';
+
+  const shifts = [];
+  if(T > 298) shifts.push('升温：平衡向<b>吸热</b>方向（逆反应）移动，NO₂ 增多，颜色变深');
+  else if(T < 298) shifts.push('降温：平衡向<b>放热</b>方向（正反应）移动，NO₂ 减少，颜色变浅');
+  if(P > 1.01) shifts.push('加压：平衡向<b>气体分子数减少</b>方向（正反应）移动，NO₂ 减少，颜色变浅');
+  else if(P < 0.99) shifts.push('减压：平衡向<b>气体分子数增多</b>方向（逆反应）移动，NO₂ 增多，颜色变深');
+  const shiftText = shifts.length ? shifts.join('；') + '。' : '当前处于 298 K、1 bar 的基准状态。';
+  document.getElementById('fb').innerHTML =
+    `2NO₂（红棕色）⇌ N₂O₄（无色），正反应放热且气体分子数减少。当前 T = ${T} K、P = ${fx(P, 1)} bar，K = <b>${K >= 100 ? fx(K, 0) : fx(K, 2)}</b>，平衡时 NO₂ 占 ${(xNO2 * 100).toFixed(0)}%。${shiftText} 这就是<b>勒夏特列原理</b>：改变条件，平衡向减弱这种改变的方向移动。`;
+}
+
+[tSl, pSl].forEach(s => s.addEventListener('input', draw));
+document.getElementById('resetBtn').addEventListener('click', () => { tSl.value = '298'; pSl.value = '1'; draw(); });
+
+function setup(){ ctx = fitCanvas(cvs, H); draw(); }
+window.addEventListener('resize', setup);
+setup();
+
+</script>
+</body>
+</html>

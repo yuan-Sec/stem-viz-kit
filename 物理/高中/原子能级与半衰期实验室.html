@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>原子能级与半衰期实验室 · 物理可视化</title>
+  <meta name="grade" content="高中">
+  <meta name="topic" content="近代物理">
+  <meta name="difficulty" content="高">
+  <meta name="priority" content="A">
+  <meta name="cognitive" content="模拟">
+  <meta name="desc" content="观察氢原子能级跃迁发出光子的能量，以及放射性核素按半衰期指数衰减">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+
+:root{--bg:#f7f6f2;--surface:#fff;--ink:#1a1814;--ink2:#6b6860;--ink3:#a8a69f;--border:#e4e2da;--blue:#2a5c8f;--blue-light:#e8f0f8;--blue-dark:#0c447c;--teal:#0f6e56;--teal-light:#e1f5ee;--amber:#854f0b;--amber-light:#faeeda;--red:#b84040;--radius:12px;--radius-sm:8px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:'Noto Sans SC',sans-serif;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+header{width:100%;max-width:860px;padding:22px 20px 0;}
+.badge{font-size:12px;color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:4px 12px;display:inline-block;margin-bottom:8px;}
+h1{font-size:22px;font-weight:700;line-height:1.3;}
+.sub{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.6;}
+main{width:100%;max-width:860px;padding:14px 20px 36px;display:flex;flex-direction:column;gap:12px;}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;text-align:center;}
+.stat-lbl{font-size:11px;color:var(--ink2);line-height:1.4;}
+.stat-val{font-size:16px;font-weight:700;font-family:'JetBrains Mono',monospace;line-height:1.5;word-break:break-all;}
+canvas{width:100%;display:block;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);touch-action:none;}
+.controls{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;}
+.ctrl{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.ctrl-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.ctrl-lbl{font-size:13px;color:var(--ink2);}
+.ctrl-val{font-size:15px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--blue);white-space:nowrap;}
+input[type=range]{accent-color:var(--blue);cursor:pointer;width:100%;}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{padding:6px 13px;border:2px solid var(--border);border-radius:20px;font-size:13px;font-family:inherit;cursor:pointer;background:var(--surface);color:var(--ink2);transition:all .18s;white-space:nowrap;}
+.btn:hover{border-color:var(--blue);color:var(--blue);}
+.btn.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.btn.teal.active{background:var(--teal);border-color:var(--teal);}
+.fb{background:var(--teal-light);border-left:4px solid var(--teal);border-radius:var(--radius-sm);padding:11px 14px;font-size:14px;line-height:1.7;color:var(--ink);}
+.fb b{color:var(--teal);}
+.math-link{font-size:12px;color:var(--ink2);line-height:1.7;padding-top:2px;}
+.math-link a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue);}
+.note{font-size:12px;color:var(--ink3);line-height:1.6;}
+.explain{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:11px 14px;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--blue);outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'▸ ';}
+.explain[open] summary::before{content:'▾ ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2);}
+.explain-item b{color:var(--ink);}
+@media(max-width:560px){
+  header{padding:16px 14px 0;}
+  h1{font-size:19px;}
+  main{padding:10px 12px 28px;}
+  .controls{grid-template-columns:1fr;}
+  .stat-row{grid-template-columns:repeat(2,1fr);}
+  .explain-grid{grid-template-columns:1fr;}
+}
+
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="badge">高中 · 物理 · 近代物理 · 认知动作：模拟</div>
+  <h1>原子能级与半衰期实验室</h1>
+  <p class="sub">电子从高能级跳到低能级会放出什么？原子核为什么越来越少？</p>
+</header>
+<main>
+
+  <div class="stat-row">
+    <div class="stat"><div class="stat-lbl" id="l1">跃迁：初态 → 末态</div><div class="stat-val" id="s1" style="color:var(--blue)">n=3 → n=2</div></div>
+    <div class="stat"><div class="stat-lbl" id="l2">光子能量 ΔE</div><div class="stat-val" id="s2" style="color:var(--red)">1.89 eV</div></div>
+    <div class="stat"><div class="stat-lbl" id="l3">波长 λ</div><div class="stat-val" id="s3" style="color:var(--teal)">656 nm</div></div>
+    <div class="stat"><div class="stat-lbl" id="l4">光子种类</div><div class="stat-val" id="s4" style="color:var(--amber)">可见光</div></div>
+  </div>
+  <canvas id="cvs"></canvas>
+  <div class="controls">
+    <div class="ctrl"><div class="ctrl-head"><span class="ctrl-lbl">模式</span><span class="ctrl-val" id="modeV">能级跃迁</span></div>
+      <div class="btn-row" style="margin-top:2px">
+        <button class="btn active" data-mode="level">能级跃迁</button>
+        <button class="btn" data-mode="half">半衰期</button>
+      </div>
+    </div>
+    <div class="ctrl" id="levelCtrl"><div class="ctrl-head"><span class="ctrl-lbl">选择跃迁</span><span class="ctrl-val" id="trV">3 → 2</span></div>
+      <div class="btn-row" style="margin-top:2px">
+        <button class="btn" data-tr="2,1">2→1</button>
+        <button class="btn" data-tr="3,1">3→1</button>
+        <button class="btn active" data-tr="3,2">3→2</button>
+        <button class="btn" data-tr="4,2">4→2</button>
+      </div>
+    </div>
+    <div class="ctrl" id="halfCtrl" style="display:none"><div class="ctrl-head"><span class="ctrl-lbl">经过时间（半衰期个数）</span><span class="ctrl-val" id="tV">1.0 T</span></div><input type="range" id="tSl" min="0" max="5" step="0.1" value="1"></div>
+    <div class="ctrl" style="justify-content:flex-end"><button class="btn" id="resetBtn">↺ 重置</button></div>
+  </div>
+  <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>氢原子能级 En = −13.6/n² eV（n=1,2,3…）；电子从高能级向低能级跃迁放出光子，hν = Em − En，波长 λ = hc/ΔE。放射性衰变遵循 N = N₀(1/2)^(t/T)，T 为半衰期。</p></div><div class="explain-item"><h4>操作与观察</h4><p>选“能级跃迁”并点 2→1、3→1、3→2、4→2，观察能级图上的箭头与光子能量、波长；切到“半衰期”，拖时间滑杆看剩余核数与衰减曲线。</p></div><div class="explain-item"><h4>结论</h4><p>能级差越大，放出光子能量越大、频率越高、波长越短（3→2 对应 656 nm 红光，属可见光）；每经过一个半衰期，剩余核数减半（1/2、1/4、1/8…）。</p></div><div class="explain-item"><h4>易错点</h4><p>光子能量等于能级差，不是某一能级的能量；电子跃迁到低能级才放光子，吸收光子则跃迁到高能级且能量必须恰好等于能级差；半衰期是统计规律，对大量核适用，不能预测单个核何时衰变；半衰期不随外界条件改变。</p></div></div></details>
+<div class="math-link">🔗 数学连接：<a href="../../数学/高中/指数增长衰减模拟器.html" target="_blank">指数增长衰减模拟器</a> — 半衰期公式 N = N₀·(1/2)^(t/T) 就是底数为 1/2 的指数衰减函数</div>
+</main>
+<script>
+// PEDAGOGY V1 动态跃迁: 电子跃迁放光子、原子核逐个衰变的过程动态呈现
+// PEDAGOGY V2 表征桥接: 能级图/核衰变图、公式与读数同步
+// PEDAGOGY V4 信号聚焦: 能级线（蓝）、跃迁箭头（红）、剩余核（青绿）
+// PEDAGOGY V7 单一认知动作: 模拟（能级跃迁与衰变）
+// PEDAGOGY V8 概念反馈: 揭示“hν = Em − En，N = N₀(1/2)^(t/T)”
+
+const C = {blue:'#2a5c8f', blueL:'#e8f0f8', blueD:'#0c447c', teal:'#0f6e56', tealL:'#e1f5ee', amber:'#854f0b', amberL:'#faeeda', red:'#b84040', ink:'#1a1814', ink2:'#6b6860', ink3:'#a8a69f', border:'#e4e2da', surf:'#fff'};
+function fitCanvas(cvs, h){
+  const r = cvs.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.max(1, Math.round(r.width * dpr));
+  cvs.width = w; cvs.height = Math.round(h * dpr);
+  cvs.style.height = h + 'px';
+  const ctx = cvs.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
+}
+function fx(v, d){ d = (d === undefined) ? 2 : d; return (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+const $ = id => document.getElementById(id);
+function bind(id, fn){ const el = $(id); el.addEventListener('input', () => fn(+el.value)); return el; }
+function btn(id, fn){ const el = $(id); if(el) el.addEventListener('click', () => fn(el)); return el; }
+function setStat(id, text, color){ const el = $(id); if(!el) return; el.textContent = text; if(color) el.style.color = color; }
+function arrow(ctx, x1, y1, x2, y2, color, lw, head){
+  lw = lw || 2; head = head || 8;
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(a - 0.4), y2 - head * Math.sin(a - 0.4));
+  ctx.lineTo(x2 - head * Math.cos(a + 0.4), y2 - head * Math.sin(a + 0.4));
+  ctx.closePath(); ctx.fill();
+}
+function rr(ctx, x, y, w, h, r){
+  if(w <= 0 || h <= 0) return;
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+
+const cvs = $('cvs'), H = 360;
+let ctx, mode = 'level', from = 3, to = 2, tHalf = 1;
+const E = {1: -13.6, 2: -3.4, 3: -1.51, 4: -0.85};
+function draw(){
+  const W = cvs.getBoundingClientRect().width;
+  ctx.clearRect(0, 0, W, H);
+  if(mode === 'level'){
+    // 能级图
+    const L = 110, R = W - 40, top = 40, bot = 300;
+    const y = e => top + (0 - e) / 13.6 * (bot - top);
+    ctx.strokeStyle = C.ink2; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(70, top); ctx.lineTo(70, bot); ctx.stroke();
+    ctx.fillStyle = C.ink2; ctx.font = "11px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+    ctx.fillText('E / eV', 64, top - 4);
+    [1, 2, 3, 4].forEach(n => {
+      const yy = y(E[n]);
+      ctx.strokeStyle = n === from || n === to ? C.blue : C.ink3; ctx.lineWidth = n === from || n === to ? 3 : 1.5;
+      ctx.beginPath(); ctx.moveTo(L, yy); ctx.lineTo(R, yy); ctx.stroke();
+      ctx.fillStyle = C.blue; ctx.font = "bold 12px 'JetBrains Mono',monospace"; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
+      ctx.fillText('n=' + n + '  ' + E[n].toFixed(2) + ' eV', L + 6, yy - 4);
+    });
+    // 跃迁箭头
+    const y1 = y(E[from]), y2 = y(E[to]), mx = (L + R) / 2;
+    arrow(ctx, mx, y1, mx, y2, C.red, 3, 10);
+    const dE = E[to] - E[from];
+    ctx.fillStyle = C.red; ctx.font = "bold 13px 'JetBrains Mono',monospace"; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText('放出光子 hν = ' + dE.toFixed(2) + ' eV', mx + 16, (y1 + y2) / 2);
+    // 光子波浪线
+    ctx.strokeStyle = C.amber; ctx.lineWidth = 2; ctx.beginPath();
+    for(let i = 0; i <= 60; i++){
+      const xx = mx + 20 + i * 2.4, yy = (y1 + y2) / 2 + 26 + Math.sin(i * 0.6) * 5;
+      if(i === 0) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
+    }
+    ctx.stroke();
+    ctx.fillStyle = C.ink3; ctx.font = "11px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    ctx.fillText('氢原子能级 En = −13.6/n² eV；高能级向低能级跃迁放出光子', 20, 16);
+  } else {
+    // 半衰期：核衰变格点 + 指数衰减曲线
+    const N0 = 64, remain = N0 * Math.pow(0.5, tHalf);
+    // 左：核格点
+    const gx = 34, gy = 70, cols = 8, cell = 24;
+    let n = 0;
+    for(let i = 0; i < N0; i++){
+      const cx = gx + (i % cols) * cell, cy = gy + Math.floor(i / cols) * cell;
+      const alive = i < Math.round(remain);
+      ctx.fillStyle = alive ? C.red : C.border;
+      ctx.beginPath(); ctx.arc(cx, cy, 7, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.fillStyle = C.ink2; ctx.font = "12px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    ctx.fillText('红色：未衰变的核  灰色：已衰变的核', gx, 300);
+    // 右：N/N0 - t 曲线
+    const L = W * 0.48, R = W - 24, Tp = 54, B = 286;
+    const x = tt => L + (R - L) * tt / 5;
+    const y = v => B - (B - Tp) * v;
+    ctx.strokeStyle = C.border; ctx.lineWidth = 1;
+    for(let q = 0; q <= 4; q++){ ctx.beginPath(); ctx.moveTo(L, y(q / 4)); ctx.lineTo(R, y(q / 4)); ctx.stroke(); }
+    ctx.strokeStyle = C.ink2; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(L, Tp); ctx.lineTo(L, B); ctx.lineTo(R, B); ctx.stroke();
+    ctx.fillStyle = C.ink2; ctx.font = "11px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    ctx.fillText('t / T（半衰期个数）', (L + R) / 2, B + 8);
+    ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+    ctx.font = "10px 'JetBrains Mono',monospace";
+    [1, .75, .5, .25, 0].forEach(v => ctx.fillText(v.toFixed(2), L - 5, y(v)));
+    ctx.strokeStyle = C.teal; ctx.lineWidth = 2.5; ctx.beginPath();
+    for(let i = 0; i <= 200; i++){
+      const tt = 5 * i / 200, vv = Math.pow(0.5, tt);
+      if(i === 0) ctx.moveTo(x(tt), y(vv)); else ctx.lineTo(x(tt), y(vv));
+    }
+    ctx.stroke();
+    ctx.fillStyle = C.red; ctx.beginPath(); ctx.arc(x(tHalf), y(Math.pow(0.5, tHalf)), 6, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = C.red; ctx.setLineDash([3, 3]); ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(x(tHalf), y(Math.pow(0.5, tHalf))); ctx.lineTo(x(tHalf), B); ctx.moveTo(x(tHalf), y(Math.pow(0.5, tHalf))); ctx.lineTo(L, y(Math.pow(0.5, tHalf))); ctx.stroke(); ctx.setLineDash([]);
+  }
+}
+function update(){
+  if(mode === 'level'){
+    const dE = E[to] - E[from], lam = 1240 / dE;
+    $('l1').textContent = '跃迁：初态 → 末态';
+    $('l2').textContent = '光子能量 ΔE';
+    $('l3').textContent = '波长 λ';
+    $('l4').textContent = '光子种类';
+    $('s1').textContent = 'n=' + from + ' → n=' + to;
+    $('s2').textContent = dE.toFixed(2) + ' eV';
+    $('s3').textContent = lam.toFixed(0) + ' nm';
+    $('s4').textContent = lam > 700 ? '红外线' : lam < 400 ? '紫外线' : '可见光';
+    $('trV').textContent = from + ' → ' + to;
+    $('fb').innerHTML = '电子从高能级（n=' + from + '，E=' + E[from].toFixed(2) + ' eV）跃迁到低能级（n=' + to + '，E=' + E[to].toFixed(2) +
+      ' eV），放出光子能量 <b>hν = E' + from + ' − E' + to + ' = ' + dE.toFixed(2) + ' eV</b>，波长 λ = hc/ΔE ≈ 1240/ΔE = <b>' + lam.toFixed(0) +
+      ' nm</b>（' + (lam > 700 ? '红外线' : lam < 400 ? '紫外线' : '可见光') + '）。能级差越大，光子频率越高、波长越短。';
+  } else {
+    const remain = Math.pow(0.5, tHalf), N0 = 64, left = Math.round(N0 * remain);
+    $('l1').textContent = '经过时间';
+    $('l2').textContent = '剩余比例';
+    $('l3').textContent = '剩余核数（共 64）';
+    $('l4').textContent = '已衰变';
+    $('s1').textContent = tHalf.toFixed(1) + ' T';
+    $('s2').textContent = (remain * 100).toFixed(1) + '%';
+    $('s3').textContent = left + ' 个';
+    $('s4').textContent = (N0 - left) + ' 个';
+    $('tV').textContent = tHalf.toFixed(1) + ' T';
+    $('fb').innerHTML = '放射性元素的衰变遵循指数规律：<b>N = N₀·(1/2)^(t/T)</b>。经过 ' + tHalf.toFixed(1) + ' 个半衰期，剩余 <b>' +
+      (remain * 100).toFixed(1) + '%</b>（约 ' + left + '/64）。每过一个半衰期，未衰变的核数减半；半衰期由原子核本身决定，与温度、压强、化学状态无关。';
+  }
+}
+function init(){ ctx = fitCanvas(cvs, H); draw(); update(); }
+document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => {
+  mode = b.dataset.mode;
+  document.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('active', x === b));
+  $('modeV').textContent = mode === 'level' ? '能级跃迁' : '半衰期';
+  $('levelCtrl').style.display = mode === 'level' ? '' : 'none';
+  $('halfCtrl').style.display = mode === 'half' ? '' : 'none';
+  draw(); update();
+}));
+document.querySelectorAll('[data-tr]').forEach(b => b.addEventListener('click', () => {
+  const [f, t] = b.dataset.tr.split(',').map(Number); from = f; to = t;
+  document.querySelectorAll('[data-tr]').forEach(x => x.classList.toggle('active', x === b)); update(); draw();
+}));
+bind('tSl', v => { tHalf = v; update(); draw(); });
+$('resetBtn').addEventListener('click', () => {
+  mode = 'level'; from = 3; to = 2; tHalf = 1;
+  document.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('active', x.dataset.mode === 'level'));
+  document.querySelectorAll('[data-tr]').forEach(x => x.classList.toggle('active', x.dataset.tr === '3,2'));
+  $('modeV').textContent = '能级跃迁'; $('levelCtrl').style.display = ''; $('halfCtrl').style.display = 'none';
+  $('tSl').value = 1; update(); draw();
+});
+window.addEventListener('resize', () => { ctx = fitCanvas(cvs, H); draw(); });
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>氧化还原反应电子转移实验室 · 化学可视化</title>
+  <meta name="grade" content="高中">
+  <meta name="topic" content="氧化还原反应">
+  <meta name="difficulty" content="高">
+  <meta name="priority" content="A">
+  <meta name="cognitive" content="分解">
+  <meta name="desc" content="分步标化合价、找电子转移、写双线桥，观察还原剂失电子与氧化剂得电子的过程，理解得失电子守恒">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+
+:root{--bg:#f7f6f2;--surface:#fff;--ink:#1a1814;--ink2:#6b6860;--ink3:#a8a69f;--border:#e4e2da;--blue:#2a5c8f;--blue-light:#e8f0f8;--blue-dark:#0c447c;--teal:#0f6e56;--teal-light:#e1f5ee;--amber:#854f0b;--amber-light:#faeeda;--red:#b84040;--radius:12px;--radius-sm:8px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:'Noto Sans SC',sans-serif;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+header{width:100%;max-width:860px;padding:22px 20px 0;}
+.badge{font-size:12px;color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:4px 12px;display:inline-block;margin-bottom:8px;}
+h1{font-size:22px;font-weight:700;line-height:1.3;}
+.sub{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.6;}
+main{width:100%;max-width:860px;padding:14px 20px 36px;display:flex;flex-direction:column;gap:12px;}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;text-align:center;}
+.stat-lbl{font-size:11px;color:var(--ink2);line-height:1.4;}
+.stat-val{font-size:16px;font-weight:700;font-family:'JetBrains Mono',monospace;line-height:1.5;word-break:break-all;}
+canvas{width:100%;display:block;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);touch-action:none;}
+.controls{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;}
+.ctrl{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.ctrl-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.ctrl-lbl{font-size:13px;color:var(--ink2);}
+.ctrl-val{font-size:15px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--blue);white-space:nowrap;}
+input[type=range]{accent-color:var(--blue);cursor:pointer;width:100%;}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{padding:6px 13px;border:2px solid var(--border);border-radius:20px;font-size:13px;font-family:inherit;cursor:pointer;background:var(--surface);color:var(--ink2);transition:all .18s;white-space:nowrap;}
+.btn:hover{border-color:var(--blue);color:var(--blue);}
+.btn.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.btn.teal.active{background:var(--teal);border-color:var(--teal);}
+.fb{background:var(--teal-light);border-left:4px solid var(--teal);border-radius:var(--radius-sm);padding:11px 14px;font-size:14px;line-height:1.7;color:var(--ink);}
+.fb b{color:var(--teal);}
+.math-link{font-size:12px;color:var(--ink2);line-height:1.7;padding-top:2px;}
+.math-link a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue);}
+.note{font-size:12px;color:var(--ink3);line-height:1.6;}
+.explain{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:11px 14px;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--blue);outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'▸ ';}
+.explain[open] summary::before{content:'▾ ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2);}
+.explain-item b{color:var(--ink);}
+@media(max-width:560px){
+  header{padding:16px 14px 0;}
+  h1{font-size:19px;}
+  main{padding:10px 12px 28px;}
+  .controls{grid-template-columns:1fr;}
+  .stat-row{grid-template-columns:repeat(2,1fr);}
+  .explain-grid{grid-template-columns:1fr;}
+}
+
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="badge">高中 · 化学 · 氧化还原反应 · 认知动作：分解</div>
+  <h1>氧化还原反应电子转移实验室</h1>
+  <p class="sub">一步一步拆开氧化还原反应：谁失电子、谁得电子、转移了几个电子</p>
+</header>
+<main>
+
+  <div class="stat-row">
+    <div class="stat"><div class="stat-lbl">氧化剂</div><div class="stat-val" id="oxStat" style="font-size:13px;color:var(--amber)">CuSO₄</div></div>
+    <div class="stat"><div class="stat-lbl">还原剂</div><div class="stat-val" id="redStat" style="font-size:13px;color:var(--blue)">Fe</div></div>
+    <div class="stat"><div class="stat-lbl">失电子数</div><div class="stat-val" id="loseStat" style="color:var(--blue)">2 e⁻</div></div>
+    <div class="stat"><div class="stat-lbl">得电子数</div><div class="stat-val" id="gainStat" style="color:var(--amber)">2 e⁻</div></div>
+    <div class="stat"><div class="stat-lbl">转移电子总数</div><div class="stat-val" id="tStat" style="color:var(--teal)">2 e⁻</div></div>
+  </div>
+  <canvas id="cvs"></canvas>
+  <div class="controls">
+    <div class="ctrl" style="grid-column:1/-1">
+      <div class="btn-row">
+        <button class="btn active" data-rx="0">Fe + CuSO₄</button>
+        <button class="btn" data-rx="1">Zn + HCl</button>
+        <button class="btn" data-rx="2">Na + Cl₂</button>
+        <button class="btn" data-rx="3">Cu + AgNO₃</button>
+      </div>
+    </div>
+    <div class="ctrl" style="grid-column:1/-1">
+      <div class="btn-row">
+        <button class="btn" id="nextBtn">下一步：标化合价 →</button>
+        <button class="btn" id="resetBtn">↺ 重置</button>
+        <span class="note" id="stepNote">第 1/4 步：观察反应</span>
+      </div>
+    </div>
+  </div>
+  <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>氧化还原反应中，化合价升高总数 = 化合价降低总数，即失电子总数 = 得电子总数（电子守恒）；氧化剂得电子被还原，还原剂失电子被氧化。</p></div><div class="explain-item"><h4>操作与观察</h4><p>选一个反应，按“下一步”依次标出化合价、找出升降、数出转移电子数。</p></div><div class="explain-item"><h4>结论</h4><p>如 Fe+CuSO₄：Fe 失 2e⁻、Cu²⁺ 得 2e⁻，转移电子总数为 2e⁻；电子转移数等于化合价升降总数。</p></div><div class="explain-item"><h4>易错点</h4><p>化合价升高 = 失电子 = 被氧化 = 作还原剂；不要把“氧化剂/还原剂”的名字记反；电子数不是原子个数。</p></div></div></details>
+<div class="math-link">🔗 数学连接：<a href="../../数学/初中/天平方程模型.html" target="_blank">天平方程模型</a> — 得失电子总数相等，配平就像让天平两边的电子数相等</div>
+</main>
+<script>
+// PEDAGOGY V1 动态跃迁: 电子转移用动画呈现，静态方程式看不出电子流动
+// PEDAGOGY V2 表征桥接: 方程式、化合价、电子转移、双线桥文字同步呈现
+// PEDAGOGY V3 分步揭示: 观察反应→标化合价→电子转移→守恒总结，逐步展开
+// PEDAGOGY V5 操作先于符号: 先看电子移动，再写半反应
+// PEDAGOGY V7 单一认知动作: 分解（把氧化还原反应分解为氧化与还原两个半反应）
+// PEDAGOGY V8 概念反馈: 揭示"还原剂失电子被氧化、氧化剂得电子被还原，得失电子守恒"
+
+const C = {blue:'#2a5c8f', blueL:'#e8f0f8', blueD:'#0c447c', teal:'#0f6e56', tealL:'#e1f5ee', amber:'#854f0b', amberL:'#faeeda', red:'#b84040', ink:'#1a1814', ink2:'#6b6860', ink3:'#a8a69f', border:'#e4e2da', surf:'#fff'};
+function fitCanvas(cvs, h){
+  const r = cvs.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.max(1, Math.round(r.width * dpr));
+  cvs.width = w; cvs.height = Math.round(h * dpr);
+  cvs.style.height = h + 'px';
+  const ctx = cvs.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
+}
+function fx(v, d){ d = (d === undefined) ? 2 : d; return (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+const $ = id => document.getElementById(id);
+function bind(id, fn){ const el = $(id); el.addEventListener('input', () => fn(+el.value)); return el; }
+function btn(id, fn){ const el = $(id); if(el) el.addEventListener('click', () => fn(el)); return el; }
+function setStat(id, text, color){ const el = $(id); if(!el) return; el.textContent = text; if(color) el.style.color = color; }
+function arrow(ctx, x1, y1, x2, y2, color, lw, head){
+  lw = lw || 2; head = head || 8;
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(a - 0.4), y2 - head * Math.sin(a - 0.4));
+  ctx.lineTo(x2 - head * Math.cos(a + 0.4), y2 - head * Math.sin(a + 0.4));
+  ctx.closePath(); ctx.fill();
+}
+function rr(ctx, x, y, w, h, r){
+  if(w <= 0 || h <= 0) return;
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+
+const cvs = document.getElementById('cvs');
+const H = 440;
+let ctx;
+const RX = [
+  {eq:'Fe + CuSO₄ = FeSO₄ + Cu', red:'Fe', ox:'CuSO₄（Cu²⁺）', redChange:'0 → +2', oxChange:'+2 → 0', redHalf:'Fe − 2e⁻ → Fe²⁺（被氧化）', oxHalf:'Cu²⁺ + 2e⁻ → Cu（被还原）', n:2, oxEl:'Cu', redEl:'Fe'},
+  {eq:'Zn + 2HCl = ZnCl₂ + H₂↑', red:'Zn', ox:'HCl（H⁺）', redChange:'0 → +2', oxChange:'+1 → 0', redHalf:'Zn − 2e⁻ → Zn²⁺（被氧化）', oxHalf:'2H⁺ + 2e⁻ → H₂（被还原）', n:2, oxEl:'H', redEl:'Zn'},
+  {eq:'2Na + Cl₂ = 2NaCl', red:'Na', ox:'Cl₂', redChange:'0 → +1', oxChange:'0 → −1', redHalf:'2Na − 2e⁻ → 2Na⁺（被氧化）', oxHalf:'Cl₂ + 2e⁻ → 2Cl⁻（被还原）', n:2, oxEl:'Cl', redEl:'Na'},
+  {eq:'Cu + 2AgNO₃ = Cu(NO₃)₂ + 2Ag', red:'Cu', ox:'AgNO₃（Ag⁺）', redChange:'0 → +2', oxChange:'+1 → 0', redHalf:'Cu − 2e⁻ → Cu²⁺（被氧化）', oxHalf:'2Ag⁺ + 2e⁻ → 2Ag（被还原）', n:2, oxEl:'Ag', redEl:'Cu'}
+];
+let rxIdx = 0, step = 0, time = 0, lastTs = 0, raf = null, lastW = 0;
+const STEP_NAMES = ['观察反应', '标化合价', '电子转移', '守恒总结'];
+
+function draw(){
+  const W = cvs.getBoundingClientRect().width;
+  ctx.clearRect(0, 0, W, H);
+  const rx = RX[rxIdx];
+
+  // 步骤指示
+  ctx.font = "11px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  for(let i = 0; i < 4; i++){
+    const sx = W * (0.14 + i * 0.24);
+    ctx.fillStyle = i <= step ? C.blue : C.border;
+    ctx.beginPath(); ctx.arc(sx, 22, 6, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = i <= step ? C.ink : C.ink3;
+    ctx.fillText(STEP_NAMES[i], sx, 34);
+  }
+  // 方程式
+  ctx.fillStyle = C.ink; ctx.font = "bold 16px 'JetBrains Mono',monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(rx.eq, W / 2, 84);
+
+  // 两个半反应盒子
+  const bw = Math.min(230, W * 0.40), bh = 88, by = 118;
+  const lx = W * 0.06, rxBox = W * 0.94 - bw;
+  function box(x, title, name, change, color){
+    ctx.fillStyle = C.surface; ctx.strokeStyle = color; ctx.lineWidth = 2;
+    rr(ctx, x, by, bw, bh, 10); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = color; ctx.font = "bold 11px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    ctx.fillText(title, x + 10, by + 8);
+    ctx.fillStyle = C.ink; ctx.font = "bold 15px 'Noto Sans SC',sans-serif";
+    ctx.fillText(name, x + 10, by + 28);
+    if(step >= 1){
+      ctx.fillStyle = color; ctx.font = "bold 13px 'JetBrains Mono',monospace"; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+      ctx.fillText(change, x + bw - 10, by + 62);
+    }
+  }
+  box(lx, '还原剂（失电子）', rx.red, rx.redChange, C.blue);
+  box(rxBox, '氧化剂（得电子）', rx.ox, rx.oxChange, C.amber);
+
+  // 电子动画
+  if(step >= 2){
+    const x1 = lx + bw, x2 = rxBox, midX = (x1 + x2) / 2, midY = by - 26;
+    for(let k = 0; k < rx.n; k++){
+      const ph = (time * 0.35 + k / rx.n) % 1;
+      const ex = (1 - ph) * (1 - ph) * x1 + 2 * (1 - ph) * ph * midX + ph * ph * x2;
+      const ey = (1 - ph) * (1 - ph) * (by + 44) + 2 * (1 - ph) * ph * (midY - 20) + ph * ph * (by + 44);
+      ctx.fillStyle = C.teal;
+      ctx.beginPath(); ctx.arc(ex, ey, 8, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = "bold 8px 'JetBrains Mono',monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('e⁻', ex, ey);
+    }
+    // 双线桥标注
+    ctx.fillStyle = C.blue; ctx.font = "bold 12px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    ctx.fillText('失 ' + rx.n + 'e⁻，化合价升高 → 被氧化', lx, 232);
+    ctx.fillStyle = C.amber; ctx.textAlign = 'right';
+    ctx.fillText('得 ' + rx.n + 'e⁻，化合价降低 → 被还原', rxBox + bw, 232);
+    // 半反应式
+    ctx.fillStyle = C.blue; ctx.font = "12px 'JetBrains Mono',monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(rx.redHalf, W / 2, 272);
+    ctx.fillStyle = C.amber;
+    ctx.fillText(rx.oxHalf, W / 2, 302);
+  } else {
+    ctx.fillStyle = C.ink3; ctx.font = "12px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(step === 0 ? '先看反应物和生成物，想一想哪些元素的化合价发生了变化' : '化合价升高的元素在还原剂中，降低的元素在氧化剂中', W / 2, 250);
+  }
+
+  // 总结
+  if(step >= 3){
+    ctx.fillStyle = C.teal; ctx.font = "bold 13px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('失电子总数 = 得电子总数 = ' + rx.n + ' e⁻（得失电子守恒）', W / 2, 352);
+    ctx.fillStyle = C.ink2; ctx.font = "11px 'Noto Sans SC',sans-serif";
+    ctx.fillText('据此配平：氧化剂得电子数 = 还原剂失电子数', W / 2, 380);
+  }
+
+  // 面板
+  document.getElementById('oxStat').textContent = rx.ox;
+  document.getElementById('redStat').textContent = rx.red;
+  document.getElementById('loseStat').textContent = rx.n + ' e⁻';
+  document.getElementById('gainStat').textContent = rx.n + ' e⁻';
+  document.getElementById('tStat').textContent = rx.n + ' e⁻';
+  document.getElementById('stepNote').textContent = '第 ' + (step + 1) + '/4 步：' + STEP_NAMES[step];
+  const nextBtn = document.getElementById('nextBtn');
+  nextBtn.textContent = step === 0 ? '下一步：标化合价 →' : step === 1 ? '下一步：电子转移 →' : step === 2 ? '下一步：守恒总结 →' : '已完成 ✓';
+  nextBtn.disabled = step >= 3;
+
+  document.getElementById('fb').innerHTML =
+    `${rx.eq}：<b>${rx.red}</b> 失电子、化合价升高（${rx.redChange}），被氧化，是还原剂；<b>${rx.ox}</b> 得电子、化合价降低（${rx.oxChange}），被还原，是氧化剂。反应中转移电子总数 = ${rx.n} e⁻，失电子总数 = 得电子总数（得失电子守恒）。口诀：升失氧（化合价升高、失电子、被氧化）、降得还（化合价降低、得电子、被还原）。`;
+}
+
+function loop(ts){
+  if(!lastTs) lastTs = ts;
+  const dt = Math.min(0.05, (ts - lastTs) / 1000);
+  lastTs = ts;
+  time += dt;
+  const W = cvs.getBoundingClientRect().width;
+  if(Math.abs(W - lastW) > 1){ lastW = W; ctx = fitCanvas(cvs, H); }
+  draw();
+  raf = requestAnimationFrame(loop);
+}
+
+document.querySelectorAll('.btn[data-rx]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.btn[data-rx]').forEach(x => x.classList.remove('active'));
+  b.classList.add('active'); rxIdx = +b.dataset.rx; step = 0; draw();
+}));
+document.getElementById('nextBtn').addEventListener('click', () => { if(step < 3){ step++; draw(); } });
+document.getElementById('resetBtn').addEventListener('click', () => {
+  step = 0; rxIdx = 0;
+  document.querySelectorAll('.btn[data-rx]').forEach(x => x.classList.toggle('active', x.dataset.rx === '0'));
+  draw();
+});
+
+function setup(){ lastW = cvs.getBoundingClientRect().width; ctx = fitCanvas(cvs, H); draw(); }
+window.addEventListener('resize', setup);
+setup();
+raf = requestAnimationFrame(loop);
+
+</script>
+</body>
+</html>

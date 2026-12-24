@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>比热容与内能实验室 · 物理可视化</title>
+  <meta name="grade" content="初中">
+  <meta name="topic" content="内能">
+  <meta name="difficulty" content="中">
+  <meta name="priority" content="A">
+  <meta name="cognitive" content="变换">
+  <meta name="desc" content="用相同热源加热不同物质，比较升温快慢，理解比热容 Q=cmΔt">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+
+:root{--bg:#f7f6f2;--surface:#fff;--ink:#1a1814;--ink2:#6b6860;--ink3:#a8a69f;--border:#e4e2da;--blue:#2a5c8f;--blue-light:#e8f0f8;--blue-dark:#0c447c;--teal:#0f6e56;--teal-light:#e1f5ee;--amber:#854f0b;--amber-light:#faeeda;--red:#b84040;--radius:12px;--radius-sm:8px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:'Noto Sans SC',sans-serif;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+header{width:100%;max-width:860px;padding:22px 20px 0;}
+.badge{font-size:12px;color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:4px 12px;display:inline-block;margin-bottom:8px;}
+h1{font-size:22px;font-weight:700;line-height:1.3;}
+.sub{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.6;}
+main{width:100%;max-width:860px;padding:14px 20px 36px;display:flex;flex-direction:column;gap:12px;}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;text-align:center;}
+.stat-lbl{font-size:11px;color:var(--ink2);line-height:1.4;}
+.stat-val{font-size:16px;font-weight:700;font-family:'JetBrains Mono',monospace;line-height:1.5;word-break:break-all;}
+canvas{width:100%;display:block;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);touch-action:none;}
+.controls{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;}
+.ctrl{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.ctrl-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.ctrl-lbl{font-size:13px;color:var(--ink2);}
+.ctrl-val{font-size:15px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--blue);white-space:nowrap;}
+input[type=range]{accent-color:var(--blue);cursor:pointer;width:100%;}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{padding:6px 13px;border:2px solid var(--border);border-radius:20px;font-size:13px;font-family:inherit;cursor:pointer;background:var(--surface);color:var(--ink2);transition:all .18s;white-space:nowrap;}
+.btn:hover{border-color:var(--blue);color:var(--blue);}
+.btn.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.btn.teal.active{background:var(--teal);border-color:var(--teal);}
+.fb{background:var(--teal-light);border-left:4px solid var(--teal);border-radius:var(--radius-sm);padding:11px 14px;font-size:14px;line-height:1.7;color:var(--ink);}
+.fb b{color:var(--teal);}
+.math-link{font-size:12px;color:var(--ink2);line-height:1.7;padding-top:2px;}
+.math-link a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue);}
+.note{font-size:12px;color:var(--ink3);line-height:1.6;}
+.explain{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:11px 14px;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--blue);outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'▸ ';}
+.explain[open] summary::before{content:'▾ ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2);}
+.explain-item b{color:var(--ink);}
+@media(max-width:560px){
+  header{padding:16px 14px 0;}
+  h1{font-size:19px;}
+  main{padding:10px 12px 28px;}
+  .controls{grid-template-columns:1fr;}
+  .stat-row{grid-template-columns:repeat(2,1fr);}
+  .explain-grid{grid-template-columns:1fr;}
+}
+
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="badge">初中 · 物理 · 内能 · 认知动作：变换</div>
+  <h1>比热容与内能实验室</h1>
+  <p class="sub">同样加热 5 分钟，水、煤油、沙石谁升温最快？比一比它们的比热容</p>
+</header>
+<main>
+
+  <div class="stat-row">
+    <div class="stat"><div class="stat-lbl">物质</div><div class="stat-val" id="subS" style="color:var(--blue)">水</div></div>
+    <div class="stat"><div class="stat-lbl">比热容 c</div><div class="stat-val" id="cS">4.2×10³</div></div>
+    <div class="stat"><div class="stat-lbl">吸热 Q = Pt</div><div class="stat-val" id="qS" style="color:var(--amber)">300 kJ</div></div>
+    <div class="stat"><div class="stat-lbl">升高温度 Δt</div><div class="stat-val" id="dtS" style="color:var(--teal)">14.3 °C</div></div>
+    <div class="stat"><div class="stat-lbl">末温 T</div><div class="stat-val" id="tS">34.3 °C</div></div>
+  </div>
+  <canvas id="cvs"></canvas>
+  <div class="controls">
+    <div class="ctrl"><div class="ctrl-head"><span class="ctrl-lbl">加热时间 t（热源 1000 W）</span><span class="ctrl-val" id="tV">5 min</span></div><input type="range" id="tSl" min="0" max="10" step="0.5" value="5"></div>
+    <div class="ctrl"><div class="ctrl-head"><span class="ctrl-lbl">质量 m</span><span class="ctrl-val" id="mV">2.0 kg</span></div><input type="range" id="mSl" min="0.5" max="5" step="0.5" value="2"></div>
+  </div>
+  <div class="btn-row">
+    <button class="btn active" data-sub="水" data-c="4200">水 4.2×10³</button>
+    <button class="btn" data-sub="煤油" data-c="2100">煤油 2.1×10³</button>
+    <button class="btn" data-sub="沙石" data-c="920">沙石 0.92×10³</button>
+    <button class="btn" id="resetBtn">↺ 重置</button>
+  </div>
+  <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>比热容 c 表示物质吸热（放热）本领：Q = cmΔt。质量相同、吸收相同热量时，比热容大的物质升温慢；水的比热容最大（4.2×10³ J/(kg·°C)）。</p></div><div class="explain-item"><h4>操作与观察</h4><p>选水/煤油/沙石，调加热时间与质量，看温度计读数、T-t 图像和 Q、Δt 的计算结果；比较三条线的陡缓。</p></div><div class="explain-item"><h4>结论</h4><p>同质量、同热源加热相同时间（吸热相同）：沙石升温最快、煤油次之、水最慢；水比热容大，升温慢、降温也慢。</p></div><div class="explain-item"><h4>易错点</h4><p>比热容是物质本身的性质，与质量、吸热多少无关；Q=cmΔt 中 Δt 是温度变化量，不是末温；液体沸腾时继续吸热但温度不变，此时不能用 Q=cmΔt 算 Δt。</p></div></div></details>
+<div class="math-link">🔗 数学连接：<a href="../../数学/初中/一次函数滑杆实验室.html" target="_blank">一次函数滑杆实验室</a> — Q = cmΔt 中，比热容与质量一定时，吸热 Q 与升温 Δt 成正比</div>
+</main>
+<script>
+// PEDAGOGY V1 动态跃迁: 加热时间增加，温度与曲线连续上升
+// PEDAGOGY V2 表征桥接: 温度计、T-t 图像、Q=cmΔt 计算同步
+// PEDAGOGY V6 动作-数学一致: 加热时间越长→吸热越多→温度越高
+// PEDAGOGY V7 单一认知动作: 变换（吸热→升温）
+// PEDAGOGY V8 概念反馈: 揭示“相同质量吸热相同，比热容大的升温慢”
+
+const C = {blue:'#2a5c8f', blueL:'#e8f0f8', blueD:'#0c447c', teal:'#0f6e56', tealL:'#e1f5ee', amber:'#854f0b', amberL:'#faeeda', red:'#b84040', ink:'#1a1814', ink2:'#6b6860', ink3:'#a8a69f', border:'#e4e2da', surf:'#fff'};
+function fitCanvas(cvs, h){
+  const r = cvs.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.max(1, Math.round(r.width * dpr));
+  cvs.width = w; cvs.height = Math.round(h * dpr);
+  cvs.style.height = h + 'px';
+  const ctx = cvs.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
+}
+function fx(v, d){ d = (d === undefined) ? 2 : d; return (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+const $ = id => document.getElementById(id);
+function bind(id, fn){ const el = $(id); el.addEventListener('input', () => fn(+el.value)); return el; }
+function btn(id, fn){ const el = $(id); if(el) el.addEventListener('click', () => fn(el)); return el; }
+function setStat(id, text, color){ const el = $(id); if(!el) return; el.textContent = text; if(color) el.style.color = color; }
+function arrow(ctx, x1, y1, x2, y2, color, lw, head){
+  lw = lw || 2; head = head || 8;
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(a - 0.4), y2 - head * Math.sin(a - 0.4));
+  ctx.lineTo(x2 - head * Math.cos(a + 0.4), y2 - head * Math.sin(a + 0.4));
+  ctx.closePath(); ctx.fill();
+}
+function rr(ctx, x, y, w, h, r){
+  if(w <= 0 || h <= 0) return;
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+
+const cvs = $('cvs'), H = 330;
+let ctx, sub = '水', c = 4200, m = 2, t = 5;
+const P = 1000, T0 = 20;
+const SUBS = [['水', 4200, '#2a5c8f'], ['煤油', 2100, '#854f0b'], ['沙石', 920, '#0f6e56']];
+function draw(){
+  const W = cvs.getBoundingClientRect().width;
+  ctx.clearRect(0, 0, W, H);
+  const Q = P * t * 60, dT = Q / (c * m), T = T0 + dT;
+  // 左侧烧杯
+  const bx = W * 0.2, by = 110, bw = 130, bh = 150;
+  ctx.fillStyle = '#fff'; ctx.strokeStyle = C.ink3; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.moveTo(bx - bw / 2, by); ctx.lineTo(bx - bw / 2, by + bh); ctx.quadraticCurveTo(bx - bw / 2, by + bh + 14, bx - bw / 2 + 14, by + bh + 14);
+  ctx.lineTo(bx + bw / 2 - 14, by + bh + 14); ctx.quadraticCurveTo(bx + bw / 2, by + bh + 14, bx + bw / 2, by + bh); ctx.lineTo(bx + bw / 2, by); ctx.stroke();
+  const lvl = by + 30 + Math.max(0, 60 - dT * 0.7);
+  ctx.fillStyle = sub === '水' ? 'rgba(42,92,143,.22)' : sub === '煤油' ? 'rgba(133,79,11,.22)' : 'rgba(15,110,86,.22)';
+  ctx.fillRect(bx - bw / 2 + 3, Math.min(by + bh - 4, lvl), bw - 6, by + bh + 10 - Math.min(by + bh - 4, lvl));
+  // 温度计
+  ctx.strokeStyle = C.ink3; ctx.lineWidth = 2; rr(ctx, bx + 34, by - 40, 14, 170, 7); ctx.stroke();
+  const ty = by + 110 - Math.min(1, (T - 0) / 120) * 130;
+  ctx.fillStyle = C.red; ctx.fillRect(bx + 38, ty, 6, by + 118 - ty);
+  ctx.fillStyle = C.ink2; ctx.font = "12px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  ctx.fillText(sub + '  m=' + m.toFixed(1) + ' kg', bx, by + bh + 22);
+  // 右侧 T-t 图像
+  const L = W * 0.42, R = W - 26, Tp = 44, B = 270;
+  const x = tt => L + (R - L) * tt / 10;
+  const y = v => B - (B - Tp) * Math.min(120, v) / 120;
+  ctx.strokeStyle = C.border; ctx.lineWidth = 1;
+  for(let v = 0; v <= 120; v += 20){ ctx.beginPath(); ctx.moveTo(L, y(v)); ctx.lineTo(R, y(v)); ctx.stroke(); }
+  ctx.strokeStyle = C.ink2; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(L, Tp); ctx.lineTo(L, B); ctx.lineTo(R, B); ctx.stroke();
+  ctx.fillStyle = C.ink2; ctx.font = "10px 'JetBrains Mono',monospace"; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+  for(let v = 0; v <= 120; v += 20) ctx.fillText(v + '', L - 5, y(v));
+  ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  for(let tt = 0; tt <= 10; tt += 2) ctx.fillText(tt + 'min', x(tt), B + 6);
+  ctx.fillStyle = C.ink2; ctx.font = "11px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+  ctx.fillText('温度 T / °C（同质量、同热源）', L, 20);
+  // 三条对比线
+  SUBS.forEach(([name, cc, col]) => {
+    const tEnd = Math.min(10, (120 - T0) * cc * m / (P * 60));
+    ctx.strokeStyle = col; ctx.globalAlpha = name === sub ? 1 : 0.35; ctx.lineWidth = name === sub ? 3 : 1.8;
+    ctx.beginPath(); ctx.moveTo(x(0), y(T0)); ctx.lineTo(x(tEnd), y(Math.min(120, T0 + P * tEnd * 60 / (cc * m)))); ctx.stroke();
+    ctx.globalAlpha = 1;
+  });
+  ctx.fillStyle = sub === '水' ? '#2a5c8f' : sub === '煤油' ? '#854f0b' : '#0f6e56';
+  ctx.beginPath(); ctx.arc(x(t), y(T), 5, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = C.ink3; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(x(t), y(T)); ctx.lineTo(x(t), B); ctx.stroke(); ctx.setLineDash([]);
+}
+function update(){
+  const Q = P * t * 60, dT = Q / (c * m), T = T0 + dT;
+  $('subS').textContent = sub;
+  $('cS').textContent = (c / 1000).toFixed(c >= 1000 ? 1 : 2) + '×10³';
+  $('qS').textContent = (Q / 1000).toFixed(0) + ' kJ';
+  $('dtS').textContent = dT.toFixed(1) + ' °C';
+  $('tS').textContent = T.toFixed(1) + ' °C';
+  $('tV').textContent = t + ' min';
+  $('mV').textContent = m.toFixed(1) + ' kg';
+  $('fb').innerHTML = 'Q = cmΔt，所以 Δt = Q/(cm) = ' + (Q / 1000).toFixed(0) + ' kJ ÷ (' + c + ' J/(kg·°C) × ' + m.toFixed(1) + ' kg) = <b>' +
+    dT.toFixed(1) + ' °C</b>。质量相同、吸热相同时，<b>比热容越大升温越慢</b>（水升温最慢）；水的比热容大，常用作冷却剂和暖气介质。';
+}
+function init(){ ctx = fitCanvas(cvs, H); draw(); update(); }
+bind('tSl', v => { t = v; update(); });
+bind('mSl', v => { m = v; update(); });
+document.querySelectorAll('[data-sub]').forEach(b => b.addEventListener('click', () => {
+  sub = b.dataset.sub; c = +b.dataset.c;
+  document.querySelectorAll('[data-sub]').forEach(x => x.classList.toggle('active', x === b)); update();
+}));
+$('resetBtn').addEventListener('click', () => {
+  sub = '水'; c = 4200; m = 2; t = 5; $('tSl').value = 5; $('mSl').value = 2;
+  document.querySelectorAll('[data-sub]').forEach(x => x.classList.toggle('active', x.dataset.sub === '水')); update();
+});
+window.addEventListener('resize', () => { ctx = fitCanvas(cvs, H); draw(); });
+init();
+</script>
+</body>
+</html>

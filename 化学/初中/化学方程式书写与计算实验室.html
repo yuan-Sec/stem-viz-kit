@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>化学方程式书写与计算实验室 · 化学可视化</title>
+  <meta name="grade" content="初中">
+  <meta name="topic" content="化学方程式">
+  <meta name="difficulty" content="中">
+  <meta name="priority" content="A">
+  <meta name="cognitive" content="变换">
+  <meta name="desc" content="选择反应、观察配平与原子守恒，并按质量比计算生成物的质量">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+
+:root{--bg:#f7f6f2;--surface:#fff;--ink:#1a1814;--ink2:#6b6860;--ink3:#a8a69f;--border:#e4e2da;--blue:#2a5c8f;--blue-light:#e8f0f8;--blue-dark:#0c447c;--teal:#0f6e56;--teal-light:#e1f5ee;--amber:#854f0b;--amber-light:#faeeda;--red:#b84040;--radius:12px;--radius-sm:8px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:'Noto Sans SC',sans-serif;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+header{width:100%;max-width:860px;padding:22px 20px 0;}
+.badge{font-size:12px;color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:4px 12px;display:inline-block;margin-bottom:8px;}
+h1{font-size:22px;font-weight:700;line-height:1.3;}
+.sub{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.6;}
+main{width:100%;max-width:860px;padding:14px 20px 36px;display:flex;flex-direction:column;gap:12px;}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;text-align:center;}
+.stat-lbl{font-size:11px;color:var(--ink2);line-height:1.4;}
+.stat-val{font-size:16px;font-weight:700;font-family:'JetBrains Mono',monospace;line-height:1.5;word-break:break-all;}
+canvas{width:100%;display:block;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);touch-action:none;}
+.controls{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;}
+.ctrl{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.ctrl-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.ctrl-lbl{font-size:13px;color:var(--ink2);}
+.ctrl-val{font-size:15px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--blue);white-space:nowrap;}
+input[type=range]{accent-color:var(--blue);cursor:pointer;width:100%;}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{padding:6px 13px;border:2px solid var(--border);border-radius:20px;font-size:13px;font-family:inherit;cursor:pointer;background:var(--surface);color:var(--ink2);transition:all .18s;white-space:nowrap;}
+.btn:hover{border-color:var(--blue);color:var(--blue);}
+.btn.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.btn.teal.active{background:var(--teal);border-color:var(--teal);}
+.fb{background:var(--teal-light);border-left:4px solid var(--teal);border-radius:var(--radius-sm);padding:11px 14px;font-size:14px;line-height:1.7;color:var(--ink);}
+.fb b{color:var(--teal);}
+.math-link{font-size:12px;color:var(--ink2);line-height:1.7;padding-top:2px;}
+.math-link a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue);}
+.note{font-size:12px;color:var(--ink3);line-height:1.6;}
+.explain{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:11px 14px;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--blue);outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'▸ ';}
+.explain[open] summary::before{content:'▾ ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2);}
+.explain-item b{color:var(--ink);}
+@media(max-width:560px){
+  header{padding:16px 14px 0;}
+  h1{font-size:19px;}
+  main{padding:10px 12px 28px;}
+  .controls{grid-template-columns:1fr;}
+  .stat-row{grid-template-columns:repeat(2,1fr);}
+  .explain-grid{grid-template-columns:1fr;}
+}
+
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="badge">初中 · 化学 · 化学方程式 · 认知动作：变换</div>
+  <h1>化学方程式书写与计算实验室</h1>
+  <p class="sub">2H₂ + O₂ → 2H₂O 配平后，4 g 氢气完全燃烧能生成多少克水？</p>
+</header>
+<main>
+
+  <div class="stat-row">
+    <div class="stat"><div class="stat-lbl">反应</div><div class="stat-val" id="eqS" style="color:var(--blue)">H₂ 燃烧</div></div>
+    <div class="stat"><div class="stat-lbl">已知质量</div><div class="stat-val" id="mS">4.0 g H₂</div></div>
+    <div class="stat"><div class="stat-lbl">需要 / 生成</div><div class="stat-val" id="pS" style="color:var(--teal)">36.0 g H₂O</div></div>
+    <div class="stat"><div class="stat-lbl">质量比</div><div class="stat-val" id="rS" style="color:var(--amber)">1 : 8 : 9</div></div>
+  </div>
+  <canvas id="cvs"></canvas>
+  <div class="controls">
+    <div class="ctrl"><div class="ctrl-head"><span class="ctrl-lbl">选择反应</span><span class="ctrl-val" id="rxnV">2H₂ + O₂ → 2H₂O</span></div>
+      <div class="btn-row" style="margin-top:2px">
+        <button class="btn active" data-rx="h2">H₂ 燃烧</button>
+        <button class="btn" data-rx="c">C 燃烧</button>
+        <button class="btn" data-rx="mg">Mg 燃烧</button>
+      </div>
+    </div>
+    <div class="ctrl"><div class="ctrl-head"><span class="ctrl-lbl">已知反应物质量 m</span><span class="ctrl-val" id="mV">4.0 g</span></div><input type="range" id="mSl" min="1" max="20" step="0.5" value="4"></div>
+  </div>
+  <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>化学方程式配平依据质量守恒定律：反应前后各元素原子种类与数目相等。化学计量数之比 = 粒子个数比 = 物质的量之比；各物质质量比 = 化学计量数×相对分子质量之比。</p></div><div class="explain-item"><h4>操作与观察</h4><p>选一个反应（H₂ 燃烧 / C 燃烧 / Mg 燃烧），拖动已知反应物质量 m，观察原子守恒表、质量比条形图与生成物质量的计算。</p></div><div class="explain-item"><h4>结论</h4><p>配平后原子数目左右相等；质量比固定：2H₂+O₂→2H₂O 中 H₂:O₂:H₂O = 4:32:36 = 1:8:9，所以 4 g H₂ 完全燃烧需要 32 g O₂、生成 36 g H₂O。</p></div><div class="explain-item"><h4>易错点</h4><p>配平时只能改化学计量数，不能改化学式下标（如 H₂O 不能写成 H₂O₂）；计算时未知量不带单位、结果要带单位；只有实际参加反应的纯净物质量才能代入计算。</p></div></div></details>
+<div class="math-link">🔗 数学连接：<a href="../../数学/初中/一次函数滑杆实验室.html" target="_blank">一次函数滑杆实验室</a> — 生成物质量与反应物质量成正比（正比例函数），比例系数就是质量比</div>
+</main>
+<script>
+// PEDAGOGY V1 动态跃迁: 改变已知反应物质量，生成物质量按比例实时变化
+// PEDAGOGY V2 表征桥接: 方程式系数、原子计数、质量比与计算结果同步
+// PEDAGOGY V5 操作先于符号: 先看原子守恒，再写方程式与比例式
+// PEDAGOGY V7 单一认知动作: 变换（已知质量 → 未知质量）
+// PEDAGOGY V8 概念反馈: 揭示“质量比 = 系数×相对分子质量之比”
+
+const C = {blue:'#2a5c8f', blueL:'#e8f0f8', blueD:'#0c447c', teal:'#0f6e56', tealL:'#e1f5ee', amber:'#854f0b', amberL:'#faeeda', red:'#b84040', ink:'#1a1814', ink2:'#6b6860', ink3:'#a8a69f', border:'#e4e2da', surf:'#fff'};
+function fitCanvas(cvs, h){
+  const r = cvs.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.max(1, Math.round(r.width * dpr));
+  cvs.width = w; cvs.height = Math.round(h * dpr);
+  cvs.style.height = h + 'px';
+  const ctx = cvs.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
+}
+function fx(v, d){ d = (d === undefined) ? 2 : d; return (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+const $ = id => document.getElementById(id);
+function bind(id, fn){ const el = $(id); el.addEventListener('input', () => fn(+el.value)); return el; }
+function btn(id, fn){ const el = $(id); if(el) el.addEventListener('click', () => fn(el)); return el; }
+function setStat(id, text, color){ const el = $(id); if(!el) return; el.textContent = text; if(color) el.style.color = color; }
+function arrow(ctx, x1, y1, x2, y2, color, lw, head){
+  lw = lw || 2; head = head || 8;
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(a - 0.4), y2 - head * Math.sin(a - 0.4));
+  ctx.lineTo(x2 - head * Math.cos(a + 0.4), y2 - head * Math.sin(a + 0.4));
+  ctx.closePath(); ctx.fill();
+}
+function rr(ctx, x, y, w, h, r){
+  if(w <= 0 || h <= 0) return;
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+
+const cvs = $('cvs'), H = 330;
+let ctx, rk = 'h2', m = 4;
+const RX = {
+  h2: {name: 'H₂ 燃烧', eq: '2H₂ + O₂ --点燃--> 2H₂O', given: 'H₂', gM: 2, items: [['H₂', 2, 2], ['O₂', 1, 32], ['H₂O', 2, 18]], atoms: [['H', 4, 4], ['O', 2, 2]]},
+  c: {name: 'C 燃烧', eq: 'C + O₂ --点燃--> CO₂', given: 'C', gM: 12, items: [['C', 1, 12], ['O₂', 1, 32], ['CO₂', 1, 44]], atoms: [['C', 1, 1], ['O', 2, 2]]},
+  mg: {name: 'Mg 燃烧', eq: '2Mg + O₂ --点燃--> 2MgO', given: 'Mg', gM: 24, items: [['Mg', 2, 24], ['O₂', 1, 32], ['MgO', 2, 40]], atoms: [['Mg', 2, 2], ['O', 2, 2]]}
+};
+function draw(){
+  const W = cvs.getBoundingClientRect().width;
+  ctx.clearRect(0, 0, W, H);
+  const rx = RX[rk];
+  // 方程式卡片
+  ctx.fillStyle = C.blueL; rr(ctx, 24, 22, W - 48, 58, 10); ctx.fill();
+  ctx.fillStyle = C.blue; ctx.font = "bold 18px 'JetBrains Mono',monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(rx.eq, W / 2, 52);
+  // 左：原子守恒
+  ctx.fillStyle = C.ink; ctx.font = "bold 13px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+  ctx.fillText('配平依据：反应前后原子种类、数目不变', 24, 98);
+  rx.atoms.forEach(([el, l, r], i) => {
+    const yy = 128 + i * 34;
+    ctx.fillStyle = C.ink2; ctx.font = "13px 'JetBrains Mono',monospace";
+    ctx.fillText(el + '：反应前 ' + l + ' 个', 30, yy);
+    ctx.fillText('反应后 ' + r + ' 个', 200, yy);
+    ctx.fillStyle = l === r ? C.teal : C.red;
+    ctx.fillText(l === r ? '✓ 相等' : '✗ 不相等', 330, yy);
+  });
+  // 右：质量比条形图
+  const bx = W * 0.58, bw = Math.min(220, W * 0.32), by = 128;
+  ctx.fillStyle = C.ink; ctx.font = "bold 13px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+  ctx.fillText('质量比（系数 × 相对分子质量）', bx, 98);
+  const totals = rx.items.map(([f, c, M]) => c * M);
+  const sum = totals.reduce((a, b) => a + b, 0);
+  let yy = by;
+  rx.items.forEach(([f, c, M], i) => {
+    const w = bw * totals[i] / sum;
+    ctx.fillStyle = i === 0 ? C.blue : i === 1 ? C.amber : C.teal;
+    ctx.fillRect(bx, yy, Math.max(8, w), 22);
+    ctx.fillStyle = C.ink2; ctx.font = "12px 'JetBrains Mono',monospace"; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText(f + '  ' + totals[i] + ' 份', bx + Math.max(8, w) + 8, yy + 11);
+    yy += 38;
+  });
+  // 底部计算
+  const factor = m / rx.gM, prod = rx.items[2], prodMass = factor * prod[1] * prod[2];
+  ctx.fillStyle = C.ink; ctx.font = "13px 'JetBrains Mono',monospace"; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+  ctx.fillText('设生成 ' + prod[0] + ' 质量为 x：', 24, 240);
+  ctx.fillText(m.toFixed(1) + ' g / ' + (rx.items[0][1] * rx.items[0][2]) + ' = x / ' + (prod[1] * prod[2]) + '  →  x = ' + prodMass.toFixed(1) + ' g', 24, 266);
+}
+function update(){
+  const rx = RX[rk], factor = m / rx.gM, prod = rx.items[2], prodMass = factor * prod[1] * prod[2];
+  const gTot = rx.gM * rx.items[0][1];
+  const ratio = rx.items.map(([f, c, M]) => c * M);
+  $('eqS').textContent = rx.name;
+  $('mS').textContent = m.toFixed(1) + ' g ' + rx.given;
+  $('pS').textContent = prodMass.toFixed(1) + ' g ' + prod[0];
+  $('rS').textContent = ratio.join(' : ');
+  $('rxnV').textContent = rx.eq;
+  $('mV').textContent = m.toFixed(1) + ' g';
+  $('fb').innerHTML = '化学方程式：<b>' + rx.eq + '</b>。配平依据是质量守恒定律（原子种类、数目不变）。质量比 = 化学计量数×相对分子质量之比 = <b>' +
+    ratio.join(' : ') + '</b>。已知 ' + m.toFixed(1) + ' g ' + rx.given + '，按比例计算生成 <b>' + prod[0] + ' ' + prodMass.toFixed(1) + ' g</b>。' +
+    ' 化学方程式中各物质的质量比是固定的，与反应物质量多少无关。';
+}
+function init(){ ctx = fitCanvas(cvs, H); draw(); update(); }
+document.querySelectorAll('[data-rx]').forEach(b => b.addEventListener('click', () => {
+  rk = b.dataset.rx;
+  document.querySelectorAll('[data-rx]').forEach(x => x.classList.toggle('active', x === b)); update(); draw();
+}));
+bind('mSl', v => { m = v; update(); draw(); });
+window.addEventListener('resize', () => { ctx = fitCanvas(cvs, H); draw(); });
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>光的反射与折射实验室 · 物理可视化</title>
+  <meta name="grade" content="初中">
+  <meta name="topic" content="光现象">
+  <meta name="difficulty" content="中">
+  <meta name="priority" content="A">
+  <meta name="cognitive" content="变换">
+  <meta name="desc" content="拖动入射光线或滑杆改变入射角，观察反射角等于入射角、折射角随介质变化的规律">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+
+:root{--bg:#f7f6f2;--surface:#fff;--ink:#1a1814;--ink2:#6b6860;--ink3:#a8a69f;--border:#e4e2da;--blue:#2a5c8f;--blue-light:#e8f0f8;--blue-dark:#0c447c;--teal:#0f6e56;--teal-light:#e1f5ee;--amber:#854f0b;--amber-light:#faeeda;--red:#b84040;--radius:12px;--radius-sm:8px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:'Noto Sans SC',sans-serif;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+header{width:100%;max-width:860px;padding:22px 20px 0;}
+.badge{font-size:12px;color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:4px 12px;display:inline-block;margin-bottom:8px;}
+h1{font-size:22px;font-weight:700;line-height:1.3;}
+.sub{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.6;}
+main{width:100%;max-width:860px;padding:14px 20px 36px;display:flex;flex-direction:column;gap:12px;}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;text-align:center;}
+.stat-lbl{font-size:11px;color:var(--ink2);line-height:1.4;}
+.stat-val{font-size:16px;font-weight:700;font-family:'JetBrains Mono',monospace;line-height:1.5;word-break:break-all;}
+canvas{width:100%;display:block;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);touch-action:none;}
+.controls{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;}
+.ctrl{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.ctrl-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.ctrl-lbl{font-size:13px;color:var(--ink2);}
+.ctrl-val{font-size:15px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--blue);white-space:nowrap;}
+input[type=range]{accent-color:var(--blue);cursor:pointer;width:100%;}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{padding:6px 13px;border:2px solid var(--border);border-radius:20px;font-size:13px;font-family:inherit;cursor:pointer;background:var(--surface);color:var(--ink2);transition:all .18s;white-space:nowrap;}
+.btn:hover{border-color:var(--blue);color:var(--blue);}
+.btn.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.btn.teal.active{background:var(--teal);border-color:var(--teal);}
+.fb{background:var(--teal-light);border-left:4px solid var(--teal);border-radius:var(--radius-sm);padding:11px 14px;font-size:14px;line-height:1.7;color:var(--ink);}
+.fb b{color:var(--teal);}
+.math-link{font-size:12px;color:var(--ink2);line-height:1.7;padding-top:2px;}
+.math-link a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue);}
+.note{font-size:12px;color:var(--ink3);line-height:1.6;}
+.explain{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:11px 14px;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--blue);outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'▸ ';}
+.explain[open] summary::before{content:'▾ ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2);}
+.explain-item b{color:var(--ink);}
+@media(max-width:560px){
+  header{padding:16px 14px 0;}
+  h1{font-size:19px;}
+  main{padding:10px 12px 28px;}
+  .controls{grid-template-columns:1fr;}
+  .stat-row{grid-template-columns:repeat(2,1fr);}
+  .explain-grid{grid-template-columns:1fr;}
+}
+
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="badge">初中 · 物理 · 光现象 · 认知动作：变换</div>
+  <h1>光的反射与折射实验室</h1>
+  <p class="sub">拖动光线改变入射角，看反射光线和折射光线怎样跟着变化</p>
+</header>
+<main>
+
+  <div class="stat-row">
+    <div class="stat"><div class="stat-lbl">入射角 i</div><div class="stat-val" id="iStat" style="color:var(--blue)">45°</div></div>
+    <div class="stat"><div class="stat-lbl">反射角 i′</div><div class="stat-val" id="irStat" style="color:var(--teal)">45°</div></div>
+    <div class="stat"><div class="stat-lbl">折射角 r</div><div class="stat-val" id="rStat" style="color:var(--amber)">32.1°</div></div>
+    <div class="stat"><div class="stat-lbl">介质折射率 n</div><div class="stat-val" id="nStat" style="color:var(--ink)">1.33</div></div>
+  </div>
+  <canvas id="cvs" style="cursor:crosshair"></canvas>
+  <div class="controls">
+    <div class="ctrl">
+      <div class="ctrl-head"><span class="ctrl-lbl">入射角 i（也可在画布上拖动）</span><span class="ctrl-val" id="iLbl">45°</span></div>
+      <input type="range" id="iSl" min="0" max="80" step="1" value="45">
+    </div>
+    <div class="ctrl">
+      <div class="ctrl-head"><span class="ctrl-lbl">下方介质折射率 n</span><span class="ctrl-val" id="nLbl">1.33</span></div>
+      <input type="range" id="nSl" min="1.0" max="2.0" step="0.01" value="1.33">
+    </div>
+    <div class="ctrl" style="grid-column:1/-1">
+      <div class="btn-row"><button class="btn" id="resetBtn">↺ 重置</button>
+      <span class="note">上方为空气（n≈1.00）；n=1.00 时介质与空气相同，光线不发生偏折</span></div>
+    </div>
+  </div>
+  <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>反射定律：反射角等于入射角；折射定律：光从空气射入介质时 sin i / sin r = n（介质折射率）。</p></div><div class="explain-item"><h4>操作与观察</h4><p>拖动入射角（也可在画布上直接拖），或调下方介质折射率 n，观察反射光线与折射光线的变化。</p></div><div class="explain-item"><h4>结论</h4><p>入射角增大，反射角与折射角都增大；n 越大折射光线越靠近法线；光垂直入射时传播方向不变。</p></div><div class="explain-item"><h4>易错点</h4><p>三个角都从法线量起，不是从界面量起；光从介质射向空气时，折射角大于入射角。</p></div></div></details>
+<div class="math-link">🔗 数学连接：<a href="../../数学/初中/三角函数坡度.html" target="_blank">三角函数坡度实验室</a> — 折射定律 sin i / sin r = n，本质是正弦值的比例关系</div>
+</main>
+<script>
+// PEDAGOGY V1 动态跃迁: 入射角变化→反射角、折射角连续变化，静态图只能给出特例
+// PEDAGOGY V2 表征桥接: 光线、角度弧线、角度数值同步更新
+// PEDAGOGY V5 操作先于符号: 先拖动光线观察，再由反馈归纳反射定律与折射规律
+// PEDAGOGY V6 动作-数学一致: 鼠标/滑杆方向直接对应入射角大小
+// PEDAGOGY V7 单一认知动作: 变换（入射角与介质如何控制光线方向）
+// PEDAGOGY V8 概念反馈: 揭示"反射角=入射角、光密介质中折射角小于入射角"
+
+const C = {blue:'#2a5c8f', blueL:'#e8f0f8', blueD:'#0c447c', teal:'#0f6e56', tealL:'#e1f5ee', amber:'#854f0b', amberL:'#faeeda', red:'#b84040', ink:'#1a1814', ink2:'#6b6860', ink3:'#a8a69f', border:'#e4e2da', surf:'#fff'};
+function fitCanvas(cvs, h){
+  const r = cvs.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.max(1, Math.round(r.width * dpr));
+  cvs.width = w; cvs.height = Math.round(h * dpr);
+  cvs.style.height = h + 'px';
+  const ctx = cvs.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
+}
+function fx(v, d){ d = (d === undefined) ? 2 : d; return (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+const $ = id => document.getElementById(id);
+function bind(id, fn){ const el = $(id); el.addEventListener('input', () => fn(+el.value)); return el; }
+function btn(id, fn){ const el = $(id); if(el) el.addEventListener('click', () => fn(el)); return el; }
+function setStat(id, text, color){ const el = $(id); if(!el) return; el.textContent = text; if(color) el.style.color = color; }
+function arrow(ctx, x1, y1, x2, y2, color, lw, head){
+  lw = lw || 2; head = head || 8;
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(a - 0.4), y2 - head * Math.sin(a - 0.4));
+  ctx.lineTo(x2 - head * Math.cos(a + 0.4), y2 - head * Math.sin(a + 0.4));
+  ctx.closePath(); ctx.fill();
+}
+function rr(ctx, x, y, w, h, r){
+  if(w <= 0 || h <= 0) return;
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+
+const cvs = document.getElementById('cvs');
+const H = 420;
+let ctx;
+const iSl = document.getElementById('iSl'), nSl = document.getElementById('nSl');
+let drag = false;
+
+function draw(){
+  const W = cvs.getBoundingClientRect().width;
+  ctx.clearRect(0, 0, W, H);
+  const iDeg = +iSl.value, n = +nSl.value;
+  const i = iDeg * Math.PI / 180;
+  const rDeg = Math.asin(Math.min(1, Math.sin(i) / n)) * 180 / Math.PI;
+  const r = rDeg * Math.PI / 180;
+
+  const O = {x: W / 2, y: 215};
+  // 介质区域
+  ctx.fillStyle = 'rgba(42,92,143,0.10)';
+  ctx.fillRect(0, O.y, W, H - O.y);
+  ctx.strokeStyle = C.ink2; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(0, O.y); ctx.lineTo(W, O.y); ctx.stroke();
+  ctx.fillStyle = C.ink2; ctx.font = "12px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+  ctx.fillText('空气 n ≈ 1.00', 14, O.y - 22);
+  ctx.textBaseline = 'top';
+  ctx.fillText('介质 n = ' + fx(n, 2), 14, O.y + 10);
+  // 法线
+  ctx.strokeStyle = C.ink3; ctx.lineWidth = 1.2; ctx.setLineDash([6, 5]);
+  ctx.beginPath(); ctx.moveTo(O.x, 20); ctx.lineTo(O.x, H - 10); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = C.ink3; ctx.font = "11px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+  ctx.fillText('法线', O.x + 5, 24);
+
+  const L = Math.min(190, H * 0.44);
+  const incStart = {x: O.x - L * Math.sin(i), y: O.y - L * Math.cos(i)};
+  const refEnd = {x: O.x + L * Math.sin(i), y: O.y - L * Math.cos(i)};
+  const refrEnd = {x: O.x + L * Math.sin(r), y: O.y + L * Math.cos(r)};
+
+  // 光线
+  arrow(ctx, incStart.x, incStart.y, O.x, O.y, C.blue, 3, 9);
+  arrow(ctx, O.x, O.y, refEnd.x, refEnd.y, C.teal, 3, 9);
+  arrow(ctx, O.x, O.y, refrEnd.x, refrEnd.y, C.amber, 3, 9);
+  // 入射点
+  ctx.fillStyle = C.ink; ctx.beginPath(); ctx.arc(O.x, O.y, 4, 0, Math.PI * 2); ctx.fill();
+  // 标签
+  ctx.font = "bold 12px 'Noto Sans SC',sans-serif"; ctx.textBaseline = 'middle';
+  ctx.fillStyle = C.blue; ctx.textAlign = 'right'; ctx.fillText('入射光线', incStart.x - 4, incStart.y + 14);
+  ctx.fillStyle = C.teal; ctx.textAlign = 'left'; ctx.fillText('反射光线', refEnd.x + 6, refEnd.y + 14);
+  ctx.fillStyle = C.amber; ctx.textAlign = 'left'; ctx.fillText('折射光线', refrEnd.x + 6, refrEnd.y + 8);
+
+  // 角度弧
+  function arc(angFrom, angTo, radius, color, label){
+    ctx.strokeStyle = color; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(O.x, O.y, radius, angFrom, angTo, angFrom > angTo); ctx.stroke();
+    const mid = (angFrom + angTo) / 2;
+    ctx.fillStyle = color; ctx.font = "bold 11px 'JetBrains Mono',monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(label, O.x + (radius + 14) * Math.cos(mid), O.y + (radius + 14) * Math.sin(mid));
+  }
+  const up = -Math.PI / 2, down = Math.PI / 2;
+  // 入射角：法线向上到入射光线方向（左上）
+  const incDir = Math.atan2(-Math.cos(i), -Math.sin(i));
+  arc(incDir, up, 52, C.blue, iDeg + '°');
+  // 反射角
+  const refDir = Math.atan2(-Math.cos(i), Math.sin(i));
+  arc(up, refDir, 52, C.teal, iDeg + '°');
+  // 折射角
+  const refrDir = Math.atan2(Math.cos(r), Math.sin(r));
+  arc(down, refrDir, 52, C.amber, fx(rDeg, 1) + '°');
+
+  // 面板
+  document.getElementById('iStat').textContent = iDeg + '°';
+  document.getElementById('irStat').textContent = iDeg + '°';
+  document.getElementById('rStat').textContent = fx(rDeg, 1) + '°';
+  document.getElementById('nStat').textContent = fx(n, 2);
+  document.getElementById('iLbl').textContent = iDeg + '°';
+  document.getElementById('nLbl').textContent = fx(n, 2);
+
+  const fb = document.getElementById('fb');
+  if(iDeg === 0){
+    fb.innerHTML = `入射角 i = 0°：光<b>垂直</b>射到界面，反射光线沿原路返回，折射光线传播方向不改变，反射角和折射角都是 0°。`;
+  } else if(Math.abs(n - 1) < 0.005){
+    fb.innerHTML = `入射角 i = ${iDeg}°，反射角 = <b>${iDeg}°</b>（反射角总等于入射角）。下方介质折射率 n = 1.00，与空气相同，所以折射角 r = ${fx(rDeg, 1)}° = 入射角，光线沿直线传播，不发生偏折。`;
+  } else {
+    fb.innerHTML = `入射角 i = ${iDeg}°，反射角 = <b>${iDeg}°</b>，反射角总等于入射角。光从空气斜射入 n = ${fx(n, 2)} 的介质时，折射角 r = <b>${fx(rDeg, 1)}°</b>，小于入射角——折射光线向法线偏折。n 越大，偏折越明显；满足 sin i / sin r = n。`;
+  }
+}
+
+iSl.addEventListener('input', draw);
+nSl.addEventListener('input', draw);
+document.getElementById('resetBtn').addEventListener('click', () => { iSl.value = '45'; nSl.value = '1.33'; draw(); });
+
+function setFromPointer(e){
+  const rect = cvs.getBoundingClientRect();
+  const x = e.clientX - rect.left, y = e.clientY - rect.top;
+  const W = rect.width;
+  const ox = W / 2, oy = 215;
+  if(y > oy) return;
+  const dx = Math.abs(x - ox), dy = Math.max(1, oy - y);
+  let deg = Math.atan2(dx, dy) * 180 / Math.PI;
+  deg = Math.max(0, Math.min(80, Math.round(deg)));
+  iSl.value = deg;
+  draw();
+}
+cvs.addEventListener('pointerdown', e => { drag = true; cvs.setPointerCapture(e.pointerId); setFromPointer(e); });
+cvs.addEventListener('pointermove', e => { if(drag) setFromPointer(e); });
+cvs.addEventListener('pointerup', () => { drag = false; });
+cvs.addEventListener('pointercancel', () => { drag = false; });
+
+function setup(){ ctx = fitCanvas(cvs, H); draw(); }
+window.addEventListener('resize', setup);
+setup();
+
+</script>
+</body>
+</html>

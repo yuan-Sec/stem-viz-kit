@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>溶解度与溶解度曲线实验室 · 化学可视化</title>
+  <meta name="grade" content="初中">
+  <meta name="topic" content="溶液">
+  <meta name="difficulty" content="中">
+  <meta name="priority" content="A">
+  <meta name="cognitive" content="变换">
+  <meta name="desc" content="改变温度与加入溶质质量，观察 KNO₃、NaCl 的溶解度、饱和状态与析出晶体">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+
+:root{--bg:#f7f6f2;--surface:#fff;--ink:#1a1814;--ink2:#6b6860;--ink3:#a8a69f;--border:#e4e2da;--blue:#2a5c8f;--blue-light:#e8f0f8;--blue-dark:#0c447c;--teal:#0f6e56;--teal-light:#e1f5ee;--amber:#854f0b;--amber-light:#faeeda;--red:#b84040;--radius:12px;--radius-sm:8px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:'Noto Sans SC',sans-serif;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+header{width:100%;max-width:860px;padding:22px 20px 0;}
+.badge{font-size:12px;color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:4px 12px;display:inline-block;margin-bottom:8px;}
+h1{font-size:22px;font-weight:700;line-height:1.3;}
+.sub{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.6;}
+main{width:100%;max-width:860px;padding:14px 20px 36px;display:flex;flex-direction:column;gap:12px;}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;text-align:center;}
+.stat-lbl{font-size:11px;color:var(--ink2);line-height:1.4;}
+.stat-val{font-size:16px;font-weight:700;font-family:'JetBrains Mono',monospace;line-height:1.5;word-break:break-all;}
+canvas{width:100%;display:block;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);touch-action:none;}
+.controls{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;}
+.ctrl{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.ctrl-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.ctrl-lbl{font-size:13px;color:var(--ink2);}
+.ctrl-val{font-size:15px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--blue);white-space:nowrap;}
+input[type=range]{accent-color:var(--blue);cursor:pointer;width:100%;}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{padding:6px 13px;border:2px solid var(--border);border-radius:20px;font-size:13px;font-family:inherit;cursor:pointer;background:var(--surface);color:var(--ink2);transition:all .18s;white-space:nowrap;}
+.btn:hover{border-color:var(--blue);color:var(--blue);}
+.btn.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.btn.teal.active{background:var(--teal);border-color:var(--teal);}
+.fb{background:var(--teal-light);border-left:4px solid var(--teal);border-radius:var(--radius-sm);padding:11px 14px;font-size:14px;line-height:1.7;color:var(--ink);}
+.fb b{color:var(--teal);}
+.math-link{font-size:12px;color:var(--ink2);line-height:1.7;padding-top:2px;}
+.math-link a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue);}
+.note{font-size:12px;color:var(--ink3);line-height:1.6;}
+.explain{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:11px 14px;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--blue);outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'▸ ';}
+.explain[open] summary::before{content:'▾ ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2);}
+.explain-item b{color:var(--ink);}
+@media(max-width:560px){
+  header{padding:16px 14px 0;}
+  h1{font-size:19px;}
+  main{padding:10px 12px 28px;}
+  .controls{grid-template-columns:1fr;}
+  .stat-row{grid-template-columns:repeat(2,1fr);}
+  .explain-grid{grid-template-columns:1fr;}
+}
+
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="badge">初中 · 化学 · 溶液 · 认知动作：变换</div>
+  <h1>溶解度与溶解度曲线实验室</h1>
+  <p class="sub">升高温度，硝酸钾的溶解度怎样变？还能继续溶解吗？</p>
+</header>
+<main>
+
+  <div class="stat-row">
+    <div class="stat"><div class="stat-lbl">溶质</div><div class="stat-val" id="subS" style="color:var(--blue)">KNO₃</div></div>
+    <div class="stat"><div class="stat-lbl">温度 T</div><div class="stat-val" id="tS">40 °C</div></div>
+    <div class="stat"><div class="stat-lbl">溶解度 S（g/100g 水）</div><div class="stat-val" id="sS" style="color:var(--teal)">63.9 g</div></div>
+    <div class="stat"><div class="stat-lbl">加入溶质</div><div class="stat-val" id="mS">80 g</div></div>
+    <div class="stat"><div class="stat-lbl">溶解 / 未溶</div><div class="stat-val" id="dS" style="color:var(--amber)">63.9 / 16.1 g</div></div>
+    <div class="stat"><div class="stat-lbl">状态</div><div class="stat-val" id="stS">饱和</div></div>
+  </div>
+  <canvas id="cvs"></canvas>
+  <div class="controls">
+    <div class="ctrl"><div class="ctrl-head"><span class="ctrl-lbl">温度 T</span><span class="ctrl-val" id="tV">40 °C</span></div><input type="range" id="tSl" min="0" max="100" step="5" value="40"></div>
+    <div class="ctrl"><div class="ctrl-head"><span class="ctrl-lbl">加入溶质质量（水 100 g）</span><span class="ctrl-val" id="mV">80 g</span></div><input type="range" id="mSl" min="10" max="250" step="5" value="80"></div>
+  </div>
+  <div class="btn-row">
+    <button class="btn active" data-sub="KNO₃">硝酸钾 KNO₃</button>
+    <button class="btn" data-sub="NaCl">氯化钠 NaCl</button>
+    <button class="btn" id="resetBtn">↺ 重置</button>
+  </div>
+  <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>溶解度 S 指一定温度下 100 g 溶剂中达到饱和时最多溶解的溶质质量（g/100g 水）。KNO₃ 溶解度随温度升高显著增大（0°C 13.3 g → 100°C 246 g），NaCl 受温度影响很小（约 36~40 g）。</p></div><div class="explain-item"><h4>操作与观察</h4><p>选 KNO₃ 或 NaCl，拖动温度与加入溶质质量滑杆，观察烧杯内未溶固体、溶解度曲线上的工作点与饱和状态。</p></div><div class="explain-item"><h4>结论</h4><p>一定温度下，加入溶质超过溶解度后不再溶解（饱和溶液、有剩余固体）；升温使 KNO₃ 溶解度增大、饱和溶液变不饱和；NaCl 溶解度曲线近似水平，不能用降温结晶提纯。</p></div><div class="explain-item"><h4>易错点</h4><p>溶解度必须指明温度与“100 g 溶剂”；饱和溶液不一定是浓溶液（如饱和石灰水很稀）；KNO₃ 中混有少量 NaCl 用降温结晶，NaCl 中混有少量 KNO₃ 用蒸发结晶；气体溶解度随温度升高而减小。</p></div></div></details>
+<div class="math-link">🔗 数学连接：<a href="../../数学/高中/函数式表图联动器.html" target="_blank">函数式表图联动器</a> — 溶解度曲线是“温度—溶解度”的函数图像：读点、看趋势、比较两种物质</div>
+</main>
+<script>
+// PEDAGOGY V1 动态跃迁: 温度与溶质质量改变时，溶解量、剩余固体与曲线点实时变化
+// PEDAGOGY V2 表征桥接: 烧杯内固体、溶解度曲线工作点、读数同步
+// PEDAGOGY V6 动作-数学一致: 升温→KNO₃ 曲线上升→可溶解更多
+// PEDAGOGY V7 单一认知动作: 变换（温度、溶质 → 溶解度与状态）
+// PEDAGOGY V8 概念反馈: 揭示“溶解度指 100 g 溶剂中最多溶解的溶质质量”
+
+const C = {blue:'#2a5c8f', blueL:'#e8f0f8', blueD:'#0c447c', teal:'#0f6e56', tealL:'#e1f5ee', amber:'#854f0b', amberL:'#faeeda', red:'#b84040', ink:'#1a1814', ink2:'#6b6860', ink3:'#a8a69f', border:'#e4e2da', surf:'#fff'};
+function fitCanvas(cvs, h){
+  const r = cvs.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.max(1, Math.round(r.width * dpr));
+  cvs.width = w; cvs.height = Math.round(h * dpr);
+  cvs.style.height = h + 'px';
+  const ctx = cvs.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
+}
+function fx(v, d){ d = (d === undefined) ? 2 : d; return (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+const $ = id => document.getElementById(id);
+function bind(id, fn){ const el = $(id); el.addEventListener('input', () => fn(+el.value)); return el; }
+function btn(id, fn){ const el = $(id); if(el) el.addEventListener('click', () => fn(el)); return el; }
+function setStat(id, text, color){ const el = $(id); if(!el) return; el.textContent = text; if(color) el.style.color = color; }
+function arrow(ctx, x1, y1, x2, y2, color, lw, head){
+  lw = lw || 2; head = head || 8;
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(a - 0.4), y2 - head * Math.sin(a - 0.4));
+  ctx.lineTo(x2 - head * Math.cos(a + 0.4), y2 - head * Math.sin(a + 0.4));
+  ctx.closePath(); ctx.fill();
+}
+function rr(ctx, x, y, w, h, r){
+  if(w <= 0 || h <= 0) return;
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+
+const cvs = $('cvs'), H = 350;
+let ctx, sub = 'KNO₃', T = 40, add = 80;
+const CURVE = {
+  'KNO₃': [[0, 13.3], [20, 31.6], [40, 63.9], [60, 110], [80, 169], [100, 246]],
+  'NaCl': [[0, 35.7], [20, 36.0], [40, 36.6], [60, 37.3], [80, 38.4], [100, 39.8]]
+};
+function solAt(name, tt){
+  const c = CURVE[name];
+  for(let i = 1; i < c.length; i++){
+    if(tt <= c[i][0]){
+      const [t0, s0] = c[i - 1], [t1, s1] = c[i];
+      return s0 + (s1 - s0) * (tt - t0) / (t1 - t0);
+    }
+  }
+  return c[c.length - 1][1];
+}
+function draw(){
+  const W = cvs.getBoundingClientRect().width;
+  ctx.clearRect(0, 0, W, H);
+  const S = solAt(sub, T), dissolved = Math.min(add, S), left = Math.max(0, add - S);
+  // 左：烧杯
+  const bx = W * 0.2, by = 96, bw = 130, bh = 160;
+  ctx.fillStyle = '#fff'; ctx.strokeStyle = C.ink3; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.moveTo(bx - bw / 2, by); ctx.lineTo(bx - bw / 2, by + bh); ctx.lineTo(bx + bw / 2, by + bh); ctx.lineTo(bx + bw / 2, by); ctx.stroke();
+  // 溶液（颜色随浓度）
+  const conc = Math.min(1, dissolved / 246);
+  ctx.fillStyle = 'rgba(42,92,143,' + (0.12 + conc * 0.3) + ')'; ctx.fillRect(bx - bw / 2 + 3, by + 34, bw - 6, bh - 36);
+  // 未溶固体
+  if(left > 0.5){
+    for(let i = 0; i < 16; i++){
+      ctx.fillStyle = 'rgba(15,110,86,.55)';
+      ctx.beginPath(); ctx.arc(bx - bw / 2 + 14 + (i * 17) % (bw - 26), by + bh - 8 - (i % 3) * 5, 4, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  ctx.fillStyle = C.ink2; ctx.font = "12px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  ctx.fillText('水 100 g + ' + sub + ' ' + add + ' g', bx, by + bh + 12);
+  ctx.fillText('溶解 ' + dissolved.toFixed(1) + ' g' + (left > 0.5 ? '，未溶 ' + left.toFixed(1) + ' g' : '，全部溶解'), bx, by + bh + 32);
+  // 右：溶解度曲线
+  const L = W * 0.46, R = W - 26, Tp = 50, B = 290;
+  const x = tt => L + (R - L) * tt / 100;
+  const y = s => B - (B - Tp) * Math.min(260, s) / 260;
+  ctx.strokeStyle = C.border; ctx.lineWidth = 1;
+  for(let s = 0; s <= 250; s += 50){ ctx.beginPath(); ctx.moveTo(L, y(s)); ctx.lineTo(R, y(s)); ctx.stroke(); }
+  for(let tt = 0; tt <= 100; tt += 20){ ctx.beginPath(); ctx.moveTo(x(tt), Tp); ctx.lineTo(x(tt), B); ctx.stroke(); }
+  ctx.strokeStyle = C.ink2; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(L, Tp); ctx.lineTo(L, B); ctx.lineTo(R, B); ctx.stroke();
+  ctx.fillStyle = C.ink2; ctx.font = "11px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  ctx.fillText('温度 T / °C', (L + R) / 2, B + 8);
+  ctx.save(); ctx.translate(L - 10, Tp + 40); ctx.rotate(-Math.PI / 2); ctx.textBaseline = 'bottom'; ctx.fillText('溶解度 / (g/100g水)', 0, 0); ctx.restore();
+  ctx.font = "10px 'JetBrains Mono',monospace"; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+  for(let s = 0; s <= 250; s += 50) ctx.fillText(s + '', L - 5, y(s));
+  ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  for(let tt = 0; tt <= 100; tt += 20) ctx.fillText(tt + '', x(tt), B + 4);
+  // 两条曲线
+  const cols = {'KNO₃': C.blue, 'NaCl': C.amber};
+  Object.keys(CURVE).forEach(name => {
+    ctx.strokeStyle = cols[name]; ctx.lineWidth = name === sub ? 3 : 1.6; ctx.globalAlpha = name === sub ? 1 : 0.45;
+    ctx.beginPath();
+    for(let i = 0; i <= 100; i++){
+      const tt = i, ss = solAt(name, tt);
+      if(i === 0) ctx.moveTo(x(tt), y(ss)); else ctx.lineTo(x(tt), y(ss));
+    }
+    ctx.stroke(); ctx.globalAlpha = 1;
+    ctx.fillStyle = cols[name]; ctx.font = "11px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
+    ctx.fillText(name, x(78), y(solAt(name, 78)) - 4);
+  });
+  // 当前工作点
+  ctx.fillStyle = cols[sub]; ctx.beginPath(); ctx.arc(x(T), y(S), 6, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = C.ink3; ctx.setLineDash([3, 3]); ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(x(T), y(S)); ctx.lineTo(x(T), B); ctx.moveTo(x(T), y(S)); ctx.lineTo(L, y(S)); ctx.stroke(); ctx.setLineDash([]);
+}
+function update(){
+  const S = solAt(sub, T), dissolved = Math.min(add, S), left = Math.max(0, add - S), sat = add >= S;
+  $('subS').textContent = sub;
+  $('tS').textContent = T + ' °C';
+  $('sS').textContent = S.toFixed(1) + ' g';
+  $('mS').textContent = add + ' g';
+  $('dS').textContent = dissolved.toFixed(1) + ' / ' + left.toFixed(1) + ' g';
+  $('stS').textContent = sat ? '饱和（有剩余）' : '不饱和';
+  $('stS').style.color = sat ? 'var(--amber)' : 'var(--teal)';
+  $('tV').textContent = T + ' °C';
+  $('mV').textContent = add + ' g';
+  const other = sub === 'KNO₃' ? 'NaCl' : 'KNO₃';
+  $('fb').innerHTML = '溶解度：在一定温度下，100 g 溶剂里达到饱和状态时所溶解的溶质质量。当前 ' + T + '°C 时 <b>' + sub + ' 的溶解度为 ' + S.toFixed(1) +
+    ' g</b>，加入 ' + add + ' g 中溶解 <b>' + dissolved.toFixed(1) + ' g</b>' + (sat ? '，剩余 ' + left.toFixed(1) + ' g 固体（饱和溶液）。' : '，全部溶解（不饱和溶液）。') +
+    ' KNO₃ 溶解度随温度升高显著增大，NaCl 受温度影响很小；饱和溶液可通过<b>加溶质、降温（KNO₃）、蒸发溶剂</b>变成饱和，KNO₃ 中混有少量 NaCl 用降温结晶提纯。';
+}
+function init(){ ctx = fitCanvas(cvs, H); draw(); update(); }
+bind('tSl', v => { T = v; update(); });
+bind('mSl', v => { add = v; update(); });
+document.querySelectorAll('[data-sub]').forEach(b => b.addEventListener('click', () => {
+  sub = b.dataset.sub; document.querySelectorAll('[data-sub]').forEach(x => x.classList.toggle('active', x === b)); update();
+}));
+$('resetBtn').addEventListener('click', () => {
+  sub = 'KNO₃'; T = 40; add = 80; $('tSl').value = 40; $('mSl').value = 80;
+  document.querySelectorAll('[data-sub]').forEach(x => x.classList.toggle('active', x.dataset.sub === 'KNO₃')); update();
+});
+window.addEventListener('resize', () => { ctx = fitCanvas(cvs, H); draw(); });
+init();
+</script>
+</body>
+</html>

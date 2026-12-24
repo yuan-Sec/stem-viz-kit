@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>磁场与洛伦兹力实验室 · 物理可视化</title>
+  <meta name="grade" content="高中">
+  <meta name="topic" content="磁场">
+  <meta name="difficulty" content="高">
+  <meta name="priority" content="A">
+  <meta name="cognitive" content="模拟">
+  <meta name="desc" content="改变速度、磁感应强度和比荷，观察带电粒子在匀强磁场中的圆周运动">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+
+:root{--bg:#f7f6f2;--surface:#fff;--ink:#1a1814;--ink2:#6b6860;--ink3:#a8a69f;--border:#e4e2da;--blue:#2a5c8f;--blue-light:#e8f0f8;--blue-dark:#0c447c;--teal:#0f6e56;--teal-light:#e1f5ee;--amber:#854f0b;--amber-light:#faeeda;--red:#b84040;--radius:12px;--radius-sm:8px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:'Noto Sans SC',sans-serif;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+header{width:100%;max-width:860px;padding:22px 20px 0;}
+.badge{font-size:12px;color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:4px 12px;display:inline-block;margin-bottom:8px;}
+h1{font-size:22px;font-weight:700;line-height:1.3;}
+.sub{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.6;}
+main{width:100%;max-width:860px;padding:14px 20px 36px;display:flex;flex-direction:column;gap:12px;}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;text-align:center;}
+.stat-lbl{font-size:11px;color:var(--ink2);line-height:1.4;}
+.stat-val{font-size:16px;font-weight:700;font-family:'JetBrains Mono',monospace;line-height:1.5;word-break:break-all;}
+canvas{width:100%;display:block;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);touch-action:none;}
+.controls{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;}
+.ctrl{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.ctrl-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.ctrl-lbl{font-size:13px;color:var(--ink2);}
+.ctrl-val{font-size:15px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--blue);white-space:nowrap;}
+input[type=range]{accent-color:var(--blue);cursor:pointer;width:100%;}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{padding:6px 13px;border:2px solid var(--border);border-radius:20px;font-size:13px;font-family:inherit;cursor:pointer;background:var(--surface);color:var(--ink2);transition:all .18s;white-space:nowrap;}
+.btn:hover{border-color:var(--blue);color:var(--blue);}
+.btn.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.btn.teal.active{background:var(--teal);border-color:var(--teal);}
+.fb{background:var(--teal-light);border-left:4px solid var(--teal);border-radius:var(--radius-sm);padding:11px 14px;font-size:14px;line-height:1.7;color:var(--ink);}
+.fb b{color:var(--teal);}
+.math-link{font-size:12px;color:var(--ink2);line-height:1.7;padding-top:2px;}
+.math-link a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue);}
+.note{font-size:12px;color:var(--ink3);line-height:1.6;}
+.explain{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:11px 14px;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--blue);outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'▸ ';}
+.explain[open] summary::before{content:'▾ ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2);}
+.explain-item b{color:var(--ink);}
+@media(max-width:560px){
+  header{padding:16px 14px 0;}
+  h1{font-size:19px;}
+  main{padding:10px 12px 28px;}
+  .controls{grid-template-columns:1fr;}
+  .stat-row{grid-template-columns:repeat(2,1fr);}
+  .explain-grid{grid-template-columns:1fr;}
+}
+
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="badge">高中 · 物理 · 磁场 · 认知动作：模拟</div>
+  <h1>磁场与洛伦兹力实验室</h1>
+  <p class="sub">带电粒子垂直射入匀强磁场，会画出一个怎样的圆？半径和周期由什么决定？</p>
+</header>
+<main>
+
+  <div class="stat-row">
+    <div class="stat"><div class="stat-lbl">速度 v</div><div class="stat-val" id="vS" style="color:var(--blue)">5.0×10⁶ m/s</div></div>
+    <div class="stat"><div class="stat-lbl">磁感应强度 B</div><div class="stat-val" id="bS">1.0 T</div></div>
+    <div class="stat"><div class="stat-lbl">比荷 q/m</div><div class="stat-val" id="qmS">1.0×10⁸ C/kg</div></div>
+    <div class="stat"><div class="stat-lbl">轨道半径 r</div><div class="stat-val" id="rS" style="color:var(--teal)">5.0 cm</div></div>
+    <div class="stat"><div class="stat-lbl">周期 T</div><div class="stat-val" id="tS" style="color:var(--amber)">62.8 ns</div></div>
+  </div>
+  <canvas id="cvs"></canvas>
+  <div class="controls">
+    <div class="ctrl"><div class="ctrl-head"><span class="ctrl-lbl">速度 v（×10⁶ m/s）</span><span class="ctrl-val" id="vV">5.0</span></div><input type="range" id="vSl" min="1" max="10" step="0.5" value="5"></div>
+    <div class="ctrl"><div class="ctrl-head"><span class="ctrl-lbl">磁感应强度 B</span><span class="ctrl-val" id="bV">1.0 T</span></div><input type="range" id="bSl" min="0.2" max="2" step="0.1" value="1"></div>
+    <div class="ctrl"><div class="ctrl-head"><span class="ctrl-lbl">比荷 q/m（×10⁸ C/kg）</span><span class="ctrl-val" id="qmV">1.0</span></div><input type="range" id="qmSl" min="0.5" max="2" step="0.1" value="1"></div>
+    <div class="ctrl" style="justify-content:flex-end"><div class="btn-row"><button class="btn teal" id="signBtn">电荷：正</button><button class="btn" id="resetBtn">↺ 重置</button></div></div>
+  </div>
+  <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>带电粒子垂直射入匀强磁场时，洛伦兹力 F = qvB 总与速度垂直、提供向心力：qvB = mv²/r，得轨道半径 r = mv/(qB)，周期 T = 2πm/(qB)。洛伦兹力不做功，速度大小不变。</p></div><div class="explain-item"><h4>操作与观察</h4><p>拖动速度 v、磁感应强度 B、比荷 q/m 滑杆，观察粒子轨迹圆的大小、旋转快慢与 r、T 读数；点“电荷”切换正负看旋转方向。</p></div><div class="explain-item"><h4>结论</h4><p>r 与 v 成正比、与 B 成反比；T 只与 m、q、B 有关，与速度无关；正负电荷旋转方向相反；洛伦兹力方向用左手定则判断（四指指向正电荷运动方向或负电荷反方向）。</p></div><div class="explain-item"><h4>易错点</h4><p>洛伦兹力永远不做功，不能改变速度大小；左手定则用于洛伦兹力/安培力，安培定则用于电流的磁场；只有 v 与 B 垂直时才是完整的圆周运动，平行时不受力做匀速直线运动。</p></div></div></details>
+<div class="math-link">🔗 数学连接：<a href="../../数学/高中/单位圆三角函数联动器.html" target="_blank">单位圆三角函数联动器</a> — 圆周运动的坐标 x = r·cosθ、y = r·sinθ 正好用单位圆的三角函数描述</div>
+</main>
+<script>
+// PEDAGOGY V1 动态跃迁: 粒子沿圆周运动，速度方向不断变化
+// PEDAGOGY V2 表征桥接: 粒子轨迹、速度箭头、洛伦兹力箭头与 r、T 读数同步
+// PEDAGOGY V4 信号聚焦: 粒子与轨迹（蓝）、洛伦兹力（红）、速度（青）
+// PEDAGOGY V7 单一认知动作: 模拟（洛伦兹力提供向心力的圆周运动）
+// PEDAGOGY V8 概念反馈: 揭示“r=mv/(qB)、T=2πm/(qB)，周期与速度无关”
+
+const C = {blue:'#2a5c8f', blueL:'#e8f0f8', blueD:'#0c447c', teal:'#0f6e56', tealL:'#e1f5ee', amber:'#854f0b', amberL:'#faeeda', red:'#b84040', ink:'#1a1814', ink2:'#6b6860', ink3:'#a8a69f', border:'#e4e2da', surf:'#fff'};
+function fitCanvas(cvs, h){
+  const r = cvs.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.max(1, Math.round(r.width * dpr));
+  cvs.width = w; cvs.height = Math.round(h * dpr);
+  cvs.style.height = h + 'px';
+  const ctx = cvs.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
+}
+function fx(v, d){ d = (d === undefined) ? 2 : d; return (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+const $ = id => document.getElementById(id);
+function bind(id, fn){ const el = $(id); el.addEventListener('input', () => fn(+el.value)); return el; }
+function btn(id, fn){ const el = $(id); if(el) el.addEventListener('click', () => fn(el)); return el; }
+function setStat(id, text, color){ const el = $(id); if(!el) return; el.textContent = text; if(color) el.style.color = color; }
+function arrow(ctx, x1, y1, x2, y2, color, lw, head){
+  lw = lw || 2; head = head || 8;
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(a - 0.4), y2 - head * Math.sin(a - 0.4));
+  ctx.lineTo(x2 - head * Math.cos(a + 0.4), y2 - head * Math.sin(a + 0.4));
+  ctx.closePath(); ctx.fill();
+}
+function rr(ctx, x, y, w, h, r){
+  if(w <= 0 || h <= 0) return;
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+
+const cvs = $('cvs'), H = 360;
+let ctx, v = 5, B = 1, qm = 1, sign = 1, ang = 0, last = 0;
+function draw(){
+  const W = cvs.getBoundingClientRect().width;
+  ctx.clearRect(0, 0, W, H);
+  // 磁场区域（× 表示垂直纸面向里）
+  ctx.fillStyle = '#f1f5fa'; rr(ctx, 20, 20, W - 40, H - 40, 12); ctx.fill();
+  ctx.strokeStyle = C.ink3; ctx.lineWidth = 1.2;
+  for(let x = 44; x < W - 36; x += 46){
+    for(let y = 44; y < H - 36; y += 46){
+      ctx.beginPath(); ctx.moveTo(x - 4, y - 4); ctx.lineTo(x + 4, y + 4); ctx.moveTo(x + 4, y - 4); ctx.lineTo(x - 4, y + 4); ctx.stroke();
+    }
+  }
+  ctx.fillStyle = C.ink3; ctx.font = "11px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+  ctx.fillText('匀强磁场 B 垂直纸面向里（×）', 34, 30);
+  // 轨道半径（像素）：按 r 缩放
+  const rCm = v / (qm * B) * 10; // v in 1e6, qm in 1e8 → r = v*1e6/(qm*1e8*B) = v/(10*qm*B) m = v/(qm*B)*10 cm
+  const rPx = Math.max(26, Math.min(120, 16 + rCm * 5.5));
+  const cx = W / 2, cy = H / 2 + 12;
+  // 轨迹圆
+  ctx.strokeStyle = 'rgba(42,92,143,.25)'; ctx.setLineDash([5, 5]); ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.arc(cx, cy, rPx, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+  // 粒子位置（角速度随 sign）
+  const px = cx + Math.cos(ang) * rPx, py = cy + Math.sin(ang) * rPx;
+  // 速度（切向）
+  const tx = -Math.sin(ang) * sign, ty = Math.cos(ang) * sign;
+  arrow(ctx, px, py, px + tx * 46, py + ty * 46, C.teal, 3, 9);
+  ctx.fillStyle = C.teal; ctx.font = "bold 12px 'JetBrains Mono',monospace"; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText('v', px + tx * 50, py + ty * 50);
+  // 洛伦兹力（指向圆心）
+  const fx = (cx - px) / rPx, fy = (cy - py) / rPx;
+  arrow(ctx, px, py, px + fx * 40, py + fy * 40, C.red, 2.5, 8);
+  ctx.fillStyle = C.red; ctx.fillText('F', px + fx * 44, py + fy * 44);
+  // 粒子
+  ctx.fillStyle = sign > 0 ? C.red : C.blue;
+  ctx.beginPath(); ctx.arc(px, py, 8, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.font = "bold 11px 'JetBrains Mono',monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(sign > 0 ? '+' : '−', px, py);
+  // 圆心与半径
+  ctx.fillStyle = C.ink3; ctx.beginPath(); ctx.arc(cx, cy, 3, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = C.ink3; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(px, py); ctx.stroke();
+  ctx.fillStyle = C.ink2; ctx.font = "11px 'JetBrains Mono',monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+  ctx.fillText('r=' + rCm.toFixed(1) + 'cm', (cx + px) / 2, (cy + py) / 2 - 4);
+}
+function update(){
+  const rCm = v / (qm * B) * 10, Tns = 2 * Math.PI / (qm * 1e8 * B) * 1e9;
+  $('vS').textContent = v.toFixed(1) + '×10⁶ m/s';
+  $('bS').textContent = B.toFixed(1) + ' T';
+  $('qmS').textContent = qm.toFixed(1) + '×10⁸ C/kg';
+  $('rS').textContent = rCm.toFixed(1) + ' cm';
+  $('tS').textContent = Tns.toFixed(1) + ' ns';
+  $('vV').textContent = v.toFixed(1);
+  $('bV').textContent = B.toFixed(1) + ' T';
+  $('qmV').textContent = qm.toFixed(1);
+  $('signBtn').textContent = '电荷：' + (sign > 0 ? '正' : '负');
+  $('fb').innerHTML = '洛伦兹力 F = qvB 提供向心力：qvB = mv²/r，得 <b>r = mv/(qB) = v/((q/m)B) = ' + rCm.toFixed(1) +
+    ' cm</b>，<b>T = 2πm/(qB) = 2π/((q/m)B) = ' + Tns.toFixed(1) + ' ns</b>。半径与速度成正比、与 B 成反比；周期与速度、半径无关；只改变电荷正负，旋转方向相反（左手定则判断）。';
+}
+function loop(ts){
+  const dt = Math.min(0.05, (ts - last) / 1000 || 0); last = ts;
+  const T = 2 * Math.PI / (qm * B);
+  ang += dt * sign * 1.2 / Math.max(0.3, Math.min(2.5, T));
+  draw();
+  requestAnimationFrame(loop);
+}
+function init(){ ctx = fitCanvas(cvs, H); draw(); update(); requestAnimationFrame(loop); }
+bind('vSl', x => { v = x; update(); });
+bind('bSl', x => { B = x; update(); });
+bind('qmSl', x => { qm = x; update(); });
+$('signBtn').addEventListener('click', () => { sign = -sign; update(); });
+$('resetBtn').addEventListener('click', () => {
+  v = 5; B = 1; qm = 1; sign = 1; $('vSl').value = 5; $('bSl').value = 1; $('qmSl').value = 1; update();
+});
+window.addEventListener('resize', () => { ctx = fitCanvas(cvs, H); draw(); });
+init();
+</script>
+</body>
+</html>

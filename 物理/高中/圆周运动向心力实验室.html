@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>圆周运动与向心力实验室 · 物理可视化</title>
+  <meta name="grade" content="高中">
+  <meta name="topic" content="圆周运动">
+  <meta name="difficulty" content="中">
+  <meta name="priority" content="A">
+  <meta name="cognitive" content="变换">
+  <meta name="desc" content="调节线速度、半径和质量，观察向心力与向心加速度，理解 F=mv²/r 及向心力方向">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+
+:root{--bg:#f7f6f2;--surface:#fff;--ink:#1a1814;--ink2:#6b6860;--ink3:#a8a69f;--border:#e4e2da;--blue:#2a5c8f;--blue-light:#e8f0f8;--blue-dark:#0c447c;--teal:#0f6e56;--teal-light:#e1f5ee;--amber:#854f0b;--amber-light:#faeeda;--red:#b84040;--radius:12px;--radius-sm:8px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:'Noto Sans SC',sans-serif;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+header{width:100%;max-width:860px;padding:22px 20px 0;}
+.badge{font-size:12px;color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:4px 12px;display:inline-block;margin-bottom:8px;}
+h1{font-size:22px;font-weight:700;line-height:1.3;}
+.sub{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.6;}
+main{width:100%;max-width:860px;padding:14px 20px 36px;display:flex;flex-direction:column;gap:12px;}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;text-align:center;}
+.stat-lbl{font-size:11px;color:var(--ink2);line-height:1.4;}
+.stat-val{font-size:16px;font-weight:700;font-family:'JetBrains Mono',monospace;line-height:1.5;word-break:break-all;}
+canvas{width:100%;display:block;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);touch-action:none;}
+.controls{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;}
+.ctrl{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.ctrl-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.ctrl-lbl{font-size:13px;color:var(--ink2);}
+.ctrl-val{font-size:15px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--blue);white-space:nowrap;}
+input[type=range]{accent-color:var(--blue);cursor:pointer;width:100%;}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{padding:6px 13px;border:2px solid var(--border);border-radius:20px;font-size:13px;font-family:inherit;cursor:pointer;background:var(--surface);color:var(--ink2);transition:all .18s;white-space:nowrap;}
+.btn:hover{border-color:var(--blue);color:var(--blue);}
+.btn.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.btn.teal.active{background:var(--teal);border-color:var(--teal);}
+.fb{background:var(--teal-light);border-left:4px solid var(--teal);border-radius:var(--radius-sm);padding:11px 14px;font-size:14px;line-height:1.7;color:var(--ink);}
+.fb b{color:var(--teal);}
+.math-link{font-size:12px;color:var(--ink2);line-height:1.7;padding-top:2px;}
+.math-link a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue);}
+.note{font-size:12px;color:var(--ink3);line-height:1.6;}
+.explain{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:11px 14px;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--blue);outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'▸ ';}
+.explain[open] summary::before{content:'▾ ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2);}
+.explain-item b{color:var(--ink);}
+@media(max-width:560px){
+  header{padding:16px 14px 0;}
+  h1{font-size:19px;}
+  main{padding:10px 12px 28px;}
+  .controls{grid-template-columns:1fr;}
+  .stat-row{grid-template-columns:repeat(2,1fr);}
+  .explain-grid{grid-template-columns:1fr;}
+}
+
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="badge">高中 · 物理 · 圆周运动 · 认知动作：变换</div>
+  <h1>圆周运动与向心力实验室</h1>
+  <p class="sub">让小球在圆周上运动，改变速度、半径和质量，看向心力怎样变化</p>
+</header>
+<main>
+
+  <div class="stat-row">
+    <div class="stat"><div class="stat-lbl">线速度 v</div><div class="stat-val" id="vStat" style="color:var(--blue)">4.0 m/s</div></div>
+    <div class="stat"><div class="stat-lbl">半径 r</div><div class="stat-val" id="rStat" style="color:var(--ink)">2.0 m</div></div>
+    <div class="stat"><div class="stat-lbl">向心加速度 a=v²/r</div><div class="stat-val" id="aStat" style="color:var(--teal)">8.0 m/s²</div></div>
+    <div class="stat"><div class="stat-lbl">向心力 F=mv²/r</div><div class="stat-val" id="fStat" style="color:var(--amber)">8.0 N</div></div>
+    <div class="stat"><div class="stat-lbl">周期 T=2πr/v</div><div class="stat-val" id="TStat" style="color:var(--ink)">3.14 s</div></div>
+  </div>
+  <canvas id="cvs"></canvas>
+  <div class="controls">
+    <div class="ctrl">
+      <div class="ctrl-head"><span class="ctrl-lbl">线速度 v</span><span class="ctrl-val" id="vLbl">4.0 m/s</span></div>
+      <input type="range" id="vSl" min="1" max="10" step="0.5" value="4">
+    </div>
+    <div class="ctrl">
+      <div class="ctrl-head"><span class="ctrl-lbl">半径 r</span><span class="ctrl-val" id="rLbl">2.0 m</span></div>
+      <input type="range" id="rSl" min="1" max="5" step="0.1" value="2">
+    </div>
+    <div class="ctrl">
+      <div class="ctrl-head"><span class="ctrl-lbl">质量 m</span><span class="ctrl-val" id="mLbl">1.0 kg</span></div>
+      <input type="range" id="mSl" min="0.5" max="5" step="0.5" value="1">
+    </div>
+    <div class="ctrl" style="align-self:end">
+      <div class="btn-row">
+        <button class="btn" id="playBtn">⏸ 暂停</button>
+        <button class="btn" id="resetBtn">↺ 重置</button>
+      </div>
+    </div>
+  </div>
+  <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>向心加速度 a = v²/r，向心力 F = mv²/r，周期 T = 2πr/v；向心力指向圆心，只改变速度方向、不改变速度大小。</p></div><div class="explain-item"><h4>操作与观察</h4><p>调线速度 v、半径 r、质量 m，看小球转动的快慢、向心力读数与方向。</p></div><div class="explain-item"><h4>结论</h4><p>v 越大、r 越小、m 越大，所需向心力越大；v 增大时周期 T 变短。</p></div><div class="explain-item"><h4>易错点</h4><p>向心力是效果力，不是新的性质力，受力分析时不能多画一个“向心力”；向心力不做功。</p></div></div></details>
+<div class="math-link">🔗 数学连接：<a href="../../数学/高中/单位圆三角函数.html" target="_blank">单位圆三角函数</a> — 圆周运动用角度 θ=ωt 描述，坐标 (r cosθ, r sinθ) 正是三角函数</div>
+</main>
+<script>
+// PEDAGOGY V1 动态跃迁: 小球持续运动，速度方向不断改变，静态图无法体现"方向时刻变化"
+// PEDAGOGY V2 表征桥接: 小球运动、速度/加速度矢量、数值同步更新
+// PEDAGOGY V5 操作先于符号: 先观察矢量方向，再由反馈归纳 a=v²/r、F=mv²/r
+// PEDAGOGY V6 动作-数学一致: 速度越大球转得越快，向心力箭头越长
+// PEDAGOGY V7 单一认知动作: 变换（v、r、m 如何控制向心力）
+// PEDAGOGY V8 概念反馈: 揭示"向心力指向圆心、与速度垂直，只改变方向不改变速率"
+
+const C = {blue:'#2a5c8f', blueL:'#e8f0f8', blueD:'#0c447c', teal:'#0f6e56', tealL:'#e1f5ee', amber:'#854f0b', amberL:'#faeeda', red:'#b84040', ink:'#1a1814', ink2:'#6b6860', ink3:'#a8a69f', border:'#e4e2da', surf:'#fff'};
+function fitCanvas(cvs, h){
+  const r = cvs.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.max(1, Math.round(r.width * dpr));
+  cvs.width = w; cvs.height = Math.round(h * dpr);
+  cvs.style.height = h + 'px';
+  const ctx = cvs.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
+}
+function fx(v, d){ d = (d === undefined) ? 2 : d; return (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+const $ = id => document.getElementById(id);
+function bind(id, fn){ const el = $(id); el.addEventListener('input', () => fn(+el.value)); return el; }
+function btn(id, fn){ const el = $(id); if(el) el.addEventListener('click', () => fn(el)); return el; }
+function setStat(id, text, color){ const el = $(id); if(!el) return; el.textContent = text; if(color) el.style.color = color; }
+function arrow(ctx, x1, y1, x2, y2, color, lw, head){
+  lw = lw || 2; head = head || 8;
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(a - 0.4), y2 - head * Math.sin(a - 0.4));
+  ctx.lineTo(x2 - head * Math.cos(a + 0.4), y2 - head * Math.sin(a + 0.4));
+  ctx.closePath(); ctx.fill();
+}
+function rr(ctx, x, y, w, h, r){
+  if(w <= 0 || h <= 0) return;
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+
+const cvs = document.getElementById('cvs');
+const H = 400;
+let ctx;
+const vSl = document.getElementById('vSl'), rSl = document.getElementById('rSl'), mSl = document.getElementById('mSl');
+const playBtn = document.getElementById('playBtn');
+let theta = 0, lastTs = 0, playing = true, raf = null;
+
+function draw(){
+  const W = cvs.getBoundingClientRect().width;
+  ctx.clearRect(0, 0, W, H);
+  const v = +vSl.value, r = +rSl.value, m = +mSl.value;
+  const a = v * v / r, F = m * a, Tt = 2 * Math.PI * r / v;
+
+  const cx = W / 2, cy = 206, R = Math.min(112, W * 0.27);
+
+  // 圆轨道
+  ctx.strokeStyle = C.border; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+  // 圆心
+  ctx.fillStyle = C.ink2;
+  ctx.beginPath(); ctx.arc(cx, cy, 3, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = C.ink2; ctx.font = "11px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+  ctx.fillText('圆心 O', cx + 6, cy + 4);
+
+  const px = cx + R * Math.cos(theta), py = cy - R * Math.sin(theta);
+  // 半径线
+  ctx.strokeStyle = C.ink3; ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
+  ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(px, py); ctx.stroke();
+  ctx.setLineDash([]);
+
+  // 速度（切向）
+  const vlen = 26 + v * 5;
+  const tx = -Math.sin(theta), ty = -Math.cos(theta);
+  arrow(ctx, px, py, px + tx * vlen, py + ty * vlen, C.blue, 3, 9);
+  ctx.fillStyle = C.blue; ctx.font = "bold 12px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText('v', px + tx * vlen + 4, py + ty * vlen);
+
+  // 向心加速度（指向圆心）
+  const alen = 16 + Math.min(1, a / 100) * 56;
+  const ux = (cx - px) / R, uy = (cy - py) / R;
+  arrow(ctx, px, py, px + ux * alen, py + uy * alen, C.teal, 2.5, 8);
+  // 向心力（更长）
+  const flen = Math.min(88, alen * 1.25);
+  arrow(ctx, px, py, px + ux * flen, py + uy * flen, C.amber, 3.5, 10);
+
+  // 小球
+  ctx.fillStyle = C.blue;
+  ctx.beginPath(); ctx.arc(px, py, 9, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = C.ink; ctx.font = "bold 11px 'JetBrains Mono',monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+  ctx.fillText('m=' + fx(m, 1) + 'kg', px, py - 12);
+
+  // 图例
+  ctx.font = "11px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = C.blue; ctx.fillRect(18, 16, 14, 4); ctx.fillStyle = C.ink2; ctx.fillText('速度 v（沿切线）', 38, 18);
+  ctx.fillStyle = C.teal; ctx.fillRect(18, 36, 14, 4); ctx.fillStyle = C.ink2; ctx.fillText('向心加速度 a（指向圆心）', 38, 38);
+  ctx.fillStyle = C.amber; ctx.fillRect(18, 56, 14, 4); ctx.fillStyle = C.ink2; ctx.fillText('向心力 F（指向圆心）', 38, 58);
+
+  // 面板
+  document.getElementById('vStat').textContent = fx(v, 1) + ' m/s';
+  document.getElementById('rStat').textContent = fx(r, 1) + ' m';
+  document.getElementById('aStat').textContent = fx(a, 1) + ' m/s²';
+  document.getElementById('fStat').textContent = fx(F, 1) + ' N';
+  document.getElementById('TStat').textContent = fx(Tt, 2) + ' s';
+  document.getElementById('vLbl').textContent = fx(v, 1) + ' m/s';
+  document.getElementById('rLbl').textContent = fx(r, 1) + ' m';
+  document.getElementById('mLbl').textContent = fx(m, 1) + ' kg';
+
+  document.getElementById('fb').innerHTML =
+    `v = ${fx(v, 1)} m/s，r = ${fx(r, 1)} m → a = v²/r = <b>${fx(a, 1)} m/s²</b>，F = mv²/r = <b>${fx(F, 1)} N</b>。向心力方向始终指向圆心、与速度垂直，只改变速度方向、不改变速度大小。半径不变时，速度变为 2 倍，所需向心力变为 4 倍（与 v² 成正比）。`;
+}
+
+function loop(ts){
+  if(!playing) return;
+  if(!lastTs) lastTs = ts;
+  const dt = Math.min(0.05, (ts - lastTs) / 1000);
+  lastTs = ts;
+  const v = +vSl.value, r = +rSl.value;
+  theta += (v / r) * dt;
+  draw();
+  raf = requestAnimationFrame(loop);
+}
+playBtn.addEventListener('click', () => {
+  playing = !playing;
+  playBtn.textContent = playing ? '⏸ 暂停' : '▶ 播放';
+  if(playing){ lastTs = 0; raf = requestAnimationFrame(loop); }
+  else if(raf){ cancelAnimationFrame(raf); raf = null; }
+});
+document.getElementById('resetBtn').addEventListener('click', () => {
+  vSl.value = '4'; rSl.value = '2'; mSl.value = '1'; theta = 0; draw();
+});
+[vSl, rSl, mSl].forEach(s => s.addEventListener('input', draw));
+
+function setup(){ ctx = fitCanvas(cvs, H); draw(); }
+window.addEventListener('resize', setup);
+setup();
+raf = requestAnimationFrame(loop);
+
+</script>
+</body>
+</html>

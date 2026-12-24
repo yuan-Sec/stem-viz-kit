@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>滑轮组机械效率实验室 · 物理可视化</title>
+  <meta name="grade" content="初中">
+  <meta name="topic" content="简单机械">
+  <meta name="difficulty" content="中">
+  <meta name="priority" content="A">
+  <meta name="cognitive" content="累积">
+  <meta name="desc" content="改变物重、动滑轮重和绳子段数，看有用功、总功与机械效率怎样变化">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+
+:root{--bg:#f7f6f2;--surface:#fff;--ink:#1a1814;--ink2:#6b6860;--ink3:#a8a69f;--border:#e4e2da;--blue:#2a5c8f;--blue-light:#e8f0f8;--blue-dark:#0c447c;--teal:#0f6e56;--teal-light:#e1f5ee;--amber:#854f0b;--amber-light:#faeeda;--red:#b84040;--radius:12px;--radius-sm:8px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:'Noto Sans SC',sans-serif;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+header{width:100%;max-width:860px;padding:22px 20px 0;}
+.badge{font-size:12px;color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:4px 12px;display:inline-block;margin-bottom:8px;}
+h1{font-size:22px;font-weight:700;line-height:1.3;}
+.sub{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.6;}
+main{width:100%;max-width:860px;padding:14px 20px 36px;display:flex;flex-direction:column;gap:12px;}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;text-align:center;}
+.stat-lbl{font-size:11px;color:var(--ink2);line-height:1.4;}
+.stat-val{font-size:16px;font-weight:700;font-family:'JetBrains Mono',monospace;line-height:1.5;word-break:break-all;}
+canvas{width:100%;display:block;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);touch-action:none;}
+.controls{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;}
+.ctrl{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.ctrl-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.ctrl-lbl{font-size:13px;color:var(--ink2);}
+.ctrl-val{font-size:15px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--blue);white-space:nowrap;}
+input[type=range]{accent-color:var(--blue);cursor:pointer;width:100%;}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{padding:6px 13px;border:2px solid var(--border);border-radius:20px;font-size:13px;font-family:inherit;cursor:pointer;background:var(--surface);color:var(--ink2);transition:all .18s;white-space:nowrap;}
+.btn:hover{border-color:var(--blue);color:var(--blue);}
+.btn.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.btn.teal.active{background:var(--teal);border-color:var(--teal);}
+.fb{background:var(--teal-light);border-left:4px solid var(--teal);border-radius:var(--radius-sm);padding:11px 14px;font-size:14px;line-height:1.7;color:var(--ink);}
+.fb b{color:var(--teal);}
+.math-link{font-size:12px;color:var(--ink2);line-height:1.7;padding-top:2px;}
+.math-link a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue);}
+.note{font-size:12px;color:var(--ink3);line-height:1.6;}
+.explain{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:11px 14px;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--blue);outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'▸ ';}
+.explain[open] summary::before{content:'▾ ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2);}
+.explain-item b{color:var(--ink);}
+@media(max-width:560px){
+  header{padding:16px 14px 0;}
+  h1{font-size:19px;}
+  main{padding:10px 12px 28px;}
+  .controls{grid-template-columns:1fr;}
+  .stat-row{grid-template-columns:repeat(2,1fr);}
+  .explain-grid{grid-template-columns:1fr;}
+}
+
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="badge">初中 · 物理 · 简单机械 · 认知动作：累积</div>
+  <h1>滑轮组机械效率实验室</h1>
+  <p class="sub">用滑轮组把重物提起来：有几段绳子承担物重？机械效率有多高？</p>
+</header>
+<main>
+
+  <div class="stat-row">
+    <div class="stat"><div class="stat-lbl">物重 G</div><div class="stat-val" id="gS" style="color:var(--blue)">60 N</div></div>
+    <div class="stat"><div class="stat-lbl">动滑轮重 G动</div><div class="stat-val" id="g0S">10 N</div></div>
+    <div class="stat"><div class="stat-lbl">绳段数 n</div><div class="stat-val" id="nS">2</div></div>
+    <div class="stat"><div class="stat-lbl">拉力 F</div><div class="stat-val" id="fS" style="color:var(--amber)">35 N</div></div>
+    <div class="stat"><div class="stat-lbl">机械效率 η</div><div class="stat-val" id="etaS" style="color:var(--teal)">85.7%</div></div>
+  </div>
+  <canvas id="cvs"></canvas>
+  <div class="controls">
+    <div class="ctrl"><div class="ctrl-head"><span class="ctrl-lbl">物重 G</span><span class="ctrl-val" id="gV">60 N</span></div><input type="range" id="gSl" min="10" max="100" step="5" value="60"></div>
+    <div class="ctrl"><div class="ctrl-head"><span class="ctrl-lbl">动滑轮重 G动</span><span class="ctrl-val" id="g0V">10 N</span></div><input type="range" id="g0Sl" min="2" max="20" step="1" value="10"></div>
+    <div class="ctrl"><div class="ctrl-head"><span class="ctrl-lbl">提升高度 h</span><span class="ctrl-val" id="hV">1.0 m</span></div><input type="range" id="hSl" min="0.5" max="2" step="0.5" value="1"></div>
+    <div class="ctrl"><div class="ctrl-head"><span class="ctrl-lbl">绳子段数 n</span><span class="ctrl-val" id="nV">2</span></div>
+      <div class="btn-row" style="margin-top:2px"><button class="btn active" data-n="2">2 段</button><button class="btn" data-n="3">3 段</button><button class="btn" data-n="4">4 段</button></div>
+    </div>
+  </div>
+  <div class="btn-row"><button class="btn" id="resetBtn">↺ 重置</button></div>
+  <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>使用机械时，有用功 W有 = Gh，总功 W总 = Fs（s = nh），机械效率 η = W有/W总 × 100%；理想情况下（不计绳重与摩擦）F = (G + G动)/n，η = G/(G + G动)。</p></div><div class="explain-item"><h4>操作与观察</h4><p>调物重 G、动滑轮重 G动、提升高度 h，切换绳子段数 n，观察拉力 F、绳端距离 s 与机械效率 η 的变化。</p></div><div class="explain-item"><h4>结论</h4><p>n 越大越省力（F 越小）但越费距离（s = nh 越大）；同一滑轮组提升的物重越大，有用功占比越高，效率越高；动滑轮越轻效率越高。</p></div><div class="explain-item"><h4>易错点</h4><p>机械效率不可能达到 100%（摩擦、绳重、动滑轮重不可避免）；省力不等于省功；η 与提升高度 h 无关（h 约掉了）。</p></div></div></details>
+<div class="math-link">🔗 数学连接：<a href="../../数学/小学/百分数折扣模拟器.html" target="_blank">百分数折扣模拟器</a> — 机械效率就是有用功占总功的百分比，和折扣率是同一种百分数关系</div>
+</main>
+<script>
+// PEDAGOGY V1 动态跃迁: 绳段数、物重改变时拉力与效率实时变化
+// PEDAGOGY V2 表征桥接: 滑轮组示意图、s=nh、W有/W总/η 同步
+// PEDAGOGY V6 动作-数学一致: 绳段数越多越省力，但绳端移动距离越大
+// PEDAGOGY V7 单一认知动作: 累积（有用功与总功的累积比较）
+// PEDAGOGY V8 概念反馈: 揭示“η=G/(G+G动)，物重越大、动滑轮越轻效率越高”
+
+const C = {blue:'#2a5c8f', blueL:'#e8f0f8', blueD:'#0c447c', teal:'#0f6e56', tealL:'#e1f5ee', amber:'#854f0b', amberL:'#faeeda', red:'#b84040', ink:'#1a1814', ink2:'#6b6860', ink3:'#a8a69f', border:'#e4e2da', surf:'#fff'};
+function fitCanvas(cvs, h){
+  const r = cvs.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.max(1, Math.round(r.width * dpr));
+  cvs.width = w; cvs.height = Math.round(h * dpr);
+  cvs.style.height = h + 'px';
+  const ctx = cvs.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
+}
+function fx(v, d){ d = (d === undefined) ? 2 : d; return (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+const $ = id => document.getElementById(id);
+function bind(id, fn){ const el = $(id); el.addEventListener('input', () => fn(+el.value)); return el; }
+function btn(id, fn){ const el = $(id); if(el) el.addEventListener('click', () => fn(el)); return el; }
+function setStat(id, text, color){ const el = $(id); if(!el) return; el.textContent = text; if(color) el.style.color = color; }
+function arrow(ctx, x1, y1, x2, y2, color, lw, head){
+  lw = lw || 2; head = head || 8;
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(a - 0.4), y2 - head * Math.sin(a - 0.4));
+  ctx.lineTo(x2 - head * Math.cos(a + 0.4), y2 - head * Math.sin(a + 0.4));
+  ctx.closePath(); ctx.fill();
+}
+function rr(ctx, x, y, w, h, r){
+  if(w <= 0 || h <= 0) return;
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+
+const cvs = $('cvs'), H = 340;
+let ctx, G = 60, G0 = 10, h = 1, n = 2;
+function draw(){
+  const W = cvs.getBoundingClientRect().width;
+  ctx.clearRect(0, 0, W, H);
+  const topY = 44, cx = W / 2, scale = 44;
+  // 天花板
+  ctx.fillStyle = C.border; ctx.fillRect(cx - 150, topY - 12, 300, 10);
+  ctx.strokeStyle = C.ink3; ctx.lineWidth = 1;
+  for(let x = cx - 146; x < cx + 150; x += 12){ ctx.beginPath(); ctx.moveTo(x, topY - 2); ctx.lineTo(x + 6, topY + 4); ctx.stroke(); }
+  // 绳段（n 段竖直线）
+  const ropeTop = topY, blockY = topY + 150;
+  ctx.strokeStyle = C.ink2; ctx.lineWidth = 2;
+  for(let i = 0; i < n; i++){
+    const rx = cx - (n - 1) * 14 + i * 28;
+    ctx.beginPath(); ctx.moveTo(rx, ropeTop); ctx.lineTo(rx, blockY); ctx.stroke();
+  }
+  // 动滑轮
+  ctx.fillStyle = C.blueL; ctx.strokeStyle = C.blue; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.arc(cx, blockY + 18, 22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = C.blue; ctx.beginPath(); ctx.arc(cx, blockY + 18, 4, 0, Math.PI * 2); ctx.fill();
+  // 重物
+  const boxH = 56 + (G / 100) * 24, bw = 84;
+  ctx.fillStyle = C.blueL; ctx.strokeStyle = C.blue; ctx.lineWidth = 2.5;
+  rr(ctx, cx - bw / 2, blockY + 44, bw, boxH, 8); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = C.blue; ctx.font = "bold 13px 'JetBrains Mono',monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('G=' + G + 'N', cx, blockY + 44 + boxH / 2);
+  // 自由端拉力箭头
+  const fx = cx + (n - 1) * 14 + 14;
+  arrow(ctx, fx, blockY + 60, fx, blockY + 120, C.amber, 3, 9);
+  ctx.fillStyle = C.amber; ctx.font = "12px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText('F=' + ((G + G0) / n).toFixed(1) + ' N', fx + 8, blockY + 96);
+  // 左侧文字
+  const Wyou = G * h, Wzong = (G + G0) * h;
+  ctx.fillStyle = C.ink2; ctx.font = "12px 'JetBrains Mono',monospace"; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+  ctx.fillText('有用功 W有 = Gh = ' + Wyou.toFixed(0) + ' J', 24, 70);
+  ctx.fillText('总功 W总 = Fs = ' + Wzong.toFixed(0) + ' J', 24, 94);
+  ctx.fillText('s = n·h = ' + (n * h).toFixed(1) + ' m', 24, 118);
+  ctx.fillText('η = W有/W总 = ' + (Wyou / Wzong * 100).toFixed(1) + '%', 24, 142);
+  ctx.fillStyle = C.ink3; ctx.font = "12px 'Noto Sans SC',sans-serif";
+  ctx.fillText('n 段绳子承担物重（理想：不计绳重与摩擦）', 24, 300);
+}
+function update(){
+  const F = (G + G0) / n, eta = G / (G + G0) * 100, s = n * h;
+  $('gS').textContent = G + ' N';
+  $('g0S').textContent = G0 + ' N';
+  $('nS').textContent = n;
+  $('fS').textContent = F.toFixed(1) + ' N';
+  $('etaS').textContent = eta.toFixed(1) + '%';
+  $('gV').textContent = G + ' N';
+  $('g0V').textContent = G0 + ' N';
+  $('hV').textContent = h.toFixed(1) + ' m';
+  $('nV').textContent = n;
+  $('fb').innerHTML = '有用功 <b>W有 = Gh = ' + (G * h).toFixed(0) + ' J</b>，总功 <b>W总 = Fs = (G+G动)h = ' + ((G + G0) * h).toFixed(0) +
+    ' J</b>，机械效率 <b>η = W有/W总 = G/(G+G动) = ' + eta.toFixed(1) + '%</b>。绳子段数 n 越大，拉力 F 越小（越省力），但绳端移动距离 s = nh 越大（越费距离）；理想情况下 η 与 n 无关，物重越大、动滑轮越轻，效率越高。';
+}
+function init(){ ctx = fitCanvas(cvs, H); draw(); update(); }
+bind('gSl', v => { G = v; update(); });
+bind('g0Sl', v => { G0 = v; update(); });
+bind('hSl', v => { h = v; update(); });
+document.querySelectorAll('[data-n]').forEach(b => b.addEventListener('click', () => {
+  n = +b.dataset.n; document.querySelectorAll('[data-n]').forEach(x => x.classList.toggle('active', x === b)); update();
+}));
+$('resetBtn').addEventListener('click', () => {
+  G = 60; G0 = 10; h = 1; n = 2; $('gSl').value = 60; $('g0Sl').value = 10; $('hSl').value = 1;
+  document.querySelectorAll('[data-n]').forEach(x => x.classList.toggle('active', x.dataset.n === '2')); update();
+});
+window.addEventListener('resize', () => { ctx = fitCanvas(cvs, H); draw(); });
+init();
+</script>
+</body>
+</html>

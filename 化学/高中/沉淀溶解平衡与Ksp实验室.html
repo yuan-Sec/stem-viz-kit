@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>沉淀溶解平衡与 Ksp 实验室 · 化学可视化</title>
+  <meta name="grade" content="高中">
+  <meta name="topic" content="沉淀溶解平衡">
+  <meta name="difficulty" content="中">
+  <meta name="priority" content="A">
+  <meta name="cognitive" content="模拟">
+  <meta name="desc" content="调节等浓度离子的浓度，比较 Q 与 Ksp 的大小，观察沉淀生成并判断溶液状态">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+
+:root{--bg:#f7f6f2;--surface:#fff;--ink:#1a1814;--ink2:#6b6860;--ink3:#a8a69f;--border:#e4e2da;--blue:#2a5c8f;--blue-light:#e8f0f8;--blue-dark:#0c447c;--teal:#0f6e56;--teal-light:#e1f5ee;--amber:#854f0b;--amber-light:#faeeda;--red:#b84040;--radius:12px;--radius-sm:8px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:'Noto Sans SC',sans-serif;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+header{width:100%;max-width:860px;padding:22px 20px 0;}
+.badge{font-size:12px;color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:4px 12px;display:inline-block;margin-bottom:8px;}
+h1{font-size:22px;font-weight:700;line-height:1.3;}
+.sub{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.6;}
+main{width:100%;max-width:860px;padding:14px 20px 36px;display:flex;flex-direction:column;gap:12px;}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;text-align:center;}
+.stat-lbl{font-size:11px;color:var(--ink2);line-height:1.4;}
+.stat-val{font-size:16px;font-weight:700;font-family:'JetBrains Mono',monospace;line-height:1.5;word-break:break-all;}
+canvas{width:100%;display:block;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);touch-action:none;}
+.controls{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;}
+.ctrl{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.ctrl-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.ctrl-lbl{font-size:13px;color:var(--ink2);}
+.ctrl-val{font-size:15px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--blue);white-space:nowrap;}
+input[type=range]{accent-color:var(--blue);cursor:pointer;width:100%;}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{padding:6px 13px;border:2px solid var(--border);border-radius:20px;font-size:13px;font-family:inherit;cursor:pointer;background:var(--surface);color:var(--ink2);transition:all .18s;white-space:nowrap;}
+.btn:hover{border-color:var(--blue);color:var(--blue);}
+.btn.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.btn.teal.active{background:var(--teal);border-color:var(--teal);}
+.fb{background:var(--teal-light);border-left:4px solid var(--teal);border-radius:var(--radius-sm);padding:11px 14px;font-size:14px;line-height:1.7;color:var(--ink);}
+.fb b{color:var(--teal);}
+.math-link{font-size:12px;color:var(--ink2);line-height:1.7;padding-top:2px;}
+.math-link a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue);}
+.note{font-size:12px;color:var(--ink3);line-height:1.6;}
+.explain{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:11px 14px;}
+.explain summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--blue);outline:none;list-style:none;}
+.explain summary::-webkit-details-marker{display:none;}
+.explain summary::before{content:'▸ ';}
+.explain[open] summary::before{content:'▾ ';}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;}
+.explain-item h4{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:3px;letter-spacing:.02em;}
+.explain-item p{font-size:13px;line-height:1.75;color:var(--ink2);}
+.explain-item b{color:var(--ink);}
+@media(max-width:560px){
+  header{padding:16px 14px 0;}
+  h1{font-size:19px;}
+  main{padding:10px 12px 28px;}
+  .controls{grid-template-columns:1fr;}
+  .stat-row{grid-template-columns:repeat(2,1fr);}
+  .explain-grid{grid-template-columns:1fr;}
+}
+
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="badge">高中 · 化学 · 沉淀溶解平衡 · 认知动作：模拟</div>
+  <h1>沉淀溶解平衡与 Ksp 实验室</h1>
+  <p class="sub">Q 和 Ksp 到底谁大才会产生沉淀？改变离子浓度，烧杯里会发生什么？</p>
+</header>
+<main>
+
+  <div class="stat-row">
+    <div class="stat"><div class="stat-lbl">难溶电解质</div><div class="stat-val" id="saltS" style="color:var(--blue)">AgCl</div></div>
+    <div class="stat"><div class="stat-lbl">Ksp（25 °C）</div><div class="stat-val" id="kspS" style="color:var(--teal)">1.8×10⁻¹⁰</div></div>
+    <div class="stat"><div class="stat-lbl">离子积 Q = c²</div><div class="stat-val" id="qS" style="color:var(--amber)">1.0×10⁻⁸</div></div>
+    <div class="stat"><div class="stat-lbl">溶液状态</div><div class="stat-val" id="stS" style="font-size:14px">过饱和，有沉淀</div></div>
+  </div>
+  <canvas id="cvs"></canvas>
+  <div class="controls">
+    <div class="ctrl"><div class="ctrl-head"><span class="ctrl-lbl">选择难溶电解质</span></div><div class="btn-row">
+      <button class="btn active" data-s="agcl">AgCl</button>
+      <button class="btn" data-s="agbr">AgBr</button>
+      <button class="btn" data-s="agi">AgI</button>
+      <button class="btn" data-s="caco3">CaCO₃</button>
+      <button class="btn" data-s="baso4">BaSO₄</button>
+    </div></div>
+    <div class="ctrl"><div class="ctrl-head"><span class="ctrl-lbl">混合前 c(阳离子)=c(阴离子)</span><span class="ctrl-val" id="cV">1.0×10⁻⁴ mol/L</span></div><input type="range" id="cSl" min="0" max="60" step="1" value="40"></div>
+  </div>
+  <div class="fb" id="fb"></div>
+<details class="explain" open><summary>📖 实验讲解</summary><div class="explain-grid"><div class="explain-item"><h4>原理</h4><p>难溶电解质在水中存在溶解平衡：AgCl(s) ⇌ Ag⁺(aq) + Cl⁻(aq)，平衡常数 Ksp = c(Ag⁺)·c(Cl⁻)。离子积 Q = c(阳离子)·c(阴离子)（化学计量数次幂的乘积）。溶度积规则：Q > Ksp → 溶液过饱和，析出沉淀；Q = Ksp → 饱和溶液，处于溶解平衡；Q < Ksp → 不饱和，无沉淀。Ksp 只随温度变化，与离子浓度无关。</p></div><div class="explain-item"><h4>操作与观察</h4><p>选一种难溶电解质，把浓度滑杆从左拖到右（浓度按 10 的幂次增大），观察烧杯里沉淀从无到有、Q 的读数和 Q/Ksp 指针越过中线的过程；再换 AgCl、AgBr、AgI 对比它们的 Ksp 和“开始沉淀”的浓度高低。</p></div><div class="explain-item"><h4>结论</h4><p>等浓度混合时 Q = c²，开始沉淀的临界浓度 c = √Ksp：AgCl 约 1.3×10⁻⁵ mol/L，AgBr 约 7.3×10⁻⁷ mol/L，AgI 约 9.2×10⁻⁹ mol/L。Ksp 越小越难溶，越容易沉淀；向 AgCl 悬浊液滴加 KI 会转化为黄色 AgI，因为 AgI 的 Ksp 更小。</p></div><div class="explain-item"><h4>易错点</h4><p>Ksp 表达式要按化学计量数写指数：Mg(OH)₂ 的 Ksp = c(Mg²⁺)·c²(OH⁻)，不是 c²；Ksp 只与温度有关，加水稀释不会改变 Ksp，但会使 Q 减小；同类型（如 AB 型）难溶物才能直接用 Ksp 比较溶解度大小，不同类型（AB 与 A₂B 型）不能直接比 Ksp；沉淀完全通常指离子浓度 ≤ 1×10⁻⁵ mol/L。</p></div></div></details>
+<div class="math-link">🔗 数学连接：<a href="../../数学/高中/指数增长衰减模拟器.html" target="_blank">指数增长衰减模拟器</a> — 浓度按 10 的幂次变化、沉淀量随对数刻度增长，用来体会对数标尺</div>
+</main>
+<script>
+// PEDAGOGY V1 动态跃迁: 拖动浓度滑杆，离子数、沉淀颗粒与 Q/Ksp 指针连续变化
+// PEDAGOGY V2 表征桥接: 烧杯沉淀、Q/Ksp 对数标尺与读数同步
+// PEDAGOGY V4 信号聚焦: 彩色沉淀表示析出，红色指针表示过饱和
+// PEDAGOGY V6 动作-数学一致: 浓度按对数增大→Q 按平方增大→越过 Ksp 开始沉淀
+// PEDAGOGY V7 单一认知动作: 模拟（溶度积规则）
+// PEDAGOGY V8 概念反馈: 即时判定“不饱和 / 饱和 / 过饱和”并给出溶度积规则
+
+const C = {blue:'#2a5c8f', blueL:'#e8f0f8', blueD:'#0c447c', teal:'#0f6e56', tealL:'#e1f5ee', amber:'#854f0b', amberL:'#faeeda', red:'#b84040', ink:'#1a1814', ink2:'#6b6860', ink3:'#a8a69f', border:'#e4e2da', surf:'#fff'};
+function fitCanvas(cvs, h){
+  const r = cvs.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.max(1, Math.round(r.width * dpr));
+  cvs.width = w; cvs.height = Math.round(h * dpr);
+  cvs.style.height = h + 'px';
+  const ctx = cvs.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
+}
+function fx(v, d){ d = (d === undefined) ? 2 : d; return (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+const $ = id => document.getElementById(id);
+function bind(id, fn){ const el = $(id); el.addEventListener('input', () => fn(+el.value)); return el; }
+function btn(id, fn){ const el = $(id); if(el) el.addEventListener('click', () => fn(el)); return el; }
+function setStat(id, text, color){ const el = $(id); if(!el) return; el.textContent = text; if(color) el.style.color = color; }
+function arrow(ctx, x1, y1, x2, y2, color, lw, head){
+  lw = lw || 2; head = head || 8;
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(a - 0.4), y2 - head * Math.sin(a - 0.4));
+  ctx.lineTo(x2 - head * Math.cos(a + 0.4), y2 - head * Math.sin(a + 0.4));
+  ctx.closePath(); ctx.fill();
+}
+function rr(ctx, x, y, w, h, r){
+  if(w <= 0 || h <= 0) return;
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+
+const cvs = $('cvs'), H = 340;
+let ctx, salt = 'agcl', idx = 40;
+const SALTS = {
+  agcl: {name: 'AgCl', ksp: 1.8e-10, ions: 'Ag⁺、Cl⁻', pcolor: '#e6e6e0', pstroke: '#b0b0a6', ptext: '白色沉淀', eq: 'AgCl(s) ⇌ Ag⁺(aq) + Cl⁻(aq)'},
+  agbr: {name: 'AgBr', ksp: 5.4e-13, ions: 'Ag⁺、Br⁻', pcolor: '#f2e3a0', pstroke: '#c9b25a', ptext: '淡黄色沉淀', eq: 'AgBr(s) ⇌ Ag⁺(aq) + Br⁻(aq)'},
+  agi: {name: 'AgI', ksp: 8.5e-17, ions: 'Ag⁺、I⁻', pcolor: '#f0d24a', pstroke: '#c9a82a', ptext: '黄色沉淀', eq: 'AgI(s) ⇌ Ag⁺(aq) + I⁻(aq)'},
+  caco3: {name: 'CaCO₃', ksp: 3.4e-9, ions: 'Ca²⁺、CO₃²⁻', pcolor: '#e6e6e0', pstroke: '#b0b0a6', ptext: '白色沉淀', eq: 'CaCO₃(s) ⇌ Ca²⁺(aq) + CO₃²⁻(aq)'},
+  baso4: {name: 'BaSO₄', ksp: 1.1e-10, ions: 'Ba²⁺、SO₄²⁻', pcolor: '#e6e6e0', pstroke: '#b0b0a6', ptext: '白色沉淀', eq: 'BaSO₄(s) ⇌ Ba²⁺(aq) + SO₄²⁻(aq)'}
+};
+const SUP = {'-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹'};
+function sci(x){
+  if(x === 0) return '0';
+  const e = Math.floor(Math.log10(x)), m = x / Math.pow(10, e);
+  return m.toFixed(1) + '×10' + String(e).split('').map(ch => SUP[ch] || ch).join('');
+}
+function draw(){
+  const W = cvs.getBoundingClientRect().width;
+  ctx.clearRect(0, 0, W, H);
+  const s = SALTS[salt];
+  const c = Math.pow(10, -8 + idx * 0.1), Q = c * c, ratio = Q / s.ksp;
+  const bx = W * 0.10, by = 48, bw = Math.min(240, W * 0.40), bh = 176;
+  // 烧杯
+  ctx.fillStyle = '#fff'; ctx.strokeStyle = C.ink3; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx, by + bh); ctx.lineTo(bx + bw, by + bh); ctx.lineTo(bx + bw, by); ctx.stroke();
+  ctx.fillStyle = 'rgba(42,92,143,.10)'; ctx.fillRect(bx + 3, by + 30, bw - 6, bh - 32);
+  // 沉淀
+  if(ratio > 1){
+    const amt = Math.min(1, Math.log10(ratio) / 4);
+    const n = Math.round(12 + amt * 40);
+    for(let i = 0; i < n; i++){
+      const px = bx + 10 + ((i * 47) % (bw - 20));
+      const py = by + bh - 6 - ((i * 13) % Math.max(6, amt * 26));
+      ctx.fillStyle = s.pcolor; ctx.strokeStyle = s.pstroke; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(px, py, 3 + (i % 2), 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    }
+    ctx.fillStyle = C.ink2; ctx.font = "12px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+    ctx.fillText(s.ptext, bx + bw / 2, by + bh - 34);
+  } else {
+    ctx.fillStyle = C.ink3; ctx.font = "12px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+    ctx.fillText('溶液澄清，无沉淀', bx + bw / 2, by + bh - 14);
+  }
+  // 自由离子（浓度越高越多）
+  const nIon = Math.round(2 + (idx / 60) * 8);
+  for(let i = 0; i < nIon; i++){
+    const x = bx + 18 + ((i * 41) % (bw - 36)), y = by + 44 + ((i * 29) % (bh - 74));
+    ctx.fillStyle = i % 2 ? C.blue : C.teal;
+    ctx.beginPath(); ctx.arc(x, y, 3.5, 0, Math.PI * 2); ctx.fill();
+  }
+  // 烧杯标签
+  ctx.fillStyle = C.ink2; ctx.font = "12px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  ctx.fillText(s.name + ' 饱和溶液体系', bx + bw / 2, by + bh + 12);
+  // 右侧 Q/Ksp 对数标尺
+  const gx = bx + bw + 36, gw = W - gx - 26, gy = 92;
+  ctx.fillStyle = C.ink2; ctx.font = "12px 'Noto Sans SC',sans-serif"; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
+  ctx.fillText('Q 与 Ksp 比较（对数标尺）', gx, gy - 24);
+  ctx.fillStyle = '#eeede7'; rr(ctx, gx, gy, gw, 18, 9); ctx.fill();
+  const frac = Math.max(0, Math.min(1, (Math.log10(ratio) + 4) / 8));
+  ctx.fillStyle = ratio > 1 ? C.red : C.teal; rr(ctx, gx, gy, Math.max(6, gw * frac), 18, 9); ctx.fill();
+  // 1 的位置（ratio=1 → frac=0.5）
+  const mx = gx + gw * 0.5;
+  ctx.strokeStyle = C.ink; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(mx, gy - 5); ctx.lineTo(mx, gy + 23); ctx.stroke();
+  ctx.fillStyle = C.ink; ctx.font = "11px 'JetBrains Mono',monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  ctx.fillText('Q = Ksp', mx, gy + 28);
+  ctx.fillStyle = C.ink2; ctx.font = "11px 'Noto Sans SC',sans-serif";
+  ctx.fillText('Q < Ksp 不饱和', gx + gw * 0.24, gy + 48);
+  ctx.fillText('Q > Ksp 过饱和', gx + gw * 0.76, gy + 48);
+  // Q/Ksp 数值
+  ctx.fillStyle = ratio > 1 ? C.red : C.teal; ctx.font = "bold 13px 'JetBrains Mono',monospace"; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+  ctx.fillText('Q / Ksp = ' + sci(ratio), gx, gy + 76);
+  // 底部离子浓度
+  ctx.fillStyle = C.ink2; ctx.font = "11px 'Noto Sans SC',sans-serif";
+  ctx.fillText('c(阳离子) = c(阴离子) = ' + sci(c) + ' mol/L', gx, gy + 102);
+  ctx.fillText('Q = c(阳离子)·c(阴离子) = c²', gx, gy + 122);
+}
+function update(){
+  const s = SALTS[salt];
+  const c = Math.pow(10, -8 + idx * 0.1), Q = c * c, ratio = Q / s.ksp;
+  let st;
+  if(ratio > 1.05) st = '过饱和，有沉淀';
+  else if(ratio > 0.95) st = '饱和（溶解平衡）';
+  else st = '不饱和，无沉淀';
+  $('saltS').textContent = s.name;
+  $('kspS').textContent = sci(s.ksp);
+  $('qS').textContent = sci(Q);
+  $('stS').textContent = st;
+  $('stS').style.color = ratio > 1 ? 'var(--red)' : (ratio > 0.95 ? 'var(--amber)' : 'var(--teal)');
+  $('cV').textContent = sci(c) + ' mol/L';
+  $('fb').innerHTML = '<b>' + s.name + '</b>：' + s.eq + '，Ksp = ' + sci(s.ksp) + '。当前 Q = ' + sci(Q) + '，Q/Ksp = ' + sci(ratio) + ' → <b>' + st + '</b>。溶度积规则：Q &gt; Ksp 时析出沉淀（过饱和），Q = Ksp 时达到溶解平衡（饱和），Q &lt; Ksp 时不饱和。沉淀转化的方向是<b>向 Ksp 更小的沉淀转化</b>：AgCl → AgBr → AgI → Ag₂S。';
+  draw();
+}
+document.querySelectorAll('[data-s]').forEach(b => b.addEventListener('click', () => {
+  salt = b.dataset.s;
+  document.querySelectorAll('[data-s]').forEach(x => x.classList.toggle('active', x === b));
+  update();
+}));
+$('cSl').addEventListener('input', e => { idx = +e.target.value; update(); });
+window.addEventListener('resize', () => { ctx = fitCanvas(cvs, H); draw(); });
+ctx = fitCanvas(cvs, H);
+update();
+</script>
+</body>
+</html>
