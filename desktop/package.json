@@ -1,0 +1,9 @@
+{
+  "name": "stem-viz-kit",
+  "productName": "科学可视化课堂",
+  "version": "1.4.0",
+  "description": "307 个交互式数理化可视化工具（离线课堂版）",
+  "main": "main.js",
+  "author": "yuan-Sec",
+  "license": "MIT"
+}

@@ -29,6 +29,22 @@
 
 ---
 
+## 桌面版与手机版（打包产物）
+
+仓库自带两套离线打包脚本，产物均为单文件夹/单文件，无需联网、无需安装依赖：
+
+| 端 | 构建入口 | 产物 | 说明 |
+|---|---|---|---|
+| Windows | `desktop/build-exe.ps1` | `StemVizKit-1.4.0-win-x64/`（含 `StemVizKit.exe`）+ 同名 zip | Electron 33 便携版；Win10/11 x64；`总目录.html` + 307 个工具内置在 `resources/app/site`；点「▶ 上课」/「↗」/ 数学连接会弹新窗口；F11 全屏 |
+| Android | `android/build-apk.ps1` | `StemVizKit-1.4.0.apk`（约 2.3 MB） | 原生 WebView 壳，**零权限**（不申请 INTERNET）；minSdk 21 / targetSdk 34；首次启动把内置 `www.zip` 解压到应用私有目录后加载；返回键回退、课堂模式全屏走沉浸式 |
+
+- Windows 构建前提：Electron win32-x64 解压目录（`-ElectronDist`，默认 `H:\teleagent\.temp\electron`）与可选的 `rcedit`（写 exe 图标/版本信息）。
+- Android 构建前提：JDK 17 + Android build-tools 34（aapt2 / aapt / d8 / zipalign / apksigner）+ `android.jar`（`-ToolsRoot`，默认 `H:\teleagent\.temp\apk-tools`），不需要 Gradle / Android Studio。
+- APK 使用仓库内 `android/debug.keystore` 签名（可直接安装；若要上架应用商店，请换成自己的正式发布密钥并升级 versionCode）。
+- Android 兼容：Android 5.0+，需要系统 Android System WebView 为较新版本（Chrome 80+ 内核）；Windows 10 1809+ / 11 x64。
+
+---
+
 ## 工具总览
 
 | 学科 | 学段 | 数量 | 典型主题 |
@@ -70,6 +86,17 @@ stem-viz-kit/
 ├── skills/
 │   ├── 科学可视化-skill.md     # 物理/化学 AI 生成技能（EVAL/PRD/CODE/FULL）
 │   └── 数学可视化-skill.md     # 原数学生成技能
+├── desktop/                    # Windows 桌面版（Electron 33 便携包）构建源
+│   ├── main.js / package.json  # 主进程：加载 site/总目录.html；新窗口打开工具；F11 全屏
+│   ├── build-exe.ps1           # 构建脚本：复制 Electron → 注入 resources/app → 写图标/版本 → 打 zip
+│   └── set-icon.js / zip_dir.py / icon.ico / icon.png / 使用说明.txt
+├── android/                    # Android APK（原生 WebView 壳，无 Gradle）构建源
+│   ├── MainActivity.java       # 首次解压 assets/www.zip；同窗口跳转/返回键/沉浸式全屏/JS 弹窗
+│   ├── AndroidManifest.xml     # 包名 com.yuansec.stemviz；minSdk 21 / targetSdk 34；零权限
+│   ├── build-apk.ps1           # aapt2 + d8 + zipalign + apksigner 构建脚本
+│   ├── pack_www.py             # 打包 总目录.html + 数学/物理/化学 → www.zip
+│   ├── res/                    # 图标（自适应 + 传统多密度）
+│   └── debug.keystore          # 项目签名密钥（直接安装用；上架商店请换正式密钥）
 └── build/                      # 生成器与校验脚本（不参与工具运行）
     ├── common.py               # 统一 CSS / 公共 JS / HTML 模板 / 讲解卡片渲染
     ├── explanations.py         # 物化 70 个老工具的讲解文案（按 path 兜底注入）
@@ -192,6 +219,7 @@ stem-viz-kit/
 
 | 版本 | 日期 | 主要内容 |
 |---|---|---|
+| v1.4 打包 | 2026-12-27 | 新增 `desktop/`（Electron 33 便携版：`StemVizKit.exe` + win-x64 zip）与 `android/`（WebView APK：`StemVizKit-1.4.0.apk`，约 2.3 MB），构建脚本与图标入仓；EXE 实机 CDP 冒烟通过，APK 通过签名/对齐/结构校验 |
 | v1.4 | 2026-12-27 | 全量运行时冒烟复跑 307/307 通过；统一 104 个 v1.3 新工具的 difficulty/cognitive 枚举（易/难→低/高，分析→分解、归纳/分类→比较、表征/空间想象→投影、推断→模拟、推理→分解），总目录筛选对全部工具生效；修复 3 条数学连接断链与 1 处残留 Google Fonts 导入；新增 `build/check_static.py`、CI 工作流、LICENSE、`启动课堂.sh`；`check_runtime.mjs` 改为跨平台、默认三科、失败返回非零退出码；文档统一为 307 口径（小学数学 95 个单元） |
 | v1.3 | 2026-12-24 | 按人教版教材逐章补齐 197 → 307 个工具（化学 +11、物理 +14、数学 +85），每册每章至少一个工具；新增「按教材选课」视图 |
 | v1.2 | 2026-12-24 | 数学 127 + 物理 37 + 化学 33 整合为 197 个工具的统一套件：统一入口、讲解四栏、59 条数学连接、课堂模式、离线启动器 |
