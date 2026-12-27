@@ -9,6 +9,8 @@
 
 双击 **`启动课堂.bat`**（推荐：自动用 Chrome/Edge 以独立窗口打开总目录），或直接双击 **`总目录.html`** — 即可浏览全部 307 个工具。支持 **📚 按教材选课**（人教版册 → 章 → 节）与 **🔍 全部工具** 两种视图；所有工具卡片上都带 **📖 讲解** 标签。每个工具右下角有 **🎬 课堂模式** 一键投屏（全屏 / 讲解开关 / 复位 / 退出）。
 
+> **直接下载（不用自己构建）**：到 [Releases](https://github.com/yuan-Sec/stem-viz-kit/releases/latest) 下载 Windows 便携版 `StemVizKit-1.4.0-win-x64.zip`（解压后双击 `StemVizKit.exe`）与 Android 安装包 `StemVizKit-1.4.0.apk`。
+
 老师第一次用：看根目录 **`教师快速上手.md`**（1 页纸，60 秒上手）。
 
 无需安装任何软件，无需服务器，**零外部依赖**（不请求任何网络字体/脚本，断网也能秒开）。Windows 双击 `启动课堂.bat`；macOS / Linux 运行 `启动课堂.sh`。
