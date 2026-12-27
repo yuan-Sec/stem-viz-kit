@@ -39,13 +39,13 @@
 |---|---|---|---|
 | Windows | `desktop/build-exe.ps1` | `StemVizKit-1.4.0-win-x64/`（含 `StemVizKit.exe`）+ 同名 zip | Electron 33 便携版；Win10/11 x64；`总目录.html` + 307 个工具内置在 `resources/app/site`；点「▶ 上课」/「↗」/ 数学连接会弹新窗口；F11 全屏 |
 | Android | `android/build-apk.ps1` | `StemVizKit-1.4.0.apk`（约 2.3 MB） | 原生 WebView 壳，**零权限**（不申请 INTERNET）；minSdk 21 / targetSdk 34；首次启动把内置 `www.zip` 解压到应用私有目录后加载；返回键回退、课堂模式全屏走沉浸式 |
-| macOS | `.github/workflows/mac-build.yml`（GitHub Actions `macos-latest` 原生构建） | `StemVizKit-1.4.0-mac-arm64.zip`（Apple Silicon）、`StemVizKit-1.4.0-mac-x64.zip`（Intel） | Electron 33；最低 **macOS 10.15 Catalina**，覆盖 11 Big Sur / 12 / 13 / 14 / 15 / 26 等后续版本；ad-hoc 签名（未公证），首次打开需右键 →「打开」，或终端执行 `xattr -dr com.apple.quarantine StemVizKit.app` |
+| macOS | `desktop/build-mac-cross.py`（WSL/Linux 下用官方 Electron 33.2.0 darwin 包 + rcodesign ad-hoc 签名组装）；`.github/workflows/mac-build.yml`（GitHub Actions 原生构建，可手动触发） | `StemVizKit-1.4.0-mac-arm64.zip`（Apple Silicon）、`StemVizKit-1.4.0-mac-x64.zip`（Intel） | Electron 33；最低 **macOS 11 Big Sur（2020）**，覆盖 12 / 13 / 14 / 15 / 26 等后续版本；ad-hoc 签名（未公证），首次打开需右键 →「打开」，或终端执行 `xattr -dr com.apple.quarantine StemVizKit.app`；解压用「归档实用工具」或 `ditto -x -k` 以保留符号链接 |
 
 - Windows 构建前提：Electron win32-x64 解压目录（`-ElectronDist`，默认 `H:\teleagent\.temp\electron`）与可选的 `rcedit`（写 exe 图标/版本信息）。
 - Android 构建前提：JDK 17 + Android build-tools 34（aapt2 / aapt / d8 / zipalign / apksigner）+ `android.jar`（`-ToolsRoot`，默认 `H:\teleagent\.temp\apk-tools`），不需要 Gradle / Android Studio。
 - APK 使用仓库内 `android/debug.keystore` 签名（可直接安装；若要上架应用商店，请换成自己的正式发布密钥并升级 versionCode）。
 - Android 兼容：Android 5.0+，需要系统 Android System WebView 为较新版本（Chrome 80+ 内核）；Windows 10 1809+ / 11 x64。
-- macOS 构建：在 Actions 页手动触发 `mac-build`（`workflow_dispatch`）即可用 `@electron/packager` 重建 x64/arm64 两个包、ad-hoc 签名并在原生架构上跑 `STEM_SMOKE=1` 冒烟（要求总目录 307 张卡片），随后自动上传到 Release `v1.4.0`。项目没有 Apple 开发者证书，无法公证，首次启动需按上表放行。
+- macOS 构建：当前 Release 的 macOS 两个包由 `desktop/build-mac-cross.py` 在 WSL/Linux 上用官方 Electron 33.2.0 darwin 包交叉组装：重命名 App/4 个 Helper、改 Info.plist（`com.yuansec.stemviz`）、内置 `Resources/app`，用 rcodesign 做 bundle 递归 ad-hoc 签名（主程序 / Helper / Framework / dylibs 均已签名，CodeResources 封存 307 个工具 + 总目录共 308 个站点文件），zip 保留 14 个符号链接与可执行权限。`.github/workflows/mac-build.yml` 提供 `workflow_dispatch` 原生重建路径（@electron/packager + codesign + `STEM_SMOKE=1` 冒烟 + 上传 Release），可在 Actions 页手动触发。项目没有 Apple 开发者证书，无法公证，首次启动需按上表放行；**尚未在真实 Mac 上启动实测**。
 
 ---
 
@@ -93,9 +93,10 @@ stem-viz-kit/
 ├── skills/
 │   ├── 科学可视化-skill.md     # 物理/化学 AI 生成技能（EVAL/PRD/CODE/FULL）
 │   └── 数学可视化-skill.md     # 原数学生成技能
-├── desktop/                    # Windows 桌面版（Electron 33 便携包）构建源
+├── desktop/                    # Windows / macOS 桌面版构建源
 │   ├── main.js / package.json  # 主进程：加载 site/总目录.html；新窗口打开工具；F11 全屏
-│   ├── build-exe.ps1           # 构建脚本：复制 Electron → 注入 resources/app → 写图标/版本 → 打 zip
+│   ├── build-exe.ps1           # Windows 构建：复制 Electron → 注入 resources/app → 写图标/版本 → 打 zip
+│   ├── build-mac-cross.py      # macOS 交叉组装：Electron darwin 包 → 重命名/plist → rcodesign ad-hoc 签名 → 保留符号链接打 zip
 │   └── set-icon.js / zip_dir.py / icon.ico / icon.png / 使用说明.txt
 ├── android/                    # Android APK（原生 WebView 壳，无 Gradle）构建源
 │   ├── MainActivity.java       # 首次解压 assets/www.zip；同窗口跳转/返回键/沉浸式全屏/JS 弹窗
