@@ -1,0 +1,60 @@
+name: dmg-build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  dmg:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download mac zips from Release v1.4.0
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p dl
+          gh release download v1.4.0 --repo "$GITHUB_REPOSITORY" --pattern "StemVizKit-1.4.0-mac-*.zip" --dir dl
+          ls -la dl
+
+      - name: Verify signature on mac + native smoke
+        run: |
+          set -euo pipefail
+          if [ "$(uname -m)" = "arm64" ]; then native=arm64; else native=x64; fi
+          echo "native=$native"
+          for arch in arm64 x64; do
+            mkdir -p "stage-$arch"
+            ditto -x -k "dl/StemVizKit-1.4.0-mac-$arch.zip" "stage-$arch"
+            test -d "stage-$arch/StemVizKit.app"
+            echo "== codesign verify $arch"
+            codesign --verify --deep --strict --verbose=2 "stage-$arch/StemVizKit.app"
+          done
+          STEM_SMOKE=1 "stage-$native/StemVizKit.app/Contents/MacOS/StemVizKit" --no-sandbox --disable-gpu > /tmp/smoke.log 2>&1 || true
+          tail -20 /tmp/smoke.log
+          grep -q '"cards":307' /tmp/smoke.log
+          grep -q '"total":307' /tmp/smoke.log
+
+      - name: Build DMG (drag to Applications)
+        run: |
+          set -euo pipefail
+          for arch in arm64 x64; do
+            rm -rf "dmg-src-$arch"
+            mkdir -p "dmg-src-$arch"
+            cp -R "stage-$arch/StemVizKit.app" "dmg-src-$arch/"
+            ln -s /Applications "dmg-src-$arch/Applications"
+            hdiutil create -volname "StemVizKit" -srcfolder "dmg-src-$arch" -ov -format UDZO -fs HFS+ "StemVizKit-1.4.0-mac-$arch.dmg"
+            hdiutil verify "StemVizKit-1.4.0-mac-$arch.dmg"
+          done
+          ls -la *.dmg
+
+      - name: Upload DMGs to Release v1.4.0
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh release upload v1.4.0 StemVizKit-1.4.0-mac-arm64.dmg StemVizKit-1.4.0-mac-x64.dmg --clobber
+          gh release view v1.4.0 --json assets --jq '.assets[] | select(.name | test("dmg")) | "\(.name) \(.size)"'
