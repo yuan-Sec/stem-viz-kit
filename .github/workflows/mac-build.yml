@@ -61,7 +61,7 @@ jobs:
           done
           ls -la StemVizKit-1.4.0-mac-*.zip
 
-      - name: Smoke test (native arch: launch packaged app, expect 307 cards)
+      - name: Smoke test - launch packaged app on native arch (expect 307 cards)
         run: |
           set -euo pipefail
           if [ "$(uname -m)" = "arm64" ]; then arch=arm64; else arch=x64; fi
