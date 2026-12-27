@@ -369,7 +369,7 @@ $('resetBtn').addEventListener('click', () => {
 });
 window.addEventListener('resize', () => { ctx = fitCanvas(cvs, H); draw(); });
 init();''',
-    mathlink=dict(href='../../数学/初中/三角函数坡度实验室.html', name='三角函数坡度实验室',
+    mathlink=dict(href='../../数学/初中/三角函数坡度.html', name='三角函数坡度实验室',
                   note='折射定律 sin i / sin r = n 与临界角 sinC = 1/n，核心都是正弦值的比'),
     explain=dict(
         principle='光从光密介质射入光疏介质时，折射角大于入射角；入射角增大到某一角度 C 时折射角达到 90°，再增大就没有折射光，只剩反射光，这种现象叫全反射。临界角满足 sinC = 1/n。',

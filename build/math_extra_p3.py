@@ -6,7 +6,7 @@ TOOLS = []
 
 # ───────── 五上 第一单元 小数乘法 ─────────
 TOOLS.append(ptool(
-    path='数学/小学/小数乘法实验室.html', title='小数乘法实验室', topic='小数乘法', difficulty='中', priority='A', cognitive='分析',
+    path='数学/小学/小数乘法实验室.html', title='小数乘法实验室', topic='小数乘法', difficulty='中', priority='A', cognitive='分解',
     desc='拖动两个一位小数，看竖式怎样先按整数相乘、再数小数点位数点小数点',
     sub='3.6 × 2.4 的积为什么是两位小数？',
     stats=[('a', '算式', '—'), ('b', '整数乘法', '—'), ('c', '小数点位数', '—'), ('d', '估算', '—')],
@@ -78,7 +78,7 @@ function draw(){
 
 # ───────── 五上 第三单元 小数除法 ─────────
 TOOLS.append(ptool(
-    path='数学/小学/小数除法实验室.html', title='小数除法实验室', topic='小数除法', difficulty='中', priority='A', cognitive='分析',
+    path='数学/小学/小数除法实验室.html', title='小数除法实验室', topic='小数除法', difficulty='中', priority='A', cognitive='分解',
     desc='拖动被除数和除数，看除数是小数时怎样把除数和被除数同时扩大，转化成整数除法',
     sub='7.2 ÷ 0.8 怎样转化？商为什么不变？',
     stats=[('a', '原式', '—'), ('b', '转化后', '—'), ('c', '验算', '—'), ('d', '依据', '商不变的性质')],
@@ -137,7 +137,7 @@ function draw(){
 
 # ───────── 五上 第四单元 可能性 ─────────
 TOOLS.append(ptool(
-    path='数学/小学/可能性实验室.html', title='可能性实验室', topic='可能性', difficulty='易', priority='B', cognitive='推断',
+    path='数学/小学/可能性实验室.html', title='可能性实验室', topic='可能性', difficulty='低', priority='B', cognitive='模拟',
     desc='切换袋子里红球和蓝球的数量，看摸到哪种球的可能性大，认识“一定”“可能”“不可能”',
     sub='袋子里有 5 个红球、1 个蓝球，摸出红球的可能性是多少？',
     stats=[('a', '袋中球', '—'), ('b', '摸到红球', '—'), ('c', '摸 100 次大约', '—'), ('d', '摸到蓝球', '—')],
@@ -198,7 +198,7 @@ function draw(){
 
 # ───────── 五上 第五单元 简易方程 ─────────
 TOOLS.append(ptool(
-    path='数学/小学/简易方程实验室.html', title='简易方程实验室', topic='简易方程', difficulty='中', priority='A', cognitive='分析',
+    path='数学/小学/简易方程实验室.html', title='简易方程实验室', topic='简易方程', difficulty='中', priority='A', cognitive='分解',
     desc='用天平平衡演示等式的性质，拖动未知数 x 和已知数，看怎样一步步解方程',
     sub='天平两边同时减去同一个数，天平还平衡吗？',
     stats=[('a', '方程', '—'), ('b', '第 1 步', '—'), ('c', '第 2 步', '—'), ('d', '方程的解', '—')],
@@ -265,7 +265,7 @@ function draw(){
 
 # ───────── 五上 第七单元 数学广角——植树问题 ─────────
 TOOLS.append(ptool(
-    path='数学/小学/植树问题实验室.html', title='植树问题实验室', topic='数学广角——植树问题', difficulty='中', priority='B', cognitive='归纳',
+    path='数学/小学/植树问题实验室.html', title='植树问题实验室', topic='数学广角——植树问题', difficulty='中', priority='B', cognitive='比较',
     desc='切换两端都栽、只栽一端、两端都不栽和围成一圈，拖动间隔数与间距，看棵数和间隔数的关系',
     sub='一条路每隔 5 米栽一棵树，8 个间隔能栽几棵？',
     stats=[('a', '间隔数', '—'), ('b', '棵数', '—'), ('c', '全长', '—'), ('d', '关系式', '—')],
@@ -326,7 +326,7 @@ function draw(){
 
 # ───────── 五下 第一单元 观察物体（三） ─────────
 TOOLS.append(ptool(
-    path='数学/小学/观察物体三实验室.html', title='观察物体三实验室', topic='观察物体（三）', difficulty='中', priority='B', cognitive='表征',
+    path='数学/小学/观察物体三实验室.html', title='观察物体三实验室', topic='观察物体（三）', difficulty='中', priority='B', cognitive='投影',
     desc='切换小正方体搭成的立体图形，观察从正面、左面、上面看到的形状',
     sub='同一个立体图形，从不同方向看到的图形一样吗？',
     stats=[('a', '小正方体', '—'), ('b', '正面', '—'), ('c', '左面', '—'), ('d', '上面', '—')],
@@ -419,7 +419,7 @@ function draw(){
 
 # ───────── 五下 第二单元 因数与倍数 ─────────
 TOOLS.append(ptool(
-    path='数学/小学/因数与倍数实验室.html', title='因数与倍数实验室', topic='因数与倍数', difficulty='中', priority='A', cognitive='归纳',
+    path='数学/小学/因数与倍数实验室.html', title='因数与倍数实验室', topic='因数与倍数', difficulty='中', priority='A', cognitive='比较',
     desc='选一个数，一对一对地找它的因数，或在 1~60 的方格中圈出它的倍数，认识质数与合数',
     sub='12 的因数有哪些？它有几个因数？是质数还是合数？',
     stats=[('a', '因数 / 倍数', '—'), ('b', '列举', '—'), ('c', '个数', '—'), ('d', '结论', '—')],
@@ -507,7 +507,7 @@ function draw(){
 
 # ───────── 五下 第三单元 长方体和正方体 ─────────
 TOOLS.append(ptool(
-    path='数学/小学/长方体和正方体实验室.html', title='长方体和正方体实验室', topic='长方体和正方体', difficulty='中', priority='A', cognitive='分析',
+    path='数学/小学/长方体和正方体实验室.html', title='长方体和正方体实验室', topic='长方体和正方体', difficulty='中', priority='A', cognitive='分解',
     desc='拖动长、宽、高，看长方体的立体图，实时计算表面积、体积和棱长和',
     sub='长 4、宽 3、高 2 的长方体，表面积和体积各是多少？',
     stats=[('a', '长宽高', '—'), ('b', '表面积', '—'), ('c', '体积', '—'), ('d', '棱长和', '—')],
@@ -578,7 +578,7 @@ function draw(){
 
 # ───────── 五下 第五单元 图形的运动（三） ─────────
 TOOLS.append(ptool(
-    path='数学/小学/图形的运动三实验室.html', title='图形的运动三实验室', topic='图形的运动（三）', difficulty='中', priority='B', cognitive='表征',
+    path='数学/小学/图形的运动三实验室.html', title='图形的运动三实验室', topic='图形的运动（三）', difficulty='中', priority='B', cognitive='投影',
     desc='选择一个图形，绕点 O 顺时针或逆时针旋转，看旋转前后对应点的位置变化',
     sub='图形绕点 O 顺时针旋转 90°，形状和大小会变吗？',
     stats=[('a', '旋转中心', '—'), ('b', '方向与角度', '—'), ('c', '对应点', '—'), ('d', '特点', '—')],
@@ -660,7 +660,7 @@ function draw(){
 
 # ───────── 五下 第六单元 分数的加法和减法 ─────────
 TOOLS.append(ptool(
-    path='数学/小学/分数加减法实验室.html', title='分数加减法实验室', topic='分数的加法和减法', difficulty='中', priority='A', cognitive='分析',
+    path='数学/小学/分数加减法实验室.html', title='分数加减法实验室', topic='分数的加法和减法', difficulty='中', priority='A', cognitive='分解',
     desc='拖动两个分数，看异分母分数怎样通分、相加或相减，再把结果约成最简分数',
     sub='3/4 + 1/6 为什么要先通分？',
     stats=[('a', '算式', '—'), ('b', '通分', '—'), ('c', '相加 / 相减', '—'), ('d', '最简结果', '—')],
@@ -718,7 +718,7 @@ function draw(){
 
 # ───────── 五下 第七单元 折线统计图 ─────────
 TOOLS.append(ptool(
-    path='数学/小学/折线统计图实验室.html', title='折线统计图实验室', topic='折线统计图', difficulty='中', priority='B', cognitive='表征',
+    path='数学/小学/折线统计图实验室.html', title='折线统计图实验室', topic='折线统计图', difficulty='中', priority='B', cognitive='投影',
     desc='拖动月份个数和波动大小，看单式和复式折线统计图，读一读最高、最低和变化趋势',
     sub='折线统计图和条形统计图有什么不同？',
     stats=[('a', '首尾变化', '—'), ('b', '最高 / 最低', '—'), ('c', '平均数', '—'), ('d', '变化趋势', '—')],
@@ -785,7 +785,7 @@ function draw(){
 
 # ───────── 五下 第八单元 数学广角——找次品 ─────────
 TOOLS.append(ptool(
-    path='数学/小学/找次品实验室.html', title='找次品实验室', topic='数学广角——找次品', difficulty='难', priority='B', cognitive='推理',
+    path='数学/小学/找次品实验室.html', title='找次品实验室', topic='数学广角——找次品', difficulty='高', priority='B', cognitive='分解',
     desc='改变零件个数，看用天平找 1 个轻一些的次品，最少称几次，每次怎样分成 3 份',
     sub='9 个零件中有 1 个次品（轻一些），至少称几次能保证找出来？',
     stats=[('a', '零件数', '—'), ('b', '最少称量次数', '—'), ('c', '第 1 次分组', '—'), ('d', '方法', '—')],

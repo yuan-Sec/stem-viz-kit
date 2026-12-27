@@ -560,7 +560,7 @@ $('resetBtn').addEventListener('click', () => {
 });
 window.addEventListener('resize', () => { ctx = fitCanvas(cvs, H); draw(); });
 init();''',
-    mathlink=dict(href='../../数学/高中/单位圆三角函数联动器.html', name='单位圆三角函数联动器',
+    mathlink=dict(href='../../数学/高中/单位圆三角函数.html', name='单位圆三角函数联动器',
                   note='圆周运动的坐标 x = r·cosθ、y = r·sinθ 正好用单位圆的三角函数描述'),
     explain=dict(
         principle='带电粒子垂直射入匀强磁场时，洛伦兹力 F = qvB 总与速度垂直、提供向心力：qvB = mv²/r，得轨道半径 r = mv/(qB)，周期 T = 2πm/(qB)。洛伦兹力不做功，速度大小不变。',

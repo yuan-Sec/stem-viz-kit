@@ -8,7 +8,7 @@ TOOLS = []
 TOOLS.append(mini.tool(
     path='数学/初中/平面直角坐标系实验室.html',
     title='平面直角坐标系实验室', subject='数学', grade='初中', topic='平面直角坐标系',
-    difficulty='易', priority='A', cognitive='表征',
+    difficulty='低', priority='A', cognitive='投影',
     desc='拖动点的横纵坐标，观察象限、到坐标轴的距离以及平移后坐标的变化',
     sub='点 (3, 2) 到 x 轴的距离是 3 还是 2？向左平移 2 个单位，坐标怎么变？',
     stats=[('a', '坐标 P(x, y)', '(3, 2)'), ('b', '所在象限', '第一象限'), ('c', '到 x 轴距离', '2'), ('d', '到 y 轴距离', '3')],
@@ -94,7 +94,7 @@ function draw(){
 TOOLS.append(mini.tool(
     path='数学/初中/二元一次方程组实验室.html',
     title='二元一次方程组实验室', subject='数学', grade='初中', topic='二元一次方程组',
-    difficulty='中', priority='A', cognitive='分析',
+    difficulty='中', priority='A', cognitive='分解',
     desc='切换唯一解、无数解、无解、分数解四种情形，看两条直线与加减消元的过程',
     sub='为什么有的方程组无解，有的有无数个解？图像上怎么看出来？',
     stats=[('a', '方程①', 'x + y = 5'), ('b', '方程②', 'x − y = 1'), ('c', '解', 'x = 3，y = 2'), ('d', '图像关系', '两直线相交')],
@@ -198,7 +198,7 @@ function draw(){
 TOOLS.append(mini.tool(
     path='数学/初中/数据的收集整理与描述实验室.html',
     title='数据的收集、整理与描述实验室', subject='数学', grade='初中', topic='数据的收集与整理',
-    difficulty='易', priority='B', cognitive='归纳',
+    difficulty='低', priority='B', cognitive='比较',
     desc='把同一组调查数据分别画成条形图、扇形图、折线图和频数直方图，比较四种统计图的用途',
     sub='要表示“各部分占总体的百分比”用哪种统计图？要表示“变化趋势”呢？',
     stats=[('a', '样本容量', '20'), ('b', '当前组', '1~2 h'), ('c', '该组人数', '7'), ('d', '该组占比', '35%')],
@@ -302,7 +302,7 @@ function draw(){
 TOOLS.append(mini.tool(
     path='数学/初中/三角形内角和与三边关系实验室.html',
     title='三角形内角和与三边关系实验室', subject='数学', grade='初中', topic='三角形',
-    difficulty='易', priority='A', cognitive='归纳',
+    difficulty='低', priority='A', cognitive='比较',
     desc='拖动参数改变三角形的角、边与多边形的边数，验证内角和 180°、外角定理与三边关系',
     sub='任意三角形的内角和都是 180° 吗？三条线段一定能围成三角形吗？',
     stats=[('a', '当前内容', '内角和'), ('b', '关键数值', '—'), ('c', '结论', '—'), ('d', '规律', '—')],
@@ -445,7 +445,7 @@ function draw(){
 TOOLS.append(mini.tool(
     path='数学/初中/整式乘法与因式分解实验室.html',
     title='整式乘法与因式分解实验室', subject='数学', grade='初中', topic='整式的乘法与因式分解',
-    difficulty='中', priority='A', cognitive='表征',
+    difficulty='中', priority='A', cognitive='投影',
     desc='拖动 a、b，用面积模型看多项式乘法、完全平方、平方差公式，并反向理解因式分解',
     sub='(x + a)(x + b) 展开后为什么有四项？因式分解和整式乘法是什么关系？',
     stats=[('a', '当前内容', '(x+a)(x+b)'), ('b', '展开 / 分解结果', '—'), ('c', '数值验证 x = 1', '—'), ('d', '口诀', '—')],
@@ -546,7 +546,7 @@ function draw(){
 TOOLS.append(mini.tool(
     path='数学/初中/分式化简与运算实验室.html',
     title='分式化简与运算实验室', subject='数学', grade='初中', topic='分式',
-    difficulty='中', priority='A', cognitive='分析',
+    difficulty='中', priority='A', cognitive='分解',
     desc='切换分式求值、约分、异分母加减与分式方程，看每一步变形与取值限制（定义域）',
     sub='分式有意义需要满足什么条件？解分式方程为什么必须检验？',
     stats=[('a', '表达式', '—'), ('b', '化简 / 求解', '—'), ('c', '当前值 / 解', '—'), ('d', '注意', '—')],
@@ -638,7 +638,7 @@ function draw(){
 TOOLS.append(mini.tool(
     path='数学/初中/二次根式实验室.html',
     title='二次根式实验室', subject='数学', grade='初中', topic='二次根式',
-    difficulty='易', priority='A', cognitive='分析',
+    difficulty='低', priority='A', cognitive='分解',
     desc='调节被开方数，看二次根式化简、乘除、加减与分母有理化的过程，并在数轴上定位 √a',
     sub='√72 为什么等于 6√2？√8 + √18 能合并吗？',
     stats=[('a', '表达式', '—'), ('b', '化简结果', '—'), ('c', '近似值', '—'), ('d', '说明', '—')],
@@ -808,7 +808,7 @@ function draw(){
 TOOLS.append(mini.tool(
     path='数学/初中/一元二次方程实验室.html',
     title='一元二次方程实验室', subject='数学', grade='初中', topic='一元二次方程',
-    difficulty='中', priority='A', cognitive='分析',
+    difficulty='中', priority='A', cognitive='分解',
     desc='调节 a、b、c，观察判别式、求根公式、因式分解与抛物线交点，理解方程与函数的关系',
     sub='判别式 Δ 的符号怎样决定方程的根？方程的根在图像上对应什么？',
     stats=[('a', '方程', 'x² − 5x + 6 = 0'), ('b', '判别式 Δ', '1'), ('c', '根', 'x₁ = 3，x₂ = 2'), ('d', '图像与 x 轴', '两个交点')],
@@ -907,7 +907,7 @@ function draw(){
 TOOLS.append(mini.tool(
     path='数学/初中/投影与视图实验室.html',
     title='投影与视图实验室', subject='数学', grade='初中', topic='投影与视图',
-    difficulty='中', priority='B', cognitive='表征',
+    difficulty='中', priority='B', cognitive='投影',
     desc='观察同一组小正方体的主视图、左视图、俯视图，并比较平行投影与中心投影的影长变化',
     sub='一个几何体的三视图为什么能确定它的形状？太阳下影子的长度和什么有关？',
     stats=[('a', '当前内容', '主视图'), ('b', '小正方形个数', '—'), ('c', '形状说明', '—'), ('d', '规律', '—')],

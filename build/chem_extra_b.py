@@ -321,7 +321,7 @@ function draw(){
 TOOLS.append(mini.tool(
     path='化学/高中/烃的衍生物官能团实验室.html',
     title='烃的衍生物官能团实验室', subject='化学', grade='高中', topic='烃的衍生物',
-    difficulty='中', priority='A', cognitive='归纳',
+    difficulty='中', priority='A', cognitive='比较',
     desc='沿“卤代烃 → 醇 → 醛 → 羧酸 → 酯”的转化链点选物质，看官能团与特征反应如何决定性质',
     sub='乙醇、苯酚、乙酸都有 —OH，为什么一个显中性、一个显弱酸性、一个显强酸性？',
     stats=[('a', '当前物质', '溴乙烷', 'var(--blue)'), ('b', '官能团', '—'), ('c', '特征反应', '—'), ('d', '注意点', '—')],

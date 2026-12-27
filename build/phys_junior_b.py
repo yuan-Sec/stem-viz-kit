@@ -510,7 +510,7 @@ $('resetBtn').addEventListener('click', () => {
 });
 window.addEventListener('resize', () => { ctx = fitCanvas(cvs, H); draw(); });
 init();''',
-    mathlink=dict(href='../../数学/初中/三角函数坡度实验室.html', name='三角函数坡度实验室',
+    mathlink=dict(href='../../数学/初中/三角函数坡度.html', name='三角函数坡度实验室',
                   note='转动效果 F·L·sinθ 中，方向角 θ 的正弦值决定“垂直于门面”的那部分力'),
     explain=dict(
         principle='力的三要素：大小、方向、作用点，它们共同影响力的作用效果（力可以改变物体的形状，也可以改变物体的运动状态）。画力的示意图时，用带箭头的线段表示力，箭头方向表示力的方向，起点表示作用点。',

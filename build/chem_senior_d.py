@@ -7,7 +7,7 @@ TOOLS = []
 TOOLS.append(dict(
     path='化学/高中/元素周期律与性质递变实验室.html',
     title='元素周期律与性质递变实验室',
-    subject='化学', grade='高中', topic='元素周期律', difficulty='中', priority='A', cognitive='归纳',
+    subject='化学', grade='高中', topic='元素周期律', difficulty='中', priority='A', cognitive='比较',
     desc='沿同周期或同主族移动，观察原子结构、原子半径、金属性与非金属性的递变规律',
     sub='同周期从左到右、同主族从上到下，原子半径和金属性到底怎么变？',
     pedagogy='''V1 动态跃迁: 拖动滑杆沿周期表逐格移动，原子结构与性质条同步变化
@@ -142,7 +142,7 @@ update();''',
 TOOLS.append(dict(
     path='化学/高中/化学键与分子结构实验室.html',
     title='化学键与分子结构实验室',
-    subject='化学', grade='高中', topic='化学键与分子结构', difficulty='中', priority='A', cognitive='空间想象',
+    subject='化学', grade='高中', topic='化学键与分子结构', difficulty='中', priority='A', cognitive='投影',
     desc='旋转观察 CH₄、NH₃、H₂O、CO₂、BF₃ 的球棍模型，理解杂化、孤对电子与空间构型',
     sub='同样是 4 对价层电子对，为什么 CH₄ 是正四面体、NH₃ 是三角锥、H₂O 是 V 形？',
     pedagogy='''V1 动态跃迁: 分子模型持续旋转，可切换 5 种分子观察空间构型

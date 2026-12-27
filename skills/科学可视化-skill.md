@@ -152,7 +152,7 @@ math_link:
 
 ### 技术规格
 - **技术栈：** 原生 HTML + CSS + Canvas 2D（零外部依赖）
-- **字体：** Noto Sans SC + JetBrains Mono（Google Fonts，离线降级）
+- **字体：** 仅使用系统无衬线字体（`font-family:'Noto Sans SC','Microsoft YaHei',sans-serif`），禁止引入 Google Fonts 或任何外链字体/脚本，保证断网可用
 - **色板：** 暖奶油系 + 蓝/青绿/琥珀三强调色（`build/common.py` 的 CSS 变量）
 - **单文件可行：** 是
 - **生成方式：** 推荐走 `build/*.py` 生成器（统一模板），也可手写单文件
@@ -358,3 +358,5 @@ CODE 输出前必须自检：
 ---
 
 *版本：v1.1 · 与 `system/元数据标准-v2.md`、`system/教学法规则库-v1.md`、`system/跨学科整合说明.md` 配套使用*
+
+> AI生成

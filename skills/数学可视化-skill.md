@@ -198,8 +198,8 @@ open_source_priority: ""  # A|B|C
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>[工具名] · 数学可视化</title>
   <!-- meta 标签（见上方）-->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <!-- 字体：只用系统无衬线字体（font-family:'Noto Sans SC','Microsoft YaHei',sans-serif），
+       禁止引入 Google Fonts 或任何外链字体/脚本，保证断网可用 -->
   <style>
     /* 色板变量 + 组件样式，全部内联 */
   </style>
@@ -291,3 +291,5 @@ CODE 模式输出前，Claude 必须自检以下项目：
 ---
 
 *版本：v1.0 · 与 `system/元数据标准-v1.md` 和 `system/教学法规则库-v1.md` 配套使用*
+
+> AI生成

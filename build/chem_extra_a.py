@@ -8,7 +8,7 @@ TOOLS = []
 TOOLS.append(mini.tool(
     path='化学/初中/营养素与化学材料实验室.html',
     title='营养素与化学材料实验室', subject='化学', grade='初中', topic='化学与生活',
-    difficulty='易', priority='B', cognitive='分类',
+    difficulty='低', priority='B', cognitive='比较',
     desc='点选六大营养素与三大合成材料，看供能占比与材料来源，建立“食物—营养素—材料”的分类观',
     sub='米饭、鸡蛋、蔬菜里分别有什么？塑料、尼龙、轮胎又从哪里来？',
     stats=[('cur', '当前物质', '糖类', 'var(--blue)'), ('role', '主要作用', '—'),
@@ -95,7 +95,7 @@ function draw(){
 TOOLS.append(mini.tool(
     path='化学/高中/硫氮硅价类二维图实验室.html',
     title='硫氮硅价类二维图实验室', subject='化学', grade='高中', topic='非金属元素',
-    difficulty='中', priority='A', cognitive='归纳',
+    difficulty='中', priority='A', cognitive='比较',
     desc='在“价—类二维图”上定位硫、氮、硅的常见物质，理解同种元素不同价态与类别的转化关系',
     sub='SO₂ 为什么既像酸又像碱？氮的价态从 −3 到 +5，各自对应什么物质？',
     stats=[('cur', '当前物质', 'H₂S', 'var(--blue)'), ('val', '化合价', '−2'), ('cat', '物质类别', '氢化物'),
@@ -378,7 +378,7 @@ function wrapText(text, x, y, maxW, lh){
 TOOLS.append(mini.tool(
     path='化学/高中/资源利用与环境保护实验室.html',
     title='资源利用与环境保护实验室', subject='化学', grade='高中', topic='化学与可持续发展',
-    difficulty='中', priority='B', cognitive='归纳',
+    difficulty='中', priority='B', cognitive='比较',
     desc='按金属活动性选冶炼方法、走一遍海水提镁流程、再算一算原子利用率，理解资源利用与绿色化学',
     sub='为什么有的金属用电解、有的用热还原、有的直接加热就能得到？海水里能提出多少东西？',
     stats=[('a', '当前模块', '金属冶炼', 'var(--blue)'), ('b', '关键判断', '—'), ('c', '典型反应 / 数据', '—'), ('d', '结论', '—')],

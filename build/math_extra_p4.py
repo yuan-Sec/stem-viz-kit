@@ -6,7 +6,7 @@ TOOLS = []
 
 # ───────── 六上 第一单元 分数乘法 ─────────
 TOOLS.append(ptool(
-    path='数学/小学/分数乘法实验室.html', title='分数乘法实验室', topic='分数乘法', difficulty='中', priority='A', cognitive='表征',
+    path='数学/小学/分数乘法实验室.html', title='分数乘法实验室', topic='分数乘法', difficulty='中', priority='A', cognitive='投影',
     desc='拖动两个分数，用面积模型（正方形分格涂色）看分数乘分数的意义和计算',
     sub='3/4 × 2/3 为什么等于 1/2？画图看一看。',
     stats=[('a', '算式', '—'), ('b', '意义', '—'), ('c', '积（未约分）', '—'), ('d', '最简结果', '—')],
@@ -70,7 +70,7 @@ function draw(){
 
 # ───────── 六上 第二单元 位置与方向（二） ─────────
 TOOLS.append(ptool(
-    path='数学/小学/位置与方向二实验室.html', title='位置与方向二实验室', topic='位置与方向（二）', difficulty='中', priority='B', cognitive='表征',
+    path='数学/小学/位置与方向二实验室.html', title='位置与方向二实验室', topic='位置与方向（二）', difficulty='中', priority='B', cognitive='投影',
     desc='拖动角度和距离，看目标在观测点的什么方向、多远，学会用“方向 + 距离”确定位置',
     sub='怎样描述一个物体相对于观测点的位置？',
     stats=[('a', '方向', '—'), ('b', '距离', '—'), ('c', '位置描述', '—'), ('d', '坐标（单位）', '—')],
@@ -140,7 +140,7 @@ function draw(){
 
 # ───────── 六上 第三单元 分数除法 ─────────
 TOOLS.append(ptool(
-    path='数学/小学/分数除法实验室.html', title='分数除法实验室', topic='分数除法', difficulty='中', priority='A', cognitive='分析',
+    path='数学/小学/分数除法实验室.html', title='分数除法实验室', topic='分数除法', difficulty='中', priority='A', cognitive='分解',
     desc='看分数除以分数怎样转化成乘倒数，以及整数除以几分之一可以怎样画图数出来',
     sub='2/3 ÷ 4/5 为什么要变成 2/3 × 5/4？',
     stats=[('a', '算式', '—'), ('b', '转化', '—'), ('c', '计算', '—'), ('d', '结果', '—')],
@@ -221,7 +221,7 @@ function draw(){
 
 # ───────── 六上 第四单元 比 ─────────
 TOOLS.append(ptool(
-    path='数学/小学/比的认识实验室.html', title='比的认识实验室', topic='比', difficulty='中', priority='A', cognitive='分析',
+    path='数学/小学/比的认识实验室.html', title='比的认识实验室', topic='比', difficulty='中', priority='A', cognitive='分解',
     desc='拖动两个数，看比的意义、怎样化简比、求比值，以及按比分配',
     sub='6 : 4 的比值是多少？化简后的比是什么？',
     stats=[('a', '比', '—'), ('b', '最简整数比', '—'), ('c', '比值', '—'), ('d', '按比分配（总数 60）', '—')],
@@ -280,7 +280,7 @@ function draw(){
 
 # ───────── 六上 第五单元 圆 ─────────
 TOOLS.append(ptool(
-    path='数学/小学/圆的周长与面积实验室.html', title='圆的周长与面积实验室', topic='圆', difficulty='中', priority='A', cognitive='表征',
+    path='数学/小学/圆的周长与面积实验室.html', title='圆的周长与面积实验室', topic='圆', difficulty='中', priority='A', cognitive='投影',
     desc='拖动半径，看圆的周长和面积怎样随半径变化，并用 16 等分拼图理解面积公式',
     sub='半径 4 的圆，周长和面积各是多少？',
     stats=[('a', '半径 / 直径', '—'), ('b', '周长 C = 2πr', '—'), ('c', '面积 S = πr²', '—'), ('d', '公式', '—')],
@@ -350,7 +350,7 @@ function draw(){
 
 # ───────── 六上 第六单元 百分数（一） ─────────
 TOOLS.append(ptool(
-    path='数学/小学/百分数实验室.html', title='百分数实验室', topic='百分数（一）', difficulty='易', priority='A', cognitive='表征',
+    path='数学/小学/百分数实验室.html', title='百分数实验室', topic='百分数（一）', difficulty='低', priority='A', cognitive='投影',
     desc='拖动涂色格数，在 10×10 方格中看百分数的意义，以及百分数与小数、分数的互化',
     sub='37% 表示什么？它和 0.37、37/100 有什么关系？',
     stats=[('a', '百分数', '—'), ('b', '读作', '—'), ('c', '小数', '—'), ('d', '分数', '—')],
@@ -408,7 +408,7 @@ function draw(){
 
 # ───────── 六上 第七单元 扇形统计图 ─────────
 TOOLS.append(ptool(
-    path='数学/小学/扇形统计图实验室.html', title='扇形统计图实验室', topic='扇形统计图', difficulty='中', priority='B', cognitive='表征',
+    path='数学/小学/扇形统计图实验室.html', title='扇形统计图实验室', topic='扇形统计图', difficulty='中', priority='B', cognitive='投影',
     desc='切换三组数据，看扇形统计图怎样用整个圆表示总数、用扇形表示各部分占的百分比',
     sub='扇形统计图中各部分百分比之和是多少？圆心角怎样算？',
     stats=[('a', '项目数', '—'), ('b', '最大占比', '—'), ('c', '对应圆心角', '—'), ('d', '特点', '—')],
@@ -465,7 +465,7 @@ function draw(){
 
 # ───────── 六上 第八单元 数学广角——数与形 ─────────
 TOOLS.append(ptool(
-    path='数学/小学/数与形实验室.html', title='数与形实验室', topic='数学广角——数与形', difficulty='中', priority='B', cognitive='归纳',
+    path='数学/小学/数与形实验室.html', title='数与形实验室', topic='数学广角——数与形', difficulty='中', priority='B', cognitive='比较',
     desc='用正方形和三角形点阵，看“连续奇数之和”和“三角形数”的图形规律',
     sub='1 + 3 + 5 + 7 + 9 = ？为什么等于 5 的平方？',
     stats=[('a', '算式', '—'), ('b', '层数 / 行数', '—'), ('c', '结果', '—'), ('d', '规律', '—')],
@@ -546,7 +546,7 @@ function draw(){
 
 # ───────── 六下 第一单元 负数 ─────────
 TOOLS.append(ptool(
-    path='数学/小学/负数实验室.html', title='负数实验室', topic='负数', difficulty='易', priority='A', cognitive='表征',
+    path='数学/小学/负数实验室.html', title='负数实验室', topic='负数', difficulty='低', priority='A', cognitive='投影',
     desc='在温度计和数轴上看正数、负数和 0 的位置，理解负数的意义',
     sub='零下 5℃ 记作什么？0 是正数还是负数？',
     stats=[('a', '温度 / 数', '—'), ('b', '读作', '—'), ('c', '与 0 比较', '—'), ('d', '意义', '—')],
@@ -626,7 +626,7 @@ function draw(){
 
 # ───────── 六下 第三单元 圆柱与圆锥 ─────────
 TOOLS.append(ptool(
-    path='数学/小学/圆柱与圆锥实验室.html', title='圆柱与圆锥实验室', topic='圆柱与圆锥', difficulty='中', priority='A', cognitive='分析',
+    path='数学/小学/圆柱与圆锥实验室.html', title='圆柱与圆锥实验室', topic='圆柱与圆锥', difficulty='中', priority='A', cognitive='分解',
     desc='拖动底面半径和高，看圆柱的表面积、体积和圆锥的体积，以及等底等高时圆锥与圆柱的关系',
     sub='等底等高的圆柱和圆锥，体积有什么关系？',
     stats=[('a', '半径 / 高', '—'), ('b', '底面积 / 侧面积', '—'), ('c', '表面积 / 体积', '—'), ('d', '体积 / 关系', '—')],
@@ -728,7 +728,7 @@ function draw(){
 
 # ───────── 六下 第四单元 比例 ─────────
 TOOLS.append(ptool(
-    path='数学/小学/比例实验室.html', title='比例实验室', topic='比例', difficulty='中', priority='A', cognitive='分析',
+    path='数学/小学/比例实验室.html', title='比例实验室', topic='比例', difficulty='中', priority='A', cognitive='分解',
     desc='解比例、看正比例和反比例图像，理解比例的基本性质与两种量的关系',
     sub='3 : 4 = 6 : x，x 是多少？正比例和反比例的图像有什么不同？',
     stats=[('a', '关系 / 比例式', '—'), ('b', '依据', '—'), ('c', '求解 / 图像', '—'), ('d', '特点 / 验算', '—')],
@@ -839,7 +839,7 @@ function draw(){
 
 # ───────── 六下 第五单元 数学广角——鸽巢问题 ─────────
 TOOLS.append(ptool(
-    path='数学/小学/鸽巢问题实验室.html', title='鸽巢问题实验室', topic='数学广角——鸽巢问题', difficulty='中', priority='B', cognitive='推理',
+    path='数学/小学/鸽巢问题实验室.html', title='鸽巢问题实验室', topic='数学广角——鸽巢问题', difficulty='中', priority='B', cognitive='分解',
     desc='拖动鸽子数和鸽巢数，看鸽子平均放进鸽巢后，为什么总有一个鸽巢至少放进几只',
     sub='把 5 只鸽子放进 4 个鸽巢，总有一个鸽巢至少放进几只？',
     stats=[('a', '鸽子数', '—'), ('b', '鸽巢数', '—'), ('c', '总有一个巢至少', '—'), ('d', '算式', '—')],
@@ -890,7 +890,7 @@ function draw(){
 
 # ───────── 六下 第六单元 整理和复习 ─────────
 TOOLS.append(ptool(
-    path='数学/小学/小学总复习实验室.html', title='小学总复习实验室', topic='整理和复习', difficulty='中', priority='B', cognitive='归纳',
+    path='数学/小学/小学总复习实验室.html', title='小学总复习实验室', topic='整理和复习', difficulty='中', priority='B', cognitive='比较',
     desc='切换数与代数、图形与几何、统计与概率、单位换算四个板块，用同一个数回顾小学核心知识',
     sub='小学六年学了哪些核心知识？用一张卡片串起来。',
     stats=[('a', '板块', '—'), ('b', '核心知识 1', '—'), ('c', '核心知识 2', '—'), ('d', '核心知识 3', '—')],

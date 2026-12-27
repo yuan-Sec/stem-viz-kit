@@ -8,7 +8,7 @@ TOOLS = []
 TOOLS.append(mini.tool(
     path='数学/高中/空间向量与立体几何实验室.html',
     title='空间向量与立体几何实验室', subject='数学', grade='高中', topic='空间向量与立体几何',
-    difficulty='中', priority='A', cognitive='表征',
+    difficulty='中', priority='A', cognitive='投影',
     desc='拖动空间向量 v = (a, b, c)，看坐标分解、数量积与夹角，以及用平面法向量求线面角的过程',
     sub='空间向量怎么用坐标表示？如何用法向量求直线与平面所成的角？',
     stats=[('a', '向量 v', '(1, 1, 2)'), ('b', '模 |v|', '√6'), ('c', '数量积 / 夹角', '—'), ('d', '结论', '—')],
@@ -121,7 +121,7 @@ function draw(){
 TOOLS.append(mini.tool(
     path='数学/高中/随机变量及其分布实验室.html',
     title='随机变量及其分布实验室', subject='数学', grade='高中', topic='随机变量及其分布',
-    difficulty='中', priority='A', cognitive='分析',
+    difficulty='中', priority='A', cognitive='分解',
     desc='切换二项分布、超几何分布与正态分布，调节参数看分布列、期望方差与概率的变化',
     sub='n 次独立重复试验中成功 k 次的概率怎么算？二项分布的期望为什么是 np？',
     stats=[('a', '分布', '二项分布 B(n, p)'), ('b', '期望 E(X)', '—'), ('c', '方差 D(X)', '—'), ('d', '选中概率 / 区间概率', '—')],

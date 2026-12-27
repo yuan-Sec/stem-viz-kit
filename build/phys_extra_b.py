@@ -8,7 +8,7 @@ TOOLS = []
 TOOLS.append(mini.tool(
     path='物理/高中/运动的描述实验室.html',
     title='运动的描述实验室', subject='物理', grade='高中', topic='运动的描述',
-    difficulty='易', priority='A', cognitive='分析',
+    difficulty='低', priority='A', cognitive='分解',
     desc='拖动时间滑杆，同步观察质点的位置、位移、瞬时速度与 v-t 图像，理解“位置—位移—速度—加速度”的关系',
     sub='速度是位置对时间的变化率，那加速度又是什么的变化率？',
     stats=[('a', '时间 t', '—'), ('b', '位置 x', '—'), ('c', '位移 Δx', '—'), ('d', '速度 v', '—'), ('e', '加速度 a', '—')],
@@ -82,7 +82,7 @@ function draw(){
 TOOLS.append(mini.tool(
     path='物理/高中/相互作用与受力分析实验室.html',
     title='相互作用与受力分析实验室', subject='物理', grade='高中', topic='相互作用——力',
-    difficulty='中', priority='A', cognitive='分析',
+    difficulty='中', priority='A', cognitive='分解',
     desc='切换斜面、水平拉动、悬挂、叠放四种情景，调节倾角、摩擦因数与拉力，看受力箭头与平衡/滑动判断',
     sub='斜面上的物块什么时候会滑？静摩擦力和滑动摩擦力怎么区分？',
     stats=[('a', '重力 G', '20 N'), ('b', '支持力 / 拉力 N', '—'), ('c', '摩擦力 f', '—'), ('d', '运动状态', '—')],
@@ -198,7 +198,7 @@ function draw(){
 TOOLS.append(mini.tool(
     path='物理/高中/静电场中的能量实验室.html',
     title='静电场中的能量实验室', subject='物理', grade='高中', topic='静电场中的能量',
-    difficulty='中', priority='A', cognitive='分析',
+    difficulty='中', priority='A', cognitive='分解',
     desc='在平行板电场中移动电荷，观察电场力做功与电势能变化；切换电容器模式看 C、Q、U、E 的联动',
     sub='电场力做正功，电势能是增加还是减少？电容器充电后断开电源，改变板距会怎样？',
     stats=[('a', '场强 E = U/d', '—'), ('b', '电压 U', '—'), ('c', '板间距 d', '—'), ('d', '电场力做功 W', '—')],
@@ -311,7 +311,7 @@ function draw(){
 TOOLS.append(mini.tool(
     path='物理/高中/电路及其应用实验室.html',
     title='电路及其应用实验室', subject='物理', grade='高中', topic='电路及其应用',
-    difficulty='中', priority='A', cognitive='分析',
+    difficulty='中', priority='A', cognitive='分解',
     desc='切换串联、并联与电表改装三种电路，调节电阻与电压，看总电阻、电流分配和电表量程的计算',
     sub='为什么电压表要串联一个大电阻？电流表为什么要并联一个小电阻？',
     stats=[('a', '总电阻 R', '—'), ('b', '干路电流 I', '—'), ('c', '电压 / 分流', '—'), ('d', '说明', '—')],
@@ -440,7 +440,7 @@ function draw(){
 TOOLS.append(mini.tool(
     path='物理/高中/电磁感应与电磁波初步实验室.html',
     title='电磁感应与电磁波初步实验室', subject='物理', grade='高中', topic='电磁感应与电磁波初步',
-    difficulty='中', priority='B', cognitive='分析',
+    difficulty='中', priority='B', cognitive='分解',
     desc='在磁场、电磁感应、电磁波三种模式间切换，看磁感线、磁体插入线圈产生电流以及电磁波的传播',
     sub='条形磁铁插入线圈时电流表为什么会偏转？变化的磁场和变化的电场如何形成电磁波？',
     stats=[('a', '当前模式', '磁场与磁感线'), ('b', '关键量 1', '—'), ('c', '关键量 2', '—'), ('d', '规律 / 应用', '—')],

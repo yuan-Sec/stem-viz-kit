@@ -6,7 +6,7 @@ TOOLS = []
 
 # ───────── 三上 第一单元 时、分、秒 ─────────
 TOOLS.append(ptool(
-    path='数学/小学/时分秒实验室.html', title='时分秒实验室', topic='时、分、秒', difficulty='易', priority='B', cognitive='表征',
+    path='数学/小学/时分秒实验室.html', title='时分秒实验室', topic='时、分、秒', difficulty='低', priority='B', cognitive='投影',
     desc='拖动时、分、秒，看钟面上三根针的位置，认识 1 时 = 60 分、1 分 = 60 秒',
     sub='秒针走一圈，分针走多少？分针走一圈，时针走多少？',
     stats=[('a', '时刻', '8时30分20秒'), ('b', '时针 / 分针', '8 和 9 之间 / 指向 6'), ('c', '秒针', '指向 4（20 秒）'), ('d', '单位换算', '1 时 = 60 分，1 分 = 60 秒')],
@@ -53,7 +53,7 @@ function draw(){
 
 # ───────── 三上 第二单元 万以内的加法和减法（一） ─────────
 TOOLS.append(ptool(
-    path='数学/小学/万以内加减法口算实验室.html', title='万以内加减法口算实验室', topic='万以内的加法和减法（一）', difficulty='易', priority='A', cognitive='分析',
+    path='数学/小学/万以内加减法口算实验室.html', title='万以内加减法口算实验室', topic='万以内的加法和减法（一）', difficulty='低', priority='A', cognitive='分解',
     desc='拖动两个两位数，看口算时怎样把加数（减数）拆成整十数和一位数',
     sub='47 + 26 可以怎样拆开来口算？',
     stats=[('a', '算式', '47 + 26 = 73'), ('b', '拆分过程', '47 + 20 + 6'), ('c', '结果', '73'), ('d', '验算', '—')],
@@ -96,7 +96,7 @@ function draw(){
 
 # ───────── 三上 第三单元 测量 ─────────
 TOOLS.append(ptool(
-    path='数学/小学/测量单位换算实验室.html', title='测量单位换算实验室', topic='测量', difficulty='易', priority='A', cognitive='归纳',
+    path='数学/小学/测量单位换算实验室.html', title='测量单位换算实验室', topic='测量', difficulty='低', priority='A', cognitive='比较',
     desc='选择长度或质量单位，拖动数值，看千米、米、分米、厘米、毫米（吨、千克、克）之间的换算',
     sub='1 米 = 多少毫米？1 吨 = 多少克？相邻单位之间的进率是多少？',
     stats=[('a', '当前单位', '米（m）'), ('b', '数值', '5 米'), ('c', '换算结果', '—'), ('d', '进率', '—')],
@@ -143,7 +143,7 @@ function draw(){
 
 # ───────── 三上 第四单元 万以内的加法和减法（二） ─────────
 TOOLS.append(ptool(
-    path='数学/小学/万以内加减法笔算实验室.html', title='万以内加减法笔算实验室', topic='万以内的加法和减法（二）', difficulty='中', priority='A', cognitive='分析',
+    path='数学/小学/万以内加减法笔算实验室.html', title='万以内加减法笔算实验室', topic='万以内的加法和减法（二）', difficulty='中', priority='A', cognitive='分解',
     desc='拖动三位数，看竖式笔算时哪一位进位、哪一位退位，并学会验算',
     sub='笔算加法时哪一位满十要向前一位进 1？减法哪一位不够减要退 1？',
     stats=[('a', '算式', '356 + 287 = 643'), ('b', '进位 / 退位', '—'), ('c', '结果', '643'), ('d', '验算', '—')],
@@ -212,7 +212,7 @@ function draw(){
 
 # ───────── 三上 第五单元 倍的认识 ─────────
 TOOLS.append(ptool(
-    path='数学/小学/倍的认识实验室.html', title='倍的认识实验室', topic='倍的认识', difficulty='易', priority='A', cognitive='表征',
+    path='数学/小学/倍的认识实验室.html', title='倍的认识实验室', topic='倍的认识', difficulty='低', priority='A', cognitive='投影',
     desc='拖动一份数和倍数，看第二行是第一行的几倍，理解“几个几”与倍的关系',
     sub='第一行有 3 个，第二行有 3 个 3，第二行是第一行的几倍？',
     stats=[('a', '一份数', '3 个'), ('b', '倍数', '3 倍'), ('c', '第二行数量', '9 个'), ('d', '关系式', '3 × 3 = 9')],
@@ -252,7 +252,7 @@ function draw(){
 
 # ───────── 三上 第六单元 多位数乘一位数 ─────────
 TOOLS.append(ptool(
-    path='数学/小学/多位数乘一位数实验室.html', title='多位数乘一位数实验室', topic='多位数乘一位数', difficulty='中', priority='A', cognitive='分析',
+    path='数学/小学/多位数乘一位数实验室.html', title='多位数乘一位数实验室', topic='多位数乘一位数', difficulty='中', priority='A', cognitive='分解',
     desc='拖动三位数与一位数，看竖式笔算中的进位与每一位的乘积',
     sub='234 × 3 时，百位、十位、个位分别怎么算？进位怎么处理？',
     stats=[('a', '算式', '234 × 3 = 702'), ('b', '拆分过程', '200×3 + 30×3 + 4×3'), ('c', '进位', '—'), ('d', '结果', '702')],
@@ -302,7 +302,7 @@ function draw(){
 
 # ───────── 三上 第九单元 集合 ─────────
 TOOLS.append(ptool(
-    path='数学/小学/集合韦恩图实验室.html', title='集合韦恩图实验室', topic='数学广角——集合', difficulty='中', priority='B', cognitive='推理',
+    path='数学/小学/集合韦恩图实验室.html', title='集合韦恩图实验室', topic='数学广角——集合', difficulty='中', priority='B', cognitive='分解',
     desc='拖动两个小组的人数和两项都参加的人数，用韦恩图算出一共有多少人',
     sub='为什么“5 + 4”不等于总人数？重复参加的人被数了几次？',
     stats=[('a', '参加语文小组', '5 人'), ('b', '参加数学小组', '4 人'), ('c', '两项都参加', '2 人'), ('d', '一共有', '5 + 4 − 2 = 7 人')],
@@ -347,7 +347,7 @@ function draw(){
 
 # ───────── 三下 第一单元 位置与方向（一） ─────────
 TOOLS.append(ptool(
-    path='数学/小学/方向与位置实验室.html', title='方向与位置实验室', topic='位置与方向（一）', difficulty='易', priority='B', cognitive='表征',
+    path='数学/小学/方向与位置实验室.html', title='方向与位置实验室', topic='位置与方向（一）', difficulty='低', priority='B', cognitive='投影',
     desc='点选八个方向，看它们在地图上的位置、相对方向和顺时针顺序',
     sub='地图上的方向为什么是“上北下南、左西右东”？东的对面是什么方向？',
     stats=[('a', '当前方向', '东'), ('b', '相对方向', '西'), ('c', '顺时针下一个', '南'), ('d', '生活应用', '—')],
@@ -401,7 +401,7 @@ function draw(){
 
 # ───────── 三下 第二单元 除数是一位数的除法 ─────────
 TOOLS.append(ptool(
-    path='数学/小学/除数是一位数的除法实验室.html', title='除数是一位数的除法实验室', topic='除数是一位数的除法', difficulty='中', priority='A', cognitive='分析',
+    path='数学/小学/除数是一位数的除法实验室.html', title='除数是一位数的除法实验室', topic='除数是一位数的除法', difficulty='中', priority='A', cognitive='分解',
     desc='拖动两位数和一位数除数，看竖式笔算的每一步：商、余数和验算',
     sub='72 ÷ 6 时，十位的 7 除以 6 商几写在哪一位？余下的 1 怎么办？',
     stats=[('a', '算式', '72 ÷ 6 = 12'), ('b', '商', '12'), ('c', '余数', '0'), ('d', '验算', '6 × 12 = 72 ✓')],
@@ -454,7 +454,7 @@ function draw(){
 
 # ───────── 三下 第三单元 复式统计表 ─────────
 TOOLS.append(ptool(
-    path='数学/小学/复式统计表实验室.html', title='复式统计表实验室', topic='复式统计表', difficulty='易', priority='B', cognitive='归纳',
+    path='数学/小学/复式统计表实验室.html', title='复式统计表实验室', topic='复式统计表', difficulty='低', priority='B', cognitive='比较',
     desc='把两个班男、女生最喜欢的运动数据合并成一张复式统计表，看合计与对比',
     sub='复式统计表和两张单式统计表相比，有什么好处？',
     stats=[('a', '当前项目', '跳绳'), ('b', '男生合计', '14 人'), ('c', '女生合计', '12 人'), ('d', '总人数', '26 人')],
@@ -507,7 +507,7 @@ function draw(){
 
 # ───────── 三下 第四单元 两位数乘两位数 ─────────
 TOOLS.append(ptool(
-    path='数学/小学/两位数乘两位数实验室.html', title='两位数乘两位数实验室', topic='两位数乘两位数', difficulty='中', priority='A', cognitive='分析',
+    path='数学/小学/两位数乘两位数实验室.html', title='两位数乘两位数实验室', topic='两位数乘两位数', difficulty='中', priority='A', cognitive='分解',
     desc='拖动两个两位数，看竖式中先乘个位、再乘十位的两步计算',
     sub='34 × 26 的竖式里，第二行 68 表示什么？为什么要错一位写？',
     stats=[('a', '算式', '34 × 26 = 884'), ('b', '第一步', '34 × 6 = 204'), ('c', '第二步', '34 × 20 = 680'), ('d', '结果', '884')],
@@ -560,7 +560,7 @@ function draw(){
 
 # ───────── 三下 第六单元 年、月、日 ─────────
 TOOLS.append(ptool(
-    path='数学/小学/年月日实验室.html', title='年月日实验室', topic='年、月、日', difficulty='易', priority='B', cognitive='归纳',
+    path='数学/小学/年月日实验室.html', title='年月日实验室', topic='年、月、日', difficulty='低', priority='B', cognitive='比较',
     desc='选择年份和月份，看平年闰年的判断、该月天数和月历',
     sub='为什么有的年份 2 月有 29 天？怎样判断平年和闰年？',
     stats=[('a', '年份', '2024 年'), ('b', '平年 / 闰年', '闰年'), ('c', '该月天数', '2 月 29 天'), ('d', '全年天数', '366 天')],
@@ -607,7 +607,7 @@ function draw(){
 
 # ───────── 三下 第七单元 小数的初步认识 ─────────
 TOOLS.append(ptool(
-    path='数学/小学/小数的初步认识实验室.html', title='小数的初步认识实验室', topic='小数的初步认识', difficulty='易', priority='B', cognitive='表征',
+    path='数学/小学/小数的初步认识实验室.html', title='小数的初步认识实验室', topic='小数的初步认识', difficulty='低', priority='B', cognitive='投影',
     desc='拖动两位小数，看它表示多少元多少角多少分，以及在米尺上的位置',
     sub='0.36 元是几角几分？0.36 米又是多少分米多少厘米？',
     stats=[('a', '小数', '0.36'), ('b', '读作', '零点三六'), ('c', '元 / 角 / 分', '0 元 3 角 6 分'), ('d', '米 / 分米 / 厘米', '0 米 3 分米 6 厘米')],
@@ -652,7 +652,7 @@ function draw(){
 
 # ───────── 三下 第八单元 数学广角——搭配（二） ─────────
 TOOLS.append(ptool(
-    path='数学/小学/搭配与组合实验室.html', title='搭配与组合实验室', topic='数学广角——搭配（二）', difficulty='中', priority='B', cognitive='归纳',
+    path='数学/小学/搭配与组合实验室.html', title='搭配与组合实验室', topic='数学广角——搭配（二）', difficulty='中', priority='B', cognitive='比较',
     desc='看服装搭配、数字组数与握手问题，用连线或乘法算出所有搭配方法',
     sub='2 件上衣配 3 件下装，一共有多少种不同的穿法？',
     stats=[('a', '问题', '服装搭配'), ('b', '第一类', '2 件上衣'), ('c', '第二类', '3 件下装'), ('d', '总数', '2 × 3 = 6 种')],
@@ -710,7 +710,7 @@ function draw(){
 
 # ───────── 四上 第一单元 大数的认识 ─────────
 TOOLS.append(ptool(
-    path='数学/小学/大数的认识实验室.html', title='大数的认识实验室', topic='大数的认识', difficulty='中', priority='A', cognitive='表征',
+    path='数学/小学/大数的认识实验室.html', title='大数的认识实验室', topic='大数的认识', difficulty='中', priority='A', cognitive='投影',
     desc='选择数字和数位，看它在数位顺序表上的位置、读法以及改写成“万”“亿”作单位',
     sub='300000 怎么读？改写成用“万”作单位是多少？',
     stats=[('a', '数', '300000'), ('b', '读作', '三十万'), ('c', '最高位', '十万位'), ('d', '改写', '30 万')],
@@ -762,7 +762,7 @@ function draw(){
 
 # ───────── 四上 第二单元 公顷和平方千米 ─────────
 TOOLS.append(ptool(
-    path='数学/小学/公顷和平方千米实验室.html', title='公顷和平方千米实验室', topic='公顷和平方千米', difficulty='易', priority='B', cognitive='表征',
+    path='数学/小学/公顷和平方千米实验室.html', title='公顷和平方千米实验室', topic='公顷和平方千米', difficulty='低', priority='B', cognitive='投影',
     desc='选择面积数值和单位，看它相当于多少公顷、多少平方米，感受 1 公顷、1 平方千米有多大',
     sub='1 公顷等于多少平方米？1 平方千米等于多少公顷？',
     stats=[('a', '面积', '25 公顷'), ('b', '换算成平方米', '250000 平方米'), ('c', '换算成平方千米', '0.25 平方千米'), ('d', '边长', '500 米 × 500 米')],
@@ -811,7 +811,7 @@ function draw(){
 
 # ───────── 四上 第四单元 三位数乘两位数 ─────────
 TOOLS.append(ptool(
-    path='数学/小学/三位数乘两位数实验室.html', title='三位数乘两位数实验室', topic='三位数乘两位数', difficulty='中', priority='A', cognitive='分析',
+    path='数学/小学/三位数乘两位数实验室.html', title='三位数乘两位数实验室', topic='三位数乘两位数', difficulty='中', priority='A', cognitive='分解',
     desc='拖动三位数和两位数，看竖式中两步部分积的计算与对位',
     sub='246 × 35 的竖式里，第二行的积为什么末尾要和十位对齐？',
     stats=[('a', '算式', '246 × 35 = 8610'), ('b', '第一步', '246 × 5 = 1230'), ('c', '第二步', '246 × 30 = 7380'), ('d', '结果', '8610')],
@@ -858,7 +858,7 @@ function draw(){
 
 # ───────── 四上 第五单元 平行四边形和梯形 ─────────
 TOOLS.append(ptool(
-    path='数学/小学/平行四边形和梯形实验室.html', title='平行四边形和梯形实验室', topic='平行四边形和梯形', difficulty='易', priority='B', cognitive='比较',
+    path='数学/小学/平行四边形和梯形实验室.html', title='平行四边形和梯形实验室', topic='平行四边形和梯形', difficulty='低', priority='B', cognitive='比较',
     desc='切换平行四边形、梯形、等腰梯形和长方形，看对边关系、底和高',
     sub='平行四边形和梯形都有四条边，它们最大的区别是什么？',
     stats=[('a', '图形', '平行四边形'), ('b', '对边关系', '两组对边分别平行'), ('c', '底和高', '—'), ('d', '特征', '—')],
@@ -917,7 +917,7 @@ function draw(){
 
 # ───────── 四上 第六单元 除数是两位数的除法 ─────────
 TOOLS.append(ptool(
-    path='数学/小学/除数是两位数的除法实验室.html', title='除数是两位数的除法实验室', topic='除数是两位数的除法', difficulty='中', priority='A', cognitive='分析',
+    path='数学/小学/除数是两位数的除法实验室.html', title='除数是两位数的除法实验室', topic='除数是两位数的除法', difficulty='中', priority='A', cognitive='分解',
     desc='拖动三位数和两位数除数，看竖式笔算的试商、商和余数',
     sub='368 ÷ 24 时，应该把 24 看作多少来试商？',
     stats=[('a', '算式', '368 ÷ 24 = 15 …… 8'), ('b', '试商', '把 24 看作 20 试商'), ('c', '商', '15'), ('d', '余数', '8（比 24 小）')],
@@ -968,7 +968,7 @@ function draw(){
 
 # ───────── 四上 第八单元 数学广角——优化 ─────────
 TOOLS.append(ptool(
-    path='数学/小学/优化问题实验室.html', title='优化问题实验室', topic='数学广角——优化', difficulty='中', priority='B', cognitive='分析',
+    path='数学/小学/优化问题实验室.html', title='优化问题实验室', topic='数学广角——优化', difficulty='中', priority='B', cognitive='分解',
     desc='看沏茶、烙饼和田忌赛马三个问题，用时间轴和表格找出最省时的安排',
     sub='烧水的时候可以同时做什么？3 张饼为什么只要 9 分钟？',
     stats=[('a', '问题', '沏茶问题'), ('b', '最少时间', '11 分钟'), ('c', '安排方案', '—'), ('d', '规律', '能同时做的事同时做')],
@@ -1050,7 +1050,7 @@ function draw(){
 
 # ───────── 四下 第一单元 四则运算 ─────────
 TOOLS.append(ptool(
-    path='数学/小学/四则运算顺序实验室.html', title='四则运算顺序实验室', topic='四则运算', difficulty='易', priority='A', cognitive='分析',
+    path='数学/小学/四则运算顺序实验室.html', title='四则运算顺序实验室', topic='四则运算', difficulty='低', priority='A', cognitive='分解',
     desc='切换两级运算、含括号与有关 0 的运算，复习四则运算的顺序和规则',
     sub='四则混合运算的顺序是什么？0 能做除数吗？',
     stats=[('a', '算式', '6 + 2 × 3'), ('b', '运算顺序', '先乘后加'), ('c', '结果', '12'), ('d', '规则', '先乘除后加减，有括号先算括号里')],
@@ -1092,7 +1092,7 @@ function draw(){
 
 # ───────── 四下 第二单元 观察物体（二） ─────────
 TOOLS.append(ptool(
-    path='数学/小学/观察物体二实验室.html', title='观察物体二实验室', topic='观察物体（二）', difficulty='易', priority='B', cognitive='表征',
+    path='数学/小学/观察物体二实验室.html', title='观察物体二实验室', topic='观察物体（二）', difficulty='低', priority='B', cognitive='投影',
     desc='从前面、左面、上面观察四个小正方体搭成的物体，画出对应的平面图形',
     sub='同一个立体图形，从前面、左面、上面看到的图形分别是什么样？',
     stats=[('a', '观察方向', '前面'), ('b', '看到的图形', '—'), ('c', '小正方形个数', '—'), ('d', '结论', '不同方向看到的图形可能不同')],
@@ -1148,7 +1148,7 @@ function draw(){
 
 # ───────── 四下 第三单元 运算定律 ─────────
 TOOLS.append(ptool(
-    path='数学/小学/运算定律实验室.html', title='运算定律实验室', topic='运算定律', difficulty='中', priority='A', cognitive='归纳', canvas_h=360,
+    path='数学/小学/运算定律实验室.html', title='运算定律实验室', topic='运算定律', difficulty='中', priority='A', cognitive='比较', canvas_h=360,
     desc='验证加法、乘法交换律、结合律、乘法分配律和减法性质，看等式两边结果相同',
     sub='25 × 4 × 8 怎样算更简便？为什么 (a + b) × c = a × c + b × c？',
     stats=[('a', '定律', '加法交换律'), ('b', '字母表示', 'a + b = b + a'), ('c', '验证', '—'), ('d', '简便计算', '—')],
@@ -1198,7 +1198,7 @@ function draw(){
 
 # ───────── 四下 第五单元 三角形分类 ─────────
 TOOLS.append(ptool(
-    path='数学/小学/三角形分类与内角和实验室.html', title='三角形分类与内角和实验室', topic='三角形', difficulty='易', priority='B', cognitive='分类',
+    path='数学/小学/三角形分类与内角和实验室.html', title='三角形分类与内角和实验室', topic='三角形', difficulty='低', priority='B', cognitive='比较',
     desc='点选不同类型的三角形，看角的特征、边的特征和内角和',
     sub='按角分三角形有哪几类？等边三角形和等腰三角形有什么关系？',
     stats=[('a', '三角形类型', '锐角三角形'), ('b', '三个角', '—'), ('c', '边的特征', '—'), ('d', '内角和', '180°')],
@@ -1251,7 +1251,7 @@ function draw(){
 
 # ───────── 四下 第六单元 小数的加法和减法 ─────────
 TOOLS.append(ptool(
-    path='数学/小学/小数加减法实验室.html', title='小数加减法实验室', topic='小数的加法和减法', difficulty='中', priority='A', cognitive='分析',
+    path='数学/小学/小数加减法实验室.html', title='小数加减法实验室', topic='小数的加法和减法', difficulty='中', priority='A', cognitive='分解',
     desc='拖动两个两位小数，看竖式中小数点对齐、相同数位相加减的过程',
     sub='计算小数加减法时，为什么要把小数点对齐？',
     stats=[('a', '算式', '3.56 + 1.28 = 4.84'), ('b', '对齐方式', '小数点对齐（相同数位对齐）'), ('c', '结果', '4.84'), ('d', '注意', '得数的小数点与上面小数点对齐')],
@@ -1302,7 +1302,7 @@ function draw(){
 
 # ───────── 四下 第七单元 图形的运动（二） ─────────
 TOOLS.append(ptool(
-    path='数学/小学/图形的运动二实验室.html', title='图形的运动二实验室', topic='图形的运动（二）', difficulty='易', priority='B', cognitive='表征',
+    path='数学/小学/图形的运动二实验室.html', title='图形的运动二实验室', topic='图形的运动（二）', difficulty='低', priority='B', cognitive='投影',
     desc='在方格纸上补全轴对称图形、平移图形，数一数移动了几格',
     sub='补全轴对称图形时，对称点到对称轴的距离有什么关系？平移时数什么？',
     stats=[('a', '运动方式', '补全轴对称图形'), ('b', '关键', '—'), ('c', '格数 / 距离', '—'), ('d', '特征', '形状、大小不变')],
@@ -1365,7 +1365,7 @@ function draw(){
 
 # ───────── 四下 第八单元 平均数与条形统计图 ─────────
 TOOLS.append(ptool(
-    path='数学/小学/平均数与条形统计图实验室.html', title='平均数与条形统计图实验室', topic='平均数与条形统计图', difficulty='中', priority='A', cognitive='分析',
+    path='数学/小学/平均数与条形统计图实验室.html', title='平均数与条形统计图实验室', topic='平均数与条形统计图', difficulty='中', priority='A', cognitive='分解',
     desc='看 5 名同学收集矿泉水瓶的条形统计图，用“移多补少”理解平均数',
     sub='平均数一定比最大的数小、比最小的数大吗？',
     stats=[('a', '总数', '65 个'), ('b', '人数', '5 人'), ('c', '平均数', '13 个'), ('d', '当前组', '第 3 名')],
@@ -1413,7 +1413,7 @@ function draw(){
 
 # ───────── 四下 第九单元 数学广角——鸡兔同笼 ─────────
 TOOLS.append(ptool(
-    path='数学/小学/鸡兔同笼实验室.html', title='鸡兔同笼实验室', topic='数学广角——鸡兔同笼', difficulty='中', priority='B', cognitive='分析',
+    path='数学/小学/鸡兔同笼实验室.html', title='鸡兔同笼实验室', topic='数学广角——鸡兔同笼', difficulty='中', priority='B', cognitive='分解',
     desc='调节鸡和兔的数量，看头和脚的数量，用假设法（抬腿法）算出鸡兔各有几只',
     sub='如果 8 个头、26 只脚，鸡和兔各有几只？假设全是鸡会怎样？',
     stats=[('a', '鸡', '6 只'), ('b', '兔', '4 只'), ('c', '头 / 脚', '10 头 / 28 脚'), ('d', '假设法', '—')],

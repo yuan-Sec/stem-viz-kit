@@ -8,7 +8,7 @@ TOOLS = []
 TOOLS.append(mini.tool(
     path='物理/高中/电磁振荡与电磁波实验室.html',
     title='电磁振荡与电磁波实验室', subject='物理', grade='高中', topic='电磁振荡与电磁波',
-    difficulty='中', priority='A', cognitive='分析',
+    difficulty='中', priority='A', cognitive='分解',
     desc='调节电感 L 与电容 C，看 LC 振荡周期、频率、波长与电场能/磁场能的交替变化',
     sub='LC 回路中电荷和电流为什么此消彼长？发射的电磁波波长由什么决定？',
     stats=[('a', '周期 T = 2π√(LC)', '—'), ('b', '频率 f = 1/T', '—'), ('c', '波长 λ = c/f', '—'), ('d', '当前能量', '—')],
@@ -98,7 +98,7 @@ function draw(){
 TOOLS.append(mini.tool(
     path='物理/高中/传感器实验室.html',
     title='传感器实验室', subject='物理', grade='高中', topic='传感器',
-    difficulty='中', priority='B', cognitive='归纳',
+    difficulty='中', priority='B', cognitive='比较',
     desc='点选光敏、热敏、压敏、霍尔、电容式传感器，拖动外界条件看电阻或电压输出曲线与典型应用',
     sub='路灯天黑自动亮、电子秤称重、手机屏幕触控——它们分别用了什么传感器？',
     stats=[('a', '传感器', '光敏电阻'), ('b', '输入量', '—'), ('c', '输出 / 电阻', '—'), ('d', '典型应用', '—')],
@@ -201,7 +201,7 @@ function draw(){
 TOOLS.append(mini.tool(
     path='物理/高中/分子动理论实验室.html',
     title='分子动理论实验室', subject='物理', grade='高中', topic='分子动理论',
-    difficulty='中', priority='A', cognitive='分析',
+    difficulty='中', priority='A', cognitive='分解',
     desc='在分子热运动、布朗运动、分子间作用力、气体压强四种视图间切换，调节温度与分子间距看微观图像的变化',
     sub='温度越高分子运动越剧烈吗？分子间引力与斥力为什么同时存在？',
     stats=[('a', '当前视图', '分子热运动'), ('b', '温度 T', '300 K'), ('c', '分子间距 r', '—'), ('d', '结论', '—')],
@@ -353,7 +353,7 @@ function draw(){
 TOOLS.append(mini.tool(
     path='物理/高中/热力学定律实验室.html',
     title='热力学定律实验室', subject='物理', grade='高中', topic='热力学定律',
-    difficulty='中', priority='A', cognitive='分析',
+    difficulty='中', priority='A', cognitive='分解',
     desc='调节吸放热 Q 与做功 W，实时计算内能变化 ΔU = Q + W；再看热机效率与第二定律的方向性',
     sub='气体吸收热量，内能一定增加吗？热机效率为什么不可能达到 100%？',
     stats=[('a', '热量 Q', '—'), ('b', '做功 W', '—'), ('c', '内能变化 ΔU', '—'), ('d', '过程判断', '—')],
@@ -469,7 +469,7 @@ function draw(){
 TOOLS.append(mini.tool(
     path='物理/高中/原子核实验室.html',
     title='原子核实验室', subject='物理', grade='高中', topic='原子核',
-    difficulty='中', priority='A', cognitive='分析',
+    difficulty='中', priority='A', cognitive='分解',
     desc='选择放射性同位素，拖动时间看半衰期衰变曲线与剩余原子核比例，并认识 α、β、γ 射线',
     sub='碳-14 测年为什么只能测几万年？半衰期会不会因为温度升高而变短？',
     stats=[('a', '剩余比例 N/N₀', '—'), ('b', '已衰变比例', '—'), ('c', '经历半衰期数', '—'), ('d', '射线 / 衰变方程', '—')],

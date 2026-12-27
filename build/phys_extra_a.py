@@ -8,7 +8,7 @@ TOOLS = []
 TOOLS.append(mini.tool(
     path='物理/初中/热机与热机效率实验室.html',
     title='热机与热机效率实验室', subject='物理', grade='初中', topic='内能的利用',
-    difficulty='中', priority='A', cognitive='分析',
+    difficulty='中', priority='A', cognitive='分解',
     desc='拖动曲轴转角看四冲程的吸气、压缩、做功、排气，再切换燃料比较热值与热机效率',
     sub='汽油机为什么每转两圈只对外做功一次？1 kg 燃料完全燃烧到底放出多少热？',
     stats=[('a', '当前冲程', '吸气'), ('b', '气门状态', '进气门开、排气门关'),
@@ -140,7 +140,7 @@ function draw(){
 TOOLS.append(mini.tool(
     path='物理/初中/家庭电路与安全用电实验室.html',
     title='家庭电路与安全用电实验室', subject='物理', grade='初中', topic='生活用电',
-    difficulty='中', priority='A', cognitive='分析',
+    difficulty='中', priority='A', cognitive='分解',
     desc='切换短路、过载、漏电三种故障，看空气开关与漏电保护器如何跳闸，理解家庭电路的安全设计',
     sub='为什么开关要接在火线上？三孔插座上面那个孔为什么一定要接地？',
     stats=[('a', '电路状态', '正常'), ('b', '干路电流 I', '—'), ('c', '保护装置', '闭合'), ('d', '安全提示', '—')],
@@ -260,7 +260,7 @@ function draw(){
 TOOLS.append(mini.tool(
     path='物理/初中/电磁波与信息传递实验室.html',
     title='电磁波与信息传递实验室', subject='物理', grade='初中', topic='信息的传递',
-    difficulty='中', priority='B', cognitive='归纳',
+    difficulty='中', priority='B', cognitive='比较',
     desc='在电磁波谱上移动频率，看波长随之变化，并比较广播、电视、手机、卫星与光纤的传播方式',
     sub='手机信号、Wi-Fi、可见光和 X 光有什么共同点？为什么 5G 要用更高的频率？',
     stats=[('a', '频率 f', '—'), ('b', '波长 λ = c/f', '—'), ('c', '所在波段', '—'), ('d', '典型应用', '—')],
@@ -351,7 +351,7 @@ function draw(){
 TOOLS.append(mini.tool(
     path='物理/初中/能源与可持续发展实验室.html',
     title='能源与可持续发展实验室', subject='物理', grade='初中', topic='能源与可持续发展',
-    difficulty='易', priority='B', cognitive='分类',
+    difficulty='低', priority='B', cognitive='比较',
     desc='点选九种常见能源，看它属于一次/二次能源、可再生/不可再生，并追踪它的能量转化链',
     sub='电能为什么是二次能源？太阳能、风能、核能分别从哪里来？',
     stats=[('a', '当前能源', '煤'), ('b', '分类', '一次能源 · 不可再生'), ('c', '能量转化', '—'), ('d', '优点 / 局限', '—')],
