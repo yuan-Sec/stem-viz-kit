@@ -1,0 +1,80 @@
+name: mac-build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Stage app (main.js + icon + site)
+        run: |
+          set -euo pipefail
+          rm -rf .mac-stage
+          mkdir -p .mac-stage/site
+          cp desktop/main.js desktop/icon.icns .mac-stage/
+          cat > .mac-stage/package.json <<'EOF'
+          {
+            "name": "stem-viz-kit",
+            "productName": "StemVizKit",
+            "version": "1.4.0",
+            "description": "307 个交互式数理化可视化工具（离线课堂版）",
+            "main": "main.js",
+            "author": "yuan-Sec",
+            "license": "MIT"
+          }
+          EOF
+          cp 总目录.html .mac-stage/site/
+          cp -R 数学 物理 化学 .mac-stage/site/
+          ls .mac-stage
+
+      - name: Package macOS apps (x64 + arm64) with Electron 33.2.0
+        run: |
+          set -euo pipefail
+          mkdir -p release/mac
+          for arch in x64 arm64; do
+            npx --yes @electron/packager@latest .mac-stage \
+              --platform=darwin --arch=$arch --out=release/mac --overwrite \
+              --electron-version=33.2.0 --icon=desktop/icon.icns \
+              --app-bundle-id=com.yuansec.stemviz --app-version=1.4.0 --build-version=140
+          done
+          find release/mac -maxdepth 2 -name "*.app"
+
+      - name: Ad-hoc sign + zip (ditto keeps symlinks)
+        run: |
+          set -euo pipefail
+          for arch in x64 arm64; do
+            app=$(find release/mac -maxdepth 2 -type d -name "*.app" -path "*darwin-$arch*" | head -n 1)
+            test -d "$app"
+            codesign --force --deep --sign - "$app"
+            codesign --verify --deep --strict --verbose=2 "$app"
+            ditto -c -k --keepParent "$app" "StemVizKit-1.4.0-mac-$arch.zip"
+          done
+          ls -la StemVizKit-1.4.0-mac-*.zip
+
+      - name: Smoke test (native arch: launch packaged app, expect 307 cards)
+        run: |
+          set -euo pipefail
+          if [ "$(uname -m)" = "arm64" ]; then arch=arm64; else arch=x64; fi
+          app=$(find release/mac -maxdepth 2 -type d -name "*.app" -path "*darwin-$arch*" | head -n 1)
+          echo "native arch=$arch app=$app"
+          STEM_SMOKE=1 "$app/Contents/MacOS/StemVizKit" --no-sandbox --disable-gpu 2>&1 | tee "/tmp/smoke-$arch.log" || true
+          grep -q '"cards":307' "/tmp/smoke-$arch.log"
+          grep -q '"total":307' "/tmp/smoke-$arch.log"
+
+      - name: Upload macOS zips to Release v1.4.0
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh release upload v1.4.0 StemVizKit-1.4.0-mac-x64.zip StemVizKit-1.4.0-mac-arm64.zip --clobber
+          gh release view v1.4.0 --json assets --jq '.assets[] | select(.name | test("mac")) | "\(.name) \(.size)"'

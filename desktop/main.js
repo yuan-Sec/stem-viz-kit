@@ -65,17 +65,32 @@ function createWindow(url, opts = {}) {
     dialog.showErrorBox('页面加载失败', desc + ' (' + code + ')\n' + failedUrl)
   })
 
-  win.once('ready-to-show', () => { if (!opts.hidden) win.show() })
+  win.once('ready-to-show', () => { if (!opts.hidden && process.env.STEM_SMOKE !== '1') win.show() })
   win.loadURL(url)
   return win
 }
 
 app.whenReady().then(() => {
   Menu.setApplicationMenu(null)
-  createWindow(HOME_URL)
+  const win = createWindow(HOME_URL)
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow(HOME_URL)
   })
+  // CI/冒烟用：STEM_SMOKE=1 时加载完成后检查总目录并退出（正常使用不受影响）
+  if (process.env.STEM_SMOKE === '1') {
+    win.webContents.once('did-finish-load', async () => {
+      try {
+        await new Promise((r) => setTimeout(r, 1800))
+        const info = await win.webContents.executeJavaScript(
+          "({title: document.title, cards: document.querySelectorAll('.card').length, total: (typeof TOOLS !== 'undefined' ? TOOLS.length : 0)})")
+        console.log('STEM_SMOKE ' + JSON.stringify(info))
+        app.exit(info.cards === 307 && info.total === 307 ? 0 : 2)
+      } catch (e) {
+        console.log('STEM_SMOKE_ERR ' + (e && e.message))
+        app.exit(3)
+      }
+    })
+  }
 })
 
 app.on('window-all-closed', () => app.quit())

@@ -33,17 +33,19 @@
 
 ## 桌面版与手机版（打包产物）
 
-仓库自带两套离线打包脚本，产物均为单文件夹/单文件，无需联网、无需安装依赖：
+仓库自带三套离线打包脚本，产物均为单文件夹/单文件，无需联网、无需安装依赖：
 
 | 端 | 构建入口 | 产物 | 说明 |
 |---|---|---|---|
 | Windows | `desktop/build-exe.ps1` | `StemVizKit-1.4.0-win-x64/`（含 `StemVizKit.exe`）+ 同名 zip | Electron 33 便携版；Win10/11 x64；`总目录.html` + 307 个工具内置在 `resources/app/site`；点「▶ 上课」/「↗」/ 数学连接会弹新窗口；F11 全屏 |
 | Android | `android/build-apk.ps1` | `StemVizKit-1.4.0.apk`（约 2.3 MB） | 原生 WebView 壳，**零权限**（不申请 INTERNET）；minSdk 21 / targetSdk 34；首次启动把内置 `www.zip` 解压到应用私有目录后加载；返回键回退、课堂模式全屏走沉浸式 |
+| macOS | `.github/workflows/mac-build.yml`（GitHub Actions `macos-latest` 原生构建） | `StemVizKit-1.4.0-mac-arm64.zip`（Apple Silicon）、`StemVizKit-1.4.0-mac-x64.zip`（Intel） | Electron 33；最低 **macOS 10.15 Catalina**，覆盖 11 Big Sur / 12 / 13 / 14 / 15 / 26 等后续版本；ad-hoc 签名（未公证），首次打开需右键 →「打开」，或终端执行 `xattr -dr com.apple.quarantine StemVizKit.app` |
 
 - Windows 构建前提：Electron win32-x64 解压目录（`-ElectronDist`，默认 `H:\teleagent\.temp\electron`）与可选的 `rcedit`（写 exe 图标/版本信息）。
 - Android 构建前提：JDK 17 + Android build-tools 34（aapt2 / aapt / d8 / zipalign / apksigner）+ `android.jar`（`-ToolsRoot`，默认 `H:\teleagent\.temp\apk-tools`），不需要 Gradle / Android Studio。
 - APK 使用仓库内 `android/debug.keystore` 签名（可直接安装；若要上架应用商店，请换成自己的正式发布密钥并升级 versionCode）。
 - Android 兼容：Android 5.0+，需要系统 Android System WebView 为较新版本（Chrome 80+ 内核）；Windows 10 1809+ / 11 x64。
+- macOS 构建：在 Actions 页手动触发 `mac-build`（`workflow_dispatch`）即可用 `@electron/packager` 重建 x64/arm64 两个包、ad-hoc 签名并在原生架构上跑 `STEM_SMOKE=1` 冒烟（要求总目录 307 张卡片），随后自动上传到 Release `v1.4.0`。项目没有 Apple 开发者证书，无法公证，首次启动需按上表放行。
 
 ---
 
